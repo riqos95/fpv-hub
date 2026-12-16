@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen >/dev/null && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "icons": "node scripts/generate-icons.mjs"
@@ -17,6 +17,8 @@
     "@fpv/core": "workspace:*",
     "@fpv/db": "workspace:*",
     "@fpv/i18n": "workspace:*",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.93.0",
@@ -24,6 +26,7 @@
     "next-intl": "4.17.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "0.0.1",
     "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
@@ -35,6 +38,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.2",
     "eslint-plugin-i18next": "6.1.5",
+    "otpauth": "9.6.0",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",

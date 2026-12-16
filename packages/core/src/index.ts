@@ -3,3 +3,5 @@
 export * from "./constants/drone";
 export * from "./constants/techlab";
 export * from "./utils/number";
+export * from "./validation/auth";
+export * from "./validation/media";

@@ -6,6 +6,7 @@ import { getNavModules, isActivePath } from "@/modules/registry";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
+import { UserMenu } from "./user-menu";
 import { Logo } from "./logo";
 
 /** Boczny pasek: szyna z ikonami na tablecie (md), pełny pasek na komputerze (lg+). */
@@ -46,7 +47,8 @@ export function Sidebar() {
           })}
         </ul>
       </nav>
-      <div className="border-t border-border p-3">
+      <div className="space-y-3 border-t border-border p-3">
+        <UserMenu variant="sidebar" />
         <LocaleSwitcher className="justify-center lg:justify-start" />
       </div>
     </aside>

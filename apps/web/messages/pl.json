@@ -19,15 +19,42 @@
     "comingSoon": "wkrótce"
   },
   "modules": {
-    "dashboard": { "title": "Dashboard", "description": "Przegląd aktywności społeczności i skróty do narzędzi." },
-    "community": { "title": "Społeczność", "description": "Posty, komentarze, reakcje i obserwowanie innych pilotów." },
-    "builds": { "title": "Buildy", "description": "Konfiguracje dronów: części, masa, koszt, porównania i oceny." },
-    "components": { "title": "Komponenty", "description": "Baza ram, silników, FC, ESC, kamer, VTX i innych części." },
-    "techlab": { "title": "Tech Lab", "description": "Kalkulatory: czas lotu, baterie, masa, napęd, moc VTX." },
-    "knowledge": { "title": "Wiedza", "description": "Poradniki od podstaw do zaawansowanych tematów." },
-    "spots": { "title": "Miejscówki", "description": "Mapa miejsc do latania dodawanych przez społeczność." },
-    "profile": { "title": "Profil", "description": "Twój profil, buildy, posty i zapisane materiały." },
-    "admin": { "title": "Panel admina", "description": "Moderacja, zgłoszenia, komponenty, artykuły i użytkownicy." }
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Przegląd aktywności społeczności i skróty do narzędzi."
+    },
+    "community": {
+      "title": "Społeczność",
+      "description": "Posty, komentarze, reakcje i obserwowanie innych pilotów."
+    },
+    "builds": {
+      "title": "Buildy",
+      "description": "Konfiguracje dronów: części, masa, koszt, porównania i oceny."
+    },
+    "components": {
+      "title": "Komponenty",
+      "description": "Baza ram, silników, FC, ESC, kamer, VTX i innych części."
+    },
+    "techlab": {
+      "title": "Tech Lab",
+      "description": "Kalkulatory: czas lotu, baterie, masa, napęd, moc VTX."
+    },
+    "knowledge": {
+      "title": "Wiedza",
+      "description": "Poradniki od podstaw do zaawansowanych tematów."
+    },
+    "spots": {
+      "title": "Miejscówki",
+      "description": "Mapa miejsc do latania dodawanych przez społeczność."
+    },
+    "profile": {
+      "title": "Profil",
+      "description": "Twój profil, buildy, posty i zapisane materiały."
+    },
+    "admin": {
+      "title": "Panel admina",
+      "description": "Moderacja, zgłoszenia, komponenty, artykuły i użytkownicy."
+    }
   },
   "moduleStatus": {
     "inProgress": "Moduł w przygotowaniu",
@@ -78,5 +105,216 @@
   },
   "footer": {
     "disclaimer": "FPV HUB to projekt społecznościowy. Przed każdym lotem sprawdź aktualne przepisy w oficjalnych źródłach."
+  },
+  "account": {
+    "login": "Zaloguj się",
+    "register": "Załóż konto",
+    "logout": "Wyloguj",
+    "settings": "Ustawienia",
+    "myProfile": "Mój profil"
+  },
+  "auth": {
+    "fields": {
+      "email": "E-mail",
+      "password": "Hasło",
+      "passwordConfirm": "Powtórz hasło",
+      "newPassword": "Nowe hasło",
+      "username": "Nazwa użytkownika",
+      "totpCode": "Kod z aplikacji uwierzytelniającej"
+    },
+    "login": {
+      "title": "Logowanie",
+      "description": "Zaloguj się do FPV HUB.",
+      "submit": "Zaloguj się",
+      "forgot": "Nie pamiętasz hasła?",
+      "noAccount": "Nie masz konta?",
+      "toRegister": "Załóż konto"
+    },
+    "register": {
+      "title": "Załóż konto",
+      "description": "Dołącz do społeczności pilotów FPV. Konto jest bezpłatne.",
+      "submit": "Załóż konto",
+      "usernameHint": "3–24 znaki: małe litery, cyfry i podkreślnik. Widoczna publicznie.",
+      "passwordHint": "Co najmniej {min} znaków, w tym litera i cyfra.",
+      "terms": "Akceptuję zasady społeczności i rozumiem, że moje posty i profil będą publiczne.",
+      "haveAccount": "Masz już konto?",
+      "toLogin": "Zaloguj się",
+      "checkEmail": "Jeśli adres jest poprawny, wysłaliśmy link aktywacyjny. Sprawdź skrzynkę (także folder spam), aby dokończyć rejestrację."
+    },
+    "mfa": {
+      "title": "Weryfikacja dwuetapowa",
+      "description": "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.",
+      "submit": "Potwierdź"
+    },
+    "forgot": {
+      "title": "Reset hasła",
+      "description": "Podaj e-mail konta. Wyślemy link do ustawienia nowego hasła.",
+      "submit": "Wyślij link",
+      "sent": "Jeśli konto o tym adresie istnieje, wysłaliśmy link do zmiany hasła."
+    },
+    "reset": {
+      "title": "Ustaw nowe hasło",
+      "description": "Wpisz nowe hasło do konta.",
+      "submit": "Zapisz hasło",
+      "noSession": "Link wygasł albo nie jesteś zalogowany. Poproś o nowy link."
+    },
+    "errors": {
+      "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+      "emailNotConfirmed": "Potwierdź adres e-mail, klikając link z wiadomości aktywacyjnej.",
+      "rateLimited": "Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.",
+      "weakPassword": "Hasło jest zbyt słabe.",
+      "mfaFailed": "Nie udało się zweryfikować kodu. Spróbuj ponownie.",
+      "sessionExpired": "Sesja wygasła. Zaloguj się ponownie.",
+      "samePassword": "Nowe hasło musi różnić się od obecnego.",
+      "notConfigured": "Logowanie nie jest jeszcze dostępne: baza danych nie została skonfigurowana.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
+      "callback": "Link jest nieprawidłowy albo wygasł. Zaloguj się lub poproś o nowy link."
+    }
+  },
+  "validation": {
+    "username": {
+      "invalid": "Użyj 3–24 znaków: małe litery, cyfry lub podkreślnik.",
+      "taken": "Ta nazwa jest już zajęta."
+    },
+    "email": {
+      "invalid": "Podaj poprawny adres e-mail."
+    },
+    "password": {
+      "required": "Podaj hasło.",
+      "tooShort": "Hasło jest za krótkie.",
+      "tooLong": "Hasło jest za długie (maks. 72 znaki).",
+      "needsLetter": "Hasło musi zawierać literę.",
+      "needsDigit": "Hasło musi zawierać cyfrę.",
+      "mismatch": "Hasła nie są takie same."
+    },
+    "terms": {
+      "required": "Zaakceptuj zasady, aby założyć konto."
+    },
+    "totp": {
+      "invalid": "Kod ma 6 cyfr.",
+      "wrong": "Nieprawidłowy lub wygasły kod."
+    },
+    "text": {
+      "tooLong": "Tekst jest za długi."
+    },
+    "option": {
+      "invalid": "Wybierz wartość z listy."
+    }
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "profile": "Profil",
+    "security": "Bezpieczeństwo"
+  },
+  "profile": {
+    "details": "Dane profilu",
+    "save": "Zapisz zmiany",
+    "saved": "Zapisano zmiany w profilu.",
+    "edit": "Edytuj profil",
+    "viewPublic": "Zobacz profil publiczny",
+    "joined": "Dołączył(a): {date}",
+    "fields": {
+      "displayName": "Wyświetlana nazwa",
+      "bio": "O mnie",
+      "bioHint": "Maks. {max} znaków.",
+      "location": "Lokalizacja (opcjonalnie)",
+      "locationHint": "Widoczna publicznie. Wystarczy region lub miasto.",
+      "experience": "Doświadczenie",
+      "favoriteStyle": "Ulubiony rodzaj latania",
+      "notSet": "Nie podano"
+    },
+    "avatar": {
+      "title": "Zdjęcie profilowe",
+      "change": "Zmień zdjęcie",
+      "remove": "Usuń",
+      "hint": "JPG, PNG lub WebP do 10 MB. Zdjęcie zostanie przycięte do kwadratu i zmniejszone na Twoim urządzeniu (bez metadanych, np. lokalizacji)."
+    },
+    "sections": {
+      "builds": "Buildy",
+      "posts": "Posty",
+      "followers": "Obserwujący",
+      "saved": "Zapisane"
+    },
+    "banned": {
+      "title": "Konto jest zablokowane",
+      "reason": "Powód: {reason}. Do czasu odblokowania nie możesz edytować profilu ani publikować treści."
+    },
+    "errors": {
+      "saveFailed": "Nie udało się zapisać zmian.",
+      "notAllowed": "Nie masz uprawnień do tej zmiany.",
+      "avatarType": "Dozwolone formaty: JPG, PNG, WebP.",
+      "avatarTooLarge": "Plik jest za duży (maks. 10 MB).",
+      "avatarUpload": "Nie udało się przesłać zdjęcia. Spróbuj ponownie.",
+      "avatarInvalid": "Nieprawidłowy plik."
+    }
+  },
+  "security": {
+    "passwordChanged": "Hasło zostało zmienione.",
+    "staffMfaRequired": {
+      "title": "Wymagane uwierzytelnianie dwuetapowe",
+      "body": "Masz rolę administracyjną. Operacje administracyjne są zablokowane, dopóki nie włączysz MFA i nie zalogujesz się z kodem."
+    },
+    "account": {
+      "title": "Konto",
+      "email": "E-mail:",
+      "role": "Rola:",
+      "session": "Bieżąca sesja:",
+      "aal1": "hasło",
+      "aal2": "hasło + MFA"
+    },
+    "roles": {
+      "owner": "Właściciel",
+      "moderator": "Moderator",
+      "user": "Użytkownik"
+    },
+    "mfa": {
+      "title": "Uwierzytelnianie dwuetapowe (TOTP)",
+      "description": "Kod z aplikacji (np. Google Authenticator, Aegis, 1Password) chroni konto nawet po wycieku hasła.",
+      "none": "MFA nie jest włączone.",
+      "enable": "Włącz MFA",
+      "addAnother": "Dodaj drugie urządzenie",
+      "authenticator": "Aplikacja uwierzytelniająca",
+      "addedOn": "Dodano: {date, date, medium}",
+      "remove": "Usuń",
+      "removeNeedsAal2": "Aby usunąć, zaloguj się z kodem MFA.",
+      "confirmRemove": "Na pewno usunąć to urządzenie MFA?",
+      "qrAlt": "Kod QR do zeskanowania w aplikacji uwierzytelniającej",
+      "step1": "Zeskanuj kod QR w aplikacji uwierzytelniającej.",
+      "step2": "Wpisz 6-cyfrowy kod z aplikacji, aby potwierdzić.",
+      "manualSecret": "Nie możesz zeskanować? Wpisz klucz ręcznie:",
+      "codeLabel": "Kod z aplikacji",
+      "verify": "Potwierdź i włącz",
+      "cancel": "Anuluj",
+      "enabled": "MFA zostało włączone.",
+      "removed": "Urządzenie MFA zostało usunięte.",
+      "backupTip": "Wskazówka: dodaj drugie urządzenie jako zapas na wypadek utraty telefonu.",
+      "errors": {
+        "enroll": "Nie udało się rozpocząć konfiguracji MFA.",
+        "code": "Wpisz 6-cyfrowy kod.",
+        "verify": "Nieprawidłowy kod. Sprawdź czas w telefonie i spróbuj ponownie.",
+        "remove": "Nie udało się usunąć urządzenia."
+      }
+    },
+    "password": {
+      "title": "Hasło",
+      "description": "Zmień hasło do konta.",
+      "change": "Zmień hasło"
+    }
+  },
+  "domain": {
+    "experience": {
+      "beginner": "Początkujący",
+      "intermediate": "Średniozaawansowany",
+      "advanced": "Zaawansowany",
+      "expert": "Ekspert"
+    },
+    "style": {
+      "freestyle": "Freestyle",
+      "racing": "Wyścigi",
+      "cinematic": "Filmowe (cinematic)",
+      "long_range": "Long range",
+      "micro": "Mikro / whoop",
+      "other": "Inne"
+    }
   }
 }

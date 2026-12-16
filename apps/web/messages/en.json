@@ -19,15 +19,42 @@
     "comingSoon": "coming soon"
   },
   "modules": {
-    "dashboard": { "title": "Dashboard", "description": "Community activity overview and tool shortcuts." },
-    "community": { "title": "Community", "description": "Posts, comments, reactions and following other pilots." },
-    "builds": { "title": "Builds", "description": "Drone configurations: parts, weight, cost, comparisons and ratings." },
-    "components": { "title": "Components", "description": "Database of frames, motors, FCs, ESCs, cameras, VTXs and more." },
-    "techlab": { "title": "Tech Lab", "description": "Calculators: flight time, batteries, weight, propulsion, VTX power." },
-    "knowledge": { "title": "Knowledge", "description": "Guides from the basics to advanced topics." },
-    "spots": { "title": "Flying spots", "description": "Community map of places to fly." },
-    "profile": { "title": "Profile", "description": "Your profile, builds, posts and saved items." },
-    "admin": { "title": "Admin panel", "description": "Moderation, reports, components, articles and users." }
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Community activity overview and tool shortcuts."
+    },
+    "community": {
+      "title": "Community",
+      "description": "Posts, comments, reactions and following other pilots."
+    },
+    "builds": {
+      "title": "Builds",
+      "description": "Drone configurations: parts, weight, cost, comparisons and ratings."
+    },
+    "components": {
+      "title": "Components",
+      "description": "Database of frames, motors, FCs, ESCs, cameras, VTXs and more."
+    },
+    "techlab": {
+      "title": "Tech Lab",
+      "description": "Calculators: flight time, batteries, weight, propulsion, VTX power."
+    },
+    "knowledge": {
+      "title": "Knowledge",
+      "description": "Guides from the basics to advanced topics."
+    },
+    "spots": {
+      "title": "Flying spots",
+      "description": "Community map of places to fly."
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Your profile, builds, posts and saved items."
+    },
+    "admin": {
+      "title": "Admin panel",
+      "description": "Moderation, reports, components, articles and users."
+    }
   },
   "moduleStatus": {
     "inProgress": "Module in progress",
@@ -78,5 +105,216 @@
   },
   "footer": {
     "disclaimer": "FPV HUB is a community project. Always check current regulations in official sources before flying."
+  },
+  "account": {
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "settings": "Settings",
+    "myProfile": "My profile"
+  },
+  "auth": {
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirm": "Repeat password",
+      "newPassword": "New password",
+      "username": "Username",
+      "totpCode": "Code from your authenticator app"
+    },
+    "login": {
+      "title": "Log in",
+      "description": "Log in to FPV HUB.",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "toRegister": "Sign up"
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Join the FPV pilot community. Accounts are free.",
+      "submit": "Create account",
+      "usernameHint": "3–24 characters: lowercase letters, digits and underscore. Shown publicly.",
+      "passwordHint": "At least {min} characters, including a letter and a digit.",
+      "terms": "I accept the community rules and understand my posts and profile will be public.",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Log in",
+      "checkEmail": "If the address is valid, we've sent an activation link. Check your inbox (and spam folder) to finish signing up."
+    },
+    "mfa": {
+      "title": "Two-step verification",
+      "description": "Enter the 6-digit code from your authenticator app.",
+      "submit": "Verify"
+    },
+    "forgot": {
+      "title": "Reset password",
+      "description": "Enter your account email. We'll send a link to set a new password.",
+      "submit": "Send link",
+      "sent": "If an account exists for this address, we've sent a password reset link."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "description": "Enter a new password for your account.",
+      "submit": "Save password",
+      "noSession": "The link has expired or you're not logged in. Request a new link."
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password.",
+      "emailNotConfirmed": "Confirm your email by clicking the link in the activation message.",
+      "rateLimited": "Too many attempts. Wait a moment and try again.",
+      "weakPassword": "The password is too weak.",
+      "mfaFailed": "Could not verify the code. Try again.",
+      "sessionExpired": "Your session has expired. Log in again.",
+      "samePassword": "The new password must differ from the current one.",
+      "notConfigured": "Login is not available yet: the database has not been configured.",
+      "unknown": "Something went wrong. Try again.",
+      "callback": "The link is invalid or has expired. Log in or request a new link."
+    }
+  },
+  "validation": {
+    "username": {
+      "invalid": "Use 3–24 characters: lowercase letters, digits or underscore.",
+      "taken": "This username is already taken."
+    },
+    "email": {
+      "invalid": "Enter a valid email address."
+    },
+    "password": {
+      "required": "Enter your password.",
+      "tooShort": "The password is too short.",
+      "tooLong": "The password is too long (max 72 characters).",
+      "needsLetter": "The password must contain a letter.",
+      "needsDigit": "The password must contain a digit.",
+      "mismatch": "Passwords do not match."
+    },
+    "terms": {
+      "required": "Accept the rules to create an account."
+    },
+    "totp": {
+      "invalid": "The code has 6 digits.",
+      "wrong": "Invalid or expired code."
+    },
+    "text": {
+      "tooLong": "The text is too long."
+    },
+    "option": {
+      "invalid": "Choose a value from the list."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "security": "Security"
+  },
+  "profile": {
+    "details": "Profile details",
+    "save": "Save changes",
+    "saved": "Profile changes saved.",
+    "edit": "Edit profile",
+    "viewPublic": "View public profile",
+    "joined": "Joined: {date}",
+    "fields": {
+      "displayName": "Display name",
+      "bio": "About me",
+      "bioHint": "Max {max} characters.",
+      "location": "Location (optional)",
+      "locationHint": "Shown publicly. A region or city is enough.",
+      "experience": "Experience",
+      "favoriteStyle": "Favourite flying style",
+      "notSet": "Not set"
+    },
+    "avatar": {
+      "title": "Profile photo",
+      "change": "Change photo",
+      "remove": "Remove",
+      "hint": "JPG, PNG or WebP up to 10 MB. The photo is cropped to a square and resized on your device (without metadata such as location)."
+    },
+    "sections": {
+      "builds": "Builds",
+      "posts": "Posts",
+      "followers": "Followers",
+      "saved": "Saved"
+    },
+    "banned": {
+      "title": "Your account is suspended",
+      "reason": "Reason: {reason}. Until it is lifted you cannot edit your profile or publish content."
+    },
+    "errors": {
+      "saveFailed": "Could not save changes.",
+      "notAllowed": "You are not allowed to make this change.",
+      "avatarType": "Allowed formats: JPG, PNG, WebP.",
+      "avatarTooLarge": "The file is too large (max 10 MB).",
+      "avatarUpload": "Could not upload the photo. Try again.",
+      "avatarInvalid": "Invalid file."
+    }
+  },
+  "security": {
+    "passwordChanged": "Your password has been changed.",
+    "staffMfaRequired": {
+      "title": "Two-step verification required",
+      "body": "You have an administrative role. Admin operations are blocked until you enable MFA and log in with a code."
+    },
+    "account": {
+      "title": "Account",
+      "email": "Email:",
+      "role": "Role:",
+      "session": "Current session:",
+      "aal1": "password",
+      "aal2": "password + MFA"
+    },
+    "roles": {
+      "owner": "Owner",
+      "moderator": "Moderator",
+      "user": "User"
+    },
+    "mfa": {
+      "title": "Two-step verification (TOTP)",
+      "description": "A code from an app (e.g. Google Authenticator, Aegis, 1Password) protects your account even if your password leaks.",
+      "none": "MFA is not enabled.",
+      "enable": "Enable MFA",
+      "addAnother": "Add a second device",
+      "authenticator": "Authenticator app",
+      "addedOn": "Added: {date, date, medium}",
+      "remove": "Remove",
+      "removeNeedsAal2": "Log in with an MFA code to remove it.",
+      "confirmRemove": "Remove this MFA device?",
+      "qrAlt": "QR code to scan in your authenticator app",
+      "step1": "Scan the QR code in your authenticator app.",
+      "step2": "Enter the 6-digit code from the app to confirm.",
+      "manualSecret": "Can't scan? Enter the key manually:",
+      "codeLabel": "Code from the app",
+      "verify": "Verify and enable",
+      "cancel": "Cancel",
+      "enabled": "MFA has been enabled.",
+      "removed": "The MFA device has been removed.",
+      "backupTip": "Tip: add a second device as a backup in case you lose your phone.",
+      "errors": {
+        "enroll": "Could not start MFA setup.",
+        "code": "Enter the 6-digit code.",
+        "verify": "Invalid code. Check your phone's clock and try again.",
+        "remove": "Could not remove the device."
+      }
+    },
+    "password": {
+      "title": "Password",
+      "description": "Change your account password.",
+      "change": "Change password"
+    }
+  },
+  "domain": {
+    "experience": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "expert": "Expert"
+    },
+    "style": {
+      "freestyle": "Freestyle",
+      "racing": "Racing",
+      "cinematic": "Cinematic",
+      "long_range": "Long range",
+      "micro": "Micro / whoop",
+      "other": "Other"
+    }
   }
 }

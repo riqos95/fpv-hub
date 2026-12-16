@@ -23,7 +23,7 @@ export const MODULES: readonly ModuleDefinition[] = [
   { id: "components", href: "/components", icon: Cpu, stage: 4, ready: false, audience: "everyone" },
   { id: "knowledge", href: "/knowledge", icon: BookOpen, stage: 6, ready: false, audience: "everyone" },
   { id: "spots", href: "/spots", icon: MapPin, stage: 6, ready: false, audience: "everyone" },
-  { id: "profile", href: "/profile", icon: User, stage: 2, ready: false, audience: "authenticated" },
+  { id: "profile", href: "/profile", icon: User, stage: 2, ready: true, audience: "authenticated" },
   { id: "admin", href: "/admin", icon: Shield, stage: 7, ready: false, audience: "staff" },
 ] as const;
 

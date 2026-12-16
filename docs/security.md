@@ -1,0 +1,109 @@
+# Bezpieczeństwo FPV HUB
+
+## Zasady
+
+1. **Autoryzacja jest w bazie.** Każda tabela w `public` ma RLS (test `00_rls_enabled` pilnuje tego automatycznie).
+   Ukrywanie elementów interfejsu jest wyłącznie kosmetyczne.
+2. **Role poza profilem.** `profiles` nie zawiera ról ani uprawnień. Role podwyższone (`owner`, `moderator`) są w `user_roles`;
+   brak wpisu oznacza zwykłego użytkownika.
+3. **Klucz `service_role` nigdy w przeglądarce.** Aplikacja web używa wyłącznie klucza `anon`/publishable (publiczny z założenia).
+   `service_role` jest potrzebny tylko w skrypcie `scripts/owner.mjs` (uruchamianym lokalnie) i ewentualnie w zmiennych serwerowych Vercel.
+   Nigdy nie nadawaj mu prefiksu `NEXT_PUBLIC_`.
+4. **Funkcje pomocnicze w schemacie `private`**, który nie jest wystawiony przez API (test API to sprawdza).
+
+## Role i uprawnienia
+
+| Operacja | user | moderator | owner |
+|---|---|---|---|
+| Edycja/usuwanie własnych treści | ✅ | ✅ | ✅ |
+| Edycja cudzego profilu, nadanie sobie roli | ❌ | ❌ | ❌ |
+| Blokada zwykłego użytkownika (`admin_ban_user`) | ❌ | ✅ z MFA | ✅ z MFA |
+| Blokada moderatora | ❌ | ❌ | ✅ z MFA |
+| Nadanie / odebranie roli moderatora (`admin_set_role`) | ❌ | ❌ | ✅ z MFA |
+| Odczyt `admin_audit_log` | ❌ | ❌ | ✅ z MFA |
+| Nadanie / odebranie roli owner, usunięcie lub blokada konta ownera | ❌ | ❌ | ❌ (tylko procedura bootstrap/recovery) |
+
+„Z MFA” = sesja `aal2` (hasło + kod TOTP), sprawdzane w bazie przez `private.is_aal2()` na podstawie claimu `aal` w JWT.
+MFA jest wymagane od całego zespołu (owner i moderatorzy): bez niego operacje administracyjne zwracają błąd `MFA (aal2) required`.
+
+### Mechanizmy w bazie (`supabase/migrations/20261216100000_security_foundation.sql`)
+
+- `user_roles`: brak polityk INSERT/UPDATE/DELETE i odebrane uprawnienia `anon`/`authenticated` (podwójna blokada).
+  Unikalny indeks gwarantuje jednego ownera.
+- Trigger `protect_owner_role`: rola `owner` nie może być nadana, zmieniona ani usunięta przez żadną ścieżkę poza funkcjami
+  `bootstrap_owner` / `recover_owner` (flaga transakcyjna `fpv.allow_owner_change`).
+- Trigger `protect_owner_profile`: profilu ownera nie da się usunąć, co blokuje też usunięcie konta w `auth.users` (kaskada).
+  Celowe: nawet przypadkowe usunięcie w panelu Supabase się nie powiedzie. Najpierw trzeba przenieść rolę (`recover_owner`).
+- Trigger `protect_owner_ban`: konta ownera nie można zablokować.
+- `profiles`: aktualizacja tylko własnego wiersza (i nie przy aktywnej blokadzie), uprawnienia kolumnowe (bez `id`, `created_at`),
+  brak INSERT/DELETE dla użytkowników (profil tworzy trigger przy rejestracji).
+- Storage `avatars`: publiczny odczyt, zapis/usuwanie tylko w folderze `<uid>/`, limit 2 MB, tylko `image/webp|jpeg|png`.
+
+## Audit log
+
+`admin_audit_log` zapisuje: kto (`actor_id`, `actor_role`), co (`action`), na czym (`target_table`, `target_id`),
+kiedy (`created_at`) oraz stan przed/po (`old_data`, `new_data`).
+
+- Zapis wyłącznie przez triggery (`user_roles`, `account_bans`) i funkcje bootstrap/recovery.
+- **Tylko do dopisywania:** triggery blokują `UPDATE`, `DELETE` i `TRUNCATE` dla wszystkich, łącznie z ownerem i `service_role`.
+- Odczyt: owner z sesją `aal2` (oraz `service_role` do celów awaryjnych).
+
+## Pierwszy owner (jednorazowo)
+
+1. Zarejestruj się w aplikacji swoim kontem (adresem, którego będziesz używać jako właściciel).
+2. W panelu Supabase: **Authentication → Users**, znajdź konto i skopiuj **User UID**.
+3. Nadaj rolę jednym ze sposobów:
+   - **SQL Editor** w panelu Supabase (najprościej, bez klucza w terminalu):
+     ```sql
+     select public.bootstrap_owner('TWÓJ-UUID');
+     ```
+   - albo lokalnie skryptem (klucz `service_role` tylko w zmiennych środowiskowych, nigdy w pliku w repo):
+     ```bash
+     SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<secret> OWNER_USER_ID=<uuid> pnpm owner:bootstrap
+     ```
+4. Zaloguj się, wejdź w **Ustawienia → Bezpieczeństwo**, włącz MFA, a potem **dodaj drugie urządzenie** (zapasowe).
+5. Wyloguj się i zaloguj ponownie z kodem: dopiero sesja `aal2` odblokowuje operacje administracyjne.
+
+Ponowne wywołanie `bootstrap_owner` jest odrzucane, gdy owner już istnieje. Każde wywołanie trafia do audit logu.
+
+## Odzyskiwanie dostępu ownera
+
+Supabase Auth nie oferuje kodów zapasowych TOTP. Zamiast nich:
+
+1. **Zapobieganie:** dwa zweryfikowane urządzenia TOTP (np. telefon + menedżer haseł). Utrata jednego nie blokuje konta.
+   Konto dashboardu Supabase zabezpiecz osobnym MFA: to ono jest „kluczem awaryjnym”.
+2. **Utrata hasła:** „Nie pamiętasz hasła?” na stronie logowania (link e-mail), potem logowanie z kodem TOTP.
+3. **Utrata wszystkich urządzeń TOTP:**
+   1. Zaloguj się do panelu Supabase (z jego własnym MFA).
+   2. **Authentication → Users →** konto ownera **→ Remove MFA factors** (usunięcie czynników).
+   3. Zaloguj się w aplikacji hasłem i od razu włącz MFA ponownie (dwa urządzenia).
+4. **Utrata dostępu do konta (np. e-maila) lub przekazanie roli innej osobie:**
+   1. Nowa osoba rejestruje konto w aplikacji; skopiuj jej UUID.
+   2. SQL Editor: `select public.recover_owner('NOWY-UUID');` albo `pnpm owner:recover` z `OWNER_USER_ID=<nowy uuid>`.
+   3. Funkcja przenosi rolę (stary owner traci ją automatycznie), zdejmuje ewentualną blokadę z nowego konta
+      i zapisuje wpis `owner.recover` z poprzednim ownerem w audit logu.
+   4. Nowy owner włącza MFA (pkt 4–5 procedury pierwszego ownera).
+
+## Dane wejściowe i treści użytkowników
+
+- Walidacja zod w `packages/core` (te same reguły co ograniczenia `CHECK` w bazie); komunikaty to klucze tłumaczeń.
+- React escapuje tekst; aplikacja nie używa `dangerouslySetInnerHTML` dla treści użytkowników (test e2e sprawdza próbę XSS w bio).
+  Markdown (Etap 6) będzie renderowany z sanitizacją.
+- Przekierowania po logowaniu tylko na ścieżki względne (`safeRedirectPath`, testy jednostkowe dla `//evil.com` itd.).
+- Komunikaty logowania, rejestracji i resetu hasła nie ujawniają, czy konto istnieje.
+- Awatary: kompresja w przeglądarce do 512 px WebP (usuwa EXIF, w tym GPS), limit typów i rozmiaru w aplikacji i w buckecie.
+- Nagłówki: CSP (origin Supabase dopisywany z env), `X-Frame-Options: DENY`, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`.
+
+## Rate limiting
+
+Bez płatnych usług: wbudowane limity Supabase Auth (logowanie, rejestracja, e-maile, weryfikacja MFA) konfigurowane w panelu:
+**Authentication → Rate Limits**. Aplikacja pokazuje użytkownikowi komunikat „Zbyt wiele prób”.
+Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produkcji warto podpiąć darmowe SMTP (decyzja właściciela).
+
+## Testy bezpieczeństwa
+
+| Polecenie | Co sprawdza | Gdzie |
+|---|---|---|
+| `pnpm test:db` | 42 asercje pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera | lokalny PostgreSQL + warstwa zgodności Supabase |
+| `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem anon (bez UI) | projekt testowy Supabase |
+| `pnpm test:e2e` | rejestracja, profil, MFA z prawdziwym TOTP, logowanie z kodem, XSS w bio | aplikacja + projekt testowy |

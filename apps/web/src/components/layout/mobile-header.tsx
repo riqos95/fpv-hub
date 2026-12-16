@@ -1,11 +1,15 @@
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
+import { UserMenu } from "./user-menu";
 
 export function MobileHeader() {
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-background/80 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md md:hidden">
+    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-background/80 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md md:hidden">
       <Logo />
-      <LocaleSwitcher />
+      <div className="flex items-center gap-1">
+        <LocaleSwitcher />
+        <UserMenu variant="compact" />
+      </div>
     </header>
   );
 }

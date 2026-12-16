@@ -5,14 +5,24 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Content-Security-Policy: rozszerzana w kolejnych etapach (Supabase, kafelki OSM).
+// Origin projektu Supabase (API, Auth, Storage). Pusty, gdy Supabase nie jest skonfigurowany.
+const supabaseOrigin = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : "";
+  } catch {
+    return "";
+  }
+})();
+const supabaseWs = supabaseOrigin.replace(/^http/, "ws");
+
+// Content-Security-Policy: Supabase dodawany z env; kafelki OSM dojdą w Etapie 6.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin} ${supabaseWs}` : ""}${isDev ? " ws:" : ""}`,
   "manifest-src 'self'",
   "worker-src 'self'",
   "frame-ancestors 'none'",
