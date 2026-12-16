@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
-import { signOutAction } from "@/modules/auth/actions";
+import { SignOutForm } from "@/modules/auth/sign-out-button";
 
 /** Menu konta: wariant "sidebar" (tablet/desktop) albo "compact" (nagłówek mobilny). */
 export function UserMenu({ variant }: { variant: "sidebar" | "compact" }) {
@@ -65,16 +65,18 @@ export function UserMenu({ variant }: { variant: "sidebar" | "compact" }) {
         </span>
       </Link>
       <div className="flex gap-1">
-        <Button asChild variant="ghost" size="icon" className="size-8" aria-label={t("settings")}>
+        <Button asChild variant="ghost" size="icon" className="size-8" aria-label={t("settings")} title={t("settings")}>
           <Link href="/settings/profile">
             <Settings aria-hidden />
           </Link>
         </Button>
-        <form action={signOutAction}>
-          <Button type="submit" variant="ghost" size="icon" className="size-8" aria-label={t("logout")}>
-            <LogOut aria-hidden />
-          </Button>
-        </form>
+        <SignOutForm>
+          {(pending) => (
+            <Button type="submit" disabled={pending} variant="ghost" size="icon" className="size-8" aria-label={t("logout")} title={t("logout")}>
+              <LogOut aria-hidden />
+            </Button>
+          )}
+        </SignOutForm>
       </div>
     </div>
   );

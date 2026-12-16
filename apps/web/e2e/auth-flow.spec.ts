@@ -143,11 +143,32 @@ test.describe("account flow (Supabase)", () => {
     await expect(page.getByText("hasło + MFA")).toBeVisible();
   });
 
-  test("logout clears the session", async ({ page }) => {
+  test("logout from the sidebar icon clears the session", async ({ page }) => {
     await login(page, true);
     await page.goto("/pl");
     await page.getByRole("button", { name: "Wyloguj" }).click();
     await expect(page).toHaveURL(/\/pl$/);
+    await page.goto("/pl/settings/profile");
+    await expect(page).toHaveURL(/\/pl\/auth\/login/);
+  });
+
+  test("logout button with text is visible in settings", async ({ page }) => {
+    await login(page, true);
+    await page.goto("/pl/settings/security");
+    await page.getByTestId("sign-out").click();
+    await expect(page).toHaveURL(/\/pl$/);
+    await expect(page.getByTestId("anon-menu")).toBeVisible();
+  });
+
+  test("phone: logout from the „Więcej” drawer", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await login(page, true);
+    await page.goto("/pl");
+    await page.getByRole("button", { name: "Więcej" }).click();
+    const drawer = page.getByRole("dialog");
+    await drawer.getByRole("button", { name: "Wyloguj" }).click();
+    await expect(page).toHaveURL(/\/pl$/);
+    await expect(page.getByRole("banner").getByRole("link", { name: "Zaloguj" })).toBeVisible();
     await page.goto("/pl/settings/profile");
     await expect(page).toHaveURL(/\/pl\/auth\/login/);
   });

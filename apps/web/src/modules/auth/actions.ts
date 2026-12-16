@@ -132,6 +132,13 @@ export async function resetPasswordAction(_prev: FormState, form: FormData): Pro
   return { status: "idle" };
 }
 
+/** Wylogowanie bez przekierowania: klient sam czyści stan i przechodzi na stronę główną. */
+export async function signOutOnServer(): Promise<void> {
+  const { supabase } = await ctx();
+  if (supabase) await supabase.auth.signOut();
+}
+
+/** Wariant dla formularza bez JavaScriptu: wylogowuje i przekierowuje. */
 export async function signOutAction(): Promise<void> {
   const { locale, supabase } = await ctx();
   if (supabase) await supabase.auth.signOut();

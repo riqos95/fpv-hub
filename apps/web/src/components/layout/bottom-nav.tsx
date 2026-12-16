@@ -7,12 +7,14 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { getNavModules, isActivePath } from "@/modules/registry";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { SignOutButton } from "@/modules/auth/sign-out-button";
 
 /** Dolna nawigacja na telefonie: 4 główne moduły + „Więcej” (szuflada z pozostałymi). */
 export function BottomNav() {
   const t = useTranslations();
   const pathname = usePathname();
-  const items = getNavModules(useSession());
+  const session = useSession();
+  const items = getNavModules(session);
   const primary = items.filter((m) => m.mobilePrimary);
   const secondary = items.filter((m) => !m.mobilePrimary);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -113,6 +115,11 @@ export function BottomNav() {
             );
           })}
         </ul>
+        {session.isAuthenticated && (
+          <div className="border-t border-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+            <SignOutButton onDone={() => setOpen(false)} />
+          </div>
+        )}
       </dialog>
     </>
   );
