@@ -168,7 +168,8 @@
       "samePassword": "Nowe hasło musi różnić się od obecnego.",
       "notConfigured": "Logowanie nie jest jeszcze dostępne: baza danych nie została skonfigurowana.",
       "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
-      "callback": "Link jest nieprawidłowy albo wygasł. Zaloguj się lub poproś o nowy link."
+      "callback": "Link jest nieprawidłowy albo wygasł. Zaloguj się lub poproś o nowy link.",
+      "mfaNetworkChanged": "Połączenie zmieniło sieć (adres IP) w trakcie weryfikacji. Wpisz kod ponownie; jeśli problem wraca, wyłącz VPN lub przełącz się na jedną sieć."
     }
   },
   "validation": {
@@ -292,7 +293,8 @@
         "enroll": "Nie udało się rozpocząć konfiguracji MFA.",
         "code": "Wpisz 6-cyfrowy kod.",
         "verify": "Nieprawidłowy kod. Sprawdź czas w telefonie i spróbuj ponownie.",
-        "remove": "Nie udało się usunąć urządzenia."
+        "remove": "Nie udało się usunąć urządzenia.",
+        "network": "Połączenie zmieniło sieć (adres IP) podczas weryfikacji. Spróbuj ponownie z nowym kodem."
       }
     },
     "password": {

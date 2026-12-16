@@ -24,7 +24,9 @@ pnpm dev                # http://localhost:3000 → przekierowanie na /pl
 | `pnpm test` | testy jednostkowe (Vitest) |
 | `pnpm test:e2e` | testy e2e (Playwright, telefon / tablet / desktop) na buildzie produkcyjnym |
 | `pnpm test:db` | testy SQL/RLS (pgTAP) na tymczasowym PostgreSQL |
-| `pnpm test:api` | testy bezpośrednich zapytań do API Supabase (projekt testowy) |
+| `pnpm test:db:remote` | testy SQL/RLS na prawdziwym projekcie (zmiany wycofywane) |
+| `pnpm test:api` | testy bezpośrednich zapytań do API Supabase |
+| `pnpm db:migrate` | wgranie nowych migracji do projektu Supabase |
 | `pnpm check` | typecheck + lint + testy + build |
 
 ## Struktura

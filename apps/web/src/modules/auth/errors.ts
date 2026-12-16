@@ -8,6 +8,7 @@ export type AuthErrorKey =
   | "rateLimited"
   | "weakPassword"
   | "mfaFailed"
+  | "mfaNetworkChanged"
   | "sessionExpired"
   | "samePassword"
   | "notConfigured"
@@ -27,6 +28,8 @@ export function mapAuthError(error: { code?: string; status?: number; message?: 
       return "rateLimited";
     case "weak_password":
       return "weakPassword";
+    case "mfa_ip_address_mismatch":
+      return "mfaNetworkChanged";
     case "mfa_verification_failed":
     case "mfa_challenge_expired":
     case "mfa_factor_not_found":

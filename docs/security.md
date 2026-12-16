@@ -94,6 +94,13 @@ Supabase Auth nie oferuje kodów zapasowych TOTP. Zamiast nich:
 - Awatary: kompresja w przeglądarce do 512 px WebP (usuwa EXIF, w tym GPS), limit typów i rozmiaru w aplikacji i w buckecie.
 - Nagłówki: CSP (origin Supabase dopisywany z env), `X-Frame-Options: DENY`, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`.
 
+## MFA a zmiana adresu IP
+
+Supabase odrzuca weryfikację kodu, gdy wyzwanie (challenge) i weryfikacja przyszły z różnych adresów IP
+(`mfa_ip_address_mismatch`), np. przy przełączeniu Wi-Fi ↔ LTE albo za proxy z wieloma adresami.
+`verifyTotp` (`packages/db`) tworzy wtedy nowe wyzwanie i ponawia weryfikację (do 5 prób); jeśli to nie pomoże,
+użytkownik widzi komunikat o zmianie sieci zamiast mylącego „zły kod”. Zły kod nigdy nie jest ponawiany.
+
 ## Rate limiting
 
 Bez płatnych usług: wbudowane limity Supabase Auth (logowanie, rejestracja, e-maile, weryfikacja MFA) konfigurowane w panelu:
@@ -105,5 +112,15 @@ Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produ
 | Polecenie | Co sprawdza | Gdzie |
 |---|---|---|
 | `pnpm test:db` | 42 asercje pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera | lokalny PostgreSQL + warstwa zgodności Supabase |
-| `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem anon (bez UI) | projekt testowy Supabase |
-| `pnpm test:e2e` | rejestracja, profil, MFA z prawdziwym TOTP, logowanie z kodem, XSS w bio | aplikacja + projekt testowy |
+| `pnpm test:db:remote` | te same testy pgTAP na prawdziwym projekcie; każdy plik w transakcji zakończonej wycofaniem | projekt Supabase (Management API) |
+| `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI); konta testowe tworzone i usuwane przez Management API | projekt Supabase |
+| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie | aplikacja + projekt Supabase |
+
+Uruchamianie testów na projekcie: `SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm test:api`
+(skrypt czyta URL i klucz publishable z `apps/web/.env.local`). Konta testowe mają adresy `fpvtest-…@example.com`
+i są usuwane po każdym uruchomieniu.
+
+## Migracje
+
+`SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm db:migrate` wgrywa brakujące pliki z `supabase/migrations`
+przez Management API, każdy w jednej transakcji, z historią w `supabase_migrations.schema_migrations` (zgodną z Supabase CLI).

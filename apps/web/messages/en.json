@@ -168,7 +168,8 @@
       "samePassword": "The new password must differ from the current one.",
       "notConfigured": "Login is not available yet: the database has not been configured.",
       "unknown": "Something went wrong. Try again.",
-      "callback": "The link is invalid or has expired. Log in or request a new link."
+      "callback": "The link is invalid or has expired. Log in or request a new link.",
+      "mfaNetworkChanged": "Your connection changed networks (IP address) during verification. Enter the code again; if it keeps happening, turn off VPN or stay on one network."
     }
   },
   "validation": {
@@ -292,7 +293,8 @@
         "enroll": "Could not start MFA setup.",
         "code": "Enter the 6-digit code.",
         "verify": "Invalid code. Check your phone's clock and try again.",
-        "remove": "Could not remove the device."
+        "remove": "Could not remove the device.",
+        "network": "Your connection changed networks (IP address) during verification. Try again with a new code."
       }
     },
     "password": {

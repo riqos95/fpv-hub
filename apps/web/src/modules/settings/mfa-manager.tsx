@@ -1,6 +1,7 @@
 "use client";
 
 import { totpCodeSchema } from "@fpv/core";
+import { verifyTotp } from "@fpv/db";
 import type { Factor } from "@supabase/supabase-js";
 import { KeyRound, Loader2, ShieldCheck, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -73,8 +74,9 @@ export function MfaManager() {
     if (!parsed.success) return setError(t("errors.code"));
     setBusy(true);
     setError(null);
-    const { error: err } = await supabase.auth.mfa.challengeAndVerify({ factorId: enrollment.factorId, code: parsed.data });
+    const { error: err } = await verifyTotp(supabase, enrollment.factorId, parsed.data);
     setBusy(false);
+    if (err?.code === "mfa_ip_address_mismatch") return setError(t("errors.network"));
     if (err) return setError(t("errors.verify"));
     setEnrollment(null);
     setCode("");

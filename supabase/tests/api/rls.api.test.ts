@@ -1,29 +1,25 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createTestUser, deleteTestUsers, managementAvailable } from "../helpers/management";
 
 /**
- * Testy bezpośrednich zapytań do API Supabase (PostgREST/RPC/Storage) z kluczem anon,
- * z pominięciem UI. Uruchamiać WYŁĄCZNIE na projekcie testowym:
- *   SUPABASE_TEST_URL=... SUPABASE_TEST_ANON_KEY=... pnpm test:api
- * Projekt testowy musi mieć wyłączone potwierdzanie e-mail (signUp zwraca sesję).
+ * Testy bezpośrednich zapytań do API Supabase (PostgREST/RPC/Storage) z kluczem anon/publishable,
+ * z pominięciem UI. Konta testowe tworzy Management API (bez e-maili) i usuwa je po testach.
+ *   SUPABASE_TEST_URL=... SUPABASE_TEST_ANON_KEY=... SUPABASE_PROJECT_REF=... SUPABASE_ACCESS_TOKEN=... pnpm test:api
  */
 const url = process.env.SUPABASE_TEST_URL;
 const anonKey = process.env.SUPABASE_TEST_ANON_KEY;
-const enabled = Boolean(url && anonKey);
+const enabled = Boolean(url && anonKey && managementAvailable);
 
 type Client = SupabaseClient;
 const mk = (): Client => createClient(url!, anonKey!, { auth: { persistSession: false, autoRefreshToken: false } });
 
 async function signUp(tag: string) {
+  const u = await createTestUser(tag);
   const client = mk();
-  const id = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6)}`;
-  const { data, error } = await client.auth.signUp({
-    email: `api-${tag}-${id}@example.com`,
-    password: `Api${id}pass9`,
-    options: { data: { username: `api_${tag}_${id}`.slice(0, 24) } },
-  });
-  if (error || !data.session || !data.user) throw new Error(`signUp failed: ${error?.message ?? "no session (email confirmation on?)"}`);
-  return { client, user: data.user };
+  const { data, error } = await client.auth.signInWithPassword({ email: u.email, password: u.password });
+  if (error || !data.user) throw new Error(`signIn failed: ${error?.message}`);
+  return { client, user: data.user, username: u.username };
 }
 
 describe.skipIf(!enabled)("Supabase API: RLS and admin operations", () => {
@@ -38,12 +34,13 @@ describe.skipIf(!enabled)("Supabase API: RLS and admin operations", () => {
   afterAll(async () => {
     await alice?.client.auth.signOut();
     await bob?.client.auth.signOut();
+    await deleteTestUsers();
   });
 
   it("profiles are public and created on sign-up", async () => {
     const { data, error } = await anon.from("profiles").select("id, username").eq("id", alice.user.id).single();
     expect(error).toBeNull();
-    expect(data?.username).toMatch(/^api_a_/);
+    expect(data?.username).toBe(alice.username);
   });
 
   it("user cannot update or delete someone else's profile", async () => {

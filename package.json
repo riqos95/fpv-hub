@@ -18,10 +18,13 @@
     "test:api": "vitest run --config supabase/tests/api/vitest.config.ts",
     "db:types": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_REF\" --schema public > packages/db/src/types.generated.ts",
     "owner:bootstrap": "node scripts/owner.mjs bootstrap",
-    "owner:recover": "node scripts/owner.mjs recover"
+    "owner:recover": "node scripts/owner.mjs recover",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "test:db:remote": "node scripts/test-db-remote.mjs"
   },
   "devDependencies": {
     "@supabase/supabase-js": "2.120.1",
+    "otpauth": "9.6.0",
     "supabase": "3.6.0",
     "typescript": "5.9.3",
     "vitest": "5.1.2"

@@ -9,6 +9,7 @@ import {
   signUpSchema,
   totpCodeSchema,
 } from "@fpv/core";
+import { verifyTotp } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
@@ -95,7 +96,8 @@ export async function verifyMfaAction(_prev: FormState, form: FormData): Promise
   const factor = factors.totp.find((f) => f.status === "verified");
   if (!factor) return { status: "error", formError: "auth.errors.mfaFailed" };
 
-  const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: factor.id, code: parsed.data });
+  const { error } = await verifyTotp(supabase, factor.id, parsed.data);
+  if (error?.code === "mfa_ip_address_mismatch") return { status: "error", formError: "auth.errors.mfaNetworkChanged" };
   if (error) return { status: "error", fieldErrors: { code: "totp.wrong" } };
 
   redirect({ href: nextPath(form), locale });

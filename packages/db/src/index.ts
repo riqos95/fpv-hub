@@ -2,3 +2,4 @@
 // Klienci Supabase tworzeni są w aplikacji (web: @supabase/ssr), bo zależą od środowiska.
 export * from "./types";
 export * from "./queries/profiles";
+export * from "./queries/mfa";

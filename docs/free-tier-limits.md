@@ -47,6 +47,17 @@ Wytyczne Fair Use definiują użycie komercyjne jako wdrożenie służące korzy
 **prawdopodobnie naruszy regulamin**. Przed monetyzacją: plan Vercel Pro (płatny) albo inny hosting, po Twojej zgodzie na koszty.
 Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie jest już widoczny); w razie potrzeby zapytać wsparcie Vercel.
 
+## Stan projektu Supabase FPV HUB (sprawdzone 2026-12-16 przez Management API)
+
+- Projekt `btaznizcqzvxjaxpinwy`, region **eu-west-1 (Irlandia)**, Postgres 17, status ACTIVE_HEALTHY.
+- Potwierdzanie e-mail: **włączone** (dobrze dla produkcji).
+- ⚠️ **Wbudowana poczta Supabase: limit 2 e-maile na godzinę** (`rate_limit_email_sent = 2`, brak własnego SMTP).
+  Każda rejestracja i reset hasła zużywa jeden e-mail, więc przy publicznym starcie to wąskie gardło.
+  Rozwiązanie bez kosztów: darmowy plan dostawcy SMTP (np. Resend, Brevo) podpięty w **Authentication → SMTP Settings**.
+  To wymaga Twojego konta u dostawcy i (zwykle) własnej domeny nadawcy, dlatego decyzja należy do Ciebie.
+- Testy automatyczne tworzą konta bezpośrednio w bazie (bez wysyłki e-maili), więc nie zużywają limitu
+  i nie powodują odbić, które mogłyby zablokować wysyłkę z projektu.
+
 ## Zasady oszczędnego projektu (wdrażane od Etapu 2)
 
 - Obrazy: kompresja i skalowanie w przeglądarce przed uploadem (WebP), limit np. 5 MB na zdjęcie.

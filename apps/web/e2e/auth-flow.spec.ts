@@ -1,53 +1,88 @@
 import { expect, test, type Page } from "@playwright/test";
 import { Secret, TOTP } from "otpauth";
+import sharp from "sharp";
+import { createTestUser, deleteTestUsers, managementAvailable, type TestUser } from "../../../supabase/tests/helpers/management";
 
 /**
- * Pełny przepływ konta na prawdziwym projekcie Supabase (testowym!).
- * Wymaga: NEXT_PUBLIC_SUPABASE_URL / ANON_KEY oraz wyłączonego potwierdzania e-mail w projekcie testowym.
+ * Pełny przepływ konta na prawdziwym projekcie Supabase.
+ * Konto testowe tworzy Management API (bez wysyłki e-maili) i usuwa je po testach.
+ * Rejestracja przez formularz (wysyła e-mail) tylko gdy E2E_SIGNUP=1 na projekcie testowym z wyłączonym potwierdzaniem.
  */
 test.describe.configure({ mode: "serial" });
 test.describe("account flow (Supabase)", () => {
-  test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL, "Supabase not configured");
+  test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL || !managementAvailable, "Supabase or Management API not configured");
   test.beforeEach(({}, info) => {
     test.skip(info.project.name !== "desktop", "runs once, on desktop");
   });
 
-  const id = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
-  const username = `e2e_${id}`.slice(0, 24);
-  const email = `e2e-${id}@example.com`;
-  const password = `Pilot${id}9x`;
+  let user: TestUser;
   let totpSecret = "";
-
   const code = () => new TOTP({ secret: Secret.fromBase32(totpSecret), digits: 6, period: 30 }).generate();
 
-  async function login(page: Page) {
-    await page.goto("/pl/auth/login");
-    await page.getByLabel("E-mail").fill(email);
-    await page.getByLabel("Hasło", { exact: true }).fill(password);
-    await page.getByRole("button", { name: "Zaloguj się" }).click();
-  }
-
-  test("register → lands on profile settings", async ({ page }) => {
-    await page.goto("/pl/auth/register");
-    await page.getByLabel("Nazwa użytkownika").fill(username);
-    await page.getByLabel("E-mail").fill(email);
-    await page.getByLabel("Hasło", { exact: true }).fill(password);
-    await page.getByLabel("Powtórz hasło").fill(password);
-    await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Załóż konto" }).click();
-    await expect(page).toHaveURL(/\/pl\/settings\/profile$/);
-    await expect(page.getByLabel("Nazwa użytkownika")).toHaveValue(username);
+  test.beforeAll(async ({}, info) => {
+    if (info.project.name === "desktop") user = await createTestUser("e2e");
+  });
+  test.afterAll(async ({}, info) => {
+    if (info.project.name === "desktop") await deleteTestUsers();
   });
 
-  test("validation errors are shown next to fields", async ({ page }) => {
+  /** Wpisuje kod MFA; przy komunikacie o zmianie sieci (proxy z wieloma IP) ponawia jak użytkownik. */
+  async function submitMfaCode(page: Page) {
+    for (let i = 0; i < 4; i++) {
+      await page.getByLabel("Kod z aplikacji uwierzytelniającej").fill(code());
+      await page.getByRole("button", { name: "Potwierdź" }).click();
+      const left = await page
+        .waitForURL((u) => !u.pathname.includes("/auth/mfa"), { timeout: 8_000 })
+        .then(() => true)
+        .catch(() => false);
+      if (left) return;
+      await expect(page.getByText("Połączenie zmieniło sieć")).toBeVisible();
+    }
+    throw new Error("MFA code not accepted after retries");
+  }
+
+  async function login(page: Page, withCode = false) {
+    await page.goto("/pl/auth/login");
+    await page.getByLabel("E-mail").fill(user.email);
+    await page.getByLabel("Hasło", { exact: true }).fill(user.password);
+    await page.getByRole("button", { name: "Zaloguj się" }).click();
+    if (withCode) {
+      await expect(page).toHaveURL(/\/pl\/auth\/mfa/);
+      await submitMfaCode(page);
+    }
+    await expect(page).not.toHaveURL(/\/auth\/login/);
+  }
+
+  test("registration form validates input next to fields", async ({ page }) => {
     await page.goto("/pl/auth/register");
     await page.getByLabel("Nazwa użytkownika").fill("x");
+    await page.getByLabel("E-mail").fill("zly-adres");
     await page.getByRole("button", { name: "Załóż konto" }).click();
     await expect(page.getByText("Użyj 3–24 znaków")).toBeVisible();
+    await expect(page.getByText("Podaj poprawny adres e-mail.")).toBeVisible();
     await expect(page.getByText("Zaakceptuj zasady")).toBeVisible();
   });
 
-  test("edit profile and see it on the public page (XSS-safe)", async ({ page }) => {
+  test("taken username is rejected before sign-up", async ({ page }) => {
+    await page.goto("/pl/auth/register");
+    await page.getByLabel("Nazwa użytkownika").fill(user.username);
+    await page.getByLabel("E-mail").fill("fpvtest-taken@example.com");
+    await page.getByLabel("Hasło", { exact: true }).fill("Abcdefgh123");
+    await page.getByLabel("Powtórz hasło").fill("Abcdefgh123");
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Załóż konto" }).click();
+    await expect(page.getByText("Ta nazwa jest już zajęta.")).toBeVisible();
+  });
+
+  test("wrong password shows a generic error", async ({ page }) => {
+    await page.goto("/pl/auth/login");
+    await page.getByLabel("E-mail").fill(user.email);
+    await page.getByLabel("Hasło", { exact: true }).fill("Nieprawidlowe123");
+    await page.getByRole("button", { name: "Zaloguj się" }).click();
+    await expect(page.getByText("Nieprawidłowy e-mail lub hasło.")).toBeVisible();
+  });
+
+  test("login, edit profile, see it on the public page (XSS-safe)", async ({ page }) => {
     await login(page);
     await page.goto("/pl/settings/profile");
     await page.getByLabel("Wyświetlana nazwa").fill("Testowy Pilot");
@@ -56,16 +91,34 @@ test.describe("account flow (Supabase)", () => {
     await page.getByRole("button", { name: "Zapisz zmiany" }).click();
     await expect(page.getByText("Zapisano zmiany w profilu.")).toBeVisible();
 
-    await page.goto(`/pl/u/${username}`);
+    await page.goto(`/pl/u/${user.username}`);
     await expect(page.getByRole("heading", { level: 1, name: "Testowy Pilot" })).toBeVisible();
     await expect(page.getByText("Lubię freestyle")).toBeVisible();
     await expect(page.getByText("Zaawansowany")).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
   });
 
-  test("enable MFA (TOTP) and get aal2 session", async ({ page }) => {
+  test("avatar upload is compressed client-side and stored in own folder", async ({ page }) => {
+    await login(page);
+    await page.goto("/pl/settings/profile");
+    const png = await sharp({ create: { width: 1600, height: 1000, channels: 3, background: "#2fa8f5" } }).png().toBuffer();
+    await page.getByTestId("avatar-input").setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: png });
+    const img = page.locator("img[src*='/storage/v1/object/public/avatars/']").first();
+    await expect(img).toBeVisible({ timeout: 15_000 });
+    const src = (await img.getAttribute("src")) ?? "";
+    expect(src).toContain(`/avatars/${user.id}/avatar-`);
+    expect(src).toMatch(/\.webp$/);
+    const res = await page.request.get(src);
+    expect(res.headers()["content-type"]).toBe("image/webp");
+    expect((await res.body()).length).toBeLessThan(2 * 1024 * 1024);
+    await page.getByRole("button", { name: "Usuń" }).click();
+    await expect(page.locator("img[src*='/avatars/']")).toHaveCount(0);
+  });
+
+  test("enable MFA (TOTP)", async ({ page }) => {
     await login(page);
     await page.goto("/pl/settings/security");
+    await expect(page.getByTestId("role-badge")).toHaveText("Użytkownik");
     await page.getByRole("button", { name: "Włącz MFA" }).click();
     totpSecret = (await page.getByTestId("totp-secret").textContent())?.trim() ?? "";
     expect(totpSecret).toMatch(/^[A-Z2-7]+=*$/);
@@ -74,26 +127,45 @@ test.describe("account flow (Supabase)", () => {
     await expect(page.getByText("MFA zostało włączone.")).toBeVisible();
   });
 
-  test("login now requires the TOTP code", async ({ page }) => {
-    await login(page);
+  test("login now requires the TOTP code; wrong code is rejected", async ({ page }) => {
+    await page.goto("/pl/auth/login");
+    await page.getByLabel("E-mail").fill(user.email);
+    await page.getByLabel("Hasło", { exact: true }).fill(user.password);
+    await page.getByRole("button", { name: "Zaloguj się" }).click();
     await expect(page).toHaveURL(/\/pl\/auth\/mfa/);
     await page.getByLabel("Kod z aplikacji uwierzytelniającej").fill("000000");
     await page.getByRole("button", { name: "Potwierdź" }).click();
-    await expect(page.getByText("Nieprawidłowy lub wygasły kod.")).toBeVisible();
-    await page.getByLabel("Kod z aplikacji uwierzytelniającej").fill(code());
-    await page.getByRole("button", { name: "Potwierdź" }).click();
+    // Zły kod jest zawsze odrzucony (przy zmianie IP Supabase odrzuca go wcześniej, innym komunikatem).
+    await expect(page.getByText(/Nieprawidłowy lub wygasły kod\.|Połączenie zmieniło sieć/)).toBeVisible();
+    await expect(page).toHaveURL(/\/pl\/auth\/mfa/);
+    await submitMfaCode(page);
     await page.goto("/pl/settings/security");
     await expect(page.getByText("hasło + MFA")).toBeVisible();
-    await expect(page.getByTestId("role-badge")).toHaveText("Użytkownik");
   });
 
   test("logout clears the session", async ({ page }) => {
-    await login(page);
-    await page.getByLabel("Kod z aplikacji uwierzytelniającej").fill(code());
-    await page.getByRole("button", { name: "Potwierdź" }).click();
+    await login(page, true);
     await page.goto("/pl");
     await page.getByRole("button", { name: "Wyloguj" }).click();
+    await expect(page).toHaveURL(/\/pl$/);
     await page.goto("/pl/settings/profile");
     await expect(page).toHaveURL(/\/pl\/auth\/login/);
+  });
+});
+
+test.describe("sign-up via form (test project only)", () => {
+  test.skip(process.env.E2E_SIGNUP !== "1", "set E2E_SIGNUP=1 on a test project with email confirmation disabled");
+  test("register → lands on profile settings", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop");
+    const id = Date.now().toString(36);
+    await page.goto("/pl/auth/register");
+    await page.getByLabel("Nazwa użytkownika").fill(`e2e_${id}`);
+    await page.getByLabel("E-mail").fill(`fpvtest-signup-${id}@example.com`);
+    await page.getByLabel("Hasło", { exact: true }).fill(`Pilot${id}9x`);
+    await page.getByLabel("Powtórz hasło").fill(`Pilot${id}9x`);
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Załóż konto" }).click();
+    await expect(page).toHaveURL(/\/pl\/settings\/profile$/);
+    await deleteTestUsers();
   });
 });
