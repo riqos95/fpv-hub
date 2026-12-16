@@ -1,0 +1,82 @@
+{
+  "app": {
+    "name": "FPV HUB",
+    "tagline": "Społeczność FPV: buildy, komponenty, wiedza i narzędzia",
+    "description": "Polska platforma społeczności FPV: buildy dronów, baza komponentów, kalkulatory, poradniki i miejscówki."
+  },
+  "nav": {
+    "mainLabel": "Nawigacja główna",
+    "more": "Więcej",
+    "moreTitle": "Wszystkie moduły",
+    "close": "Zamknij",
+    "skipToContent": "Przejdź do treści",
+    "home": "Strona główna"
+  },
+  "locale": {
+    "label": "Język",
+    "pl": "Polski",
+    "en": "English",
+    "comingSoon": "wkrótce"
+  },
+  "modules": {
+    "dashboard": { "title": "Dashboard", "description": "Przegląd aktywności społeczności i skróty do narzędzi." },
+    "community": { "title": "Społeczność", "description": "Posty, komentarze, reakcje i obserwowanie innych pilotów." },
+    "builds": { "title": "Buildy", "description": "Konfiguracje dronów: części, masa, koszt, porównania i oceny." },
+    "components": { "title": "Komponenty", "description": "Baza ram, silników, FC, ESC, kamer, VTX i innych części." },
+    "techlab": { "title": "Tech Lab", "description": "Kalkulatory: czas lotu, baterie, masa, napęd, moc VTX." },
+    "knowledge": { "title": "Wiedza", "description": "Poradniki od podstaw do zaawansowanych tematów." },
+    "spots": { "title": "Miejscówki", "description": "Mapa miejsc do latania dodawanych przez społeczność." },
+    "profile": { "title": "Profil", "description": "Twój profil, buildy, posty i zapisane materiały." },
+    "admin": { "title": "Panel admina", "description": "Moderacja, zgłoszenia, komponenty, artykuły i użytkownicy." }
+  },
+  "moduleStatus": {
+    "inProgress": "Moduł w przygotowaniu",
+    "plannedStage": "Planowany etap: {stage}",
+    "explanation": "Ta sekcja zostanie uruchomiona w kolejnym etapie budowy platformy. Do tego czasu nie zbiera ani nie wyświetla danych.",
+    "backToDashboard": "Wróć do dashboardu"
+  },
+  "dashboard": {
+    "welcomeTitle": "Witaj w FPV HUB",
+    "welcomeText": "Miejsce dla pilotów FPV: dziel się buildami, porównuj komponenty, licz czas lotu i znajduj miejscówki.",
+    "ctaTechlab": "Otwórz Tech Lab",
+    "ctaBuilds": "Przeglądaj buildy",
+    "sections": {
+      "latestPosts": "Najnowsze posty",
+      "popularBuilds": "Popularne buildy",
+      "newComponents": "Nowe komponenty",
+      "featuredGuides": "Polecane poradniki",
+      "calculators": "Kalkulatory",
+      "activity": "Aktywność społeczności",
+      "news": "Aktualności FPV"
+    },
+    "seeAll": "Zobacz wszystko",
+    "empty": {
+      "latestPosts": "Nie ma jeszcze postów. Pojawią się tutaj po uruchomieniu modułu Społeczność.",
+      "popularBuilds": "Nie ma jeszcze buildów. Najwyżej oceniane konfiguracje pojawią się tutaj.",
+      "newComponents": "Baza komponentów jest pusta. Nowe pozycje pojawią się tutaj.",
+      "featuredGuides": "Brak opublikowanych poradników.",
+      "activity": "Brak aktywności do wyświetlenia.",
+      "news": "Aktualności są dodawane przez administratora w panelu admina. Na razie brak wpisów."
+    },
+    "availableFrom": "Dostępne od etapu {stage}"
+  },
+  "techlab": {
+    "calculators": {
+      "flight_time": "Czas lotu",
+      "battery": "Baterie",
+      "weight": "Masa i udziały",
+      "cost": "Koszt buildu",
+      "kv_propulsion": "KV i napęd",
+      "vtx_power": "Moc VTX (mW / dBm)",
+      "video_systems": "Systemy wideo"
+    }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "description": "Ta strona nie istnieje albo została przeniesiona.",
+    "back": "Wróć na stronę główną"
+  },
+  "footer": {
+    "disclaimer": "FPV HUB to projekt społecznościowy. Przed każdym lotem sprawdź aktualne przepisy w oficjalnych źródłach."
+  }
+}

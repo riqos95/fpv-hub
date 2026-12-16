@@ -1,0 +1,39 @@
+# Roadmapa FPV HUB
+
+| Etap | Zakres | Status |
+|---|---|---|
+| 1 | Monorepo, motyw (tokeny), dashboard, nawigacja mobilna/tablet/desktop, i18n (PL, EN za flagą), manifest PWA | ✅ |
+| 2 | Supabase: Auth, profile, migracje, RLS, `user_roles`, audit log, MFA ownera, testy uprawnień | ⏳ wymaga Twojego projektu Supabase |
+| 3 | Community: posty, komentarze, reakcje, obserwowanie, zgłoszenia, powiadomienia | |
+| 4 | Buildy, baza komponentów, wyszukiwarka, porównywarka | |
+| 5 | Tech Lab: kalkulatory w `packages/core` + testy | |
+| 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | |
+| 7 | Panel admina i moderacja | |
+| 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | ⏳ wymaga Twojego konta Vercel |
+
+## Co będzie wymagało Twoich danych
+
+| Kiedy | Co | Gdzie trafia |
+|---|---|---|
+| Teraz | dostęp GitHub do repozytorium `fpv-hub` (połączenie konta z Claude) | — |
+| Etap 2 | projekt Supabase (Free): `Project URL`, `anon`/publishable key | `apps/web/.env.local` (nie w repo) |
+| Etap 2 | `service_role` / secret key | wyłącznie lokalny `.env` serwera i zmienne Vercel, **nigdy** `NEXT_PUBLIC_*` |
+| Etap 2 | UUID Twojego konta po pierwszej rejestracji (pierwszy owner) | zmienna serwerowa + jednorazowy skrypt |
+| Etap 8 | konto Vercel Hobby połączone z repozytorium | panel Vercel |
+
+## Co będzie wymagało Twojej zgody na koszty (nic z tego nie jest teraz włączone)
+
+- **Monetyzacja** (Premium, afiliacje, reklamy, marketplace): regulamin Vercel Hobby dopuszcza tylko użycie niekomercyjne, więc potrzebny będzie Vercel Pro lub inny hosting. Patrz `docs/free-tier-limits.md`.
+- **Supabase Pro**: gdy zabraknie 1 GB storage / 5 GB transferu, potrzebne będą backupy, albo projekt nie może być wstrzymywany po tygodniu bezczynności.
+- **Domena własna**: obecnie adres `*.vercel.app`.
+- **Asystent AI**: płatne API modeli; na razie tylko interfejs i tabele.
+- **Sklepy z aplikacjami** (Expo / React Native): konta deweloperskie Google Play i Apple.
+
+Podstawowe funkcje społecznościowe pozostają zawsze bezpłatne dla użytkowników.
+
+## Fundamenty pod rozwój (bez integracji)
+
+- `packages/core` / `packages/db` współdzielone z przyszłą aplikacją Expo.
+- Tabele `subscriptions`, `affiliate_links`, pola `is_demo` / `verified` w komponentach (Etap 2–4).
+- Rejestr modułów: nowy moduł bez zmian w nawigacji.
+- Nowy język: plik `messages/<kod>.json` + kod w `packages/i18n` + flaga.

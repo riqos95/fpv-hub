@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/*
+ * Tokeny projektu. Zmiana wyglądu = zmiana wartości poniżej, bez edycji komponentów.
+ * Kolory w OKLCH. Motyw ciemny jest domyślny; [data-theme="light"] jest przygotowany pod przyszły przełącznik.
+ */
+:root {
+  --background: oklch(0.155 0.006 260);   /* prawie czarny grafit */
+  --surface: oklch(0.195 0.008 260);      /* karty */
+  --surface-2: oklch(0.235 0.01 260);     /* panele podniesione, hover */
+  --border: oklch(0.3 0.012 260);
+  --foreground: oklch(0.96 0.005 260);
+  --muted-foreground: oklch(0.7 0.015 260);
+  --accent: oklch(0.72 0.17 235);         /* elektryczny błękit */
+  --accent-strong: oklch(0.8 0.15 225);
+  --accent-foreground: oklch(0.16 0.02 260);
+  --accent-soft: oklch(0.72 0.17 235 / 0.14);
+  --success: oklch(0.75 0.16 155);
+  --warning: oklch(0.82 0.15 80);
+  --danger: oklch(0.66 0.2 25);
+  --ring: oklch(0.72 0.17 235 / 0.6);
+
+  --radius: 0.875rem;
+  --sidebar-width: 16rem;
+  --bottom-nav-height: 4rem;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: oklch(0.98 0.003 260);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.955 0.005 260);
+  --border: oklch(0.89 0.008 260);
+  --foreground: oklch(0.2 0.01 260);
+  --muted-foreground: oklch(0.47 0.015 260);
+  --accent: oklch(0.58 0.19 245);
+  --accent-strong: oklch(0.5 0.2 250);
+  --accent-foreground: oklch(0.99 0 0);
+  --accent-soft: oklch(0.58 0.19 245 / 0.1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(60rem 30rem at 100% -10%, var(--accent-soft), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

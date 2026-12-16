@@ -1,0 +1,5 @@
+// @fpv/core: logika domenowa bez zależności od React/Next.js.
+// Współdzielona przez aplikację web i przyszłe aplikacje natywne (Expo).
+export * from "./constants/drone";
+export * from "./constants/techlab";
+export * from "./utils/number";

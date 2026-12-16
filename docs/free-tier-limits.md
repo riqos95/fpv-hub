@@ -1,0 +1,61 @@
+# Limity darmowych planów
+
+Sprawdzono: **2026-12-16**. Sprawdzać ponownie przy każdej zmianie planu, przed wdrożeniem (Etap 8) i co kwartał.
+
+## Supabase Free ✅ zweryfikowane w źródłach dokumentacji Supabase
+
+Źródło: oficjalne repozytorium dokumentacji `github.com/supabase/supabase` (gałąź `master`):
+`apps/docs/content/guides/platform/billing-on-supabase.mdx`, `cost-control.mdx`, `database-size.mdx`, `upgrading.mdx`,
+`guides/storage/uploads/file-limits.mdx`, `packages/shared-data/plans.ts` (dane strony cennika).
+Strona supabase.com nie była osiągalna z sieci sesji deweloperskiej, dlatego użyto źródeł z repozytorium.
+
+| Zasób | Limit Free | Wpływ na FPV HUB |
+|---|---|---|
+| Rozmiar bazy | **500 MB na projekt** (stały dysk 2 GB, bez autoskalowania) | tekst i metadane: wystarczy na długo; po przekroczeniu baza może przejść w tryb **tylko do odczytu** |
+| Storage (pliki) | **1 GB** łącznie | najciaśniejszy limit: zdjęcia kompresowane po stronie klienta (WebP, max ~1600 px), wideo bardzo ograniczone |
+| Maks. rozmiar pliku | **50 MB** (limit globalny, nie da się podnieść na Free) | wideo: limit w aplikacji niższy (np. 20 MB) + per-bucket |
+| Transfer (egress) | **5 GB** + **5 GB** cached egress / miesiąc | paginacja, miniatury, cache; filmy to główne ryzyko |
+| Aktywni użytkownicy (MAU) | **50 000** | bez problemu na start |
+| Edge Functions | 500 000 wywołań / mies. | nie planujemy intensywnego użycia |
+| Realtime | 2 mln wiadomości, **200** jednoczesnych połączeń | powiadomienia: polling lub ostrożne użycie realtime |
+| Projekty | **2 aktywne** darmowe projekty (wstrzymane się nie liczą) | 1 projekt produkcyjny + ewentualnie 1 testowy |
+| Wstrzymywanie | projekt **wstrzymywany po 1 tygodniu bezczynności**; przywrócenie jednym kliknięciem w dashboardzie przez 1 rok | przed publicznym startem pamiętać o aktywności lub planie płatnym |
+| Kopie zapasowe | brak dostępnych codziennych backupów na Free (dostępne od Pro); Supabase zaleca `supabase db dump` | w `docs/` dodamy skrypt eksportu (Etap 8) |
+| Przekroczenie limitów | **brak opłat na Free**: e-mail + okres karencji, potem ograniczenie usług wg Fair Use Policy | nie grozi rachunek, grozi blokada / read-only |
+| MFA TOTP | w cenie (płatny dodatek dotyczy tylko „Advanced MFA”, np. telefonicznego) | MFA ownera bez kosztów |
+| Transformacje obrazów | **niedostępne na Free** | zmiana rozmiaru obrazów po stronie klienta przed uploadem |
+
+## Vercel Hobby ⚠️ częściowo zweryfikowane
+
+vercel.com nie był osiągalny z sieci sesji deweloperskiej. Poniższe dane pochodzą z wyników wyszukiwania na stronach vercel.com
+(fragmenty stron „Limits”, „Hobby Plan”, „Fluid compute pricing”, „Terms of Service”), a nie z pełnej lektury dokumentów.
+**Do potwierdzenia przez właściciela** na https://vercel.com/docs/limits i https://vercel.com/docs/plans/hobby przed wdrożeniem.
+
+| Zasób | Limit Hobby (wg wyników wyszukiwania) |
+|---|---|
+| Fast Data Transfer | 100 GB / miesiąc |
+| Wywołania funkcji | 1 mln / miesiąc przy Fluid compute (starsze konfiguracje: 100 tys.) |
+| Przekroczenie | **brak opłat**; zespół Hobby może zostać **wstrzymany**, zwykle do 30 dni, bez automatycznego wznowienia |
+
+### Użycie komercyjne na Hobby ❗
+
+Regulamin Vercel (Terms of Service) pozwala używać planu Hobby **wyłącznie do celów osobistych / niekomercyjnych**.
+Pomoc Vercel wymienia jako komercyjne m.in.: przyjmowanie płatności, reklamy, **strony afiliacyjne**, pracę na zlecenie.
+Wytyczne Fair Use definiują użycie komercyjne jako wdrożenie służące korzyści finansowej kogokolwiek zaangażowanego w projekt.
+
+**Konsekwencja dla FPV HUB:** włączenie Premium, linków afiliacyjnych, reklam lub marketplace'u na Vercel Hobby
+**prawdopodobnie naruszy regulamin**. Przed monetyzacją: plan Vercel Pro (płatny) albo inny hosting, po Twojej zgodzie na koszty.
+Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie jest już widoczny); w razie potrzeby zapytać wsparcie Vercel.
+
+## Zasady oszczędnego projektu (wdrażane od Etapu 2)
+
+- Obrazy: kompresja i skalowanie w przeglądarce przed uploadem (WebP), limit np. 5 MB na zdjęcie.
+- Wideo: limit np. 20 MB / 60 s, max kilka na użytkownika; docelowo linki do YouTube zamiast hostingu (zero transferu).
+- Paginacja kursorowa (np. 20 elementów), indeksy pod filtry, brak `select *` w listach.
+- Statyczne strony tam, gdzie się da (mniej wywołań funkcji), cache odpowiedzi publicznych.
+- Kafelki mapy z OSM (Etap 6) nie obciążają Supabase ani Vercel, ale podlegają polityce użycia OSM.
+
+## Kiedy ostrzegę
+
+- Storage > 700 MB, baza > 350 MB lub egress > 3,5 GB w miesiącu (≈70% limitu): informacja i propozycje oszczędności.
+- Każda funkcja związana z zarabianiem (Premium, afiliacje, reklamy): informacja o konieczności planu płatnego (Vercel) przed włączeniem.

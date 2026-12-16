@@ -1,0 +1,82 @@
+{
+  "app": {
+    "name": "FPV HUB",
+    "tagline": "FPV community: builds, components, knowledge and tools",
+    "description": "FPV community platform: drone builds, component database, calculators, guides and flying spots."
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "more": "More",
+    "moreTitle": "All modules",
+    "close": "Close",
+    "skipToContent": "Skip to content",
+    "home": "Home"
+  },
+  "locale": {
+    "label": "Language",
+    "pl": "Polski",
+    "en": "English",
+    "comingSoon": "coming soon"
+  },
+  "modules": {
+    "dashboard": { "title": "Dashboard", "description": "Community activity overview and tool shortcuts." },
+    "community": { "title": "Community", "description": "Posts, comments, reactions and following other pilots." },
+    "builds": { "title": "Builds", "description": "Drone configurations: parts, weight, cost, comparisons and ratings." },
+    "components": { "title": "Components", "description": "Database of frames, motors, FCs, ESCs, cameras, VTXs and more." },
+    "techlab": { "title": "Tech Lab", "description": "Calculators: flight time, batteries, weight, propulsion, VTX power." },
+    "knowledge": { "title": "Knowledge", "description": "Guides from the basics to advanced topics." },
+    "spots": { "title": "Flying spots", "description": "Community map of places to fly." },
+    "profile": { "title": "Profile", "description": "Your profile, builds, posts and saved items." },
+    "admin": { "title": "Admin panel", "description": "Moderation, reports, components, articles and users." }
+  },
+  "moduleStatus": {
+    "inProgress": "Module in progress",
+    "plannedStage": "Planned stage: {stage}",
+    "explanation": "This section will launch in an upcoming stage of the platform. Until then it neither collects nor shows any data.",
+    "backToDashboard": "Back to dashboard"
+  },
+  "dashboard": {
+    "welcomeTitle": "Welcome to FPV HUB",
+    "welcomeText": "A place for FPV pilots: share builds, compare components, estimate flight time and find spots.",
+    "ctaTechlab": "Open Tech Lab",
+    "ctaBuilds": "Browse builds",
+    "sections": {
+      "latestPosts": "Latest posts",
+      "popularBuilds": "Popular builds",
+      "newComponents": "New components",
+      "featuredGuides": "Featured guides",
+      "calculators": "Calculators",
+      "activity": "Community activity",
+      "news": "FPV news"
+    },
+    "seeAll": "See all",
+    "empty": {
+      "latestPosts": "No posts yet. They will appear here once the Community module launches.",
+      "popularBuilds": "No builds yet. Top-rated configurations will appear here.",
+      "newComponents": "The component database is empty. New entries will appear here.",
+      "featuredGuides": "No published guides yet.",
+      "activity": "No activity to show.",
+      "news": "News is added by the administrator in the admin panel. No entries yet."
+    },
+    "availableFrom": "Available from stage {stage}"
+  },
+  "techlab": {
+    "calculators": {
+      "flight_time": "Flight time",
+      "battery": "Batteries",
+      "weight": "Weight breakdown",
+      "cost": "Build cost",
+      "kv_propulsion": "KV & propulsion",
+      "vtx_power": "VTX power (mW / dBm)",
+      "video_systems": "Video systems"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or has been moved.",
+    "back": "Back to home"
+  },
+  "footer": {
+    "disclaimer": "FPV HUB is a community project. Always check current regulations in official sources before flying."
+  }
+}

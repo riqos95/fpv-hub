@@ -1,0 +1,57 @@
+# Architektura FPV HUB
+
+## Monorepo (pnpm workspaces)
+
+| Pakiet | Rola | Zależności |
+|---|---|---|
+| `apps/web` | Next.js 16 (App Router), React 19, Tailwind 4, next-intl | wszystkie pakiety |
+| `packages/core` | logika biznesowa: kalkulatory, walidacja (zod), typy i stałe domenowe | **bez React/Next** |
+| `packages/db` | klient Supabase, typy generowane z bazy, zapytania | `core` |
+| `packages/i18n` | lista języków, flaga włączania, narzędzia do testów tłumaczeń | brak |
+
+Pakiety są konsumowane jako źródła TypeScript (`transpilePackages` w Next.js), bez osobnego kroku budowania.
+Przyszła aplikacja Expo / React Native użyje `core`, `db` i `i18n` bez zmian, z tym samym backendem Supabase.
+
+## Moduły i nawigacja
+
+Rejestr: `apps/web/src/modules/registry.ts`. Każdy wpis określa id, ścieżkę, ikonę, etap, gotowość,
+miejsce w dolnej nawigacji mobilnej i odbiorców (`everyone` / `authenticated` / `staff`).
+
+Z rejestru budowane są: boczny pasek (tablet: szyna ikon, desktop: pełny), dolna nawigacja (telefon: 4 pozycje + „Więcej”)
+i szuflada „Więcej”. Dodanie modułu:
+
+1. wpis w `MODULES`,
+2. trasa `apps/web/src/app/[locale]/<moduł>/page.tsx`,
+3. kod modułu w `apps/web/src/modules/<moduł>/`,
+4. klucze `modules.<id>.title|description` w `messages/*.json`.
+
+Ukrywanie pozycji menu jest wyłącznie kosmetyczne: **autoryzacja zawsze po stronie bazy (RLS) i serwera**.
+
+Moduły jeszcze niezbudowane pokazują stronę „w przygotowaniu” z numerem etapu, bez atrap formularzy i przycisków.
+
+## i18n
+
+- Trasy `/pl/...` i `/en/...` (`localePrefix: "always"`), proxy next-intl przekierowuje `/` na język z nagłówka przeglądarki.
+- Teksty wyłącznie w `apps/web/messages/<język>.json`. ESLint (`i18next/no-literal-string`) blokuje tekst wpisany na sztywno w JSX.
+- Test `messages.test.ts` wymusza identyczne klucze we wszystkich językach.
+- Flaga `NEXT_PUBLIC_ENABLED_LOCALES` (domyślnie `pl`). Ustawienie `pl,en` włącza angielski bez zmian w kodzie (wymaga ponownego buildu).
+- Identyfikatory domenowe (kategorie, systemy wideo, kalkulatory) są niezależne od języka; tłumaczenia dotyczą tylko etykiet.
+
+## Wygląd
+
+Tokeny w `apps/web/src/app/globals.css` (kolory OKLCH, promienie, szerokość paska, wysokość dolnej nawigacji),
+zmapowane na klasy Tailwind przez `@theme inline`. Ciemny motyw jest domyślny, `[data-theme="light"]` przygotowany.
+Komponenty bazowe w stylu shadcn/ui: `apps/web/src/components/ui/`.
+
+Uwaga: komponenty shadcn/ui są dodawane ręcznie (kopiowane do repo, jak zakłada shadcn), bo CLI shadcn pobiera je z rejestru sieciowego.
+
+## Bezpieczeństwo (warstwa web)
+
+Nagłówki w `next.config.ts`: CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS,
+brak `X-Powered-By`. CSP będzie rozszerzana o Supabase (Etap 2) i kafelki OpenStreetMap (Etap 6).
+Szczegóły modelu uprawnień: `docs/security.md` (Etap 2).
+
+## Testy
+
+- `packages/*`: Vitest (logika, i18n).
+- `apps/web`: Vitest (rejestr modułów, spójność tłumaczeń), Playwright e2e na buildzie produkcyjnym w 3 profilach: desktop 1440 px, tablet 820 px, telefon (Pixel 7).

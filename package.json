@@ -1,0 +1,16 @@
+{
+  "name": "fpv-hub",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "pnpm --filter @fpv/web dev",
+    "build": "pnpm --filter @fpv/web build",
+    "start": "pnpm --filter @fpv/web start",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @fpv/web test:e2e",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  }
+}
