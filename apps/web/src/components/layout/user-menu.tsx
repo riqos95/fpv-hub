@@ -55,29 +55,29 @@ export function UserMenu({ variant }: { variant: "sidebar" | "compact" }) {
     );
   }
 
+  const item =
+    "flex w-full items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground disabled:opacity-60 lg:justify-start";
   return (
-    <div className="flex flex-col items-center gap-2 lg:flex-row" data-testid="user-menu">
-      <Link href="/profile" className="flex min-w-0 flex-1 items-center gap-2 rounded-md p-1 hover:bg-surface-2" title={t("myProfile")}>
+    <div className="space-y-1" data-testid="user-menu">
+      <Link href="/profile" className="flex min-w-0 items-center justify-center gap-2 rounded-md p-1 hover:bg-surface-2 lg:justify-start" title={t("myProfile")}>
         <Avatar src={user.avatarUrl} name={user.name} className="size-8" />
         <span className="hidden min-w-0 lg:block">
           <span className="block truncate text-sm font-medium">{user.name}</span>
           <span className="block truncate text-xs text-muted-foreground">@{user.username}</span>
         </span>
       </Link>
-      <div className="flex gap-1">
-        <Button asChild variant="ghost" size="icon" className="size-8" aria-label={t("settings")} title={t("settings")}>
-          <Link href="/settings/profile">
-            <Settings aria-hidden />
-          </Link>
-        </Button>
-        <SignOutForm>
-          {(pending) => (
-            <Button type="submit" disabled={pending} variant="ghost" size="icon" className="size-8" aria-label={t("logout")} title={t("logout")}>
-              <LogOut aria-hidden />
-            </Button>
-          )}
-        </SignOutForm>
-      </div>
+      <Link href="/settings/profile" className={item} title={t("settings")}>
+        <Settings className="size-4 shrink-0" aria-hidden />
+        <span className="sr-only lg:not-sr-only">{t("settings")}</span>
+      </Link>
+      <SignOutForm>
+        {(pending) => (
+          <button type="submit" disabled={pending} className={item} title={t("logout")}>
+            <LogOut className="size-4 shrink-0" aria-hidden />
+            <span className="sr-only lg:not-sr-only">{t("logout")}</span>
+          </button>
+        )}
+      </SignOutForm>
     </div>
   );
 }

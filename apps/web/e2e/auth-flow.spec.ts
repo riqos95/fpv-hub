@@ -143,11 +143,14 @@ test.describe("account flow (Supabase)", () => {
     await expect(page.getByText("hasło + MFA")).toBeVisible();
   });
 
-  test("logout from the sidebar icon clears the session", async ({ page }) => {
+  test("sidebar: labeled settings link and logout clear the session", async ({ page }) => {
     await login(page, true);
     await page.goto("/pl");
+    await page.getByTestId("user-menu").getByRole("link", { name: "Ustawienia" }).click();
+    await expect(page).toHaveURL(/\/pl\/settings\/profile/, { timeout: 15_000 });
+    await page.goto("/pl");
     await page.getByRole("button", { name: "Wyloguj" }).click();
-    await expect(page).toHaveURL(/\/pl$/);
+    await expect(page).toHaveURL(/\/pl$/, { timeout: 15_000 });
     await page.goto("/pl/settings/profile");
     await expect(page).toHaveURL(/\/pl\/auth\/login/);
   });
@@ -156,7 +159,7 @@ test.describe("account flow (Supabase)", () => {
     await login(page, true);
     await page.goto("/pl/settings/security");
     await page.getByTestId("sign-out").click();
-    await expect(page).toHaveURL(/\/pl$/);
+    await expect(page).toHaveURL(/\/pl$/, { timeout: 15_000 });
     await expect(page.getByTestId("anon-menu")).toBeVisible();
   });
 
@@ -165,9 +168,12 @@ test.describe("account flow (Supabase)", () => {
     await login(page, true);
     await page.goto("/pl");
     await page.getByRole("button", { name: "Więcej" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "Ustawienia" }).click();
+    await expect(page).toHaveURL(/\/pl\/settings\/profile/, { timeout: 15_000 });
+    await page.getByRole("button", { name: "Więcej" }).click();
     const drawer = page.getByRole("dialog");
     await drawer.getByRole("button", { name: "Wyloguj" }).click();
-    await expect(page).toHaveURL(/\/pl$/);
+    await expect(page).toHaveURL(/\/pl$/, { timeout: 15_000 });
     await expect(page.getByRole("banner").getByRole("link", { name: "Zaloguj" })).toBeVisible();
     await page.goto("/pl/settings/profile");
     await expect(page).toHaveURL(/\/pl\/auth\/login/);

@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Settings, UserRound, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -116,7 +116,23 @@ export function BottomNav() {
           })}
         </ul>
         {session.isAuthenticated && (
-          <div className="border-t border-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          <div className="space-y-1 border-t border-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+            <Link
+              href="/profile"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground"
+            >
+              <UserRound className="size-4" aria-hidden />
+              {t("account.myProfile")}
+            </Link>
+            <Link
+              href="/settings/profile"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground"
+            >
+              <Settings className="size-4" aria-hidden />
+              {t("account.settings")}
+            </Link>
             <SignOutButton onDone={() => setOpen(false)} />
           </div>
         )}
