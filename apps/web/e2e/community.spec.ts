@@ -81,6 +81,18 @@ test.describe("community (Supabase)", () => {
     );
     expect(files).toHaveLength(1);
     expect(files[0]?.name).toMatch(/\.webp$/);
+
+    // Strona główna: lista najnowszych postów pokazuje miniaturkę zdjęcia.
+    const latest = page.getByTestId("latest-post").filter({ hasText: "E2E lot o świcie" }).first();
+    await expect
+      .poll(async () => {
+        await page.goto("/pl");
+        return latest.isVisible();
+      }, { timeout: 90_000, intervals: [2_000, 5_000, 10_000] })
+      .toBe(true);
+    const thumb = latest.getByTestId("latest-post-thumb");
+    await expect(thumb).toHaveAttribute("src", new RegExp(`/post-media/${alice.id}/`));
+    await expect.poll(() => thumb.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     await close();
   });
 

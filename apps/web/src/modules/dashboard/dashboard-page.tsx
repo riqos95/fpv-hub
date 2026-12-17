@@ -11,6 +11,7 @@ import {
   Gauge,
   Megaphone,
   MessageSquare,
+  Play,
   MonitorPlay,
   Radio,
   Scale,
@@ -91,8 +92,38 @@ export type DashboardPost = {
   username: string | null;
   comments: number;
   reactions: number;
+  /** Adres pierwszego zdjęcia posta albo null. */
+  thumbnail: string | null;
+  hasVideo: boolean;
 };
 export type DashboardActivity = { posts7d: number; comments7d: number; members: number };
+
+/** Miniaturka posta: pierwsze zdjęcie albo znak filmu; posty bez mediów nie mają miniaturki. */
+function PostThumb({ post }: { post: DashboardPost }) {
+  if (!post.thumbnail && !post.hasVideo) return null;
+  return (
+    <span className="relative size-16 shrink-0 overflow-hidden rounded-md border border-border bg-surface-2">
+      {post.thumbnail ? (
+        // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage, bez płatnej optymalizacji obrazów
+        <img
+          src={post.thumbnail}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover"
+          data-testid="latest-post-thumb"
+        />
+      ) : null}
+      {post.hasVideo ? (
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="grid size-7 place-items-center rounded-full bg-background/80">
+            <Play className="size-3.5 fill-current" aria-hidden />
+          </span>
+        </span>
+      ) : null}
+    </span>
+  );
+}
 
 function LatestPosts({ posts }: { posts: DashboardPost[] }) {
   const t = useTranslations();
@@ -116,16 +147,23 @@ function LatestPosts({ posts }: { posts: DashboardPost[] }) {
             </Button>
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-border [&>li:first-child>a]:pt-0">
             {posts.map((p) => (
               <li key={p.id}>
-                <Link href={`/community/post/${p.id}`} className="block space-y-1 py-3 first:pt-0 hover:text-accent">
-                  <span className="line-clamp-2 text-sm">{p.body}</span>
-                  <span className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-                    <span>{p.author}</span>
-                    <span>{t(`community.categories.${p.category as "discussion"}`)}</span>
-                    <span>{t("community.comments", { count: p.comments })}</span>
-                    <span>{t("community.reactions", { count: p.reactions })}</span>
+                <Link
+                  href={`/community/post/${p.id}`}
+                  className="flex items-start gap-3 py-3 hover:text-accent"
+                  data-testid="latest-post"
+                >
+                  <PostThumb post={p} />
+                  <span className="min-w-0 flex-1 space-y-1">
+                    <span className="line-clamp-2 text-sm">{p.body}</span>
+                    <span className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+                      <span>{p.author}</span>
+                      <span>{t(`community.categories.${p.category as "discussion"}`)}</span>
+                      <span>{t("community.comments", { count: p.comments })}</span>
+                      <span>{t("community.reactions", { count: p.reactions })}</span>
+                    </span>
                   </span>
                 </Link>
               </li>
