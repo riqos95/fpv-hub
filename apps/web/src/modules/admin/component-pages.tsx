@@ -34,6 +34,7 @@ export async function ComponentEditPage({ ctx, component }: { ctx: NonNullable<A
             pricePln: component?.price_pln != null ? String(component.price_pln) : "",
             description: component?.description ?? "",
             compatibility: component?.compatibility ?? "",
+            sourceUrl: component?.source_url ?? "",
             isDemo: component?.is_demo ?? false,
             verified: component?.verified ?? false,
             specs,

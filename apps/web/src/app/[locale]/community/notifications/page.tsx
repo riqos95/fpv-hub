@@ -47,7 +47,9 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
           {items.map((n) => {
             const actorName = n.actor?.display_name ?? n.actor?.username ?? t("someone");
             const href =
-              n.type === "removed"
+              n.component_id && (n.type === "component_approved" || n.type === "component_rejected")
+                ? `/components/${n.component_id}`
+                : n.type === "removed"
                 ? n.detail === "profile"
                   ? "/settings/profile"
                   : "/community"
@@ -87,6 +89,7 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                     {n.build && <span className="block truncate text-xs text-muted-foreground">{n.build.name}</span>}
                     {n.article && <span className="block truncate text-xs text-muted-foreground">{n.article.title}</span>}
                     {n.spot && <span className="block truncate text-xs text-muted-foreground">{n.spot.name}</span>}
+                    {n.component && <span className="block truncate text-xs text-muted-foreground">{n.component.name}</span>}
                     <span className="block text-xs text-muted-foreground">
                       <TimeAgo date={n.created_at} now={now} />
                     </span>

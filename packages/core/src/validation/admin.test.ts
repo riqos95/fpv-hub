@@ -8,6 +8,8 @@ import {
   buildSpecs,
   componentCategorySchema,
   componentFormSchema,
+  componentSubmissionSchema,
+  isHttpsUrl,
   modReasonSchema,
   newsSchema,
 } from "./admin";
@@ -111,5 +113,47 @@ describe("params", () => {
     expect(adminPage(undefined)).toBe(1);
     expect(adminQuery(["  abc  "])).toBe("abc");
     expect(adminQuery("x".repeat(100)).length).toBe(60);
+  });
+});
+
+describe("isHttpsUrl", () => {
+  it("accepts only https URLs with a host", () => {
+    expect(isHttpsUrl("https://www.dji.com/o4-air-unit/specs")).toBe(true);
+    expect(isHttpsUrl("http://example.com")).toBe(false);
+    expect(isHttpsUrl("javascript:alert(1)")).toBe(false);
+    expect(isHttpsUrl("https://exa mple.com")).toBe(false);
+    expect(isHttpsUrl("https://localhost")).toBe(false);
+  });
+});
+
+describe("componentSubmissionSchema", () => {
+  const base = { categoryId: UUID, name: " Velox V2207 ", manufacturer: "T-Motor", sourceUrl: " https://store.tmotor.com/x " };
+  it("trims fields and requires a https source", () => {
+    const r = componentSubmissionSchema.parse(base);
+    expect(r.name).toBe("Velox V2207");
+    expect(r.sourceUrl).toBe("https://store.tmotor.com/x");
+    expect(r.description).toBeNull();
+    expect(r.specs).toEqual({});
+  });
+  it("rejects missing or non-https source", () => {
+    expect(componentSubmissionSchema.safeParse({ ...base, sourceUrl: "" }).success).toBe(false);
+    expect(componentSubmissionSchema.safeParse({ ...base, sourceUrl: "http://x.pl" }).success).toBe(false);
+    expect(componentSubmissionSchema.safeParse({ ...base, sourceUrl: "https://" + "a".repeat(500) + ".pl" }).success).toBe(false);
+  });
+  it("limits description length", () => {
+    expect(componentSubmissionSchema.safeParse({ ...base, description: "a".repeat(1001) }).success).toBe(false);
+  });
+  it("does not accept catalog flags", () => {
+    const r = componentSubmissionSchema.parse({ ...base, verified: true, isDemo: true, pricePln: 10 });
+    expect(r).not.toHaveProperty("verified");
+    expect(r).not.toHaveProperty("pricePln");
+  });
+});
+
+describe("componentFormSchema sourceUrl", () => {
+  it("is optional for the owner but must be https when given", () => {
+    const ok = componentFormSchema.parse({ categoryId: UUID, name: "a", manufacturer: "b", isDemo: false, verified: true, sourceUrl: "" });
+    expect(ok.sourceUrl).toBeNull();
+    expect(componentFormSchema.safeParse({ categoryId: UUID, name: "a", manufacturer: "b", isDemo: false, verified: true, sourceUrl: "ftp://x" }).success).toBe(false);
   });
 });

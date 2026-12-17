@@ -25,7 +25,16 @@ export type ComponentSummary = Pick<
   | "created_at"
 > & { category: ComponentCategory | null };
 
-export type ComponentDetail = ComponentSummary & Pick<Component, "description" | "compatibility" | "updated_at">;
+export type ComponentDetail = ComponentSummary &
+  Pick<Component, "description" | "compatibility" | "updated_at" | "source_url" | "status" | "rejection_reason" | "created_by">;
+
+export type ComponentStatus = "pending" | "approved" | "rejected";
+
+/** Zgłoszenie części (lista „moje zgłoszenia” i kolejka moderacji). */
+export type ComponentSubmission = Pick<
+  Component,
+  "id" | "name" | "manufacturer" | "source_url" | "status" | "rejection_reason" | "description" | "specs" | "created_at" | "reviewed_at" | "created_by"
+> & { category: ComponentCategory | null; author?: AuthorSummary | null };
 
 export type ReviewWithAuthor = Pick<Review, "id" | "author_id" | "rating" | "body" | "edited_at" | "hidden_at" | "created_at"> & {
   author: AuthorSummary | null;
@@ -33,6 +42,8 @@ export type ReviewWithAuthor = Pick<Review, "id" | "author_id" | "rating" | "bod
 
 const AUTHOR = "id, username, display_name, avatar_path";
 const CATEGORY = "id, slug, name_pl, name_en, icon, spec_fields, position";
+const DETAIL_EXTRA = "description, compatibility, updated_at, source_url, status, rejection_reason, created_by";
+const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, category:component_categories(${CATEGORY})`;
 const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, specs, created_at`;
 
 export async function listCategories(db: DbClient): Promise<ComponentCategory[]> {
@@ -60,7 +71,8 @@ export async function listComponents(
   const limit = o.limit ?? 24;
   const from = ((o.page ?? 1) - 1) * limit;
   const categoryJoin = o.categorySlug ? `category:component_categories!inner(${CATEGORY})` : `category:component_categories(${CATEGORY})`;
-  let q = db.from("components").select(`${SUMMARY}, ${categoryJoin}`, { count: "exact" });
+  // Publiczna lista: tylko zatwierdzone (RLS pokazuje autorowi i staff także zgłoszenia).
+  let q = db.from("components").select(`${SUMMARY}, ${categoryJoin}`, { count: "exact" }).eq("status", "approved");
   if (o.categorySlug) q = q.eq("category.slug", o.categorySlug);
   if (o.query) q = q.or(`name.ilike.%${o.query}%,manufacturer.ilike.%${o.query}%`);
   if (o.priceMin !== undefined) q = q.gte("price_pln", o.priceMin);
@@ -90,7 +102,7 @@ export async function listComponents(
 export async function getComponent(db: DbClient, id: string): Promise<ComponentDetail | null> {
   const { data, error } = await db
     .from("components")
-    .select(`${SUMMARY}, description, compatibility, updated_at, category:component_categories(${CATEGORY})`)
+    .select(`${SUMMARY}, ${DETAIL_EXTRA}, category:component_categories(${CATEGORY})`)
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
@@ -101,8 +113,9 @@ export async function getComponentsForCompare(db: DbClient, ids: string[]): Prom
   if (!ids.length) return [];
   const { data, error } = await db
     .from("components")
-    .select(`${SUMMARY}, description, compatibility, updated_at, category:component_categories(${CATEGORY})`)
-    .in("id", ids);
+    .select(`${SUMMARY}, ${DETAIL_EXTRA}, category:component_categories(${CATEGORY})`)
+    .in("id", ids)
+    .eq("status", "approved");
   if (error) throw error;
   const rows = (data ?? []) as unknown as ComponentDetail[];
   return ids.flatMap((id) => rows.filter((r) => r.id === id));
@@ -155,6 +168,44 @@ export async function listBookmarkedComponents(db: DbClient, userId: string, lim
   return ((data ?? []) as unknown as { component: ComponentSummary | null }[])
     .map((r) => r.component)
     .filter((c): c is ComponentSummary => !!c);
+}
+
+/** Zgłoszenia części danej osoby (wszystkie statusy), od najnowszych. */
+export async function listMyComponentSubmissions(db: DbClient, userId: string, limit = 50): Promise<ComponentSubmission[]> {
+  const { data, error } = await db
+    .from("components")
+    .select(SUBMISSION)
+    .eq("created_by", userId)
+    .neq("status", "approved")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as unknown as ComponentSubmission[];
+}
+
+/** Kolejka moderacji: oczekujące zgłoszenia (staff; RLS ukrywa je przed innymi), od najstarszych. */
+export async function listPendingComponents(db: DbClient, limit = 100): Promise<ComponentSubmission[]> {
+  const { data, error } = await db
+    .from("components")
+    .select(SUBMISSION)
+    .eq("status", "pending")
+    .order("created_at", { ascending: true })
+    .limit(limit);
+  if (error) throw error;
+  const rows = (data ?? []) as unknown as ComponentSubmission[];
+  // created_by wskazuje auth.users (bez relacji do profiles w API): autorów dociągamy osobno.
+  const ids = [...new Set(rows.map((r) => r.created_by).filter((v): v is string => !!v))];
+  if (!ids.length) return rows;
+  const authors = await db.from("profiles").select(AUTHOR).in("id", ids);
+  if (authors.error) throw authors.error;
+  const byId = new Map((authors.data ?? []).map((a) => [a.id, a as AuthorSummary]));
+  return rows.map((r) => ({ ...r, author: r.created_by ? (byId.get(r.created_by) ?? null) : null }));
+}
+
+export async function countPendingComponents(db: DbClient): Promise<number> {
+  const { count, error } = await db.from("components").select("id", { count: "exact", head: true }).eq("status", "pending");
+  if (error) throw error;
+  return count ?? 0;
 }
 
 /** Nazwa kategorii w języku interfejsu (dane z bazy; brak tłumaczenia = polska nazwa). */

@@ -756,8 +756,13 @@ export type Database = {
           name: string
           price_pln: number | null
           rating_avg: number | null
+          rejection_reason: string | null
           review_count: number
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source_url: string | null
           specs: NonNullable<Json>
+          status: string
           updated_at: string
           verified: boolean
         }
@@ -775,8 +780,13 @@ export type Database = {
           name: string
           price_pln?: number | null
           rating_avg?: number | null
+          rejection_reason?: string | null
           review_count?: number
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_url?: string | null
           specs?: NonNullable<Json>
+          status?: string
           updated_at?: string
           verified?: boolean
         }
@@ -793,8 +803,13 @@ export type Database = {
           name?: string
           price_pln?: number | null
           rating_avg?: number | null
+          rejection_reason?: string | null
           review_count?: number
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_url?: string | null
           specs?: NonNullable<Json>
+          status?: string
           updated_at?: string
           verified?: boolean
         }
@@ -890,6 +905,7 @@ export type Database = {
           article_id: string | null
           build_id: string | null
           comment_id: string | null
+          component_id: string | null
           created_at: string
           detail: string | null
           id: number
@@ -905,6 +921,7 @@ export type Database = {
           article_id?: string | null
           build_id?: string | null
           comment_id?: string | null
+          component_id?: string | null
           created_at?: string
           detail?: string | null
           id?: never
@@ -919,6 +936,7 @@ export type Database = {
           article_id?: string | null
           build_id?: string | null
           comment_id?: string | null
+          component_id?: string | null
           created_at?: string
           detail?: string | null
           id?: never
@@ -955,6 +973,13 @@ export type Database = {
             columns: ["comment_id"]
             isOneToOne: false
             referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "components"
             referencedColumns: ["id"]
           },
           {
@@ -1516,6 +1541,10 @@ export type Database = {
       }
       mod_resolve_report: {
         Args: { p_report: string; p_resolution?: string; p_status: string }
+        Returns: undefined
+      }
+      mod_review_component: {
+        Args: { p_approve: boolean; p_id: string; p_reason?: string }
         Returns: undefined
       }
       mod_set_build_hidden: {

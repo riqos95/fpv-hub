@@ -512,7 +512,10 @@
         "price": "Cena: liczba od 0 do 999 999.",
         "descriptionLong": "Opis: maks. 5000 znaków.",
         "compatibilityLong": "Kompatybilność: maks. 2000 znaków.",
-        "specValue": "Niepoprawna wartość dla tego pola."
+        "specValue": "Niepoprawna wartość dla tego pola.",
+        "sourceUrl": "Podaj adres zaczynający się od https:// (maks. 500 znaków).",
+        "sourceUrlRequired": "Podaj link do źródła specyfikacji.",
+        "submissionDescriptionLong": "Uwagi: maks. 1000 znaków."
       }
     }
   },
@@ -853,7 +856,9 @@
         "removed_build": "Moderacja usunęła Twój build",
         "removed_review": "Moderacja usunęła Twoją opinię",
         "removed_spot": "Moderacja usunęła Twoją miejscówkę",
-        "removed_profile": "Moderacja wyczyściła opis i awatar Twojego profilu"
+        "removed_profile": "Moderacja wyczyściła opis i awatar Twojego profilu",
+        "component_approved": "Twoja zgłoszona część została zatwierdzona",
+        "component_rejected": "Twoja zgłoszona część została odrzucona"
       },
       "someone": "Ktoś"
     },
@@ -1021,9 +1026,8 @@
   },
   "catalog": {
     "title": "Baza komponentów",
-    "subtitle": "Ramy, silniki, kontrolery lotu, ESC, kamery, VTX i inne części.",
-    "disclaimer": "Pozycje oznaczone jako „Przykładowe” są ilustracyjne i nie opisują prawdziwych produktów. Ceny są orientacyjne. Przed zakupem sprawdź specyfikację u producenta.",
-    "addedByAdmin": "Nowe pozycje i kategorie dodaje administrator.",
+    "subtitle": "Prawdziwe części FPV: ramy, silniki, kontrolery lotu, ESC, kamery, VTX, gogle, aparatury i więcej — ze źródłem specyfikacji.",
+    "disclaimer": "Specyfikacje pochodzą ze stron producentów (link „Źródło” przy każdej części). Producenci zmieniają wersje i dane — przed zakupem sprawdź aktualną kartę produktu.",
     "search": "Szukaj po nazwie lub producencie",
     "searchSubmit": "Szukaj",
     "allCategories": "Wszystkie",
@@ -1082,7 +1086,45 @@
       "login": "Zaloguj się, aby dodać opinię.",
       "empty": "Brak opinii. Bądź pierwszy!",
       "hidden": "Ukryte przez moderację",
-      "report": "Zgłoś opinię"
+      "report": "Zgłoś opinię",
+      "notApproved": "Opinie można dodawać po zatwierdzeniu części."
+    },
+    "addedBy": "Brakuje części? Zgłoś ją z linkiem do strony producenta — po sprawdzeniu przez moderatora pojawi się w bazie.",
+    "submitLink": "Zgłoś część",
+    "demoNote": "To pozycja przykładowa: nie opisuje prawdziwego produktu.",
+    "pendingNote": "To zgłoszenie czeka na sprawdzenie przez moderatora. Widzisz je tylko Ty (i moderacja).",
+    "rejectedNote": "Zgłoszenie odrzucone przez moderację. Powód: {reason}",
+    "rejectedNoteNoReason": "Zgłoszenie odrzucone przez moderację.",
+    "dataSource": "Dane",
+    "sourceEditorial": "sprawdzone przez redakcję",
+    "sourceCommunity": "zgłoszone przez społeczność",
+    "sourceLink": "Źródło: strona producenta",
+    "submit": {
+      "title": "Zgłoś część",
+      "subtitle": "Dodaj do bazy część, której brakuje. Moderator sprawdzi dane ze źródłem i opublikuje zgłoszenie.",
+      "back": "Baza komponentów",
+      "rules": [
+        "Podaj link https do strony producenta albo oficjalnej karty produktu — bez niego zgłoszenie nie przejdzie.",
+        "Przepisuj specyfikację ze źródła, nie z pamięci. Pola, których nie ma w źródle, zostaw puste.",
+        "Bez cen i zdjęć (ceny szybko się zmieniają, zdjęcia producentów są chronione prawem autorskim).",
+        "Limit: 10 zgłoszeń na dobę i 20 oczekujących naraz."
+      ],
+      "source": "Źródło specyfikacji (link)",
+      "sourceHint": "Adres https strony producenta lub oficjalnej karty produktu.",
+      "specsHint": "Wypełnij tylko to, co jest w źródle.",
+      "note": "Uwagi dla moderatora (opcjonalnie)",
+      "noteHint": "Np. wariant, wersja, na co zwrócić uwagę. Maks. 1000 znaków.",
+      "sent": "Dziękujemy! Zgłoszenie czeka na moderację — status zobaczysz poniżej.",
+      "submit": "Wyślij zgłoszenie",
+      "delete": "Usuń",
+      "deleteConfirm": "Usunąć to zgłoszenie?",
+      "mine": "Twoje zgłoszenia",
+      "mineEmpty": "Nie masz zgłoszeń oczekujących ani odrzuconych. Zatwierdzone części znajdziesz w bazie.",
+      "status": {
+        "pending": "Czeka na moderację",
+        "rejected": "Odrzucone"
+      },
+      "rejectedReason": "Powód odrzucenia: {reason}"
     }
   },
   "knowledge": {
@@ -1622,7 +1664,8 @@
       "news": "Aktualności",
       "components": "Komponenty",
       "categories": "Kategorie",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "submissions": "Zgłoszone części"
     },
     "overview": {
       "title": "Przegląd",
@@ -1805,7 +1848,9 @@
       "compatibility": "Kompatybilność",
       "isDemo": "Dane przykładowe",
       "verified": "Zweryfikowany",
-      "verifiedHint": "Nie wpisuj specyfikacji z pamięci: przepisz z oficjalnej strony producenta albo zaznacz „Dane przykładowe”."
+      "verifiedHint": "Nie wpisuj specyfikacji z pamięci: przepisz z oficjalnej strony producenta albo zaznacz „Dane przykładowe”.",
+      "sourceUrl": "Źródło specyfikacji (link)",
+      "sourceUrlHint": "Adres https strony producenta lub oficjalnej karty produktu."
     },
     "categories": {
       "title": "Kategorie",
@@ -1842,6 +1887,18 @@
     "errors": {
       "fix": "Popraw zaznaczone pola.",
       "categoryInUse": "Kategoria jest używana przez komponenty lub artykuły. Odznacz „Aktywna”, aby ją ukryć."
+    },
+    "submissions": {
+      "title": "Zgłoszone części",
+      "description": "Części dodane przez użytkowników. Zatwierdź tylko wtedy, gdy dane zgadzają się ze źródłem (stroną producenta).",
+      "empty": "Brak zgłoszeń do sprawdzenia.",
+      "noAuthor": "Konto usunięte",
+      "checkHint": "Otwórz źródło i porównaj nazwę oraz specyfikację. Wątpliwe dane — odrzuć z powodem.",
+      "approve": "Zatwierdź",
+      "reject": "Odrzuć",
+      "rejectReason": "Powód odrzucenia (zobaczy go autor)",
+      "rejectConfirm": "Odrzuć zgłoszenie",
+      "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje."
     }
   }
 }

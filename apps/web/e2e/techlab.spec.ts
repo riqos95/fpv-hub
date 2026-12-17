@@ -1,4 +1,12 @@
 import { expect, test } from "@playwright/test";
+import {
+  createTestComponent,
+  createTestUser,
+  deleteTestComponents,
+  deleteTestUsers,
+  managementAvailable,
+  sql,
+} from "../../../supabase/tests/helpers/management";
 
 /** Tech Lab: kalkulatory liczą w przeglądarce, pokazują założenia i walidują dane. */
 test.describe("techlab", () => {
@@ -77,24 +85,57 @@ test.describe("techlab", () => {
 });
 
 test.describe("techlab with builds (Supabase)", () => {
-  test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL, "needs Supabase project");
+  test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL || !managementAvailable, "needs Supabase project + management token");
   test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "runs once (desktop)"));
 
-  test("loads demo builds into the weight and cost calculators", async ({ page }) => {
+  // Własne dane testowe: konto, część z ceną i masą oraz dwa opublikowane buildy (znikają po teście).
+  const TAG = "tlab";
+  const stamp = Date.now();
+  const freestyle = `E2E tl freestyle ${stamp}`;
+  const whoop = `E2E tl whoop ${stamp}`;
+  let frameName = "";
+
+  test.beforeAll(async ({}, info) => {
+    if (info.project.name !== "desktop") return;
+    const u = await createTestUser(TAG);
+    await deleteTestComponents(TAG);
+    const frame = await createTestComponent(TAG, { category: "frames", name: "rama 5", pricePln: 300, specs: { weight_g: 120 } });
+    frameName = frame.name;
+    await sql(`
+      with f as (
+        insert into public.builds (author_id, name, category, purpose, video_system, control_system, weight_g, published_at)
+        values ('${u.id}', '${freestyle}', '5inch', 'freestyle', 'analog', 'elrs', 650, now()) returning id
+      ), w as (
+        insert into public.builds (author_id, name, category, purpose, video_system, control_system, weight_g, published_at)
+        values ('${u.id}', '${whoop}', 'whoop', 'indoor', 'analog', 'elrs', 25, now()) returning id
+      )
+      insert into public.build_components (build_id, slot, component_id, custom_name, quantity, price_pln, position)
+      select id, 'frame', '${frame.id}'::uuid, null, 1, null, 0 from f
+      union all select id, 'motors', null, 'Silnik testowy', 4, 100, 1 from f
+      union all select id, 'frame', null, 'Rama whoop testowa', 1, 50, 0 from w`);
+  });
+  test.afterAll(async ({}, info) => {
+    if (info.project.name !== "desktop") return;
+    await deleteTestUsers(TAG);
+    await deleteTestComponents(TAG);
+  });
+
+  test("loads builds into the weight and cost calculators", async ({ page }) => {
     await page.goto("/pl/techlab");
     const weightPicker = page.getByTestId("weight-build-picker");
-    await weightPicker.getByRole("textbox").fill("freestyle 5");
+    await weightPicker.getByRole("textbox").fill(freestyle);
     await weightPicker.getByTestId("build-option").first().click();
-    await expect(page.getByTestId("weight-loaded")).toContainText("Przykładowy freestyle 5");
+    await expect(page.getByTestId("weight-loaded")).toContainText(freestyle);
     // Części z bazy mają masy ze specyfikacji; brakujące są wyraźnie wskazane, a wynik liczy się z reszty.
     await expect(page.getByTestId("weight-result")).toContainText(" g");
-    await expect(page.getByTestId("weight-shares")).toContainText("Przykładowa rama freestyle 5");
+    await expect(page.getByTestId("weight-shares")).toContainText(frameName);
 
     const costPicker = page.getByTestId("cost-build-picker");
-    await costPicker.getByRole("textbox").fill("freestyle 5");
+    await costPicker.getByRole("textbox").fill(freestyle);
     await costPicker.getByTestId("build-option").first().click();
-    await expect(page.getByTestId("cost-total").first()).toContainText("1505");
-    await costPicker.getByRole("textbox").fill("whoop");
+    // 300 zł (rama z bazy) + 4 × 100 zł (silniki spoza bazy).
+    await expect(page.getByTestId("cost-total").first()).toContainText("700");
+    await costPicker.getByRole("textbox").fill(whoop);
     await costPicker.getByTestId("build-option").first().click();
     await expect(page.getByTestId("cost-total")).toHaveCount(2);
     await expect(page.getByTestId("cost-delta").nth(0)).toContainText("+");

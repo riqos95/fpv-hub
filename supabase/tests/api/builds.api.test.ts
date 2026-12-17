@@ -1,6 +1,15 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createTestUser, deleteTestUsers, managementAvailable, removeUserFiles, sql, type TestUser } from "../helpers/management";
+import {
+  createTestComponent,
+  createTestUser,
+  deleteTestComponents,
+  deleteTestUsers,
+  managementAvailable,
+  removeUserFiles,
+  sql,
+  type TestUser,
+} from "../helpers/management";
 
 /**
  * Buildy i baza komponentów przez bezpośrednie API (PostgREST + Storage) z kluczem publicznym.
@@ -40,12 +49,10 @@ describe.skipIf(!enabled)("Supabase API: builds & components security", () => {
   beforeAll(async () => {
     alice = await login(TAG);
     bob = await login(TAG);
-    const [c] = await sql<{ id: string; price_pln: string }>(
-      `select id, price_pln::text from components where is_demo and price_pln is not null order by name limit 1`,
-    );
-    if (!c) throw new Error("demo catalog missing (pnpm db:seed)");
-    componentId = c.id;
-    componentPrice = Number(c.price_pln);
+    // Część testowa z ceną (prawdziwy katalog nie ma cen i testy go nie zmieniają).
+    await deleteTestComponents(TAG);
+    componentPrice = 123.45;
+    componentId = (await createTestComponent(TAG, { category: "frames", name: "rama api", pricePln: componentPrice })).id;
   });
 
   afterAll(async () => {
@@ -54,6 +61,7 @@ describe.skipIf(!enabled)("Supabase API: builds & components security", () => {
     await alice?.client.auth.signOut();
     await bob?.client.auth.signOut();
     await deleteTestUsers(TAG);
+    await deleteTestComponents(TAG);
   });
 
   it("catalog is public to read and closed to writes for regular users", async () => {

@@ -512,7 +512,10 @@
         "price": "Price: a number from 0 to 999,999.",
         "descriptionLong": "Description: max. 5000 characters.",
         "compatibilityLong": "Compatibility: max. 2000 characters.",
-        "specValue": "Invalid value for this field."
+        "specValue": "Invalid value for this field.",
+        "sourceUrl": "Enter an address starting with https:// (max 500 characters).",
+        "sourceUrlRequired": "Enter a link to the spec source.",
+        "submissionDescriptionLong": "Notes: max 1000 characters."
       }
     }
   },
@@ -853,7 +856,9 @@
         "removed_build": "Moderators removed your build",
         "removed_review": "Moderators removed your review",
         "removed_spot": "Moderators removed your spot",
-        "removed_profile": "Moderators cleared your profile description and avatar"
+        "removed_profile": "Moderators cleared your profile description and avatar",
+        "component_approved": "Your submitted part was approved",
+        "component_rejected": "Your submitted part was rejected"
       },
       "someone": "Someone"
     },
@@ -1021,9 +1026,8 @@
   },
   "catalog": {
     "title": "Components database",
-    "subtitle": "Frames, motors, flight controllers, ESCs, cameras, VTXs and more.",
-    "disclaimer": "Items marked “Sample” are illustrative and do not describe real products. Prices are indicative. Check the manufacturer's specification before buying.",
-    "addedByAdmin": "New items and categories are added by the administrator.",
+    "subtitle": "Real FPV parts: frames, motors, flight controllers, ESCs, cameras, VTXs, goggles, radios and more — with a spec source.",
+    "disclaimer": "Specs come from manufacturer pages (the “Source” link on each part). Manufacturers change versions and data — check the current product page before buying.",
     "search": "Search by name or manufacturer",
     "searchSubmit": "Search",
     "allCategories": "All",
@@ -1082,7 +1086,45 @@
       "login": "Sign in to add a review.",
       "empty": "No reviews yet. Be the first!",
       "hidden": "Hidden by moderators",
-      "report": "Report review"
+      "report": "Report review",
+      "notApproved": "Reviews can be added once the part is approved."
+    },
+    "addedBy": "Missing a part? Submit it with a link to the manufacturer's page — it appears in the database after a moderator checks it.",
+    "submitLink": "Submit a part",
+    "demoNote": "This is a sample entry: it does not describe a real product.",
+    "pendingNote": "This submission is waiting for a moderator. Only you (and moderators) can see it.",
+    "rejectedNote": "Submission rejected by moderators. Reason: {reason}",
+    "rejectedNoteNoReason": "Submission rejected by moderators.",
+    "dataSource": "Data",
+    "sourceEditorial": "checked by the editors",
+    "sourceCommunity": "submitted by the community",
+    "sourceLink": "Source: manufacturer page",
+    "submit": {
+      "title": "Submit a part",
+      "subtitle": "Add a missing part to the database. A moderator checks the data against the source and publishes it.",
+      "back": "Component database",
+      "rules": [
+        "Give an https link to the manufacturer's page or official product sheet — submissions without it are rejected.",
+        "Copy specs from the source, not from memory. Leave fields that the source doesn't list empty.",
+        "No prices or photos (prices change quickly, manufacturer photos are copyrighted).",
+        "Limit: 10 submissions per day and 20 pending at a time."
+      ],
+      "source": "Spec source (link)",
+      "sourceHint": "https address of the manufacturer page or official product sheet.",
+      "specsHint": "Fill in only what the source lists.",
+      "note": "Notes for the moderator (optional)",
+      "noteHint": "E.g. variant, version, what to check. Max 1000 characters.",
+      "sent": "Thanks! Your submission is waiting for moderation — see its status below.",
+      "submit": "Send submission",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this submission?",
+      "mine": "Your submissions",
+      "mineEmpty": "You have no pending or rejected submissions. Approved parts are in the database.",
+      "status": {
+        "pending": "Awaiting moderation",
+        "rejected": "Rejected"
+      },
+      "rejectedReason": "Rejection reason: {reason}"
     }
   },
   "knowledge": {
@@ -1622,7 +1664,8 @@
       "news": "News",
       "components": "Components",
       "categories": "Categories",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "submissions": "Submitted parts"
     },
     "overview": {
       "title": "Overview",
@@ -1805,7 +1848,9 @@
       "compatibility": "Compatibility",
       "isDemo": "Example data",
       "verified": "Verified",
-      "verifiedHint": "Do not type specifications from memory: copy them from the manufacturer's official page or tick “Example data”."
+      "verifiedHint": "Do not type specifications from memory: copy them from the manufacturer's official page or tick “Example data”.",
+      "sourceUrl": "Spec source (link)",
+      "sourceUrlHint": "https address of the manufacturer page or official product sheet."
     },
     "categories": {
       "title": "Categories",
@@ -1842,6 +1887,18 @@
     "errors": {
       "fix": "Fix the highlighted fields.",
       "categoryInUse": "The category is used by components or articles. Untick “Active” to hide it."
+    },
+    "submissions": {
+      "title": "Submitted parts",
+      "description": "Parts added by users. Approve only when the data matches the source (manufacturer page).",
+      "empty": "No submissions to review.",
+      "noAuthor": "Deleted account",
+      "checkHint": "Open the source and compare the name and specs. Doubtful data — reject with a reason.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "rejectReason": "Rejection reason (shown to the author)",
+      "rejectConfirm": "Reject submission",
+      "alreadyReviewed": "This submission was already reviewed or no longer exists."
     }
   }
 }
