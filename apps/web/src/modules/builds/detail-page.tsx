@@ -20,6 +20,7 @@ import { Link } from "@/i18n/navigation";
 import type { getCurrentUser } from "@/lib/supabase/server";
 import { CommentsSection } from "@/modules/community/comments";
 import { TimeAgo, UserText } from "@/modules/community/post-parts";
+import { ShareButton } from "@/modules/shared/share-button";
 import { BuildActions } from "./build-actions";
 import { CompareTray } from "./compare";
 import { formatPln, formatRating, toNumber } from "./format";
@@ -99,6 +100,7 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
           bookmarked={state.bookmarked}
           canReport={!!user && !isAuthor && !build.is_demo}
         />
+        {published && <ShareButton title={build.name} />}
       </header>
 
       {build.hidden_at && (

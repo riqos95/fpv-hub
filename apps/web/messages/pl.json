@@ -62,6 +62,10 @@
     "admin": {
       "title": "Panel admina",
       "description": "Moderacja, zgłoszenia, komponenty, artykuły i użytkownicy."
+    },
+    "quiz": {
+      "title": "Quiz egzaminacyjny",
+      "description": "Pytania treningowe przed testem A1/A3 i egzaminem A2, z wyjaśnieniami."
     }
   },
   "moduleStatus": {
@@ -1921,5 +1925,620 @@
       "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje.",
       "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta)."
     }
+  },
+  "quiz": {
+    "title": "Quiz przed egzaminem",
+    "subtitle": "Sprawdź się przed testem A1/A3 i egzaminem A2. Przy każdej odpowiedzi dostaniesz krótkie wyjaśnienie.",
+    "disclaimer": "Pytania są przykładowe i nie pochodzą z oficjalnej bazy egzaminacyjnej. Oficjalny test zdajesz na drony.gov.pl. Przepisy według stanu ze ściągi (grudzień 2026).",
+    "modes": {
+      "quick": {
+        "title": "Szybka powtórka",
+        "body": "10 losowych pytań z zakresu A1/A3."
+      },
+      "exam": {
+        "title": "Próbny test A1/A3",
+        "body": "40 pytań i próg 75%, jak w teście online."
+      },
+      "a2": {
+        "title": "Zakres A2",
+        "body": "Pogoda, osiągi drona i bezpieczeństwo blisko ludzi."
+      }
+    },
+    "questionsCount": "{count} pytań",
+    "start": "Zacznij",
+    "progress": "Pytanie {current} z {total}",
+    "progressLabel": "Postęp quizu",
+    "answersLabel": "Odpowiedzi",
+    "correct": "Dobrze!",
+    "wrong": "Niestety, źle.",
+    "correctAnswer": "Poprawna odpowiedź: {answer}",
+    "seeCheatsheet": "Więcej w ściądze",
+    "next": "Dalej",
+    "finish": "Zobacz wynik",
+    "quit": "Przerwij",
+    "result": {
+      "title": "Twój wynik",
+      "score": "{correct} z {total} poprawnych",
+      "passed": "Zaliczone! Próg to 75%.",
+      "failed": "Jeszcze nie tym razem. Próg to 75%, powtórz tematy poniżej.",
+      "estimate": "To trening, nie egzamin. Oficjalny wynik da ci dopiero test na drony.gov.pl.",
+      "mistakes": "Do powtórki",
+      "noMistakes": "Bez ani jednego błędu. Brawo!",
+      "yourAnswer": "Twoja odpowiedź: {answer}",
+      "retry": "Jeszcze raz",
+      "otherMode": "Wybierz inny tryb",
+      "official": "Oficjalny test na drony.gov.pl",
+      "shareText": "Mój wynik w quizie „{mode}” w FPV HUB: {percent}%. Sprawdź się przed egzaminem na drona!"
+    },
+    "cta": "Sprawdź się w quizie przed egzaminem",
+    "q": {
+      "height": {
+        "q": "Jaka jest maksymalna wysokość lotu w kategorii otwartej?",
+        "a": [
+          "120 m od najbliższego punktu powierzchni ziemi",
+          "150 m od miejsca startu",
+          "100 m nad poziomem morza",
+          "Bez limitu, jeśli dron jest w zasięgu wzroku"
+        ],
+        "why": "W kategorii otwartej dron leci najwyżej 120 m od najbliższego punktu powierzchni ziemi."
+      },
+      "obstacle": {
+        "q": "Na prośbę właściciela obiektu wyższego niż 105 m (np. komina) możesz go oblatywać. Jak wysoko?",
+        "a": [
+          "Do 15 m ponad wysokość obiektu",
+          "Do 50 m ponad obiekt",
+          "Do 120 m ponad obiekt",
+          "Nie wolno zbliżać się do takich obiektów"
+        ],
+        "why": "Przy przeszkodzie wyższej niż 105 m wolno wznieść się do 15 m ponad nią, ale tylko na prośbę jej właściciela."
+      },
+      "valley": {
+        "q": "Startujesz z krawędzi klifu i lecisz nad dolinę. Od czego liczysz limit 120 m?",
+        "a": [
+          "Od najbliższego punktu powierzchni ziemi, czyli od dna doliny pod dronem",
+          "Od miejsca startu na klifie",
+          "Od poziomu morza",
+          "Od najwyższego punktu w okolicy"
+        ],
+        "why": "Wysokość liczy się od najbliższego punktu terenu. Nad doliną limit 120 m mierzysz od jej dna, nie od miejsca startu."
+      },
+      "mass": {
+        "q": "Jaka może być maksymalna masa startowa drona w kategorii otwartej?",
+        "a": [
+          "Mniej niż 25 kg",
+          "Mniej niż 4 kg",
+          "Mniej niż 900 g",
+          "Mniej niż 50 kg"
+        ],
+        "why": "Kategoria otwarta obejmuje drony o masie startowej poniżej 25 kg. Cięższe to już kategoria szczególna."
+      },
+      "mtom_camera": {
+        "q": "Twój dron FPV bez klasy waży 230 g, a z zamontowaną kamerą sportową 300 g. W której podkategorii latasz?",
+        "a": [
+          "A3, bo liczy się masa startowa z kamerą i baterią",
+          "A1, bo sam dron waży poniżej 250 g",
+          "A2, bo to dron FPV",
+          "W żadnej, drony FPV wymagają kategorii szczególnej"
+        ],
+        "why": "Liczy się pełna masa startowa: z baterią i wszystkim, co zamontujesz. 300 g to już 250 g lub więcej, więc dron bez klasy lata w A3."
+      },
+      "under250": {
+        "q": "W której podkategorii może latać własnoręcznie zbudowany dron o masie startowej 240 g?",
+        "a": [
+          "A1",
+          "Tylko A3",
+          "Tylko A2",
+          "Tylko w kategorii szczególnej"
+        ],
+        "why": "Własna konstrukcja poniżej 250 g może latać w A1 (nigdy nad zgromadzeniami, unikając przelotów nad osobami postronnymi)."
+      },
+      "a3_distance": {
+        "q": "Jaką minimalną odległość w poziomie od terenów mieszkalnych, handlowych, przemysłowych i rekreacyjnych trzeba zachować w A3?",
+        "a": [
+          "150 m",
+          "30 m",
+          "50 m",
+          "500 m"
+        ],
+        "why": "W podkategorii A3 lecisz co najmniej 150 m w poziomie od takich terenów."
+      },
+      "a3_people": {
+        "q": "Latasz w A3. Co z osobami postronnymi w obszarze lotu?",
+        "a": [
+          "Nie może ich tam być; jeśli ktoś się pojawi, przerywasz lub przenosisz lot",
+          "Mogą być, jeśli trzymasz 30 m odległości",
+          "Mogą być, jeśli lecisz niżej niż 30 m",
+          "Mogą być, jeśli wcześniej ich ostrzeżesz"
+        ],
+        "why": "W A3 w obszarze lotu nie może być osób postronnych. Gdy ktoś wejdzie w obszar, trzeba lot bezpiecznie zakończyć lub się odsunąć."
+      },
+      "assembly": {
+        "q": "Nad którym z tych miejsc nie wolno przelatywać w żadnej podkategorii kategorii otwartej?",
+        "a": [
+          "Nad zatłoczoną plażą w czasie wakacji",
+          "Nad pustym polem",
+          "Nad własnym ogrodem bez ludzi",
+          "Nad leśną drogą, na której nikogo nie ma"
+        ],
+        "why": "W kategorii otwartej nigdy nie wolno latać nad zgromadzeniami ludzi: koncertami, festynami, zatłoczonymi plażami, meczami."
+      },
+      "assembly_def": {
+        "q": "Co przepisy rozumieją przez „zgromadzenie ludzi”?",
+        "a": [
+          "Skupisko osób tak gęste, że nie mogą się szybko oddalić",
+          "Każde dwie osoby stojące obok siebie",
+          "Tylko imprezy zgłoszone w urzędzie",
+          "Grupę co najmniej 100 osób"
+        ],
+        "why": "Zgromadzenie to skupisko, w którym ludzie z powodu ścisku nie mogą się oddalić. Nie chodzi o konkretną liczbę osób."
+      },
+      "uninvolved": {
+        "q": "Kim jest „osoba postronna”?",
+        "a": [
+          "Osobą, która nie bierze udziału w locie i nie zna instrukcji bezpieczeństwa operatora",
+          "Każdą osobą bez świadectwa kompetencji",
+          "Tylko dzieckiem poniżej 14 lat",
+          "Obserwatorem stojącym obok pilota"
+        ],
+        "why": "Osoba postronna nie uczestniczy w operacji i nie została poinformowana o zasadach bezpieczeństwa. Obserwator nią nie jest."
+      },
+      "vlos": {
+        "q": "Co oznacza lot w zasięgu wzroku (VLOS)?",
+        "a": [
+          "Pilot lub obserwator cały czas widzi drona gołym okiem",
+          "Pilot widzi obraz z kamery drona",
+          "Dron jest w zasięgu sygnału aparatury",
+          "Pilot widzi drona przez lornetkę"
+        ],
+        "why": "VLOS to stały kontakt wzrokowy z dronem bez pomocy urządzeń (okulary korekcyjne są w porządku). Obraz z kamery się nie liczy."
+      },
+      "fpv_observer": {
+        "q": "Latasz w goglach FPV. Co jest wymagane?",
+        "a": [
+          "Obserwator, który widzi drona i może cię ostrzec",
+          "Nic, gogle zastępują kontakt wzrokowy",
+          "Zgoda ULC na każdy lot",
+          "Lot wyłącznie poniżej 30 m"
+        ],
+        "why": "W goglach nie widzisz drona, więc obok musi być obserwator, który utrzymuje z nim kontakt wzrokowy i ostrzega przed zagrożeniami."
+      },
+      "observer_where": {
+        "q": "Gdzie powinien stać obserwator przy locie FPV?",
+        "a": [
+          "Tuż obok pilota, tak żeby mogli się porozumiewać",
+          "Na drugim końcu trasy lotu",
+          "Przy samochodzie, z którego startujesz",
+          "Gdziekolwiek, byle miał telefon"
+        ],
+        "why": "Obserwator stoi przy pilocie, widzi drona i może natychmiast przekazać ostrzeżenie."
+      },
+      "registration": {
+        "q": "Kiedy musisz zarejestrować się jako operator?",
+        "a": [
+          "Gdy dron ma kamerę (poza zabawkami) lub waży 250 g i więcej",
+          "Tylko gdy dron waży ponad 4 kg",
+          "Tylko przy lotach zarobkowych",
+          "Nigdy, rejestracja jest dobrowolna"
+        ],
+        "why": "Rejestracja operatora jest obowiązkowa dla dronów z kamerą (z wyjątkiem zabawek) i dla dronów o masie 250 g lub większej."
+      },
+      "reg_where": {
+        "q": "Gdzie w Polsce rejestrujesz się jako operator drona?",
+        "a": [
+          "Na drony.gov.pl, bezpłatnie",
+          "W urzędzie gminy, za opłatą",
+          "U sprzedawcy drona",
+          "W aplikacji producenta drona"
+        ],
+        "why": "Rejestracja operatora odbywa się na portalu drony.gov.pl i jest bezpłatna."
+      },
+      "op_number": {
+        "q": "Gdzie umieszczasz numer operatora?",
+        "a": [
+          "Na każdym dronie, którym latasz",
+          "Tylko na aparaturze",
+          "Tylko w dokumentach przy sobie",
+          "Nigdzie, wystarczy go pamiętać"
+        ],
+        "why": "Numer operatora musi być widoczny na każdym dronie. Drony z Remote ID mają go też wpisanego w systemie."
+      },
+      "remote_id": {
+        "q": "Twój dron ma klasę C1 i Remote ID. Co musisz zrobić?",
+        "a": [
+          "Wpisać do Remote ID swój numer operatora",
+          "Wyłączyć Remote ID przed lotem",
+          "Zgłaszać każdy lot do ULC e-mailem",
+          "Nic, Remote ID działa tylko w kategorii szczególnej"
+        ],
+        "why": "Drony klas C1–C3 nadają zdalną identyfikację. Operator wgrywa do niej swój numer rejestracyjny."
+      },
+      "cert_validity": {
+        "q": "Jak długo jest ważne świadectwo A1/A3?",
+        "a": [
+          "5 lat",
+          "1 rok",
+          "2 lata",
+          "Bezterminowo"
+        ],
+        "why": "Świadectwo kompetencji A1/A3 jest ważne 5 lat."
+      },
+      "exam_format": {
+        "q": "Jak wygląda egzamin online A1/A3?",
+        "a": [
+          "40 pytań, próg zaliczenia 75%",
+          "20 pytań, próg 50%",
+          "Egzamin ustny w urzędzie",
+          "Lot praktyczny z egzaminatorem"
+        ],
+        "why": "Test A1/A3 to 40 pytań jednokrotnego wyboru; zaliczenie od 75% poprawnych odpowiedzi."
+      },
+      "a2_cert": {
+        "q": "Co jest potrzebne do świadectwa kompetencji A2?",
+        "a": [
+          "Świadectwo A1/A3, samodzielne szkolenie praktyczne i dodatkowy egzamin teoretyczny",
+          "Wystarczy świadectwo A1/A3",
+          "Licencja pilota samolotu",
+          "Tylko lot pod okiem instruktora"
+        ],
+        "why": "A2 wymaga posiadania A1/A3, odbycia (i zadeklarowania) szkolenia praktycznego oraz zdania dodatkowego egzaminu teoretycznego."
+      },
+      "a2_distance": {
+        "q": "Latasz dronem klasy C2 w A2. Jaka jest minimalna odległość od osób postronnych?",
+        "a": [
+          "30 m, a 5 m w trybie niskiej prędkości",
+          "150 m zawsze",
+          "1 m, jeśli wiatr jest słaby",
+          "Nie ma minimalnej odległości"
+        ],
+        "why": "W A2 trzymasz 30 m od osób postronnych w poziomie; z włączonym trybem niskiej prędkości (do 3 m/s) możesz zbliżyć się do 5 m."
+      },
+      "c1_mass": {
+        "q": "Jaką masę ma dron klasy C1?",
+        "a": [
+          "Mniej niż 900 g",
+          "Mniej niż 250 g",
+          "Mniej niż 4 kg",
+          "Mniej niż 25 kg"
+        ],
+        "why": "Klasa C1 to drony poniżej 900 g (C0: poniżej 250 g, C2: poniżej 4 kg)."
+      },
+      "c0_where": {
+        "q": "W której podkategorii lata dron klasy C0?",
+        "a": [
+          "A1",
+          "Tylko A2",
+          "Tylko A3",
+          "Tylko w kategorii szczególnej"
+        ],
+        "why": "Drony C0 (poniżej 250 g) latają w A1. Nigdy nad zgromadzeniami, unikając przelotów nad ludźmi."
+      },
+      "dra_p": {
+        "q": "Co oznacza strefa DRA-P?",
+        "a": [
+          "Lot jest zabroniony",
+          "Lot wymaga tylko check-inu",
+          "Strefę informacyjną bez ograniczeń",
+          "Strefę dla dronów poniżej 250 g"
+        ],
+        "why": "DRA-P to strefa zakazana, zwykle nad obiektami rządowymi, wojskowymi i innymi chronionymi."
+      },
+      "dra_r": {
+        "q": "Na mapie widzisz strefę DRA-R. Co to znaczy?",
+        "a": [
+          "Lot tylko za zgodą zarządzającego strefą lub na określonych warunkach",
+          "Lot całkowicie zabroniony",
+          "Lot dozwolony bez żadnych warunków",
+          "Strefę wyłącznie dla dronów wyścigowych"
+        ],
+        "why": "DRA-R to strefa z ograniczeniami. Oznaczenia RH, RM i RL mówią o wysokiej, średniej lub niskiej szansie na zgodę."
+      },
+      "zones_check": {
+        "q": "Gdzie sprawdzisz strefy przed lotem w Polsce?",
+        "a": [
+          "Na mapie PAŻP (DroneMap) lub w aplikacji DroneTower",
+          "Na Mapach Google",
+          "W instrukcji drona",
+          "Nie trzeba, strefy są stałe"
+        ],
+        "why": "Aktualne strefy publikuje PAŻP: na mapie DroneMap i w aplikacji DroneTower."
+      },
+      "temp_zones": {
+        "q": "Wczoraj latałeś w tym miejscu bez ograniczeń. Czy dziś możesz pominąć sprawdzenie stref?",
+        "a": [
+          "Nie, strefy tymczasowe mogą pojawić się w każdej chwili",
+          "Tak, strefy zmieniają się raz w roku",
+          "Tak, jeśli lecisz niżej niż wczoraj",
+          "Tak, jeśli masz świadectwo A2"
+        ],
+        "why": "Strefy tymczasowe ustanawia się np. na czas wydarzeń. Sprawdzaj strefy przed każdym lotem."
+      },
+      "manned": {
+        "q": "W pobliżu pojawia się helikopter lub inny załogowy statek powietrzny. Co robisz?",
+        "a": [
+          "Ustępujesz mu: zniżasz lot i w razie potrzeby lądujesz",
+          "Lecisz dalej, dron ma pierwszeństwo",
+          "Wznosisz się, żeby go lepiej widzieć",
+          "Podlatujesz, żeby go nagrać"
+        ],
+        "why": "Dron zawsze ustępuje załogowym statkom powietrznym. Gdy zbliża się samolot lub śmigłowiec, zejdź nisko lub wyląduj."
+      },
+      "emergency": {
+        "q": "Niedaleko trwa akcja straży pożarnej. Czy możesz tam polecieć?",
+        "a": [
+          "Nie, bez zgody służb nie latasz w pobliżu akcji ratunkowych",
+          "Tak, jeśli lecisz wyżej niż 50 m",
+          "Tak, jeśli nie nagrywasz",
+          "Tak, jeśli dron waży poniżej 250 g"
+        ],
+        "why": "Dron może przeszkadzać śmigłowcom i służbom. W pobliżu akcji ratunkowej latasz tylko za zgodą służb."
+      },
+      "dangerous": {
+        "q": "Czy w kategorii otwartej możesz coś zrzucić z drona?",
+        "a": [
+          "Nie, zrzucanie czegokolwiek i przewóz materiałów niebezpiecznych są zabronione",
+          "Tak, jeśli to waży mniej niż 100 g",
+          "Tak, nad własną działką",
+          "Tak, jeśli nikogo nie ma w pobliżu"
+        ],
+        "why": "W kategorii otwartej nie wolno niczego zrzucać ani przewozić materiałów niebezpiecznych."
+      },
+      "alcohol": {
+        "q": "Wypiłeś piwo i wziąłeś lek, po którym jesteś senny. Czy możesz latać?",
+        "a": [
+          "Nie, alkohol, narkotyki i leki osłabiające sprawność wykluczają lot",
+          "Tak, to tylko lot rekreacyjny",
+          "Tak, jeśli dron waży poniżej 250 g",
+          "Tak, jeśli obserwator jest trzeźwy"
+        ],
+        "why": "Pilot musi być w pełni sprawny. Alkohol, narkotyki i leki, które osłabiają sprawność, wykluczają lot."
+      },
+      "fatigue": {
+        "q": "Jesteś bardzo zmęczony po nieprzespanej nocy. Co robisz?",
+        "a": [
+          "Odkładasz lot, bo zmęczenie spowalnia reakcje i ocenę sytuacji",
+          "Latasz, ale tylko w goglach",
+          "Latasz szybciej, żeby skończyć wcześniej",
+          "Latasz, bo zmęczenie nie ma znaczenia przy dronach"
+        ],
+        "why": "Zmęczenie, stres i choroba pogarszają reakcje i decyzje. Pilot odpowiada za ocenę swojej sprawności przed lotem."
+      },
+      "privacy": {
+        "q": "Nagranie z drona pokazuje rozpoznawalne osoby. Co z tym zrobisz?",
+        "a": [
+          "Nie publikujesz go bez ich zgody; wizerunek to dane osobowe",
+          "Publikujesz, bo nagrywanie z powietrza jest zawsze dozwolone",
+          "Publikujesz, jeśli lot był legalny",
+          "Publikujesz, jeśli dodasz muzykę"
+        ],
+        "why": "Wizerunek rozpoznawalnej osoby to dane osobowe (RODO). Szanuj prywatność i nie publikuj nagrań bez zgody."
+      },
+      "insurance": {
+        "q": "Kiedy w Polsce potrzebujesz ubezpieczenia OC do lotów dronem?",
+        "a": [
+          "Dla dronów od 250 g do 20 kg, także przy lotach rekreacyjnych",
+          "Tylko przy lotach zarobkowych",
+          "Tylko dla dronów powyżej 25 kg",
+          "Nigdy, OC jest dobrowolne"
+        ],
+        "why": "Od 13.11.2025 OC jest obowiązkowe dla dronów od 250 g do 20 kg, również rekreacyjnie. Brak polisy grozi karą."
+      },
+      "documents": {
+        "q": "Co powinieneś mieć przy sobie podczas lotu?",
+        "a": [
+          "Świadectwo kompetencji, numer operatora i potwierdzenie OC (mogą być w telefonie)",
+          "Paszport i dowód zakupu drona",
+          "Wydrukowaną mapę stref",
+          "Nic, dane są tylko w systemie"
+        ],
+        "why": "Przy kontroli przyda się świadectwo kompetencji, numer operatora i potwierdzenie ubezpieczenia. Wersja w telefonie wystarczy."
+      },
+      "responsibility": {
+        "q": "Kto odpowiada za bezpieczne przeprowadzenie lotu?",
+        "a": [
+          "Pilot i operator drona",
+          "Producent drona",
+          "Właściciel terenu, nad którym lecisz",
+          "Sklep, w którym kupiono drona"
+        ],
+        "why": "Za lot odpowiadają operator i pilot: za przygotowanie, sprawność drona i przestrzeganie przepisów."
+      },
+      "preflight": {
+        "q": "Co sprawdzasz przed każdym lotem?",
+        "a": [
+          "Strefy, pogodę, stan drona i baterii oraz otoczenie",
+          "Tylko poziom baterii",
+          "Tylko, czy kamera nagrywa",
+          "Nic, jeśli dron latał poprzedniego dnia"
+        ],
+        "why": "Przed lotem sprawdzasz strefy, pogodę, stan techniczny (śmigła, bateria, łącze) i obszar lotu."
+      },
+      "failsafe": {
+        "q": "Po co ustawia się i testuje failsafe?",
+        "a": [
+          "Żeby dron przewidywalnie się zachował, gdy straci sygnał aparatury",
+          "Żeby dron latał szybciej",
+          "Żeby obraz w goglach był wyraźniejszy",
+          "Failsafe jest potrzebny tylko w wyścigach"
+        ],
+        "why": "Failsafe określa, co dron zrobi po utracie łącza (np. wyłączy silniki lub wyląduje). Sprawdź go przed lotem, nie w powietrzu."
+      },
+      "battery_puffed": {
+        "q": "Pakiet LiPo jest napuchnięty. Co robisz?",
+        "a": [
+          "Nie używasz go i bezpiecznie go utylizujesz",
+          "Latasz krótko, do połowy pojemności",
+          "Ładujesz go szybciej, żeby wrócił do kształtu",
+          "Ściskasz go taśmą i latasz dalej"
+        ],
+        "why": "Napuchnięty LiPo jest uszkodzony i może się zapalić. Nie ładuj go i nie lataj na nim; oddaj do utylizacji."
+      },
+      "cold": {
+        "q": "Jest mróz. Jak wpływa to na baterię?",
+        "a": [
+          "Skraca czas lotu i zwiększa spadki napięcia",
+          "Wydłuża czas lotu",
+          "Nie ma żadnego wpływu",
+          "Zwiększa pojemność baterii"
+        ],
+        "why": "Zimny LiPo oddaje mniej energii i mocniej traci napięcie pod obciążeniem. Trzymaj pakiety w cieple do startu."
+      },
+      "accident": {
+        "q": "Dron spadł i ktoś został ranny. Co robisz w pierwszej kolejności?",
+        "a": [
+          "Udzielasz pomocy, wzywasz służby i zabezpieczasz miejsce",
+          "Zabierasz drona i odchodzisz",
+          "Sprawdzasz, czy nagranie się zapisało",
+          "Czekasz, aż ktoś inny zadzwoni po pomoc"
+        ],
+        "why": "Najpierw ludzie: pomoc i wezwanie służb. Potem zabezpieczenie miejsca i zgłoszenie zdarzenia odpowiednim organom."
+      },
+      "checkin": {
+        "q": "Gdzie w Polsce zgłaszasz lot (check-in) przed startem?",
+        "a": [
+          "W aplikacji DroneTower PAŻP",
+          "SMS-em na policję",
+          "Na grupie Facebookowej",
+          "Nigdzie, check-in nie istnieje"
+        ],
+        "why": "Check-in robisz w aplikacji DroneTower, po sprawdzeniu stref na mapie."
+      },
+      "a2_low_speed": {
+        "q": "Jaką prędkość maksymalną ma tryb niskiej prędkości w dronie klasy C2?",
+        "a": [
+          "3 m/s",
+          "10 m/s",
+          "1 km/h",
+          "19 m/s"
+        ],
+        "why": "Tryb niskiej prędkości ogranicza drona C2 do 3 m/s. Dzięki temu w A2 możesz zbliżyć się do 5 m od osób postronnych."
+      },
+      "a2_wind_alt": {
+        "q": "Jak zwykle zmienia się wiatr wraz z wysokością?",
+        "a": [
+          "Jest silniejszy wyżej niż przy ziemi",
+          "Jest słabszy wyżej niż przy ziemi",
+          "Nie zmienia się",
+          "Zawsze zmienia kierunek o 180°"
+        ],
+        "why": "Przy ziemi wiatr hamuje tarcie o teren i przeszkody. Wyżej zwykle wieje mocniej, więc dron może tam dryfować bardziej niż przy starcie."
+      },
+      "a2_lee": {
+        "q": "Gdzie przy wietrze spodziewasz się turbulencji?",
+        "a": [
+          "Po zawietrznej stronie budynków, drzew i wzniesień",
+          "Tylko nad wodą",
+          "Tylko na dużej wysokości",
+          "Nigdzie, wiatr jest zawsze równy"
+        ],
+        "why": "Za przeszkodami (po stronie zawietrznej) powietrze wiruje. Dron może tam nagle stracić wysokość lub zostać zepchnięty."
+      },
+      "a2_density": {
+        "q": "Upał i lot wysoko w górach. Jak to wpływa na drona?",
+        "a": [
+          "Rzadsze powietrze zmniejsza ciąg śmigieł i osiągi",
+          "Zwiększa ciąg śmigieł",
+          "Nie ma wpływu na osiągi",
+          "Wydłuża czas lotu"
+        ],
+        "why": "W cieple i na dużej wysokości powietrze jest rzadsze. Śmigła dają mniej ciągu, dron reaguje gorzej i zużywa więcej energii."
+      },
+      "a2_payload": {
+        "q": "Dokładasz cięższą kamerę. Czego się spodziewasz?",
+        "a": [
+          "Krótszego czasu lotu i wolniejszych reakcji drona",
+          "Dłuższego czasu lotu",
+          "Większej zwrotności",
+          "Żadnej zmiany"
+        ],
+        "why": "Większa masa wymaga więcej ciągu: bateria szybciej się rozładowuje, a dron wolniej przyspiesza i hamuje."
+      },
+      "a2_cg": {
+        "q": "Środek ciężkości drona jest mocno przesunięty. Co to powoduje?",
+        "a": [
+          "Gorsze prowadzenie i nierówne obciążenie silników",
+          "Lepszą stabilność",
+          "Dłuższy czas lotu",
+          "Nic, kontroler lotu wszystko wyrówna bez kosztów"
+        ],
+        "why": "Przesunięty środek ciężkości zmusza część silników do cięższej pracy. Dron gorzej się prowadzi i szybciej zużywa baterię."
+      },
+      "a2_buffer": {
+        "q": "Po co zachowuje się bufor odległości od ludzi?",
+        "a": [
+          "Bo w razie awarii dron może spaść lub odlecieć poza zaplanowany obszar",
+          "Bo tak wymaga producent kamery",
+          "Żeby lepiej nagrywać",
+          "Bufor jest potrzebny tylko w nocy"
+        ],
+        "why": "Awaria, podmuch wiatru czy utrata łącza mogą wyrzucić drona poza obszar lotu. Bufor rośnie z wysokością i prędkością."
+      },
+      "a2_geoawareness": {
+        "q": "Do czego służy funkcja geoświadomości w dronach z klasą?",
+        "a": [
+          "Ostrzega przed strefami geograficznymi, np. zakazanymi",
+          "Zwiększa zasięg sygnału",
+          "Automatycznie omija przeszkody",
+          "Wydłuża czas lotu"
+        ],
+        "why": "Geoświadomość korzysta z danych o strefach i ostrzega pilota, gdy dron zbliża się do strefy z ograniczeniami."
+      },
+      "a2_practical": {
+        "q": "Jak wygląda szkolenie praktyczne do A2?",
+        "a": [
+          "Pilot odbywa je samodzielnie i składa oświadczenie o jego ukończeniu",
+          "To kurs w szkole lotniczej z licencją",
+          "Polega na obejrzeniu filmu",
+          "Nie ma szkolenia praktycznego"
+        ],
+        "why": "Do A2 pilot samodzielnie ćwiczy w warunkach z dala od ludzi i deklaruje ukończenie szkolenia praktycznego."
+      },
+      "a2_visibility": {
+        "q": "Nadciąga mgła i widoczność spada. Co robisz?",
+        "a": [
+          "Kończysz lot, zanim stracisz drona z oczu",
+          "Lecisz wyżej, nad mgłę",
+          "Lecisz dalej tylko na podglądzie z kamery",
+          "Włączasz światła i kontynuujesz bez zmian"
+        ],
+        "why": "Lot musi pozostać w zasięgu wzroku. Gdy widoczność się pogarsza, bezpiecznie ląduj."
+      },
+      "a2_gnss": {
+        "q": "Dron traci sygnał GPS i przechodzi w tryb bez utrzymania pozycji. Czego się spodziewasz?",
+        "a": [
+          "Dryfu z wiatrem; musisz aktywnie sterować i korygować pozycję",
+          "Dron sam wróci do domu",
+          "Dron zawiśnie idealnie w miejscu",
+          "Natychmiastowego lądowania w miejscu startu"
+        ],
+        "why": "Bez GNSS dron nie trzyma pozycji i dryfuje z wiatrem. Pilot musi przejąć sterowanie ręcznie."
+      },
+      "a2_interference": {
+        "q": "Planujesz lot przy liniach wysokiego napięcia i masztach nadawczych. Na co uważasz?",
+        "a": [
+          "Na zakłócenia łącza i kompasu, więc zachowujesz dystans",
+          "Na nic, linie poprawiają zasięg",
+          "Tylko na ptaki",
+          "Tylko na wiatr"
+        ],
+        "why": "Silne pola elektromagnetyczne mogą zakłócać łącze, kompas i wideo. Trzymaj się od nich z daleka."
+      }
+    }
+  },
+  "share": {
+    "button": "Udostępnij",
+    "copied": "Link skopiowany",
+    "failed": "Nie udało się skopiować linku"
+  },
+  "og": {
+    "build": "Build FPV",
+    "component": "Część FPV",
+    "author": "autor: {name}",
+    "weight": "{grams} g",
+    "rating": "★ {rating}",
+    "cost": "ok. {cost}",
+    "quizTitle": "Zdasz test A1/A3 na drona?",
+    "quizSubtitle": "{count} pytań treningowych z wyjaśnieniami. Za darmo, bez zakładania konta.",
+    "cheatsheetTitle": "Przepisy dla pilotów dronów w jednym miejscu",
+    "cheatsheetSubtitle": "Limity, podkategorie A1/A2/A3, strefy i obowiązki. Do wydruku i w telefonie."
   }
 }

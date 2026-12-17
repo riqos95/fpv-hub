@@ -1,6 +1,7 @@
 import type { Locale } from "@fpv/i18n";
 import { getComponent } from "@fpv/db";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/og/meta";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/componen
   const { id } = await params;
   const c = await load(id);
   if (!c) return {};
-  return { title: `${c.name} (${c.manufacturer})`, description: c.description?.slice(0, 160) ?? undefined };
+  return await pageMeta({ title: `${c.name} (${c.manufacturer})`, description: c.description?.slice(0, 160) });
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/components/[id]">) {

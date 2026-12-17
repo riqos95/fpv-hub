@@ -1,4 +1,5 @@
 import { REGULATIONS_CATEGORY, markdownToc, parseMarkdown, readingMinutes } from "@fpv/core";
+import { ShareButton } from "@/modules/shared/share-button";
 import {
   type ArticleDetail,
   avatarUrl,
@@ -97,6 +98,7 @@ export async function ArticlePage({ article, supabaseUrl }: { article: ArticleDe
         </div>
         <div className="flex flex-wrap gap-2">
           {user && published && <BookmarkButton targetId={article.id} initial={bookmarked} kind="article" withLabel />}
+          {published && <ShareButton title={article.title} />}
           {canEditArticle(ctx, article.author_id) && (
             <Button asChild variant="secondary" size="sm">
               <Link href={`/knowledge/${article.slug}/edit`} data-testid="article-edit">

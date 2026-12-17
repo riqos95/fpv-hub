@@ -1,5 +1,6 @@
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/og/meta";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -14,8 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/builds/[
   const build = await loadBuild(id);
   if (!build) return {};
   return {
-    title: build.name,
-    description: build.description?.slice(0, 160) ?? undefined,
+    ...(await pageMeta({ title: build.name, description: build.description?.slice(0, 160) })),
     robots: build.published_at ? undefined : { index: false },
   };
 }

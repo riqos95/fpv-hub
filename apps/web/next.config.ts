@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ["@fpv/core", "@fpv/db", "@fpv/i18n"],
+  // Czcionki do obrazków podglądu linków (opengraph-image.tsx czyta je z dysku w czasie działania).
+  outputFileTracingIncludes: { "/**/opengraph-image*": ["./assets/og/*.ttf"] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

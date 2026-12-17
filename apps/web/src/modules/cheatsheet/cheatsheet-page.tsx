@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Ruler,
   Plane,
+  GraduationCap,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -17,6 +18,7 @@ import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { RegulationsWarning } from "@/modules/knowledge/article-page";
+import { ShareButton } from "@/modules/shared/share-button";
 import { PrintButton } from "./print-button";
 
 /**
@@ -124,6 +126,7 @@ function BulletList({
 export async function CheatsheetPage() {
   const t = await getTranslations("cheatsheet");
   const tChecklist = await getTranslations("checklist");
+  const tQuiz = await getTranslations("quiz");
   // Listy w tłumaczeniach są tablicami tekstów (t.raw zwraca je bez formatowania ICU).
   const list = (key: Parameters<typeof t.raw>[0]) => t.raw(key) as string[];
 
@@ -145,10 +148,23 @@ export async function CheatsheetPage() {
             {t("asOf")}
           </p>
         </div>
-        <PrintButton label={t("print")} />
+        <div className="flex flex-wrap items-center gap-2">
+          <ShareButton title={t("title")} size="default" />
+          <PrintButton label={t("print")} />
+        </div>
       </header>
 
       <RegulationsWarning />
+
+      <Link
+        href="/quiz"
+        className="flex items-center gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm font-semibold transition-colors hover:border-accent print:hidden"
+        data-testid="cheatsheet-quiz-link"
+      >
+        <GraduationCap className="size-5 text-accent" aria-hidden />
+        <span className="flex-1">{tQuiz("cta")}</span>
+        <ArrowRight className="size-4 text-accent" aria-hidden />
+      </Link>
 
       <nav
         aria-label={t("toc")}

@@ -6,7 +6,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/app-shell";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { routing } from "@/i18n/routing";
-import { getSupabaseEnv } from "@/lib/supabase/env";
+import { ogLocale } from "@/lib/og/meta";
+import { getSiteUrl, getSupabaseEnv } from "@/lib/supabase/env";
 
 // Figtree: zaokrąglony, przyjazny krój z polskimi znakami; pliki serwowane z własnej domeny (next/font).
 const bodyFont = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
@@ -20,8 +21,18 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "app" });
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: { default: t("name"), template: `%s · ${t("name")}` },
     description: t("description"),
+    // Podglądy linków (Messenger, Discord, Facebook, X). Obrazki: pliki opengraph-image.tsx w trasach.
+    openGraph: {
+      type: "website",
+      siteName: t("name"),
+      locale: ogLocale(locale),
+      title: t("name"),
+      description: t("description"),
+    },
+    twitter: { card: "summary_large_image" },
     applicationName: t("name"),
     appleWebApp: { capable: true, title: t("name"), statusBarStyle: "black-translucent" },
     icons: {

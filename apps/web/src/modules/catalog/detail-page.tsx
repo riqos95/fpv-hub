@@ -1,4 +1,5 @@
 import { formatSpecValue, parseSpecFields } from "@fpv/core";
+import { ShareButton } from "@/modules/shared/share-button";
 import {
   type ComponentDetail,
   avatarUrl,
@@ -84,6 +85,7 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
           <div className="flex flex-wrap items-center gap-2">
             {user && <BookmarkButton targetId={c.id} initial={bookmarked} kind="component" withLabel />}
             <CompareToggle kind="components" id={c.id} />
+            {c.status === "approved" && <ShareButton title={c.name} />}
           </div>
         </div>
       </header>
