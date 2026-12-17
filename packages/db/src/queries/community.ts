@@ -22,17 +22,21 @@ export type PostWithAuthor = Pick<
 
 export type CommentWithAuthor = Pick<
   Comment,
-  "id" | "post_id" | "author_id" | "parent_id" | "body" | "edited_at" | "hidden_at" | "created_at"
+  "id" | "post_id" | "build_id" | "author_id" | "parent_id" | "body" | "edited_at" | "hidden_at" | "created_at"
 > & { author: AuthorSummary | null };
 
-export type NotificationItem = Pick<Notification, "id" | "type" | "post_id" | "comment_id" | "read_at" | "created_at"> & {
+/** Komentarze są wspólne dla postów i buildów (dokładnie jeden cel). */
+export type CommentTarget = { postId: string; buildId?: undefined } | { buildId: string; postId?: undefined };
+
+export type NotificationItem = Pick<Notification, "id" | "type" | "post_id" | "comment_id" | "build_id" | "read_at" | "created_at"> & {
   actor: AuthorSummary | null;
   post: { id: string; body: string } | null;
+  build: { id: string; name: string } | null;
 };
 
 const AUTHOR = "id, username, display_name, avatar_path";
 const POST_SELECT = `id, author_id, category, body, published_at, edited_at, comment_count, reaction_count, hidden_at, hidden_reason, created_at, author:profiles!posts_author_id_fkey(${AUTHOR}), media:post_media(id, kind, path, position, width, height)`;
-const COMMENT_SELECT = `id, post_id, author_id, parent_id, body, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
+const COMMENT_SELECT = `id, post_id, build_id, author_id, parent_id, body, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
 
 function sortMedia(p: PostWithAuthor): PostWithAuthor {
   return { ...p, media: [...(p.media ?? [])].sort((a, b) => a.position - b.position) };
@@ -92,11 +96,10 @@ export async function getPost(db: DbClient, id: string): Promise<PostWithAuthor 
   return data ? sortMedia(data as unknown as PostWithAuthor) : null;
 }
 
-export async function listComments(db: DbClient, postId: string): Promise<CommentWithAuthor[]> {
-  const { data, error } = await db
-    .from("comments")
-    .select(COMMENT_SELECT)
-    .eq("post_id", postId)
+export async function listComments(db: DbClient, target: CommentTarget): Promise<CommentWithAuthor[]> {
+  const base = db.from("comments").select(COMMENT_SELECT);
+  const filtered = target.postId !== undefined ? base.eq("post_id", target.postId) : base.eq("build_id", target.buildId as string);
+  const { data, error } = await filtered
     .order("created_at", { ascending: true })
     .limit(500);
   if (error) throw error;
@@ -239,7 +242,9 @@ export async function listBookmarkedPosts(db: DbClient, userId: string, limit = 
 export async function listNotifications(db: DbClient, userId: string, limit = 50): Promise<NotificationItem[]> {
   const { data, error } = await db
     .from("notifications")
-    .select(`id, type, post_id, comment_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body)`)
+    .select(
+      `id, type, post_id, comment_id, build_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body), build:builds(id, name)`,
+    )
     .eq("recipient_id", userId)
     .order("created_at", { ascending: false })
     .limit(limit);
@@ -257,7 +262,12 @@ export async function countUnreadNotifications(db: DbClient, userId: string): Pr
   return count ?? 0;
 }
 
-/** Publiczny URL pliku posta (bucket publiczny; ścieżka kontrolowana przez trigger w bazie). */
+/** Publiczny URL pliku w publicznym buckecie (ścieżki kontrolowane przez triggery w bazie). */
+export function publicStorageUrl(supabaseUrl: string, bucket: string, path: string): string {
+  return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+/** Publiczny URL pliku posta. */
 export function postMediaUrl(supabaseUrl: string, path: string): string {
-  return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${POST_MEDIA_BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`;
+  return publicStorageUrl(supabaseUrl, POST_MEDIA_BUCKET, path);
 }

@@ -27,4 +27,10 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
   "${PSQL[@]}" -d fpv_test -f "$f" >/dev/null
 done
 
+# Dane przykładowe: sprawdzamy, że seed wgrywa się bez błędów (i drugi raz: idempotentność).
+for f in "$ROOT"/supabase/seed/*.sql "$ROOT"/supabase/seed/*.sql; do
+  "${PSQL[@]}" -d fpv_test -f "$f" >/dev/null
+done
+echo "seed: ok"
+
 pg_prove -h "$WORK" -p "$PORT" -U postgres -d fpv_test "$ROOT"/supabase/tests/database/*.test.sql

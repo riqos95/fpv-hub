@@ -47,7 +47,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/communit
   const env = getSupabaseEnv();
   if (!supabase || !env) notFound();
 
-  const comments = await listComments(supabase, post.id);
+  const comments = await listComments(supabase, { postId: post.id });
   const ids = comments.map((c) => c.id);
   const [viewer, reactionCounts, myCommentReactions] = await Promise.all([
     loadViewer(supabase, user?.id ?? null, [post.id]),

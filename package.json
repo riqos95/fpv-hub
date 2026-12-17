@@ -20,7 +20,8 @@
     "owner:bootstrap": "node scripts/owner.mjs bootstrap",
     "owner:recover": "node scripts/owner.mjs recover",
     "db:migrate": "node scripts/db-migrate.mjs",
-    "test:db:remote": "node scripts/test-db-remote.mjs"
+    "test:db:remote": "node scripts/test-db-remote.mjs",
+    "db:seed": "node scripts/db-seed.mjs"
   },
   "devDependencies": {
     "@supabase/supabase-js": "2.120.1",

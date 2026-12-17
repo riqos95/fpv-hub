@@ -11,7 +11,7 @@ export type ReactionKind = (typeof REACTION_KINDS)[number];
 
 export const REPORT_REASONS = ["spam", "abuse", "nsfw", "dangerous", "illegal", "misinformation", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
-export const REPORT_TARGETS = ["post", "comment", "profile"] as const;
+export const REPORT_TARGETS = ["post", "comment", "profile", "build", "review"] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 
 export const FEED_SORTS = ["new", "top"] as const;
