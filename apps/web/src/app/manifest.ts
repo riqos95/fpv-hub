@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#0d0e11",
-    theme_color: "#0d0e11",
+    background_color: "#150f0c",
+    theme_color: "#150f0c",
     categories: ["social", "utilities", "education"],
     shortcuts: [
       { name: messages.modules.community.title, url: `/${DEFAULT_LOCALE}/community`, icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },

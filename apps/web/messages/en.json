@@ -95,7 +95,9 @@
     "goToBuilds": "See builds",
     "goToComponents": "Browse database",
     "goToKnowledge": "Go to the knowledge base",
-    "newsLink": "Read more"
+    "newsLink": "Read more",
+    "greeting": "Hi, {name}! 👋",
+    "greetingText": "Good to see you again. Ready to fly? Check out new builds, posts and spots."
   },
   "techlab": {
     "title": "Tech Lab",
