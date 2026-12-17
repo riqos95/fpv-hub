@@ -6,10 +6,11 @@ import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useMessage } from "@/modules/auth/form-parts";
 import { cn } from "@/lib/utils";
+import { rateSpotAction } from "@/modules/spots/actions";
 import { rateBuildAction } from "./actions";
 
-/** Ocena buildu 1–5 (zalogowani, nie autor). Kliknięcie tej samej gwiazdki usuwa ocenę. */
-export function RatingWidget({ buildId, initial }: { buildId: string; initial: number | null }) {
+/** Ocena buildu lub miejscówki 1–5 (zalogowani, nie autor). Kliknięcie tej samej gwiazdki usuwa ocenę. */
+export function RatingWidget({ buildId, initial, kind = "build" }: { buildId: string; initial: number | null; kind?: "build" | "spot" }) {
   const t = useTranslations("builds.rate");
   const msg = useMessage();
   const router = useRouter();
@@ -24,7 +25,7 @@ export function RatingWidget({ buildId, initial }: { buildId: string; initial: n
     setValue(n);
     setError(null);
     start(async () => {
-      const res = await rateBuildAction(buildId, n);
+      const res = kind === "spot" ? await rateSpotAction(buildId, n) : await rateBuildAction(buildId, n);
       if (!res.ok) {
         setValue(prev);
         setError(res.error ?? "community.errors.generic");
@@ -37,7 +38,7 @@ export function RatingWidget({ buildId, initial }: { buildId: string; initial: n
   return (
     <div className="space-y-1.5" data-testid="rating-widget">
       <p className="text-sm font-medium">{t("title")}</p>
-      <div className="flex items-center gap-1" role="group" aria-label={t("hint")} onMouseLeave={() => setHover(null)}>
+      <div className="flex items-center gap-1" role="group" aria-label={t(kind === "spot" ? "hintSpot" : "hint")} onMouseLeave={() => setHover(null)}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             key={n}

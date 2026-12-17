@@ -449,6 +449,26 @@
     "review": {
       "rating": "Pick a rating from 1 to 5.",
       "bodyTooLong": "Review is too long (max 2000 characters)."
+    },
+    "article": {
+      "titleLength": "Title must be 3–160 characters.",
+      "slug": "Address may contain lowercase letters, digits and single hyphens (3–100 characters).",
+      "slugTaken": "An article with this address already exists.",
+      "category": "Choose a category.",
+      "level": "Choose a difficulty level.",
+      "excerptTooLong": "Excerpt can be at most 300 characters.",
+      "bodyRequired": "Enter the article body.",
+      "bodyTooLong": "Body can be at most 50,000 characters."
+    },
+    "spot": {
+      "nameLength": "Name must be 3–100 characters.",
+      "descriptionTooLong": "Description can be at most 3000 characters.",
+      "obstaclesTooLong": "Obstacles can be at most 500 characters.",
+      "terrain": "Choose a terrain type.",
+      "access": "Choose access.",
+      "location": "Mark the place on the map.",
+      "lat": "Invalid latitude.",
+      "lng": "Invalid longitude."
     }
   },
   "settings": {
@@ -756,10 +776,14 @@
       "tabs": {
         "posts": "Posts",
         "builds": "Builds",
-        "components": "Components"
+        "components": "Components",
+        "articles": "Articles",
+        "spots": "Spots"
       },
       "emptyBuilds": "You have no saved builds.",
-      "emptyComponents": "You have no saved components."
+      "emptyComponents": "You have no saved components.",
+      "emptyArticles": "You have no saved articles.",
+      "emptySpots": "You have no saved spots."
     },
     "notificationsPage": {
       "title": "Notifications",
@@ -774,7 +798,11 @@
         "moderation": "Your content was hidden by moderators",
         "rating": "{actor} rated your build",
         "commentBuild": "{actor} commented on your build",
-        "moderationBuild": "Your build was hidden by moderators"
+        "moderationBuild": "Your build was hidden by moderators",
+        "commentArticle": "{actor} commented on your article",
+        "moderationArticle": "Your article was hidden by moderators",
+        "commentSpot": "{actor} commented on your spot",
+        "moderationSpot": "Your spot was hidden by moderators"
       },
       "someone": "Someone"
     },
@@ -881,7 +909,8 @@
       "own": "You cannot rate your own build.",
       "login": "Sign in to rate.",
       "star": "{n} of 5",
-      "saved": "Rating saved."
+      "saved": "Rating saved.",
+      "hintSpot": "Rate the spot from 1 to 5."
     },
     "editor": {
       "titleNew": "New build",
@@ -1002,6 +1031,206 @@
       "empty": "No reviews yet. Be the first!",
       "hidden": "Hidden by moderators",
       "report": "Report review"
+    }
+  },
+  "knowledge": {
+    "title": "Knowledge base",
+    "subtitle": "FPV guides from basics to advanced topics: setup, hardware, safety and regulations.",
+    "new": "New article",
+    "search": "Search",
+    "searchPlaceholder": "e.g. failsafe, LiPo, ExpressLRS",
+    "searchButton": "Search",
+    "level": "Level",
+    "anyLevel": "Any level",
+    "categories": "Categories",
+    "allCategories": "All",
+    "drafts": "Editorial drafts",
+    "count": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
+    "empty": "No articles match the selected filters.",
+    "demo": "Skeleton (example)",
+    "draft": "Draft",
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "back": "All articles",
+    "editorialTeam": "FPV HUB editorial team",
+    "published": "Published",
+    "edited": "edited",
+    "readingTime": "{minutes} min read",
+    "edit": "Edit",
+    "demoNote": "This is an article skeleton with an example structure. It is not a verified guide and will be completed by the editorial team.",
+    "toc": "Contents",
+    "regulations": {
+      "title": "Regulations: current law applies",
+      "body": "Content in this category is informational and may be out of date. Always check the current regulations and official sources (e.g. the civil aviation authority, official airspace maps) before every flight.",
+      "footer": "This article is not legal advice. Only current regulations and official sources are authoritative."
+    },
+    "editor": {
+      "titleNew": "New article",
+      "titleEdit": "Edit article",
+      "intro": "Write in Markdown. The preview shows the article as readers will see it. Changes are recorded in the audit log.",
+      "mfaTitle": "MFA confirmation required",
+      "mfaBody": "Only editorial staff in a session confirmed with an authenticator app code (MFA) can write and edit articles.",
+      "mfaConfirm": "Confirm with MFA code",
+      "mfaSetup": "Security settings",
+      "title": "Title",
+      "slug": "Address (slug)",
+      "slugHint": "Empty: created from the title. Lowercase letters, digits and hyphens.",
+      "category": "Category",
+      "level": "Difficulty level",
+      "excerpt": "Excerpt",
+      "excerptHint": "Short description in the article list. Empty: the first sentences of the body.",
+      "toolbar": "Formatting",
+      "tools": {
+        "heading": "Heading",
+        "bold": "Bold",
+        "boldText": "bold text",
+        "italic": "Italic",
+        "italicText": "italic",
+        "list": "List",
+        "quote": "Quote",
+        "code": "Code",
+        "link": "Link",
+        "linkText": "link text",
+        "image": "Insert image"
+      },
+      "imageAlt": "image description",
+      "tabs": {
+        "write": "Write",
+        "preview": "Preview"
+      },
+      "body": "Body (Markdown)",
+      "bodyHint": "Supported: ## headings, **bold**, *italic*, lists, > quotes, `code`, ``` blocks, [links](https://…) and images uploaded with the button.",
+      "preview": "Preview",
+      "previewEmpty": "The preview appears once you type something.",
+      "publish": "Publish",
+      "publishHint": "Unchecked: the article stays a draft visible only to editors.",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "delete": "Delete article",
+      "deleteConfirm": "Delete the article with its comments? This cannot be undone.",
+      "imageType": "Supported formats: JPEG, PNG, WebP.",
+      "uploadFailed": "Could not upload the image. Please try again."
+    }
+  },
+  "spots": {
+    "title": "Flight spots",
+    "subtitle": "Community map of places to fly: terrain, obstacles, access and ratings.",
+    "new": "Add a spot",
+    "loginToAdd": "Log in to add a spot",
+    "disclaimer": {
+      "title": "The map does not mean flying is legal",
+      "body": "Spots are added by users. Being on the map does not mean flights are allowed or compliant with the law. Before every flight check the current regulations, airspace zones in official sources and the landowner's permission. The pilot is responsible for the flight.",
+      "short": "Adding a spot does not mean flying there is legal. Describe the place honestly and do not publish places where flying is prohibited."
+    },
+    "filters": {
+      "terrain": "Terrain",
+      "access": "Access",
+      "rating": "Rating",
+      "any": "Any",
+      "ratingMin": "{n}+ stars",
+      "apply": "Filter",
+      "reset": "Clear"
+    },
+    "map": {
+      "label": "Spots map",
+      "failed": "Could not load the map.",
+      "privacyNote": "A circle around a point means an approximate position (about 1.5 km): the author hid the exact location."
+    },
+    "count": "{count, plural, =0 {No spots} one {# spot} other {# spots}}",
+    "empty": "No spots yet. Add the first one.",
+    "emptyFiltered": "No spots match the selected filters.",
+    "terrain": {
+      "field": "Field / meadow",
+      "forest": "Forest",
+      "urban": "Urban",
+      "industrial": "Industrial",
+      "park": "Park",
+      "beach": "Beach",
+      "mountain": "Mountains",
+      "water": "Water",
+      "other": "Other"
+    },
+    "access": {
+      "public": "Publicly accessible",
+      "permission": "Permission needed",
+      "restricted": "Restricted access",
+      "unknown": "Unknown"
+    },
+    "accessHint": "Access is described by the author; it is not information about the legality of flights.",
+    "approxShort": "Approximate position",
+    "closeSelected": "Close",
+    "hiddenBadge": "Hidden",
+    "noRating": "No ratings",
+    "back": "All spots",
+    "added": "Added",
+    "edited": "edited",
+    "ratingValue": "{avg} ({count, plural, one {# rating} other {# ratings}})",
+    "hidden": "This spot was hidden by moderators and is visible only to you.",
+    "hiddenReason": "Reason: {reason}",
+    "positionAuthorHidden": "You see the exact position because you are the author. Others see only an approximate position (about 1.5 km).",
+    "positionAuthorPublic": "The exact position is public. You can hide it in edit.",
+    "positionApprox": "The author hid the exact location: the marked area is an approximation (about 1.5 km).",
+    "positionExact": "Position provided by the author.",
+    "noPosition": "This spot has no position yet.",
+    "photos": "Photos",
+    "description": "Description",
+    "noDescription": "No description.",
+    "info": "Details",
+    "fields": {
+      "terrain": "Terrain",
+      "access": "Access",
+      "obstacles": "Obstacles",
+      "position": "Position",
+      "positionApprox": "Position (approximate)"
+    },
+    "actions": {
+      "edit": "Edit",
+      "report": "Report",
+      "login": "Log in to save or rate"
+    },
+    "picker": {
+      "hint": "Click the map, use your location or paste coordinates.",
+      "label": "Location picker",
+      "coords": "Coordinates (latitude, longitude)",
+      "coordsPlaceholder": "e.g. 52.2297, 21.0122",
+      "apply": "Set",
+      "locate": "My location",
+      "coordsInvalid": "Invalid coordinates. Enter e.g. 52.2297, 21.0122.",
+      "geoUnavailable": "Your browser does not provide location.",
+      "geoDenied": "Could not get your location (no permission or signal).",
+      "publicApprox": "Others will see an approximate position: {lat}, {lng} (area of about 1.5 km).",
+      "publicExact": "Others will see the exact position: {lat}, {lng}."
+    },
+    "editor": {
+      "titleNew": "New spot",
+      "titleEdit": "Edit spot",
+      "basics": "About the place",
+      "name": "Name",
+      "namePlaceholder": "e.g. Meadow behind the forest",
+      "terrain": "Terrain type",
+      "access": "Access",
+      "accessHint": "Your assessment of access to the land, not information about legality.",
+      "obstacles": "Obstacles",
+      "obstaclesHint": "e.g. power line, trees, road, people at weekends.",
+      "description": "Description",
+      "location": "Location",
+      "hideExact": "Hide exact location",
+      "hideExactHint": "Others see only an approximate area (about 1.5 km). Only you see the exact point.",
+      "photos": "Photos",
+      "photosHint": "Up to {max} photos. They are resized on your device and metadata (including GPS) is removed.",
+      "removePhoto": "Remove photo",
+      "addPhotos": "Add photos",
+      "photoType": "Supported formats: JPEG, PNG, WebP.",
+      "save": "Save",
+      "saving": "Saving…",
+      "uploading": "Uploading photos {done}/{total}…",
+      "cancel": "Cancel",
+      "delete": "Delete spot",
+      "deleteConfirm": "Delete the spot with its photos and comments? This cannot be undone."
     }
   }
 }

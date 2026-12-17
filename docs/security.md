@@ -137,6 +137,32 @@ Kopiowanie: RPC `copy_build` (tworzy szkic użytkownika). Moderacja: `mod_set_bu
 (staff + aal2, audit log). Komentarze, zapisane i zgłoszenia obejmują też buildy (zgłoszenia także opinie).
 Storage `build-media`: publiczny odczyt, 2 MB, WebP/JPEG, wysyłka tylko do folderu własnego buildu, maks. 8 plików na build i 30 na dobę.
 
+### Baza wiedzy i miejscówki (`supabase/migrations/20261219100000_knowledge_spots.sql`)
+
+| Tabela | Odczyt | Zapis |
+|---|---|---|
+| `article_categories` | publiczny (nieaktywne: staff) | owner z MFA, audit log |
+| `articles` | opublikowane: wszyscy; szkice: staff | **staff w sesji aal2** (`private.is_staff_mfa()`); moderator tylko własne, owner wszystkie; `is_demo`, liczniki i data publikacji ustawiane przez bazę; każda zmiana w audit logu |
+| `spots` | nieukryte: wszyscy; ukryte: autor i staff | autor (bez blokady konta), 10 / dobę; pozycja publiczna, oceny i liczniki tylko przez bazę |
+| `spot_locations` | **wyłącznie autor** (także staff jej nie widzi; anon nie ma nawet uprawnienia SELECT) | autor |
+| `spot_media` | jak miejscówka | własna miejscówka, maks. 4, ścieżka `<autor>/<miejscówka>/…`, plik musi istnieć |
+| `spot_ratings` | tylko własna ocena (publiczna jest średnia) | nie własna miejscówka, nie ukryta |
+
+Prywatność lokalizacji: dokładne współrzędne są w osobnej tabeli `spot_locations`. Publiczna pozycja (`spots.public_lat/lng`)
+jest liczona przez trigger: dokładna albo, domyślnie, zaokrąglona do siatki 0,02° × 0,03° (ok. 2 km, punkt może być do ~1,5 km
+od miejsca). Strona szczegółów pobiera dokładną pozycję tylko dla autora, więc współrzędne nie trafiają do HTML innych osób (test e2e).
+Zdjęcia są kompresowane w przeglądarce, co usuwa metadane EXIF (w tym GPS).
+
+Markdown artykułów: własny parser (`packages/core/src/markdown`) zwraca drzewo renderowane jako elementy React, bez
+`dangerouslySetInnerHTML`. HTML w treści jest zwykłym tekstem; linki tylko `http(s)`, `mailto` i ścieżki względne
+(zewnętrzne z `rel="noopener noreferrer nofollow ugc"`); obrazy tylko z bucketu `article-media` projektu.
+Parser ogranicza zasięg wyszukiwania znaczników (ochrona przed złośliwie długimi tekstami).
+
+Moderacja: `mod_set_spot_hidden` (staff + aal2, audit log, ochrona treści ownera, powiadomienie autora);
+komentarze, zapisane i zgłoszenia obejmują artykuły i miejscówki (zgłoszenia: miejscówki).
+Storage `spot-media`: jak `build-media`. Storage `article-media`: wysyłka tylko staff z MFA do własnego folderu, 50 / dobę;
+usuwanie własnych plików zawsze dozwolone. Usunięcie artykułu usuwa jego nieużywane gdzie indziej obrazy.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):
@@ -153,6 +179,10 @@ Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za du�
 | oceny buildów | 300 / godzinę |
 | opinie o komponentach | 30 / dobę |
 | zdjęcia buildów | 8 na build, 30 / dobę |
+| miejscówki | 10 / dobę |
+| oceny miejscówek | 300 / godzinę |
+| zdjęcia miejscówek | 8 na miejscówkę, 30 / dobę |
+| obrazy artykułów (staff) | 50 / dobę |
 
 Logowanie i konta, bez płatnych usług: wbudowane limity Supabase Auth (logowanie, rejestracja, e-maile, weryfikacja MFA) konfigurowane w panelu:
 **Authentication → Rate Limits**. Aplikacja pokazuje użytkownikowi komunikat „Zbyt wiele prób”.
@@ -162,10 +192,10 @@ Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produ
 
 | Polecenie | Co sprawdza | Gdzie |
 |---|---|---|
-| `pnpm test:db` | 218 asercji pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja), buildy i katalog (zapis tylko owner+MFA, koszt, zdjęcia, oceny, opinie, kopiowanie, limity) | lokalny PostgreSQL + warstwa zgodności Supabase |
+| `pnpm test:db` | 312 asercji pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja), buildy i katalog (zapis tylko owner+MFA, koszt, zdjęcia, oceny, opinie, kopiowanie, limity), baza wiedzy (pisanie tylko staff+MFA, szkice, `is_demo`) i miejscówki (dokładna lokalizacja tylko dla autora, zaokrąglenie, oceny, zdjęcia, moderacja, limity) | lokalny PostgreSQL + warstwa zgodności Supabase |
 | `pnpm test:db:remote` | te same testy pgTAP na prawdziwym projekcie; każdy plik w transakcji zakończonej wycofaniem | projekt Supabase (Management API) |
 | `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI); konta testowe tworzone i usuwane przez Management API | projekt Supabase |
-| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG; buildy: katalog i filtry, build z częścią z bazy i własną + zdjęcie, filtry, ocena, komentarz, zapis, kopia, porównanie, opinia o komponencie, usunięcie z plikami; Tech Lab: wyniki kalkulatorów, walidacja danych, widoczne założenia, wczytanie buildów | aplikacja + projekt Supabase |
+| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG; buildy: katalog i filtry, build z częścią z bazy i własną + zdjęcie, filtry, ocena, komentarz, zapis, kopia, porównanie, opinia o komponencie, usunięcie z plikami; Tech Lab: wyniki kalkulatorów, walidacja danych, widoczne założenia, wczytanie buildów; baza wiedzy: szkielety, filtry, wyszukiwarka, ostrzeżenie przy przepisach, edytor tylko dla redakcji po włączeniu MFA, Markdown bez wykonywania HTML/JS, obraz, komentarz, zapis, usunięcie z obrazem; miejscówki: zastrzeżenie o legalności, dodanie z ukrytą lokalizacją i zdjęciem, brak dokładnych współrzędnych w HTML dla innych, ocena, komentarz, zapis, zgłoszenie, filtry, usunięcie z plikami | aplikacja + projekt Supabase |
 
 Uruchamianie testów na projekcie: `SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm test:api`
 (skrypt czyta URL i klucz publishable z `apps/web/.env.local`). Konta testowe mają adresy `fpvtest-…@example.com`

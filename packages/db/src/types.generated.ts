@@ -113,33 +113,147 @@ export type Database = {
           },
         ]
       }
+      article_categories: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          name_en: string
+          name_pl: string
+          position: number
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name_en: string
+          name_pl: string
+          position?: number
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name_en?: string
+          name_pl?: string
+          position?: number
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      articles: {
+        Row: {
+          author_id: string | null
+          body: string
+          category_id: string
+          comment_count: number
+          created_at: string
+          edited_at: string | null
+          excerpt: string | null
+          id: string
+          is_demo: boolean
+          level: string
+          published_at: string | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          body: string
+          category_id: string
+          comment_count?: number
+          created_at?: string
+          edited_at?: string | null
+          excerpt?: string | null
+          id?: string
+          is_demo?: boolean
+          level?: string
+          published_at?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          category_id?: string
+          comment_count?: number
+          created_at?: string
+          edited_at?: string | null
+          excerpt?: string | null
+          id?: string
+          is_demo?: boolean
+          level?: string
+          published_at?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "articles_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "articles_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "article_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookmarks: {
         Row: {
+          article_id: string | null
           build_id: string | null
           component_id: string | null
           created_at: string
           id: string
           post_id: string | null
+          spot_id: string | null
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          article_id?: string | null
           build_id?: string | null
           component_id?: string | null
           created_at?: string
           id?: string
           post_id?: string | null
+          spot_id?: string | null
           user_id?: string
         }
         Update: {
+          article_id?: string | null
           build_id?: string | null
           component_id?: string | null
           created_at?: string
           id?: string
           post_id?: string | null
+          spot_id?: string | null
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "bookmarks_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "bookmarks_build_id_fkey"
             columns: ["build_id"]
@@ -159,6 +273,13 @@ export type Database = {
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookmarks_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: false
+            referencedRelation: "spots"
             referencedColumns: ["id"]
           },
           {
@@ -397,6 +518,7 @@ export type Database = {
       }
       comments: {
         Row: {
+          article_id: string | null
           author_id: string
           body: string
           build_id: string | null
@@ -408,9 +530,11 @@ export type Database = {
           id: string
           parent_id: string | null
           post_id: string | null
+          spot_id: string | null
         }
         ComputedFields: never
         Insert: {
+          article_id?: string | null
           author_id?: string
           body: string
           build_id?: string | null
@@ -422,8 +546,10 @@ export type Database = {
           id?: string
           parent_id?: string | null
           post_id?: string | null
+          spot_id?: string | null
         }
         Update: {
+          article_id?: string | null
           author_id?: string
           body?: string
           build_id?: string | null
@@ -435,8 +561,16 @@ export type Database = {
           id?: string
           parent_id?: string | null
           post_id?: string | null
+          spot_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "comments_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "comments_author_id_fkey"
             columns: ["author_id"]
@@ -463,6 +597,13 @@ export type Database = {
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: false
+            referencedRelation: "spots"
             referencedColumns: ["id"]
           },
         ]
@@ -665,6 +806,7 @@ export type Database = {
       notifications: {
         Row: {
           actor_id: string | null
+          article_id: string | null
           build_id: string | null
           comment_id: string | null
           created_at: string
@@ -672,11 +814,13 @@ export type Database = {
           post_id: string | null
           read_at: string | null
           recipient_id: string
+          spot_id: string | null
           type: string
         }
         ComputedFields: never
         Insert: {
           actor_id?: string | null
+          article_id?: string | null
           build_id?: string | null
           comment_id?: string | null
           created_at?: string
@@ -684,10 +828,12 @@ export type Database = {
           post_id?: string | null
           read_at?: string | null
           recipient_id: string
+          spot_id?: string | null
           type: string
         }
         Update: {
           actor_id?: string | null
+          article_id?: string | null
           build_id?: string | null
           comment_id?: string | null
           created_at?: string
@@ -695,6 +841,7 @@ export type Database = {
           post_id?: string | null
           read_at?: string | null
           recipient_id?: string
+          spot_id?: string | null
           type?: string
         }
         Relationships: [
@@ -703,6 +850,13 @@ export type Database = {
             columns: ["actor_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "articles"
             referencedColumns: ["id"]
           },
           {
@@ -731,6 +885,13 @@ export type Database = {
             columns: ["recipient_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: false
+            referencedRelation: "spots"
             referencedColumns: ["id"]
           },
         ]
@@ -936,6 +1097,7 @@ export type Database = {
           reporter_id: string | null
           resolution: string | null
           review_id: string | null
+          spot_id: string | null
           status: string
           target_type: string
         }
@@ -954,6 +1116,7 @@ export type Database = {
           reporter_id?: string | null
           resolution?: string | null
           review_id?: string | null
+          spot_id?: string | null
           status?: string
           target_type: string
         }
@@ -971,6 +1134,7 @@ export type Database = {
           reporter_id?: string | null
           resolution?: string | null
           review_id?: string | null
+          spot_id?: string | null
           status?: string
           target_type?: string
         }
@@ -1015,6 +1179,197 @@ export type Database = {
             columns: ["review_id"]
             isOneToOne: false
             referencedRelation: "component_reviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: false
+            referencedRelation: "spots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      spot_locations: {
+        Row: {
+          lat: number
+          lng: number
+          spot_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          lat: number
+          lng: number
+          spot_id: string
+          updated_at?: string
+        }
+        Update: {
+          lat?: number
+          lng?: number
+          spot_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spot_locations_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: true
+            referencedRelation: "spots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      spot_media: {
+        Row: {
+          created_at: string
+          height: number | null
+          id: string
+          path: string
+          position: number
+          spot_id: string
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          height?: number | null
+          id?: string
+          path: string
+          position?: number
+          spot_id: string
+          width?: number | null
+        }
+        Update: {
+          created_at?: string
+          height?: number | null
+          id?: string
+          path?: string
+          position?: number
+          spot_id?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spot_media_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: false
+            referencedRelation: "spots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      spot_ratings: {
+        Row: {
+          created_at: string
+          rating: number
+          spot_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          rating: number
+          spot_id: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          rating?: number
+          spot_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spot_ratings_spot_id_fkey"
+            columns: ["spot_id"]
+            isOneToOne: false
+            referencedRelation: "spots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "spot_ratings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      spots: {
+        Row: {
+          access: string
+          author_id: string
+          comment_count: number
+          created_at: string
+          description: string | null
+          edited_at: string | null
+          hidden_at: string | null
+          hidden_by: string | null
+          hidden_reason: string | null
+          hide_exact: boolean
+          id: string
+          name: string
+          obstacles: string | null
+          public_lat: number | null
+          public_lng: number | null
+          rating_avg: number | null
+          rating_count: number
+          terrain: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access?: string
+          author_id?: string
+          comment_count?: number
+          created_at?: string
+          description?: string | null
+          edited_at?: string | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          hide_exact?: boolean
+          id?: string
+          name: string
+          obstacles?: string | null
+          public_lat?: number | null
+          public_lng?: number | null
+          rating_avg?: number | null
+          rating_count?: number
+          terrain: string
+          updated_at?: string
+        }
+        Update: {
+          access?: string
+          author_id?: string
+          comment_count?: number
+          created_at?: string
+          description?: string | null
+          edited_at?: string | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          hide_exact?: boolean
+          id?: string
+          name?: string
+          obstacles?: string | null
+          public_lat?: number | null
+          public_lng?: number | null
+          rating_avg?: number | null
+          rating_count?: number
+          terrain?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spots_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1078,6 +1433,10 @@ export type Database = {
       }
       mod_set_review_hidden: {
         Args: { p_hidden: boolean; p_reason?: string; p_review: string }
+        Returns: undefined
+      }
+      mod_set_spot_hidden: {
+        Args: { p_hidden: boolean; p_reason?: string; p_spot: string }
         Returns: undefined
       }
       recover_owner: { Args: { p_new_owner: string }; Returns: undefined }

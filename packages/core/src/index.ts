@@ -8,3 +8,6 @@ export * from "./validation/media";
 export * from "./validation/community";
 export * from "./validation/builds";
 export * from "./techlab/calculators";
+export * from "./markdown/markdown";
+export * from "./validation/knowledge";
+export * from "./validation/spots";

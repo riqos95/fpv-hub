@@ -6,6 +6,8 @@ const c = (id: string, parent_id: string | null): CommentWithAuthor => ({
   parent_id,
   post_id: "p",
   build_id: null,
+  article_id: null,
+  spot_id: null,
   author_id: "a",
   body: id,
   edited_at: null,

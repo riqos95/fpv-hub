@@ -6,3 +6,5 @@ export * from "./queries/mfa";
 export * from "./queries/community";
 export * from "./queries/builds";
 export * from "./queries/components";
+export * from "./queries/knowledge";
+export * from "./queries/spots";
