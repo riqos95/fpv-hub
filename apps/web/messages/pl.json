@@ -47,6 +47,10 @@
       "title": "Ściąga",
       "description": "Przepisy w pigułce: strefy, A1/A2/A3, limity i obowiązki."
     },
+    "checklist": {
+      "title": "Lista przed lotem",
+      "description": "Odhaczanie punktów przed wyjazdem, przed startem i po locie."
+    },
     "spots": {
       "title": "Miejscówki",
       "description": "Mapa miejsc do latania dodawanych przez społeczność."
@@ -1405,6 +1409,75 @@
       },
       "article": "Przeczytaj poradnik „Przepisy: od czego zacząć”"
     }
+  },
+  "checklist": {
+    "title": "Lista przed lotem",
+    "subtitle": "Odhaczaj punkty w telefonie, od pakowania po zakończenie lotu.",
+    "storageNote": "Zaznaczenia zapisują się tylko na tym urządzeniu i same znikają po {hours} godzinach.",
+    "progress": "{done} z {total}",
+    "progressLabel": "Postęp listy",
+    "newFlight": "Nowy lot",
+    "resetDone": "Zaznaczenia wyczyszczone.",
+    "undo": "Cofnij",
+    "ready": "Gotowe do startu! Udanych lotów.",
+    "allDone": "Lot zakończony, wszystko odhaczone.",
+    "sections": {
+      "pack": "Przed wyjazdem",
+      "preflight": "Na miejscu, przed startem",
+      "postflight": "Po locie"
+    },
+    "items": {
+      "pack": {
+        "batteries": "Naładowane pakiety (i zasilanie gogli)",
+        "radio": "Aparatura naładowana, wybrany właściwy model",
+        "goggles": "Gogle, anteny i karta pamięci",
+        "spareProps": "Zapasowe śmigła i klucz do nakrętek",
+        "tools": "Narzędzia: imbusy, opaski, taśma, zapasowe nakrętki",
+        "lipoBag": "Torba ognioodporna na pakiety",
+        "firstAid": "Apteczka",
+        "phone": "Telefon naładowany, aplikacja DroneTower",
+        "documents": "Świadectwo kompetencji, numer operatora, potwierdzenie OC",
+        "observer": "Obserwator umówiony"
+      },
+      "preflight": {
+        "zones": "Strefy sprawdzone, check-in w DroneTower zrobiony",
+        "weather": "Wiatr, opady i widoczność w normie",
+        "area": "Nikogo postronnego w obszarze lotu, przeszkody rozpoznane",
+        "observerReady": "Obserwator obok mnie, komendy ustalone",
+        "channel": "Kanał wideo uzgodniony z innymi pilotami",
+        "props": "Śmigła całe, dokręcone, właściwy kierunek",
+        "frame": "Rama, anteny i kamera bez luzów i uszkodzeń",
+        "battery": "Pakiet bez uszkodzeń, naładowany i dobrze przypięty",
+        "armSwitch": "Przełącznik ARM rozbrojony przed podłączeniem pakietu",
+        "link": "Łącze w porządku (LQ/RSSI), obraz czysty",
+        "failsafe": "Failsafe sprawdzony",
+        "announce": "Mówię obserwatorowi: „startuję”"
+      },
+      "postflight": {
+        "disarm": "Rozbrojony, pakiet odłączony",
+        "temperature": "Silniki i pakiet nie są przegrzane",
+        "inspect": "Śmigła i rama obejrzane",
+        "notes": "Usterki i uwagi zapisane",
+        "storage": "Pakiety do napięcia storage, jeśli nie latam w najbliższych dniach",
+        "endFlight": "Lot zakończony w DroneTower"
+      }
+    },
+    "custom": {
+      "badge": "Twój punkt",
+      "add": "Dodaj",
+      "addLabel": "Własny punkt w sekcji „{section}”",
+      "placeholder": "np. Zabrać kamerkę HD",
+      "delete": "Usuń punkt „{label}”",
+      "loginToAdd": "Zaloguj się, aby dodawać własne punkty. Zapiszą się na Twoim koncie i będą na każdym urządzeniu.",
+      "limit": "Własne punkty: {count} z {max}."
+    },
+    "errors": {
+      "labelRequired": "Wpisz treść punktu.",
+      "labelTooLong": "Maksymalnie 120 znaków.",
+      "section": "Nieprawidłowa sekcja.",
+      "full": "Osiągnięto limit własnych punktów."
+    },
+    "cheatsheetLink": "Interaktywna lista przed lotem"
   },
   "spots": {
     "title": "Miejscówki",

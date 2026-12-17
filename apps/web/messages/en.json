@@ -47,6 +47,10 @@
       "title": "Cheat sheet",
       "description": "Rules in a nutshell: zones, A1/A2/A3, limits and duties."
     },
+    "checklist": {
+      "title": "Checklist",
+      "description": "Tick items before leaving, before take-off and after the flight."
+    },
     "spots": {
       "title": "Flying spots",
       "description": "Community map of places to fly."
@@ -1405,6 +1409,75 @@
       },
       "article": "Read the guide “Regulations: where to start”"
     }
+  },
+  "checklist": {
+    "title": "Pre-flight checklist",
+    "subtitle": "Tick items off on your phone, from packing to ending the flight.",
+    "storageNote": "Ticks are saved only on this device and clear themselves after {hours} hours.",
+    "progress": "{done} of {total}",
+    "progressLabel": "Checklist progress",
+    "newFlight": "New flight",
+    "resetDone": "Ticks cleared.",
+    "undo": "Undo",
+    "ready": "Ready for take-off! Have a good flight.",
+    "allDone": "Flight finished, everything ticked.",
+    "sections": {
+      "pack": "Before you leave",
+      "preflight": "On site, before take-off",
+      "postflight": "After the flight"
+    },
+    "items": {
+      "pack": {
+        "batteries": "Charged packs (and goggle power)",
+        "radio": "Radio charged, correct model selected",
+        "goggles": "Goggles, antennas and memory card",
+        "spareProps": "Spare props and nut wrench",
+        "tools": "Tools: hex drivers, zip ties, tape, spare nuts",
+        "lipoBag": "Fireproof bag for packs",
+        "firstAid": "First aid kit",
+        "phone": "Phone charged, DroneTower app",
+        "documents": "Pilot certificate, operator number, proof of insurance",
+        "observer": "Observer arranged"
+      },
+      "preflight": {
+        "zones": "Zones checked, DroneTower check-in done",
+        "weather": "Wind, rain and visibility OK",
+        "area": "No uninvolved people in the flight area, obstacles known",
+        "observerReady": "Observer next to me, calls agreed",
+        "channel": "Video channel agreed with other pilots",
+        "props": "Props intact, tight, correct direction",
+        "frame": "Frame, antennas and camera without play or damage",
+        "battery": "Pack undamaged, charged and strapped well",
+        "armSwitch": "ARM switch disarmed before plugging in the pack",
+        "link": "Link fine (LQ/RSSI), clear video",
+        "failsafe": "Failsafe checked",
+        "announce": "I tell the observer: “taking off”"
+      },
+      "postflight": {
+        "disarm": "Disarmed, pack unplugged",
+        "temperature": "Motors and pack not overheated",
+        "inspect": "Props and frame inspected",
+        "notes": "Faults and notes written down",
+        "storage": "Packs to storage voltage if not flying in the next days",
+        "endFlight": "Flight ended in DroneTower"
+      }
+    },
+    "custom": {
+      "badge": "Your item",
+      "add": "Add",
+      "addLabel": "Own item in “{section}”",
+      "placeholder": "e.g. Take the HD camera",
+      "delete": "Delete item “{label}”",
+      "loginToAdd": "Sign in to add your own items. They are saved to your account and available on every device.",
+      "limit": "Own items: {count} of {max}."
+    },
+    "errors": {
+      "labelRequired": "Enter the item text.",
+      "labelTooLong": "120 characters maximum.",
+      "section": "Invalid section.",
+      "full": "You have reached the limit of own items."
+    },
+    "cheatsheetLink": "Interactive pre-flight checklist"
   },
   "spots": {
     "title": "Flight spots",
