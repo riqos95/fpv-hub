@@ -240,6 +240,12 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
               <RatingWidget buildId={build.id} initial={state.rating} />
             </Card>
           )}
+          {isAuthor && (
+            <Card className="space-y-1.5 p-4 text-sm" data-testid="rating-own-note">
+              <p className="font-medium">{t("builds.rate.title")}</p>
+              <p className="text-muted-foreground">{published ? t("builds.rate.own") : t("builds.rate.ownDraft")}</p>
+            </Card>
+          )}
           {!user && published && (
             <Card className="p-4 text-sm">
               <Link href={{ pathname: "/auth/login", query: { next: `/builds/${build.id}` } }} className="text-accent hover:underline">

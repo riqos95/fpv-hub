@@ -967,11 +967,13 @@
       "title": "Twoja ocena",
       "hint": "Oceń build w skali 1–5.",
       "remove": "Usuń ocenę",
-      "own": "Nie można ocenić własnego buildu.",
+      "own": "To twój build, więc nie możesz go ocenić. Gwiazdki wystawiają inni zalogowani piloci, a średnia pojawi się przy buildzie.",
       "login": "Zaloguj się, aby ocenić.",
       "star": "{n} na 5",
       "saved": "Zapisano ocenę.",
-      "hintSpot": "Oceń miejscówkę w skali 1–5."
+      "hintSpot": "Oceń miejscówkę w skali 1–5.",
+      "ownDraft": "Build jest szkicem. Opublikuj go, żeby inni mogli go oceniać.",
+      "ownSpot": "To twoja miejscówka, więc nie możesz jej ocenić. Gwiazdki wystawiają inni zalogowani piloci."
     },
     "editor": {
       "titleNew": "Nowy build",
