@@ -284,7 +284,11 @@ test.describe("admin panel (Supabase)", () => {
 
     await page.goto("/pl");
     const entry = page.getByTestId("section-news").getByTestId("news-entry").filter({ hasText: newsTitle });
-    await expect(entry).toBeVisible();
+    // Strona główna jest ISR: równoległe testy mogą akurat regenerować starszą wersję — odświeżamy do skutku.
+    await expect(async () => {
+      await page.reload();
+      await expect(entry).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
     await expect(entry.getByRole("link", { name: "Więcej" })).toHaveAttribute("href", "https://example.com/e2e");
     await expect(page.getByTestId("section-featuredGuides").getByTestId("featured-guide").first()).toBeVisible();
 

@@ -82,6 +82,9 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 - Mapa ładuje do 500 miejscówek naraz (bez klastrowania); przy większej liczbie dodam stronicowanie po widocznym obszarze.
 - Panel admina (przegląd) pokazuje bieżący rozmiar bazy (`pg_database_size`) i plików (suma rozmiarów w Storage) względem
   limitów 500 MB / 1 GB, z ostrzeżeniem od 80%. To szacunek z bazy; oficjalne zużycie (także transfer) jest w panelu Supabase: **Usage**.
+- Service worker (Etap 8) trzyma w cache przeglądarki tylko pliki statyczne aplikacji — powtórne wizyty pobierają mniej z Vercel; nie zapisuje zdjęć ze Storage ani HTML.
+- GitHub Actions: repozytorium publiczne → minuty bezpłatne. Gdyby repo stało się prywatne, GitHub Free daje 2000 min/mies.; bez podpiętej karty płatniczej po wyczerpaniu workflow po prostu się zatrzymuje (bez opłat).
+- Zdjęcia na listach są pobierane w pełnym rozmiarze (do 1600 px, ok. 100–500 KB), bo miniatury generowane na serwerze wymagają płatnej funkcji (Supabase Image Transformations) lub zużywają limit optymalizacji obrazów Vercel Hobby. To kosztuje transfer (egress): przy dużym ruchu zaproponuję bezpłatne zapisywanie miniatur przy wysyłce.
 - Usuwanie treści przez moderację kasuje też ich pliki (posty, buildy, miejscówki, awatar przy czyszczeniu profilu), więc nie zostają osierocone pliki.
 
 ## Kiedy ostrzegę

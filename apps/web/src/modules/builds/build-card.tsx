@@ -8,7 +8,18 @@ import { CompareToggle } from "./compare";
 import { formatPln, formatRating } from "./format";
 import { DemoBadge, Stars } from "./ui";
 
-export function BuildCard({ build, supabaseUrl, showCompare = true }: { build: BuildSummary; supabaseUrl: string; showCompare?: boolean }) {
+/** `priority`: pierwsza karta na ekranie ładuje zdjęcie od razu (szybszy LCP), pozostałe leniwie. */
+export function BuildCard({
+  build,
+  supabaseUrl,
+  showCompare = true,
+  priority = false,
+}: {
+  build: BuildSummary;
+  supabaseUrl: string;
+  showCompare?: boolean;
+  priority?: boolean;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const cover = build.media[0];
@@ -25,7 +36,8 @@ export function BuildCard({ build, supabaseUrl, showCompare = true }: { build: B
             <img
               src={publicStorageUrl(supabaseUrl, BUILD_MEDIA_BUCKET, cover.path)}
               alt=""
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
               decoding="async"
               className="size-full object-cover transition-transform group-hover:scale-[1.02]"
             />
@@ -45,11 +57,11 @@ export function BuildCard({ build, supabaseUrl, showCompare = true }: { build: B
             {build.is_demo && <DemoBadge label={t("builds.demo")} />}
             {!build.published_at && <Badge variant="warning">{t("builds.draft")}</Badge>}
           </div>
-          <h3 className="font-semibold leading-snug">
+          <h2 className="font-semibold leading-snug">
             <Link href={`/builds/${build.id}`} className="hover:text-accent">
               {build.name}
             </Link>
-          </h3>
+          </h2>
           <p className="text-xs text-muted-foreground">{author}</p>
         </div>
         <dl className="mt-auto grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-muted-foreground">

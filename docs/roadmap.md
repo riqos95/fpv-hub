@@ -9,7 +9,7 @@
 | 5 | Tech Lab: kalkulatory w `packages/core` + testy | ✅ (kalkulatory w `packages/core` z testami; liczą w przeglądarce, bez kosztów bazy) |
 | 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | ✅ (14 kategorii, szkielety artykułów oznaczone jako przykłady, edytor Markdown z podglądem i obrazami tylko dla redakcji z MFA; mapa Leaflet + OSM bez klucza, dokładna lokalizacja widoczna tylko dla autora; moderacja miejscówek w panelu admina od Etapu 7) |
 | 7 | Panel admina i moderacja | ✅ (`/admin` dla owner/moderator z MFA: przegląd z limitami planu Free, zgłoszenia, ukrywanie i usuwanie treści z plikami, blokady kont, czyszczenie profili, role moderatorów, artykuły, aktualności na dashboard; dla ownera: komponenty, kategorie, audit log tylko do odczytu) |
-| 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | podgląd działa na `fpv-hub-woad.vercel.app` |
+| 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | ✅ (produkcja `fpv-hub-woad.vercel.app`; service worker z trybem offline i skrótami w manifeście; Lighthouse: dostępność 100 na kluczowych stronach; CI w GitHub Actions; `docs/deployment.md`) |
 
 ## Co będzie wymagało Twoich danych
 
@@ -19,13 +19,17 @@
 | Etap 2 | projekt Supabase (Free): `Project URL`, `anon`/publishable key | `apps/web/.env.local` (nie w repo) |
 | Etap 2 | `service_role` / secret key | wyłącznie lokalny `.env` serwera i zmienne Vercel, **nigdy** `NEXT_PUBLIC_*` |
 | Etap 2 | UUID Twojego konta po pierwszej rejestracji (pierwszy owner) | zmienna serwerowa + jednorazowy skrypt |
-| Etap 8 | konto Vercel Hobby połączone z repozytorium | panel Vercel |
+| Etap 8 | konto Vercel Hobby połączone z repozytorium | panel Vercel (zrobione) |
+| Kiedy zechcesz | konto u dostawcy SMTP (np. darmowy plan Resend/Brevo) — limit 2 e-maili/h w Supabase | Supabase → Authentication → SMTP |
+| Przy włączeniu EN | decyzja + przegląd tłumaczeń | `NEXT_PUBLIC_ENABLED_LOCALES=pl,en` w Vercel |
+| Aplikacja mobilna | konta deweloperskie Google Play (jednorazowo 25 USD) i Apple (99 USD/rok) | dopiero po Twojej zgodzie |
 
 ## Co będzie wymagało Twojej zgody na koszty (nic z tego nie jest teraz włączone)
 
 - **Monetyzacja** (Premium, afiliacje, reklamy, marketplace): regulamin Vercel Hobby dopuszcza tylko użycie niekomercyjne, więc potrzebny będzie Vercel Pro lub inny hosting. Patrz `docs/free-tier-limits.md`.
 - **Supabase Pro**: gdy zabraknie 1 GB storage / 5 GB transferu, potrzebne będą backupy, albo projekt nie może być wstrzymywany po tygodniu bezczynności.
-- **Domena własna**: obecnie adres `*.vercel.app`.
+- **Domena własna**: obecnie adres `*.vercel.app` (koszt rejestracji domeny, zwykle kilkadziesiąt zł rocznie).
+- **Optymalizacja obrazów** (miniatury generowane na serwerze): Supabase Image Transformations są płatne (plan Pro), a optymalizacja obrazów Vercel ma limit w Hobby. Obecnie zdjęcia są skalowane w przeglądarce przed wysłaniem (1600 px). Bezpłatna alternatywa na przyszłość: zapisywanie dodatkowej miniatury przy wysyłce.
 - **Asystent AI**: płatne API modeli; na razie tylko interfejs i tabele.
 - **Sklepy z aplikacjami** (Expo / React Native): konta deweloperskie Google Play i Apple.
 

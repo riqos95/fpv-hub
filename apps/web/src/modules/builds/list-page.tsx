@@ -94,9 +94,9 @@ export async function BuildsListPage({ filters }: { filters: BuildFilters }) {
             <Card className="p-6 text-center text-sm text-muted-foreground">{t("builds.empty")}</Card>
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="build-list">
-              {builds.map((b) => (
+              {builds.map((b, i) => (
                 <li key={b.id}>
-                  <BuildCard build={b} supabaseUrl={env.url} />
+                  <BuildCard build={b} supabaseUrl={env.url} priority={i < 2} />
                 </li>
               ))}
             </ul>

@@ -117,9 +117,9 @@ export async function CommunityFeedPage({ searchParams }: { searchParams: Search
           <Card className="p-6 text-center text-sm text-muted-foreground">{tab === "following" ? t("emptyFollowing") : t("empty")}</Card>
         ) : (
           <ul className="space-y-4" data-testid="feed">
-            {posts.map((p) => (
+            {posts.map((p, i) => (
               <li key={p.id}>
-                <PostCard post={p} viewer={viewer} supabaseUrl={env.url} now={now} />
+                <PostCard post={p} viewer={viewer} supabaseUrl={env.url} now={now} priority={i === 0} />
               </li>
             ))}
           </ul>

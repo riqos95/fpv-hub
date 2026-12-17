@@ -46,7 +46,18 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@fpv/core", "@fpv/db", "@fpv/i18n"],
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Service worker zawsze świeży (przeglądarka i tak sprawdza go co 24 h, ale nie chcemy cache CDN).
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+      { source: "/offline.html", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+    ];
   },
 };
 

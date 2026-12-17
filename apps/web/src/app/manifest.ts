@@ -16,6 +16,12 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#0d0e11",
     theme_color: "#0d0e11",
     categories: ["social", "utilities", "education"],
+    shortcuts: [
+      { name: messages.modules.community.title, url: `/${DEFAULT_LOCALE}/community`, icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: messages.modules.builds.title, url: `/${DEFAULT_LOCALE}/builds`, icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: messages.modules.techlab.title, url: `/${DEFAULT_LOCALE}/techlab`, icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: messages.modules.spots.title, url: `/${DEFAULT_LOCALE}/spots`, icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+    ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

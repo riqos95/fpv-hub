@@ -27,12 +27,15 @@ export function PostCard({
   supabaseUrl,
   now,
   variant = "feed",
+  priority = false,
 }: {
   post: PostWithAuthor;
   viewer: Viewer;
   supabaseUrl: string;
   now: string;
   variant?: "feed" | "detail";
+  /** Pierwszy post na ekranie: zdjęcie bez leniwego ładowania (LCP). */
+  priority?: boolean;
 }) {
   const t = useTranslations("community");
   const msg = useMessage();
@@ -83,7 +86,7 @@ export function PostCard({
     <Card className="overflow-visible" data-testid="post-card">
       <article className="space-y-3 p-4 md:p-5">
         <header className="flex items-start gap-3">
-          <Link href={author ? `/u/${author.username}` : "#"} className="shrink-0 rounded-full">
+          <Link href={author ? `/u/${author.username}` : "#"} aria-label={name} className="shrink-0 rounded-full">
             <Avatar src={avatarUrl(supabaseUrl, author?.avatar_path ?? null)} name={name} />
           </Link>
           <div className="min-w-0 flex-1">
@@ -98,7 +101,7 @@ export function PostCard({
               {author && <span className="truncate text-sm text-muted-foreground">@{author.username}</span>}
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Link href={href} className="hover:underline">
+              <Link href={href} className="inline-flex min-h-6 items-center hover:underline">
                 <TimeAgo date={post.published_at ?? post.created_at} now={now} />
               </Link>
               {post.edited_at && <span>· {t("edited")}</span>}
@@ -145,7 +148,7 @@ export function PostCard({
           </div>
         )}
 
-        <MediaGallery media={post.media} supabaseUrl={supabaseUrl} />
+        <MediaGallery media={post.media} supabaseUrl={supabaseUrl} priority={priority || variant === "detail"} />
 
         <footer className="flex items-center gap-1 border-t border-border pt-2">
           <ReactionButton
