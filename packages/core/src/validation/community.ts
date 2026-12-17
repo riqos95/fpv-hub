@@ -11,7 +11,7 @@ export type ReactionKind = (typeof REACTION_KINDS)[number];
 
 export const REPORT_REASONS = ["spam", "abuse", "nsfw", "dangerous", "illegal", "misinformation", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
-export const REPORT_TARGETS = ["post", "comment", "profile"] as const;
+export const REPORT_TARGETS = ["post", "comment", "profile", "build", "review"] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 
 export const FEED_SORTS = ["new", "top"] as const;
@@ -106,11 +106,15 @@ export const postUpdateSchema = z.object({
   body: trimmed(COMMUNITY_LIMITS.postBodyMax, "post.body"),
 });
 
-export const commentSchema = z.object({
-  postId: z.uuid(),
-  parentId: z.uuid().nullable().optional(),
-  body: trimmed(COMMUNITY_LIMITS.commentBodyMax, "comment.body"),
-});
+/** Komentarz pod postem albo buildem (dokładnie jeden cel). */
+export const commentSchema = z
+  .object({
+    postId: z.uuid().optional(),
+    buildId: z.uuid().optional(),
+    parentId: z.uuid().nullable().optional(),
+    body: trimmed(COMMUNITY_LIMITS.commentBodyMax, "comment.body"),
+  })
+  .refine((c) => !c.postId !== !c.buildId, { message: "comment.target", path: ["postId"] });
 
 export const reportSchema = z.object({
   targetType: z.enum(REPORT_TARGETS),

@@ -46,7 +46,16 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
         <ul className="space-y-2" data-testid="notification-list">
           {items.map((n) => {
             const actorName = n.actor?.display_name ?? n.actor?.username ?? t("someone");
-            const href = n.type === "follow" && n.actor ? `/u/${n.actor.username}` : n.post_id ? `/community/post/${n.post_id}` : "/community";
+            const href =
+              n.type === "follow" && n.actor
+                ? `/u/${n.actor.username}`
+                : n.post_id
+                  ? `/community/post/${n.post_id}`
+                  : n.build_id
+                    ? `/builds/${n.build_id}`
+                    : "/community";
+            // Komentarze i odpowiedzi pod buildami mają osobny tekst („Twój build”).
+            const typeKey = n.build_id && (n.type === "comment" || n.type === "moderation") ? `${n.type}Build` : n.type;
             return (
               <li key={n.id}>
                 <Link
@@ -59,8 +68,9 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                 >
                   <Avatar src={avatarUrl(env.url, n.actor?.avatar_path ?? null)} name={actorName} className="size-9" />
                   <span className="min-w-0 flex-1 space-y-0.5">
-                    <span className="block text-sm">{t(`types.${n.type as "follow"}`, { actor: actorName })}</span>
+                    <span className="block text-sm">{t(`types.${typeKey as "follow"}`, { actor: actorName })}</span>
                     {n.post && <span className="block truncate text-xs text-muted-foreground">{n.post.body}</span>}
+                    {n.build && <span className="block truncate text-xs text-muted-foreground">{n.build.name}</span>}
                     <span className="block text-xs text-muted-foreground">
                       <TimeAgo date={n.created_at} now={now} />
                     </span>

@@ -1,0 +1,70 @@
+"use client";
+
+import { Star } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState, useTransition } from "react";
+import { useRouter } from "@/i18n/navigation";
+import { useMessage } from "@/modules/auth/form-parts";
+import { cn } from "@/lib/utils";
+import { rateBuildAction } from "./actions";
+
+/** Ocena buildu 1–5 (zalogowani, nie autor). Kliknięcie tej samej gwiazdki usuwa ocenę. */
+export function RatingWidget({ buildId, initial }: { buildId: string; initial: number | null }) {
+  const t = useTranslations("builds.rate");
+  const msg = useMessage();
+  const router = useRouter();
+  const [value, setValue] = useState<number | null>(initial);
+  const [hover, setHover] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const shown = hover ?? value ?? 0;
+
+  function rate(n: number | null) {
+    const prev = value;
+    setValue(n);
+    setError(null);
+    start(async () => {
+      const res = await rateBuildAction(buildId, n);
+      if (!res.ok) {
+        setValue(prev);
+        setError(res.error ?? "community.errors.generic");
+        return;
+      }
+      router.refresh();
+    });
+  }
+
+  return (
+    <div className="space-y-1.5" data-testid="rating-widget">
+      <p className="text-sm font-medium">{t("title")}</p>
+      <div className="flex items-center gap-1" role="group" aria-label={t("hint")} onMouseLeave={() => setHover(null)}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            disabled={pending}
+            aria-pressed={value === n}
+            aria-label={t("star", { n })}
+            onMouseEnter={() => setHover(n)}
+            onFocus={() => setHover(n)}
+            onBlur={() => setHover(null)}
+            onClick={() => rate(value === n ? null : n)}
+            className="rounded p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Star className={cn("size-6", shown >= n ? "fill-warning text-warning" : "text-muted-foreground/60")} aria-hidden />
+          </button>
+        ))}
+        {value !== null && (
+          <button type="button" onClick={() => rate(null)} disabled={pending} className="ml-2 text-xs text-muted-foreground hover:underline">
+            {t("remove")}
+          </button>
+        )}
+      </div>
+      {error && (
+        <p role="alert" className="text-xs text-danger">
+          {msg(error)}
+        </p>
+      )}
+    </div>
+  );
+}

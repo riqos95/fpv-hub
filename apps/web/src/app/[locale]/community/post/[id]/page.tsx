@@ -47,7 +47,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/communit
   const env = getSupabaseEnv();
   if (!supabase || !env) notFound();
 
-  const comments = await listComments(supabase, post.id);
+  const comments = await listComments(supabase, { postId: post.id });
   const ids = comments.map((c) => c.id);
   const [viewer, reactionCounts, myCommentReactions] = await Promise.all([
     loadViewer(supabase, user?.id ?? null, [post.id]),
@@ -66,7 +66,8 @@ export default async function PostPage({ params }: PageProps<"/[locale]/communit
       <PostCard post={post} viewer={viewer} supabaseUrl={env.url} now={now} variant="detail" />
       <Card className="p-4 md:p-5">
         <CommentsSection
-          postId={post.id}
+          target={{ postId: post.id }}
+          path={`/community/post/${post.id}`}
           threads={threadComments(comments)}
           viewerId={user?.id ?? null}
           reactions={myCommentReactions}

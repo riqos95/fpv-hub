@@ -7,7 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { cn } from "@/lib/utils";
 import { useMessage } from "@/modules/auth/form-parts";
-import { setBookmarkAction, setReactionAction } from "./actions";
+import { type BookmarkKind, setBookmarkAction, setReactionAction } from "./actions";
 
 export const REACTION_EMOJI: Record<ReactionKind, string> = { like: "👍", fire: "🔥", wow: "😮", helpful: "💡" };
 
@@ -185,10 +185,22 @@ export function ReactionButton({
   );
 }
 
-export function BookmarkButton({ postId, initial }: { postId: string; initial: boolean }) {
+export function BookmarkButton({
+  targetId,
+  initial,
+  kind = "post",
+  withLabel = false,
+}: {
+  targetId: string;
+  initial: boolean;
+  kind?: BookmarkKind;
+  /** Przycisk z tekstem (strony buildu i komponentu) zamiast samej ikony. */
+  withLabel?: boolean;
+}) {
   const t = useTranslations("community.actions");
   const [saved, setSaved] = useState(initial);
   const [pending, start] = useTransition();
+  const label = saved ? t("unsave") : t("save");
   return (
     <button
       type="button"
@@ -198,16 +210,22 @@ export function BookmarkButton({ postId, initial }: { postId: string; initial: b
         const next = !saved;
         setSaved(next);
         start(async () => {
-          const res = await setBookmarkAction(postId, next);
+          const res = await setBookmarkAction(targetId, next, kind);
           if (!res.ok) setSaved(!next);
         });
       }}
-      title={saved ? t("unsave") : t("save")}
-      aria-label={saved ? t("unsave") : t("save")}
+      title={label}
+      aria-label={withLabel ? undefined : label}
       data-testid="bookmark-button"
-      className={cn("grid size-8 place-items-center rounded-md hover:bg-surface-2", saved ? "text-accent" : "text-muted-foreground")}
+      className={cn(
+        withLabel
+          ? "inline-flex h-9 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-surface-2"
+          : "grid size-8 place-items-center rounded-md hover:bg-surface-2",
+        saved ? "text-accent" : withLabel ? "text-foreground" : "text-muted-foreground",
+      )}
     >
       {saved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
+      {withLabel && <span>{saved ? t("saved") : t("save")}</span>}
     </button>
   );
 }

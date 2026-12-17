@@ -4,3 +4,5 @@ export * from "./types";
 export * from "./queries/profiles";
 export * from "./queries/mfa";
 export * from "./queries/community";
+export * from "./queries/builds";
+export * from "./queries/components";

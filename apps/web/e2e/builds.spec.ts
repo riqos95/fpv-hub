@@ -1,0 +1,247 @@
+import { type Browser, type Page, expect, test } from "@playwright/test";
+import sharp from "sharp";
+import {
+  createTestUser,
+  deleteTestUsers,
+  managementAvailable,
+  removeUserFiles,
+  sql,
+  type TestUser,
+} from "../../../supabase/tests/helpers/management";
+
+/**
+ * Buildy i baza komponentów end-to-end na prawdziwym Supabase: tworzenie buildu (część z bazy + własna,
+ * zdjęcie), filtry, ocena i komentarz innego użytkownika, zapis, kopia, porównanie, opinia o komponencie,
+ * usunięcie buildu wraz z plikami.
+ */
+const TAG = "bldui";
+/** Pierwszy wiersz zapytania (test się wywraca, jeśli go brak). */
+async function one<T>(query: string): Promise<T> {
+  const [row] = await sql<T>(query);
+  if (!row) throw new Error(`no rows: ${query}`);
+  return row;
+}
+
+const pngPromise = sharp({ create: { width: 80, height: 60, channels: 3, background: { r: 255, g: 120, b: 30 } } })
+  .png()
+  .toBuffer();
+
+test.describe("builds & components (Supabase)", () => {
+  test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL || !managementAvailable, "needs Supabase project + management token");
+  test.describe.configure({ mode: "serial" });
+
+  let alice: TestUser;
+  let bob: TestUser;
+  let buildId = "";
+  const name = `E2E freestyle ${Date.now()}`;
+
+  test.beforeAll(async ({}, info) => {
+    if (info.project.name !== "desktop") return;
+    alice = await createTestUser(TAG);
+    bob = await createTestUser(TAG);
+  });
+  test.afterAll(async ({}, info) => {
+    if (info.project.name !== "desktop") return;
+    for (const u of [alice, bob]) if (u) await removeUserFiles(u, "build-media");
+    await deleteTestUsers(TAG);
+  });
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "flow runs once (desktop)"));
+
+  async function login(page: Page, u: TestUser) {
+    await page.goto("/pl/auth/login");
+    await page.getByLabel("E-mail").fill(u.email);
+    await page.getByLabel("Hasło", { exact: true }).fill(u.password);
+    await page.getByRole("button", { name: "Zaloguj się" }).click();
+    await expect(page).not.toHaveURL(/\/auth\/login/, { timeout: 20_000 });
+  }
+
+  async function as(browser: Browser, u: TestUser) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await login(page, u);
+    return { page, close: () => context.close() };
+  }
+
+  test("catalog lists demo components with a clear demo label and filters", async ({ page }) => {
+    await page.goto("/pl/components");
+    await expect(page.getByTestId("catalog-disclaimer")).toBeVisible();
+    await expect(page.getByTestId("component-card").first()).toBeVisible();
+    await page.getByTestId("category-pills").getByRole("link", { name: "Ramy" }).click();
+    await expect(page).toHaveURL(/category=frames/);
+    const cards = page.getByTestId("component-card");
+    await expect(cards.first()).toBeVisible();
+    for (const text of await cards.allInnerTexts()) expect(text).toContain("Ramy");
+    await expect(cards.first().getByTestId("demo-badge")).toBeVisible();
+
+    await page.getByLabel("Szukaj po nazwie lub producencie").fill("whoop 65");
+    await page.getByRole("button", { name: "Filtruj" }).click();
+    await expect(cards).toHaveCount(1);
+    await cards.first().getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Przykładowa rama whoop 65 mm/);
+    await expect(page.getByTestId("component-specs")).toContainText("65 mm");
+    await expect(page.getByTestId("component-demo-note")).toBeVisible();
+  });
+
+  test("author creates a build with a catalog part, a custom part and a photo", async ({ browser }) => {
+    const { page, close } = await as(browser, alice);
+    await page.goto("/pl/builds/new");
+    const editor = page.getByTestId("build-editor");
+    await editor.getByLabel("Nazwa").fill(name);
+    await editor.getByLabel("Rozmiar").selectOption("5inch");
+    await editor.getByLabel("Masa gotowa do lotu (g)").fill("650");
+    await editor.getByLabel("Opis i przeznaczenie").fill("Build testowy <b>bez HTML</b>.");
+
+    // Wiersz 1 (rama): część z bazy przez wyszukiwarkę.
+    const rows = page.getByTestId("editor-part");
+    await rows.nth(0).getByTestId("part-search").fill("freestyle 5");
+    await rows.nth(0).getByTestId("picker-option").first().click();
+    await expect(rows.nth(0).getByTestId("part-selected")).toContainText("Przykładowa rama freestyle 5");
+    // Wiersz 2 (FC): część spoza bazy z ceną.
+    await rows.nth(1).getByTestId("part-search").fill("Mój FC testowy");
+    await rows.nth(1).getByTestId("part-price").fill("150");
+    await expect(page.getByTestId("editor-estimate")).toContainText("zł");
+
+    await page.getByTestId("build-images-input").setInputFiles({ name: "dron.png", mimeType: "image/png", buffer: await pngPromise });
+    await expect(page.getByTestId("build-publish")).toBeChecked();
+    await page.getByTestId("build-save").click();
+    await expect(page).toHaveURL(/\/pl\/builds\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+    buildId = page.url().split("/").pop()!;
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    const parts = page.getByTestId("build-parts");
+    await expect(parts).toContainText("Przykładowa rama freestyle 5");
+    await expect(parts).toContainText("Mój FC testowy");
+    await expect(parts).toContainText("spoza bazy");
+    await expect(page.getByText("Build testowy <b>bez HTML</b>.")).toBeVisible();
+    await expect(page.getByTestId("build-cost")).toContainText("zł");
+    const img = page.getByTestId("build-gallery").locator("img");
+    await expect(img).toHaveCount(1);
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+
+    const row = await one<{ est_cost_pln: string; parts: number; media: number; path: string }>(
+      `select b.est_cost_pln::text, (select count(*)::int from build_components where build_id = b.id) as parts,
+              (select count(*)::int from build_media where build_id = b.id) as media,
+              (select path from build_media where build_id = b.id limit 1) as path
+         from builds b where b.id = '${buildId}'`,
+    );
+    expect(row.parts).toBe(2);
+    expect(row.media).toBe(1);
+    expect(row.path).toMatch(new RegExp(`^${alice.id}/${buildId}/.+\\.(webp|jpg)$`));
+    // Rama z bazy (cena katalogowa) + 150 zł za własny FC.
+    const frame = await one<{ price_pln: string }>(`select price_pln::text from components where name like 'Przykładowa rama freestyle 5%'`);
+    expect(Number(row.est_cost_pln)).toBeCloseTo(Number(frame.price_pln) + 150, 2);
+    await close();
+  });
+
+  test("filters find the build; price filter excludes it", async ({ page }) => {
+    await page.goto("/pl/builds?category=5inch&sort=new");
+    await expect(page.getByTestId("build-card").filter({ hasText: name })).toBeVisible();
+    await page.goto("/pl/builds?category=whoop");
+    await expect(page.getByTestId("build-card").filter({ hasText: name })).toHaveCount(0);
+    await page.goto("/pl/builds?category=5inch&max=10");
+    await expect(page.getByTestId("build-card").filter({ hasText: name })).toHaveCount(0);
+  });
+
+  test("another user rates, comments, saves and copies the build", async ({ browser }) => {
+    const { page, close } = await as(browser, bob);
+    await page.goto(`/pl/builds/${buildId}`);
+    await page.getByTestId("rating-widget").getByRole("button", { name: "4 na 5" }).click();
+    await expect(page.getByText("4,0 / 5 (1)").first()).toBeVisible({ timeout: 15_000 });
+
+    await page.getByTestId("comment-form").getByRole("textbox").fill("Fajna konfiguracja!");
+    await page.getByTestId("comment-form").getByRole("button", { name: "Wyślij" }).click();
+    await expect(page.getByTestId("comment").filter({ hasText: "Fajna konfiguracja!" })).toBeVisible();
+
+    await page.getByTestId("bookmark-button").click();
+    await expect(page.getByTestId("bookmark-button")).toHaveAttribute("aria-pressed", "true");
+    // Przycisk zmienia stan od razu (optymistycznie); czekamy na zapis w bazie przed przejściem dalej.
+    await expect.poll(async () => (await one<{ n: number }>(`select count(*)::int as n from bookmarks where user_id = '${bob.id}' and build_id = '${buildId}'`)).n).toBe(1);
+    await page.goto("/pl/community/saved?tab=builds");
+    await expect(page.getByTestId("build-card").filter({ hasText: name })).toBeVisible();
+
+    await page.goto(`/pl/builds/${buildId}`);
+    await page.getByTestId("copy-build").click();
+    await expect(page).toHaveURL(/\/edit\?copied=1/, { timeout: 20_000 });
+    await expect(page.getByText("Skopiowano.")).toBeVisible();
+    await expect(page.getByTestId("build-editor").getByLabel("Nazwa")).toHaveValue(name);
+    await expect(page.getByTestId("editor-part")).toHaveCount(2);
+    await expect(page.getByTestId("build-publish")).not.toBeChecked();
+
+    const copy = await one<{ n: number; copies: number }>(
+      `select (select count(*)::int from builds where copied_from = '${buildId}' and author_id = '${bob.id}' and published_at is null) as n,
+              (select copy_count from builds where id = '${buildId}') as copies`,
+    );
+    expect(copy).toEqual({ n: 1, copies: 1 });
+
+    // Własnego szkicu nie widać publicznie, ale autor widzi go w profilu.
+    await page.goto(`/pl/u/${bob.username}`);
+    await expect(page.getByTestId("profile-drafts")).toContainText(name);
+    await close();
+  });
+
+  test("author gets rating and comment notifications", async ({ browser }) => {
+    const { page, close } = await as(browser, alice);
+    await page.goto("/pl/community/notifications");
+    await expect(page.getByText(name).first()).toBeVisible();
+    await close();
+  });
+
+  test("compare two builds", async ({ page }) => {
+    await page.goto("/pl/builds?category=5inch");
+    const ours = page.getByTestId("build-card").filter({ hasText: name });
+    const demo = page.getByTestId("build-card").filter({ hasText: "Przykładowy freestyle 5" });
+    await ours.getByTestId("compare-toggle").click();
+    // Pasek porównania jest przyklejony do dołu ekranu: przewijamy kartę do środka widoku.
+    await demo.getByTestId("compare-toggle").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await demo.getByTestId("compare-toggle").click();
+    const tray = page.getByTestId("compare-tray");
+    await expect(tray).toContainText("2/3");
+    await tray.getByRole("link", { name: "Porównaj" }).click();
+    await expect(page).toHaveURL(/\/builds\/compare\?ids=/);
+    const table = page.getByTestId("compare-table");
+    await expect(table).toContainText(name);
+    await expect(table).toContainText("Przykładowy freestyle 5");
+    await expect(table.locator("tr[data-diff='1']").first()).toBeVisible();
+  });
+
+  test("user reviews and bookmarks a component", async ({ browser }) => {
+    const { page, close } = await as(browser, bob);
+    const c = await one<{ id: string }>(`select id from components where name like 'Przykładowa rama freestyle 5%'`);
+    await page.goto(`/pl/components/${c.id}`);
+    await expect(page.getByTestId("used-in-builds")).toContainText(name);
+    const form = page.getByTestId("review-form");
+    await form.getByRole("button", { name: "5 na 5" }).click();
+    await form.getByLabel("Opinia (opcjonalnie)").fill("Solidna rama (test).");
+    await page.getByTestId("review-submit").click();
+    await expect(form.getByText("Zapisano opinię.")).toBeVisible();
+    await expect(page.getByTestId("review-list")).toContainText("Solidna rama (test).");
+    await page.getByTestId("bookmark-button").click();
+    await expect(page.getByTestId("bookmark-button")).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(async () => (await one<{ n: number }>(`select count(*)::int as n from bookmarks where user_id = '${bob.id}' and component_id = '${c.id}'`)).n).toBe(1);
+    await page.goto("/pl/community/saved?tab=components");
+    await expect(page.getByTestId("component-card")).toHaveCount(1);
+
+    // Usunięcie opinii przywraca liczniki komponentu.
+    await page.goto(`/pl/components/${c.id}`);
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Usuń opinię" }).click();
+    await expect(page.getByTestId("review-list")).toHaveCount(0);
+    const after = await one<{ review_count: number }>(`select review_count from components where id = '${c.id}'`);
+    expect(after.review_count).toBe(0);
+    await close();
+  });
+
+  test("author deletes the build together with its photo", async ({ browser }) => {
+    const { page, close } = await as(browser, alice);
+    await page.goto(`/pl/builds/${buildId}`);
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Usuń" }).first().click();
+    await expect(page).toHaveURL(/\/pl\/builds$/, { timeout: 20_000 });
+    const left = await one<{ builds: number; files: number }>(
+      `select (select count(*)::int from builds where id = '${buildId}') as builds,
+              (select count(*)::int from storage.objects where bucket_id = 'build-media' and name like '${alice.id}/%') as files`,
+    );
+    expect(left).toEqual({ builds: 0, files: 0 });
+    await close();
+  });
+});

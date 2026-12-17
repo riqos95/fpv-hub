@@ -121,6 +121,22 @@ Supabase odrzuca weryfikację kodu, gdy wyzwanie (challenge) i weryfikacja przys
 `verifyTotp` (`packages/db`) tworzy wtedy nowe wyzwanie i ponawia weryfikację (do 5 prób); jeśli to nie pomoże,
 użytkownik widzi komunikat o zmianie sieci zamiast mylącego „zły kod”. Zły kod nigdy nie jest ponawiany.
 
+### Buildy i baza komponentów (`supabase/migrations/20261218100000_builds_components.sql`)
+
+| Tabela | Odczyt | Zapis |
+|---|---|---|
+| `component_categories`, `components` | publiczny (nieaktywne kategorie: staff) | wyłącznie **owner z sesją aal2** (MFA); każda zmiana w audit logu; ocena i liczba opinii liczone przez bazę |
+| `affiliate_links` | publiczny tylko dla aktywnych linków | owner z MFA (fundament, bez integracji) |
+| `component_reviews` | publiczny (ukryte: autor i staff) | jedna opinia na komponent na użytkownika, tylko własna |
+| `builds` | opublikowane i nieukryte: wszyscy; szkice i ukryte: autor; wszystko: staff | autor; koszt, liczniki, `is_demo`, data publikacji ustawiane przez bazę |
+| `build_components` | jak build | tylko we własnym buildzie, maks. 30 części |
+| `build_media` | jak build | własny build, maks. 4 zdjęcia, ścieżka `<autor>/<build>/…`, plik musi istnieć |
+| `build_ratings` | **tylko własna ocena** (publiczna jest średnia w `builds`) | nie własny build i nie szkic |
+
+Kopiowanie: RPC `copy_build` (tworzy szkic użytkownika). Moderacja: `mod_set_build_hidden`, `mod_set_review_hidden`
+(staff + aal2, audit log). Komentarze, zapisane i zgłoszenia obejmują też buildy (zgłoszenia także opinie).
+Storage `build-media`: publiczny odczyt, 2 MB, WebP/JPEG, wysyłka tylko do folderu własnego buildu, maks. 8 plików na build i 30 na dobę.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):
@@ -133,6 +149,10 @@ Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za du�
 | obserwowanie | 100 / godzinę |
 | zgłoszenia | 20 / dobę |
 | pliki postów | 5 na post, 30 / dobę |
+| buildy | 20 / dobę |
+| oceny buildów | 300 / godzinę |
+| opinie o komponentach | 30 / dobę |
+| zdjęcia buildów | 8 na build, 30 / dobę |
 
 Logowanie i konta, bez płatnych usług: wbudowane limity Supabase Auth (logowanie, rejestracja, e-maile, weryfikacja MFA) konfigurowane w panelu:
 **Authentication → Rate Limits**. Aplikacja pokazuje użytkownikowi komunikat „Zbyt wiele prób”.
@@ -142,10 +162,10 @@ Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produ
 
 | Polecenie | Co sprawdza | Gdzie |
 |---|---|---|
-| `pnpm test:db` | 126 asercji pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja) | lokalny PostgreSQL + warstwa zgodności Supabase |
+| `pnpm test:db` | 218 asercji pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja), buildy i katalog (zapis tylko owner+MFA, koszt, zdjęcia, oceny, opinie, kopiowanie, limity) | lokalny PostgreSQL + warstwa zgodności Supabase |
 | `pnpm test:db:remote` | te same testy pgTAP na prawdziwym projekcie; każdy plik w transakcji zakończonej wycofaniem | projekt Supabase (Management API) |
 | `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI); konta testowe tworzone i usuwane przez Management API | projekt Supabase |
-| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG | aplikacja + projekt Supabase |
+| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG; buildy: katalog i filtry, build z częścią z bazy i własną + zdjęcie, filtry, ocena, komentarz, zapis, kopia, porównanie, opinia o komponencie, usunięcie z plikami | aplikacja + projekt Supabase |
 
 Uruchamianie testów na projekcie: `SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm test:api`
 (skrypt czyta URL i klucz publishable z `apps/web/.env.local`). Konta testowe mają adresy `fpvtest-…@example.com`

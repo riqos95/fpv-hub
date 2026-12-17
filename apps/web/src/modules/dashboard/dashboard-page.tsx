@@ -18,12 +18,15 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
+import { formatPln, formatRating } from "@/modules/builds/format";
+import { DemoBadge, Stars } from "@/modules/builds/ui";
+import { CategoryIcon } from "@/modules/catalog/icons";
 import { getModule } from "@/modules/registry";
 import type { ModuleId } from "@/modules/types";
 
@@ -97,6 +100,154 @@ export type DashboardPost = {
   hasVideo: boolean;
 };
 export type DashboardActivity = { posts7d: number; comments7d: number; members: number };
+export type DashboardBuild = {
+  id: string;
+  name: string;
+  category: string;
+  cost: number | null;
+  ratingAvg: number | null;
+  ratingCount: number;
+  isDemo: boolean;
+  thumbnail: string | null;
+};
+export type DashboardComponent = {
+  id: string;
+  name: string;
+  manufacturer: string;
+  category: string;
+  icon: string | null;
+  price: number | null;
+  isDemo: boolean;
+};
+
+/** Nagłówek sekcji z listą i linkiem „Zobacz wszystko”. */
+function ListCard({
+  section,
+  icon: Icon,
+  href,
+  empty,
+  emptyCta,
+  className,
+  children,
+}: {
+  section: EmptyKey;
+  icon: LucideIcon;
+  href: string;
+  empty: boolean;
+  emptyCta: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const t = useTranslations("dashboard");
+  return (
+    <Card className={className} data-testid={`section-${section}`}>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Icon className="size-4 text-accent" aria-hidden />
+          {t(`sections.${section}`)}
+        </CardTitle>
+        <Link href={href} className="text-xs font-medium text-accent hover:underline">
+          {t("seeAll")}
+        </Link>
+      </CardHeader>
+      <CardContent>
+        {empty ? (
+          <div className="flex flex-col items-start gap-3 rounded-md border border-dashed border-border bg-background/40 p-4">
+            <p className="text-sm text-muted-foreground">{t(`empty.${section}`)}</p>
+            <Button asChild size="sm" variant="secondary">
+              <Link href={href}>{emptyCta}</Link>
+            </Button>
+          </div>
+        ) : (
+          children
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function PopularBuilds({ builds }: { builds: DashboardBuild[] }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  return (
+    <ListCard section="popularBuilds" icon={Wrench} href="/builds" empty={builds.length === 0} emptyCta={t("dashboard.goToBuilds")}>
+      <ul className="divide-y divide-border [&>li:first-child>a]:pt-0">
+        {builds.map((b) => {
+          const cost = formatPln(b.cost, locale);
+          const rating = formatRating(b.ratingAvg, locale);
+          return (
+            <li key={b.id}>
+              <Link href={`/builds/${b.id}`} className="flex items-start gap-3 py-3 hover:text-accent" data-testid="popular-build">
+                <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-surface-2 text-muted-foreground">
+                  {b.thumbnail ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage
+                    <img src={b.thumbnail} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                  ) : (
+                    <Wrench className="size-6" aria-hidden />
+                  )}
+                </span>
+                <span className="min-w-0 flex-1 space-y-1">
+                  <span className="line-clamp-1 text-sm font-medium">{b.name}</span>
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                    <span>{t(`domain.droneCategory.${b.category as "5inch"}`)}</span>
+                    <span>{cost ? t("builds.costValue", { value: cost }) : t("builds.costNone")}</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Stars value={b.ratingAvg} />
+                      {rating ? `${rating} (${b.ratingCount})` : t("builds.noRating")}
+                    </span>
+                    {b.isDemo && <DemoBadge label={t("builds.demo")} />}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </ListCard>
+  );
+}
+
+function NewComponents({ components }: { components: DashboardComponent[] }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  return (
+    <ListCard
+      section="newComponents"
+      icon={Cpu}
+      href="/components"
+      empty={components.length === 0}
+      emptyCta={t("dashboard.goToComponents")}
+      className="xl:col-span-2"
+    >
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {components.map((c) => {
+          const price = formatPln(c.price, locale);
+          return (
+            <li key={c.id}>
+              <Link
+                href={`/components/${c.id}`}
+                className="flex h-full items-start gap-3 rounded-md border border-border bg-background/40 p-3 transition-colors hover:border-accent/50"
+                data-testid="new-component"
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-md bg-surface-2 text-muted-foreground">
+                  <CategoryIcon name={c.icon} className="size-4" />
+                </span>
+                <span className="min-w-0 space-y-0.5">
+                  <span className="line-clamp-1 text-sm font-medium">{c.name}</span>
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                    <span>{c.category}</span>
+                    <span>{price ? t("catalog.priceValue", { value: price }) : t("catalog.noPrice")}</span>
+                    {c.isDemo && <DemoBadge label={t("catalog.demo")} />}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </ListCard>
+  );
+}
 
 /** Miniaturka posta: pierwsze zdjęcie albo znak filmu; posty bez mediów nie mają miniaturki. */
 function PostThumb({ post }: { post: DashboardPost }) {
@@ -204,7 +355,17 @@ function ActivityCard({ activity }: { activity: DashboardActivity }) {
   );
 }
 
-export function DashboardPage({ latestPosts, activity }: { latestPosts: DashboardPost[] | null; activity: DashboardActivity | null }) {
+export function DashboardPage({
+  latestPosts,
+  activity,
+  popularBuilds,
+  newComponents,
+}: {
+  latestPosts: DashboardPost[] | null;
+  activity: DashboardActivity | null;
+  popularBuilds: DashboardBuild[] | null;
+  newComponents: DashboardComponent[] | null;
+}) {
   const t = useTranslations();
 
   return (
@@ -241,9 +402,17 @@ export function DashboardPage({ latestPosts, activity }: { latestPosts: Dashboar
           ) : (
             <FeedSection section="latestPosts" icon={MessageSquare} moduleId="community" stage={3} className="xl:col-span-2" />
           )}
-          <FeedSection section="popularBuilds" icon={Wrench} moduleId="builds" stage={4} />
+          {popularBuilds ? (
+            <PopularBuilds builds={popularBuilds} />
+          ) : (
+            <FeedSection section="popularBuilds" icon={Wrench} moduleId="builds" stage={4} />
+          )}
           <FeedSection section="featuredGuides" icon={BookOpen} moduleId="knowledge" stage={6} />
-          <FeedSection section="newComponents" icon={Cpu} moduleId="components" stage={4} className="xl:col-span-2" />
+          {newComponents ? (
+            <NewComponents components={newComponents} />
+          ) : (
+            <FeedSection section="newComponents" icon={Cpu} moduleId="components" stage={4} className="xl:col-span-2" />
+          )}
         </div>
 
         <div className="grid content-start gap-5">

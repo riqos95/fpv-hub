@@ -91,7 +91,9 @@
       "posts7d": "Posty (7 dni)",
       "comments7d": "Komentarze (7 dni)",
       "members": "Piloci"
-    }
+    },
+    "goToBuilds": "Zobacz buildy",
+    "goToComponents": "Przeglądaj bazę"
   },
   "techlab": {
     "calculators": {
@@ -218,7 +220,8 @@
       "body": {
         "required": "Wpisz treść komentarza.",
         "tooLong": "Komentarz jest za długi (maks. 2000 znaków)."
-      }
+      },
+      "target": "Nie można dodać komentarza."
     },
     "report": {
       "reason": "Wybierz powód zgłoszenia.",
@@ -230,6 +233,26 @@
       "tooManyVideos": "Maksymalnie 1 film.",
       "imageTooLarge": "Zdjęcie jest za duże (maks. 15 MB przed zmniejszeniem).",
       "videoTooLarge": "Film jest za duży (maks. 20 MB)."
+    },
+    "build": {
+      "nameRequired": "Podaj nazwę buildu.",
+      "nameTooLong": "Nazwa jest za długa (maks. 100 znaków).",
+      "category": "Wybierz rozmiar.",
+      "purpose": "Wybierz przeznaczenie.",
+      "videoSystem": "Wybierz system wideo.",
+      "controlSystem": "Wybierz system sterowania.",
+      "weight": "Podaj masę w gramach (1–20000).",
+      "descriptionTooLong": "Opis jest za długi (maks. 5000 znaków).",
+      "tooManyParts": "Maksymalnie 30 części.",
+      "partNameTooLong": "Nazwa części jest za długa (maks. 120 znaków).",
+      "quantity": "Ilość od 1 do 16.",
+      "price": "Podaj cenę od 0 do 99 999,99 zł.",
+      "notesTooLong": "Uwagi są za długie (maks. 300 znaków).",
+      "partRequired": "Wybierz część z bazy albo wpisz nazwę."
+    },
+    "review": {
+      "rating": "Wybierz ocenę od 1 do 5.",
+      "bodyTooLong": "Opinia jest za długa (maks. 2000 znaków)."
     }
   },
   "settings": {
@@ -279,7 +302,10 @@
       "avatarInvalid": "Nieprawidłowy plik."
     },
     "noPosts": "Brak opublikowanych postów.",
-    "postsCount": "{count, plural, one {# post} few {# posty} other {# postów}}"
+    "postsCount": "{count, plural, one {# post} few {# posty} other {# postów}}",
+    "noBuilds": "Brak opublikowanych buildów.",
+    "buildsCount": "{count, plural, one {# build} few {# buildy} many {# buildów} other {# buildu}}",
+    "drafts": "Twoje szkice"
   },
   "security": {
     "passwordChanged": "Hasło zostało zmienione.",
@@ -348,6 +374,57 @@
       "cinematic": "Filmowe (cinematic)",
       "long_range": "Long range",
       "micro": "Mikro / whoop",
+      "other": "Inne"
+    },
+    "droneCategory": {
+      "whoop": "Whoop",
+      "toothpick": "Toothpick",
+      "cinewhoop": "Cinewhoop",
+      "3inch": "3 cale",
+      "4inch": "4 cale",
+      "5inch": "5 cali",
+      "6inch": "6 cali",
+      "7inch": "7 cali",
+      "long_range": "Long Range",
+      "other": "Inne"
+    },
+    "video": {
+      "analog": "Analog",
+      "dji_o3": "DJI O3",
+      "dji_o4": "DJI O4",
+      "walksnail": "Walksnail",
+      "hdzero": "HDZero",
+      "other": "Inny"
+    },
+    "control": {
+      "elrs": "ExpressLRS",
+      "crossfire": "TBS Crossfire",
+      "tracer": "TBS Tracer",
+      "ghost": "ImmersionRC Ghost",
+      "frsky": "FrSky",
+      "other": "Inny"
+    },
+    "purpose": {
+      "freestyle": "Freestyle",
+      "racing": "Wyścigi",
+      "cinematic": "Filmowanie",
+      "long_range": "Long Range",
+      "indoor": "W pomieszczeniach",
+      "learning": "Nauka",
+      "other": "Inne"
+    },
+    "slot": {
+      "frame": "Rama",
+      "fc": "Kontroler lotu",
+      "esc": "ESC",
+      "motors": "Silniki",
+      "props": "Śmigła",
+      "camera": "Kamera",
+      "vtx": "VTX",
+      "receiver": "Odbiornik RC",
+      "antenna": "Antena",
+      "gps": "GPS",
+      "battery": "Bateria",
       "other": "Inne"
     }
   },
@@ -421,7 +498,8 @@
       "unsave": "Usuń z zapisanych",
       "reply": "Odpowiedz",
       "share": "Kopiuj link",
-      "copied": "Skopiowano link."
+      "copied": "Skopiowano link.",
+      "saved": "Zapisano"
     },
     "reaction": {
       "label": "Reakcja",
@@ -477,8 +555,15 @@
       "empty": "Nie znaleziono użytkowników."
     },
     "savedPage": {
-      "title": "Zapisane posty",
-      "empty": "Nie masz zapisanych postów. Użyj ikony zakładki przy poście."
+      "title": "Zapisane",
+      "empty": "Nie masz zapisanych postów. Użyj ikony zakładki przy poście.",
+      "tabs": {
+        "posts": "Posty",
+        "builds": "Buildy",
+        "components": "Komponenty"
+      },
+      "emptyBuilds": "Nie masz zapisanych buildów.",
+      "emptyComponents": "Nie masz zapisanych komponentów."
     },
     "notificationsPage": {
       "title": "Powiadomienia",
@@ -490,7 +575,10 @@
         "comment": "{actor} skomentował(a) Twój post",
         "reply": "{actor} odpowiedział(a) na Twój komentarz",
         "reaction": "{actor} zareagował(a) na Twoją treść",
-        "moderation": "Twoja treść została ukryta przez moderację"
+        "moderation": "Twoja treść została ukryta przez moderację",
+        "rating": "{actor} ocenił(a) Twój build",
+        "commentBuild": "{actor} skomentował(a) Twój build",
+        "moderationBuild": "Twój build został ukryty przez moderację"
       },
       "someone": "Ktoś"
     },
@@ -505,6 +593,219 @@
     },
     "time": {
       "justNow": "przed chwilą"
+    }
+  },
+  "builds": {
+    "title": "Buildy",
+    "subtitle": "Konfiguracje dronów społeczności: części, masa, szacowany koszt i oceny.",
+    "new": "Nowy build",
+    "mine": "Moje buildy",
+    "count": "{count, plural, =0 {Brak buildów} one {# build} few {# buildy} many {# buildów} other {# buildu}}",
+    "empty": "Brak buildów spełniających kryteria.",
+    "loginToCreate": "Zaloguj się, aby dodać własny build.",
+    "demo": "Przykładowe",
+    "demoAuthor": "FPV HUB (przykład)",
+    "demoNote": "To przykładowy build z danymi orientacyjnymi. Nie jest rekomendacją konkretnych produktów.",
+    "draft": "Szkic",
+    "hidden": "Ukryte przez moderację",
+    "hiddenReason": "Powód: {reason}",
+    "cost": "Szacowany koszt",
+    "costValue": "ok. {value}",
+    "costNone": "brak cen",
+    "costHint": "Suma cen części (z bazy lub wpisanych) × ilość. Ceny orientacyjne: bez kabli, śrub i przesyłki.",
+    "costPartial": "{count, plural, one {# część bez ceny} few {# części bez ceny} many {# części bez ceny} other {# części bez ceny}}",
+    "weight": "Masa",
+    "weightValue": "{value} g",
+    "rating": "Ocena",
+    "ratingValue": "{avg} / 5 ({count})",
+    "noRating": "Brak ocen",
+    "commentsCount": "{count, plural, =0 {Brak komentarzy} one {# komentarz} few {# komentarze} many {# komentarzy} other {# komentarza}}",
+    "copies": "{count, plural, one {# kopia} few {# kopie} many {# kopii} other {# kopii}}",
+    "filters": {
+      "title": "Filtry",
+      "category": "Rozmiar",
+      "video": "System wideo",
+      "purpose": "Przeznaczenie",
+      "priceMin": "Koszt od (zł)",
+      "priceMax": "Koszt do (zł)",
+      "sort": "Sortowanie",
+      "apply": "Filtruj",
+      "reset": "Wyczyść",
+      "any": "Wszystkie"
+    },
+    "sort": {
+      "new": "Najnowsze",
+      "top": "Najwyżej oceniane",
+      "price_asc": "Najtańsze",
+      "price_desc": "Najdroższe"
+    },
+    "pagination": {
+      "prev": "Poprzednia",
+      "next": "Następna",
+      "page": "Strona {page} z {pages}"
+    },
+    "detail": {
+      "specs": "Parametry",
+      "parts": "Części",
+      "description": "Opis i przeznaczenie",
+      "author": "Autor",
+      "copiedFrom": "Kopia innego buildu",
+      "openOriginal": "Zobacz oryginał",
+      "edited": "edytowano",
+      "noParts": "Brak części.",
+      "noDescription": "Brak opisu.",
+      "quantity": "Ilość",
+      "unitPrice": "Cena jedn.",
+      "fromCatalog": "z bazy",
+      "customPart": "spoza bazy",
+      "back": "Wszystkie buildy",
+      "notFound": "Nie znaleziono buildu albo nie masz do niego dostępu.",
+      "category": "Rozmiar",
+      "purpose": "Przeznaczenie",
+      "video": "System wideo",
+      "control": "System sterowania",
+      "published": "Opublikowano",
+      "gallery": "Zdjęcia buildu"
+    },
+    "actions": {
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "deleteConfirm": "Na pewno usunąć ten build? Tej operacji nie można cofnąć.",
+      "copy": "Kopiuj do moich buildów",
+      "copied": "Skopiowano. Możesz teraz edytować swoją kopię.",
+      "compare": "Porównaj",
+      "compareRemove": "Nie porównuj",
+      "report": "Zgłoś",
+      "loginToCopy": "Zaloguj się, aby skopiować"
+    },
+    "rate": {
+      "title": "Twoja ocena",
+      "hint": "Oceń build w skali 1–5.",
+      "remove": "Usuń ocenę",
+      "own": "Nie można ocenić własnego buildu.",
+      "login": "Zaloguj się, aby ocenić.",
+      "star": "{n} na 5",
+      "saved": "Zapisano ocenę."
+    },
+    "editor": {
+      "titleNew": "Nowy build",
+      "titleEdit": "Edytuj build",
+      "basics": "Podstawowe informacje",
+      "name": "Nazwa",
+      "namePlaceholder": "np. Mój freestyle 5\"",
+      "category": "Rozmiar",
+      "purpose": "Przeznaczenie",
+      "video": "System wideo",
+      "control": "System sterowania",
+      "weight": "Masa gotowa do lotu (g)",
+      "weightHint": "Opcjonalnie.",
+      "description": "Opis i przeznaczenie",
+      "descriptionHint": "Maks. {max} znaków.",
+      "parts": "Części",
+      "partsHint": "Wybierz część z bazy albo wpisz własną nazwę. Puste pole ceny = cena z bazy (jeśli jest).",
+      "addPart": "Dodaj część",
+      "removePart": "Usuń część",
+      "slot": "Rodzaj",
+      "component": "Część",
+      "searchPlaceholder": "Szukaj w bazie lub wpisz nazwę…",
+      "searching": "Szukam…",
+      "noResults": "Brak wyników w bazie: zostanie zapisana wpisana nazwa.",
+      "fromCatalog": "Z bazy",
+      "clearComponent": "Zmień",
+      "quantity": "Ilość",
+      "price": "Cena jedn. (zł)",
+      "notes": "Uwagi",
+      "catalogPrice": "w bazie: {value}",
+      "images": "Zdjęcia",
+      "imagesHint": "Do 4 zdjęć (JPG, PNG, WebP). Zmniejszane na Twoim urządzeniu, bez metadanych GPS.",
+      "addImages": "Dodaj zdjęcia",
+      "removeImage": "Usuń zdjęcie",
+      "publish": "Opublikuj (widoczny dla wszystkich)",
+      "publishHint": "Bez zaznaczenia build zostanie zapisany jako szkic widoczny tylko dla Ciebie.",
+      "save": "Zapisz build",
+      "saving": "Zapisywanie…",
+      "uploading": "Wysyłanie zdjęć {done}/{total}",
+      "cancel": "Anuluj",
+      "estimate": "Szacowany koszt: {value}",
+      "estimateNone": "Szacowany koszt: brak cen",
+      "tooManyImages": "Maksymalnie {max} zdjęcia."
+    },
+    "compare": {
+      "title": "Porównanie buildów",
+      "subtitle": "Wyróżnione wiersze różnią się między buildami.",
+      "empty": "Wybierz 2–3 buildy przyciskiem „Porównaj” na liście.",
+      "tray": "Do porównania: {count}/{max}",
+      "open": "Porównaj",
+      "clear": "Wyczyść",
+      "full": "Możesz porównać maks. {max}.",
+      "remove": "Usuń z porównania",
+      "parameter": "Parametr"
+    }
+  },
+  "catalog": {
+    "title": "Baza komponentów",
+    "subtitle": "Ramy, silniki, kontrolery lotu, ESC, kamery, VTX i inne części.",
+    "disclaimer": "Pozycje oznaczone jako „Przykładowe” są ilustracyjne i nie opisują prawdziwych produktów. Ceny są orientacyjne. Przed zakupem sprawdź specyfikację u producenta.",
+    "addedByAdmin": "Nowe pozycje i kategorie dodaje administrator.",
+    "search": "Szukaj po nazwie lub producencie",
+    "searchSubmit": "Szukaj",
+    "allCategories": "Wszystkie",
+    "filters": {
+      "title": "Filtry",
+      "priceMin": "Cena od (zł)",
+      "priceMax": "Cena do (zł)",
+      "verifiedOnly": "Tylko zweryfikowane",
+      "sort": "Sortowanie",
+      "apply": "Filtruj",
+      "reset": "Wyczyść"
+    },
+    "sort": {
+      "new": "Najnowsze",
+      "name": "Nazwa A–Z",
+      "top": "Najlepiej oceniane",
+      "price_asc": "Najtańsze",
+      "price_desc": "Najdroższe"
+    },
+    "count": "{count, plural, =0 {Brak komponentów} one {# komponent} few {# komponenty} many {# komponentów} other {# komponentu}}",
+    "empty": "Brak komponentów spełniających kryteria.",
+    "demo": "Przykładowe",
+    "verified": "Zweryfikowane",
+    "price": "Cena orientacyjna",
+    "priceValue": "ok. {value}",
+    "noPrice": "brak ceny",
+    "manufacturer": "Producent",
+    "category": "Kategoria",
+    "specs": "Specyfikacja",
+    "noSpecs": "Brak danych specyfikacji.",
+    "description": "Opis",
+    "compatibility": "Kompatybilność",
+    "usedIn": "Użyte w buildach",
+    "usedInEmpty": "Ten komponent nie jest jeszcze użyty w żadnym opublikowanym buildzie.",
+    "back": "Baza komponentów",
+    "notFound": "Nie znaleziono komponentu.",
+    "yes": "Tak",
+    "no": "Nie",
+    "rating": "{avg} / 5 ({count})",
+    "noRating": "Brak opinii",
+    "compare": {
+      "title": "Porównanie komponentów",
+      "subtitle": "Najlepiej porównywać części z tej samej kategorii. Wyróżnione wiersze się różnią.",
+      "empty": "Wybierz 2–3 komponenty przyciskiem „Porównaj”."
+    },
+    "review": {
+      "title": "Opinie",
+      "yours": "Twoja opinia",
+      "rating": "Ocena",
+      "body": "Opinia (opcjonalnie)",
+      "submit": "Dodaj opinię",
+      "update": "Zaktualizuj opinię",
+      "delete": "Usuń opinię",
+      "deleteConfirm": "Usunąć Twoją opinię?",
+      "saved": "Zapisano opinię.",
+      "login": "Zaloguj się, aby dodać opinię.",
+      "empty": "Brak opinii. Bądź pierwszy!",
+      "hidden": "Ukryte przez moderację",
+      "report": "Zgłoś opinię"
     }
   }
 }

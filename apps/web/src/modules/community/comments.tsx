@@ -1,7 +1,7 @@
 "use client";
 
 import { COMMUNITY_LIMITS } from "@fpv/core";
-import { type CommentWithAuthor, avatarUrl } from "@fpv/db";
+import { type CommentTarget, type CommentWithAuthor, avatarUrl } from "@fpv/db";
 import { Flag, Loader2, Reply, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -18,7 +18,8 @@ import { ReportDialog } from "./report-dialog";
 type Thread = { comment: CommentWithAuthor; replies: CommentWithAuthor[] };
 
 export function CommentsSection({
-  postId,
+  target,
+  path,
   threads,
   viewerId,
   reactions,
@@ -27,7 +28,10 @@ export function CommentsSection({
   now,
   canComment,
 }: {
-  postId: string;
+  /** Post albo build, pod którym są komentarze. */
+  target: CommentTarget;
+  /** Adres strony (powrót po zalogowaniu). */
+  path: string;
   threads: Thread[];
   viewerId: string | null;
   reactions: Record<string, string>;
@@ -37,7 +41,7 @@ export function CommentsSection({
   canComment: boolean;
 }) {
   const t = useTranslations("community.comment");
-  const shared = { viewerId, reactions, reactionCounts, supabaseUrl, now, postId, canComment };
+  const shared = { viewerId, reactions, reactionCounts, supabaseUrl, now, target, path, canComment };
 
   return (
     <section id="comments" aria-labelledby="comments-title" className="space-y-4">
@@ -45,10 +49,10 @@ export function CommentsSection({
         {t("title")}
       </h2>
       {viewerId && canComment ? (
-        <CommentForm postId={postId} />
+        <CommentForm target={target} />
       ) : !viewerId ? (
         <p className="text-sm text-muted-foreground">
-          <Link href={`/auth/login?next=${encodeURIComponent(`/community/post/${postId}`)}`} className="text-accent hover:underline">
+          <Link href={`/auth/login?next=${encodeURIComponent(path)}`} className="text-accent hover:underline">
             {t("loginToComment")}
           </Link>
         </p>
@@ -85,7 +89,8 @@ function CommentItem({
   reactionCounts,
   supabaseUrl,
   now,
-  postId,
+  target,
+  path,
   canComment,
 }: {
   comment: CommentWithAuthor;
@@ -95,7 +100,8 @@ function CommentItem({
   reactionCounts: Record<string, number>;
   supabaseUrl: string;
   now: string;
-  postId: string;
+  target: CommentTarget;
+  path: string;
   canComment: boolean;
 }) {
   const t = useTranslations("community");
@@ -139,7 +145,7 @@ function CommentItem({
             initial={reactions[comment.id] ?? null}
             count={reactionCounts[comment.id] ?? 0}
             canInteract={!!viewerId}
-            onLoginRequired={() => router.push(`/auth/login?next=${encodeURIComponent(`/community/post/${postId}`)}`)}
+            onLoginRequired={() => router.push(`/auth/login?next=${encodeURIComponent(path)}`)}
           />
           {viewerId && canComment && (
             <Button variant="ghost" size="sm" onClick={() => setReplying((r) => !r)}>
@@ -174,7 +180,7 @@ function CommentItem({
         </div>
         {error && <Alert variant="danger">{msg(error)}</Alert>}
         {replying && (
-          <CommentForm postId={postId} parentId={rootId ?? comment.id} replyTo={a?.username} onDone={() => setReplying(false)} />
+          <CommentForm target={target} parentId={rootId ?? comment.id} replyTo={a?.username} onDone={() => setReplying(false)} />
         )}
       </div>
       {reporting && <ReportDialog open onClose={() => setReporting(false)} targetType="comment" targetId={comment.id} />}
@@ -183,12 +189,12 @@ function CommentItem({
 }
 
 function CommentForm({
-  postId,
+  target,
   parentId,
   replyTo,
   onDone,
 }: {
-  postId: string;
+  target: CommentTarget;
   parentId?: string;
   replyTo?: string;
   onDone?: () => void;
@@ -209,7 +215,7 @@ function CommentForm({
         e.preventDefault();
         setError(null);
         start(async () => {
-          const res = await addCommentAction({ postId, parentId: parentId ?? null, body });
+          const res = await addCommentAction({ ...target, parentId: parentId ?? null, body });
           if (!res.ok) {
             const field = res.fieldErrors ? Object.values(res.fieldErrors)[0] : null;
             return setError(field ? `validation.${field}` : (res.error ?? "community.errors.generic"));

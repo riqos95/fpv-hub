@@ -77,8 +77,46 @@ export type Database = {
         }
         Relationships: []
       }
+      affiliate_links: {
+        Row: {
+          component_id: string
+          created_at: string
+          id: string
+          is_active: boolean
+          store_name: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          component_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          store_name: string
+          url: string
+        }
+        Update: {
+          component_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          store_name?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliate_links_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "components"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookmarks: {
         Row: {
+          build_id: string | null
+          component_id: string | null
           created_at: string
           id: string
           post_id: string | null
@@ -86,18 +124,36 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          build_id?: string | null
+          component_id?: string | null
           created_at?: string
           id?: string
           post_id?: string | null
           user_id?: string
         }
         Update: {
+          build_id?: string | null
+          component_id?: string | null
           created_at?: string
           id?: string
           post_id?: string | null
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "bookmarks_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookmarks_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "components"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "bookmarks_post_id_fkey"
             columns: ["post_id"]
@@ -114,10 +170,236 @@ export type Database = {
           },
         ]
       }
+      build_components: {
+        Row: {
+          build_id: string
+          component_id: string | null
+          custom_name: string | null
+          id: string
+          notes: string | null
+          position: number
+          price_pln: number | null
+          quantity: number
+          slot: string
+        }
+        ComputedFields: never
+        Insert: {
+          build_id: string
+          component_id?: string | null
+          custom_name?: string | null
+          id?: string
+          notes?: string | null
+          position?: number
+          price_pln?: number | null
+          quantity?: number
+          slot: string
+        }
+        Update: {
+          build_id?: string
+          component_id?: string | null
+          custom_name?: string | null
+          id?: string
+          notes?: string | null
+          position?: number
+          price_pln?: number | null
+          quantity?: number
+          slot?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "build_components_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "build_components_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "components"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      build_media: {
+        Row: {
+          build_id: string
+          created_at: string
+          height: number | null
+          id: string
+          path: string
+          position: number
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          build_id: string
+          created_at?: string
+          height?: number | null
+          id?: string
+          path: string
+          position?: number
+          width?: number | null
+        }
+        Update: {
+          build_id?: string
+          created_at?: string
+          height?: number | null
+          id?: string
+          path?: string
+          position?: number
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "build_media_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      build_ratings: {
+        Row: {
+          build_id: string
+          created_at: string
+          rating: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          build_id: string
+          created_at?: string
+          rating: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          build_id?: string
+          created_at?: string
+          rating?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "build_ratings_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "build_ratings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      builds: {
+        Row: {
+          author_id: string | null
+          category: string
+          comment_count: number
+          control_system: string
+          copied_from: string | null
+          copy_count: number
+          created_at: string
+          description: string | null
+          edited_at: string | null
+          est_cost_pln: number | null
+          hidden_at: string | null
+          hidden_by: string | null
+          hidden_reason: string | null
+          id: string
+          is_demo: boolean
+          name: string
+          published_at: string | null
+          purpose: string
+          rating_avg: number | null
+          rating_count: number
+          updated_at: string
+          video_system: string
+          weight_g: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          category: string
+          comment_count?: number
+          control_system?: string
+          copied_from?: string | null
+          copy_count?: number
+          created_at?: string
+          description?: string | null
+          edited_at?: string | null
+          est_cost_pln?: number | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          is_demo?: boolean
+          name: string
+          published_at?: string | null
+          purpose?: string
+          rating_avg?: number | null
+          rating_count?: number
+          updated_at?: string
+          video_system?: string
+          weight_g?: number | null
+        }
+        Update: {
+          author_id?: string | null
+          category?: string
+          comment_count?: number
+          control_system?: string
+          copied_from?: string | null
+          copy_count?: number
+          created_at?: string
+          description?: string | null
+          edited_at?: string | null
+          est_cost_pln?: number | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          is_demo?: boolean
+          name?: string
+          published_at?: string | null
+          purpose?: string
+          rating_avg?: number | null
+          rating_count?: number
+          updated_at?: string
+          video_system?: string
+          weight_g?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "builds_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "builds_copied_from_fkey"
+            columns: ["copied_from"]
+            isOneToOne: false
+            referencedRelation: "builds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comments: {
         Row: {
           author_id: string
           body: string
+          build_id: string | null
           created_at: string
           edited_at: string | null
           hidden_at: string | null
@@ -125,12 +407,13 @@ export type Database = {
           hidden_reason: string | null
           id: string
           parent_id: string | null
-          post_id: string
+          post_id: string | null
         }
         ComputedFields: never
         Insert: {
           author_id?: string
           body: string
+          build_id?: string | null
           created_at?: string
           edited_at?: string | null
           hidden_at?: string | null
@@ -138,11 +421,12 @@ export type Database = {
           hidden_reason?: string | null
           id?: string
           parent_id?: string | null
-          post_id: string
+          post_id?: string | null
         }
         Update: {
           author_id?: string
           body?: string
+          build_id?: string | null
           created_at?: string
           edited_at?: string | null
           hidden_at?: string | null
@@ -150,7 +434,7 @@ export type Database = {
           hidden_reason?: string | null
           id?: string
           parent_id?: string | null
-          post_id?: string
+          post_id?: string | null
         }
         Relationships: [
           {
@@ -158,6 +442,13 @@ export type Database = {
             columns: ["author_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
             referencedColumns: ["id"]
           },
           {
@@ -172,6 +463,167 @@ export type Database = {
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      component_categories: {
+        Row: {
+          created_at: string
+          icon: string | null
+          id: string
+          is_active: boolean
+          name_en: string
+          name_pl: string
+          position: number
+          slug: string
+          spec_fields: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          is_active?: boolean
+          name_en: string
+          name_pl: string
+          position?: number
+          slug: string
+          spec_fields?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          is_active?: boolean
+          name_en?: string
+          name_pl?: string
+          position?: number
+          slug?: string
+          spec_fields?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      component_reviews: {
+        Row: {
+          author_id: string
+          body: string | null
+          component_id: string
+          created_at: string
+          edited_at: string | null
+          hidden_at: string | null
+          hidden_by: string | null
+          hidden_reason: string | null
+          id: string
+          rating: number
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          body?: string | null
+          component_id: string
+          created_at?: string
+          edited_at?: string | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          rating: number
+        }
+        Update: {
+          author_id?: string
+          body?: string | null
+          component_id?: string
+          created_at?: string
+          edited_at?: string | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "component_reviews_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "component_reviews_component_id_fkey"
+            columns: ["component_id"]
+            isOneToOne: false
+            referencedRelation: "components"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      components: {
+        Row: {
+          category_id: string
+          compatibility: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          image_path: string | null
+          is_demo: boolean
+          manufacturer: string
+          name: string
+          price_pln: number | null
+          rating_avg: number | null
+          review_count: number
+          specs: NonNullable<Json>
+          updated_at: string
+          verified: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          category_id: string
+          compatibility?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          is_demo?: boolean
+          manufacturer: string
+          name: string
+          price_pln?: number | null
+          rating_avg?: number | null
+          review_count?: number
+          specs?: NonNullable<Json>
+          updated_at?: string
+          verified?: boolean
+        }
+        Update: {
+          category_id?: string
+          compatibility?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          is_demo?: boolean
+          manufacturer?: string
+          name?: string
+          price_pln?: number | null
+          rating_avg?: number | null
+          review_count?: number
+          specs?: NonNullable<Json>
+          updated_at?: string
+          verified?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "components_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "component_categories"
             referencedColumns: ["id"]
           },
         ]
@@ -213,6 +665,7 @@ export type Database = {
       notifications: {
         Row: {
           actor_id: string | null
+          build_id: string | null
           comment_id: string | null
           created_at: string
           id: number
@@ -224,6 +677,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           actor_id?: string | null
+          build_id?: string | null
           comment_id?: string | null
           created_at?: string
           id?: never
@@ -234,6 +688,7 @@ export type Database = {
         }
         Update: {
           actor_id?: string | null
+          build_id?: string | null
           comment_id?: string | null
           created_at?: string
           id?: never
@@ -248,6 +703,13 @@ export type Database = {
             columns: ["actor_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
             referencedColumns: ["id"]
           },
           {
@@ -461,6 +923,7 @@ export type Database = {
       }
       reports: {
         Row: {
+          build_id: string | null
           comment_id: string | null
           created_at: string
           details: string | null
@@ -472,11 +935,13 @@ export type Database = {
           reason: string
           reporter_id: string | null
           resolution: string | null
+          review_id: string | null
           status: string
           target_type: string
         }
         ComputedFields: never
         Insert: {
+          build_id?: string | null
           comment_id?: string | null
           created_at?: string
           details?: string | null
@@ -488,10 +953,12 @@ export type Database = {
           reason: string
           reporter_id?: string | null
           resolution?: string | null
+          review_id?: string | null
           status?: string
           target_type: string
         }
         Update: {
+          build_id?: string | null
           comment_id?: string | null
           created_at?: string
           details?: string | null
@@ -503,10 +970,18 @@ export type Database = {
           reason?: string
           reporter_id?: string | null
           resolution?: string | null
+          review_id?: string | null
           status?: string
           target_type?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "reports_build_id_fkey"
+            columns: ["build_id"]
+            isOneToOne: false
+            referencedRelation: "builds"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "reports_comment_id_fkey"
             columns: ["comment_id"]
@@ -533,6 +1008,13 @@ export type Database = {
             columns: ["reporter_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "component_reviews"
             referencedColumns: ["id"]
           },
         ]
@@ -577,8 +1059,13 @@ export type Database = {
       }
       admin_unban_user: { Args: { p_target: string }; Returns: undefined }
       bootstrap_owner: { Args: { p_user: string }; Returns: undefined }
+      copy_build: { Args: { p_build: string }; Returns: string }
       mod_resolve_report: {
         Args: { p_report: string; p_resolution?: string; p_status: string }
+        Returns: undefined
+      }
+      mod_set_build_hidden: {
+        Args: { p_build: string; p_hidden: boolean; p_reason?: string }
         Returns: undefined
       }
       mod_set_comment_hidden: {
@@ -587,6 +1074,10 @@ export type Database = {
       }
       mod_set_post_hidden: {
         Args: { p_hidden: boolean; p_post: string; p_reason?: string }
+        Returns: undefined
+      }
+      mod_set_review_hidden: {
+        Args: { p_hidden: boolean; p_reason?: string; p_review: string }
         Returns: undefined
       }
       recover_owner: { Args: { p_new_owner: string }; Returns: undefined }
