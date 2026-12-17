@@ -1,6 +1,6 @@
 import { COMPONENT_LIMITS, COMPONENT_SORTS, type ComponentFilters, normalizeUserSearch } from "@fpv/core";
 import { categoryName, listCategories, listComponents } from "@fpv/db";
-import { Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -50,14 +50,22 @@ export async function ComponentsListPage({ filters }: { filters: ComponentFilter
 
   return (
     <div className="animate-fade-up space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("subtitle")}</p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{t("title")}</h1>
+          <p className="text-muted-foreground">{t("subtitle")}</p>
+        </div>
+        <Button asChild variant="secondary">
+          <Link href="/components/submit" data-testid="submit-component-link">
+            <Plus aria-hidden />
+            {t("submitLink")}
+          </Link>
+        </Button>
       </header>
       <Alert variant="info" data-testid="catalog-disclaimer">
         <span>
-            {t("disclaimer")} {t("addedByAdmin")}
-          </span>
+          {t("disclaimer")} {t("addedBy")}
+        </span>
       </Alert>
 
       <nav aria-label={t("category")} className="flex flex-wrap gap-2" data-testid="category-pills">

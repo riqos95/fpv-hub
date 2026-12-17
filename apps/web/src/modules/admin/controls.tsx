@@ -15,6 +15,7 @@ import {
   deleteContentAction,
   resetProfileAction,
   resolveReportAction,
+  reviewComponentAction,
   setHiddenAction,
   setModeratorAction,
   unbanUserAction,
@@ -134,6 +135,37 @@ export function ModerationControls({ type, id, hidden }: { type: string; id: str
           onCancel={() => setMode(null)}
           onSubmit={(r) => run(() => deleteContentAction(type, id, r), () => setMode(null))}
           testId="mod-delete-form"
+        />
+      )}
+      {error && <Alert variant="danger" className="w-full">{error}</Alert>}
+    </div>
+  );
+}
+
+/** Zatwierdzenie albo odrzucenie (z powodem) części zgłoszonej przez użytkownika. */
+export function SubmissionControls({ componentId }: { componentId: string }) {
+  const t = useTranslations("admin.submissions");
+  const { pending, error, run } = useRunAction();
+  const [rejecting, setRejecting] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button size="sm" disabled={pending} onClick={() => run(() => reviewComponentAction(componentId, true))} data-testid="submission-approve">
+        {pending ? <Loader2 className="animate-spin" aria-hidden /> : <Check aria-hidden />}
+        {t("approve")}
+      </Button>
+      <Button size="sm" variant="ghost" className="text-danger hover:text-danger" disabled={pending} onClick={() => setRejecting(true)} data-testid="submission-reject">
+        <X aria-hidden />
+        {t("reject")}
+      </Button>
+      {rejecting && (
+        <ReasonForm
+          label={t("rejectReason")}
+          confirmLabel={t("rejectConfirm")}
+          danger
+          pending={pending}
+          onCancel={() => setRejecting(false)}
+          onSubmit={(r) => run(() => reviewComponentAction(componentId, false, r), () => setRejecting(false))}
+          testId="submission-reject-form"
         />
       )}
       {error && <Alert variant="danger" className="w-full">{error}</Alert>}

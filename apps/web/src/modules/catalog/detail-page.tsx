@@ -7,7 +7,7 @@ import {
   listBuildsUsingComponent,
   listComponentReviews,
 } from "@fpv/db";
-import { ArrowLeft, BadgeCheck, Info } from "lucide-react";
+import { ArrowLeft, BadgeCheck, ExternalLink, Info } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
@@ -90,7 +90,17 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
 
       {c.is_demo && (
         <Alert variant="warning" data-testid="component-demo-note">
-          {t("disclaimer")}
+          {t("demoNote")}
+        </Alert>
+      )}
+      {c.status === "pending" && (
+        <Alert variant="warning" data-testid="component-pending-note">
+          {t("pendingNote")}
+        </Alert>
+      )}
+      {c.status === "rejected" && (
+        <Alert variant="danger" data-testid="component-rejected-note">
+          {c.rejection_reason ? t("rejectedNote", { reason: c.rejection_reason }) : t("rejectedNoteNoReason")}
         </Alert>
       )}
 
@@ -139,7 +149,9 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
               <CardTitle>{t("review.title")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {user ? (
+              {c.status !== "approved" ? (
+                <p className="text-sm text-muted-foreground">{t("review.notApproved")}</p>
+              ) : user ? (
                 <ReviewForm componentId={c.id} initial={mine ? { rating: mine.rating, body: mine.body } : null} />
               ) : (
                 <Link href={{ pathname: "/auth/login", query: { next: `/components/${c.id}` } }} className="text-sm text-accent hover:underline">
@@ -190,7 +202,22 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
               </SpecRow>
               <SpecRow label={t("manufacturer")}>{c.manufacturer}</SpecRow>
               <SpecRow label={t("category")}>{categoryName(c.category, locale) || "–"}</SpecRow>
+              <SpecRow label={t("dataSource")}>
+                {c.verified ? t("sourceEditorial") : c.created_by && !c.is_demo ? t("sourceCommunity") : "–"}
+              </SpecRow>
             </dl>
+            {c.source_url && (
+              <a
+                href={c.source_url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="flex items-center gap-2 border-t border-border px-4 py-3 text-sm font-medium text-accent hover:underline"
+                data-testid="component-source"
+              >
+                <ExternalLink className="size-4 shrink-0" aria-hidden />
+                {t("sourceLink")}
+              </a>
+            )}
             <p className="flex gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               {t("disclaimer")}

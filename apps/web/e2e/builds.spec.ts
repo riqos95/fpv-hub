@@ -1,7 +1,9 @@
 import { type Browser, type Page, expect, test } from "@playwright/test";
 import sharp from "sharp";
 import {
+  createTestComponent,
   createTestUser,
+  deleteTestComponents,
   deleteTestUsers,
   managementAvailable,
   removeUserFiles,
@@ -35,16 +37,21 @@ test.describe("builds & components (Supabase)", () => {
   let bob: TestUser;
   let buildId = "";
   const name = `E2E freestyle ${Date.now()}`;
+  // Część testowa z ceną (prawdziwy katalog nie ma cen i nie jest zmieniany przez testy).
+  let frame: { id: string; name: string };
 
   test.beforeAll(async ({}, info) => {
     if (info.project.name !== "desktop") return;
     alice = await createTestUser(TAG);
     bob = await createTestUser(TAG);
+    await deleteTestComponents(TAG);
+    frame = await createTestComponent(TAG, { category: "frames", name: "rama freestyle 5", pricePln: 249.9, specs: { wheelbase_mm: 225, weight_g: 120 } });
   });
   test.afterAll(async ({}, info) => {
     if (info.project.name !== "desktop") return;
     for (const u of [alice, bob]) if (u) await removeUserFiles(u, "build-media");
     await deleteTestUsers(TAG);
+    await deleteTestComponents(TAG);
   });
   test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop", "flow runs once (desktop)"));
 
@@ -63,7 +70,7 @@ test.describe("builds & components (Supabase)", () => {
     return { page, close: () => context.close() };
   }
 
-  test("catalog lists demo components with a clear demo label and filters", async ({ page }) => {
+  test("catalog lists real components with a source link and filters", async ({ page }) => {
     await page.goto("/pl/components");
     await expect(page.getByTestId("catalog-disclaimer")).toBeVisible();
     await expect(page.getByTestId("component-card").first()).toBeVisible();
@@ -72,15 +79,18 @@ test.describe("builds & components (Supabase)", () => {
     const cards = page.getByTestId("component-card");
     await expect(cards.first()).toBeVisible();
     for (const text of await cards.allInnerTexts()) expect(text).toContain("Ramy");
-    await expect(cards.first().getByTestId("demo-badge")).toBeVisible();
 
-    await page.getByLabel("Szukaj po nazwie lub producencie").fill("whoop 65");
+    await page.getByLabel("Szukaj po nazwie lub producencie").fill("Source One");
     await page.getByRole("button", { name: "Filtruj" }).click();
     await expect(cards).toHaveCount(1);
+    await expect(cards.first().getByTestId("demo-badge")).toHaveCount(0);
+    await expect(cards.first()).toContainText("Zweryfikowane");
     await cards.first().getByRole("link").first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Przykładowa rama whoop 65 mm/);
-    await expect(page.getByTestId("component-specs")).toContainText("65 mm");
-    await expect(page.getByTestId("component-demo-note")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Source One V5/);
+    await expect(page.getByTestId("component-specs")).toContainText("226 mm");
+    await expect(page.getByTestId("component-source")).toHaveAttribute("href", /^https:\/\//);
+    await expect(page.getByTestId("component-source")).toHaveAttribute("rel", /noopener/);
+    await expect(page.getByTestId("component-demo-note")).toHaveCount(0);
   });
 
   test("author creates a build with a catalog part, a custom part and a photo", async ({ browser }) => {
@@ -94,9 +104,9 @@ test.describe("builds & components (Supabase)", () => {
 
     // Wiersz 1 (rama): część z bazy przez wyszukiwarkę.
     const rows = page.getByTestId("editor-part");
-    await rows.nth(0).getByTestId("part-search").fill("freestyle 5");
+    await rows.nth(0).getByTestId("part-search").fill(frame.name);
     await rows.nth(0).getByTestId("picker-option").first().click();
-    await expect(rows.nth(0).getByTestId("part-selected")).toContainText("Przykładowa rama freestyle 5");
+    await expect(rows.nth(0).getByTestId("part-selected")).toContainText(frame.name);
     // Wiersz 2 (FC): część spoza bazy z ceną.
     await rows.nth(1).getByTestId("part-search").fill("Mój FC testowy");
     await rows.nth(1).getByTestId("part-price").fill("150");
@@ -110,7 +120,7 @@ test.describe("builds & components (Supabase)", () => {
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     const parts = page.getByTestId("build-parts");
-    await expect(parts).toContainText("Przykładowa rama freestyle 5");
+    await expect(parts).toContainText(frame.name);
     await expect(parts).toContainText("Mój FC testowy");
     await expect(parts).toContainText("spoza bazy");
     await expect(page.getByText("Build testowy <b>bez HTML</b>.")).toBeVisible();
@@ -153,8 +163,7 @@ test.describe("builds & components (Supabase)", () => {
     await expect.poll(() => cardImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(640);
     await page.goto(`/pl/builds/${buildId}`);
     // Rama z bazy (cena katalogowa) + 150 zł za własny FC.
-    const frame = await one<{ price_pln: string }>(`select price_pln::text from components where name like 'Przykładowa rama freestyle 5%'`);
-    expect(Number(row.est_cost_pln)).toBeCloseTo(Number(frame.price_pln) + 150, 2);
+    expect(Number(row.est_cost_pln)).toBeCloseTo(249.9 + 150, 2);
     await close();
   });
 
@@ -212,9 +221,13 @@ test.describe("builds & components (Supabase)", () => {
   });
 
   test("compare two builds", async ({ page }) => {
-    await page.goto("/pl/builds?category=5inch");
+    // Drugi opublikowany build 5" do porównania (konto testowe; znika razem z kontem).
+    const other = `E2E drugi ${Date.now()}`;
+    await sql(`insert into public.builds (author_id, name, category, purpose, video_system, control_system, weight_g, published_at)
+               values ('${alice.id}', '${other}', '5inch', 'racing', 'hdzero', 'elrs', 560, now())`);
+    await page.goto("/pl/builds?category=5inch&sort=new");
     const ours = page.getByTestId("build-card").filter({ hasText: name });
-    const demo = page.getByTestId("build-card").filter({ hasText: "Przykładowy freestyle 5" });
+    const demo = page.getByTestId("build-card").filter({ hasText: other });
     await ours.getByTestId("compare-toggle").click();
     // Pasek porównania jest przyklejony do dołu ekranu: przewijamy kartę do środka widoku.
     await demo.getByTestId("compare-toggle").evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -225,13 +238,13 @@ test.describe("builds & components (Supabase)", () => {
     await expect(page).toHaveURL(/\/builds\/compare\?ids=/);
     const table = page.getByTestId("compare-table");
     await expect(table).toContainText(name);
-    await expect(table).toContainText("Przykładowy freestyle 5");
+    await expect(table).toContainText(other);
     await expect(table.locator("tr[data-diff='1']").first()).toBeVisible();
   });
 
   test("user reviews and bookmarks a component", async ({ browser }) => {
     const { page, close } = await as(browser, bob);
-    const c = await one<{ id: string }>(`select id from components where name like 'Przykładowa rama freestyle 5%'`);
+    const c = frame;
     await page.goto(`/pl/components/${c.id}`);
     await expect(page.getByTestId("used-in-builds")).toContainText(name);
     const form = page.getByTestId("review-form");

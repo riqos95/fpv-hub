@@ -22,9 +22,9 @@ do $$ begin
   perform set_config('fpv.allow_owner_change', '', true);
   insert into public.account_bans (user_id, reason) values ('00000000-0000-0000-0000-0000000000d2', 'spam test');
   -- Komponent w katalogu (jak po dodaniu w panelu) i post z komentarzem (do testu odpowiedzi między celami).
-  insert into public.components (id, category_id, name, manufacturer, price_pln, is_demo) values
+  insert into public.components (id, category_id, name, manufacturer, price_pln, is_demo, status) values
     ('20000000-0000-0000-0000-000000000001', (select id from public.component_categories where slug = 'motors'),
-     'Testowy silnik 2207', 'Test', 100, true);
+     'Testowy silnik 2207', 'Test', 100, true, 'approved');
   insert into public.posts (id, author_id, body, published_at) values
     ('20000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000e2', 'Post testowy', now());
   insert into public.comments (id, post_id, author_id, body) values

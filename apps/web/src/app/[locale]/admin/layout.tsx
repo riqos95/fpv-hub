@@ -51,7 +51,10 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
     );
   }
 
-  const { count } = await ready.supabase.from("reports").select("id", { count: "exact", head: true }).eq("status", "open");
+  const [{ count }, pending] = await Promise.all([
+    ready.supabase.from("reports").select("id", { count: "exact", head: true }).eq("status", "open"),
+    ready.supabase.from("components").select("id", { count: "exact", head: true }).eq("status", "pending"),
+  ]);
   return (
     <div className="animate-fade-up grid gap-6 lg:grid-cols-[14rem_1fr]">
       <div className="min-w-0 space-y-4">
@@ -61,7 +64,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
             {t(`roles.${ready.role}`)}
           </Badge>
         </div>
-        <AdminNav isOwner={ready.role === "owner"} openReports={count ?? null} />
+        <AdminNav isOwner={ready.role === "owner"} openReports={count ?? null} pendingSubmissions={pending.count ?? null} />
       </div>
       <div className="min-w-0 space-y-6">{children}</div>
     </div>

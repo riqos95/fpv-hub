@@ -240,6 +240,7 @@ export async function saveComponentAction(input: unknown, componentId: string | 
     compatibility: p.data.compatibility,
     is_demo: p.data.isDemo,
     verified: p.data.verified,
+    source_url: p.data.sourceUrl,
     specs: specs.specs,
   };
   if (componentId) {
@@ -266,6 +267,29 @@ export async function deleteComponentAction(componentId: string): Promise<Action
   if (error) return { ok: false, error: communityErrorKey(error) };
   if (!data?.length) return { ok: false, error: NOT_ALLOWED };
   done();
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------- zgłoszenia części (staff z MFA)
+
+/** Zatwierdzenie lub odrzucenie zgłoszonej części (RPC: rola, MFA, audit log, powiadomienie). */
+export async function reviewComponentAction(componentId: string, approve: boolean, reason?: string): Promise<ActionResult> {
+  const ctx = await session();
+  if (!ctx) return { ok: false, error: SESSION_EXPIRED };
+  const id = z.uuid().safeParse(componentId);
+  if (!id.success) return { ok: false, error: GENERIC };
+  if (!approve) {
+    const err = reasonError(reason);
+    if (err) return { ok: false, error: err };
+  }
+  const { error } = await ctx.supabase.rpc("mod_review_component", {
+    p_id: id.data,
+    p_approve: approve,
+    p_reason: approve ? undefined : (reason ?? "").trim(),
+  });
+  if (error) return { ok: false, error: error.code === "22023" ? "admin.submissions.alreadyReviewed" : communityErrorKey(error) };
+  done();
+  revalidatePath("/[locale]/components", "layout");
   return { ok: true };
 }
 

@@ -233,6 +233,7 @@ export type ComponentInitial = {
   pricePln: string;
   description: string;
   compatibility: string;
+  sourceUrl: string;
   isDemo: boolean;
   verified: boolean;
   specs: Record<string, string>;
@@ -262,6 +263,7 @@ export function ComponentForm({ categories, initial }: { categories: ComponentCa
               pricePln: v.pricePln,
               description: v.description,
               compatibility: v.compatibility,
+              sourceUrl: v.sourceUrl,
               isDemo: v.isDemo,
               verified: v.verified,
               specs: v.specs,
@@ -325,6 +327,9 @@ export function ComponentForm({ categories, initial }: { categories: ComponentCa
       </Field>
       <Field id="cmp-compat" label={t("compatibility")} error={errors.compatibility}>
         <Textarea {...fieldAria("cmp-compat", errors.compatibility)} rows={2} maxLength={2000} value={v.compatibility} onChange={(e) => setV({ ...v, compatibility: e.target.value })} />
+      </Field>
+      <Field id="cmp-source" label={t("sourceUrl")} hint={t("sourceUrlHint")} error={errors.sourceUrl}>
+        <Input {...fieldAria("cmp-source", errors.sourceUrl, true)} type="url" inputMode="url" maxLength={500} value={v.sourceUrl} onChange={(e) => setV({ ...v, sourceUrl: e.target.value })} />
       </Field>
       <div className="flex flex-wrap gap-6">
         <label className="flex items-center gap-2 text-sm">

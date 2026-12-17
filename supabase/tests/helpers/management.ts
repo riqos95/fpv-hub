@@ -56,6 +56,8 @@ export async function createTestUser(tag: string): Promise<TestUser> {
 export async function deleteTestUsers(tag?: string): Promise<number> {
   if (tag !== undefined && !/^[a-z0-9]+$/.test(tag)) throw new Error("invalid tag");
   const pattern = tag ? `${TEST_EMAIL_PREFIX}${tag}-%@example.com` : `${TEST_EMAIL_PREFIX}%@example.com`;
+  // Części zgłoszone przez konta testowe (created_by -> on delete set null) kasujemy przed kontami.
+  await sql(`delete from public.components where created_by in (select id from auth.users where email like '${pattern}')`);
   const rows = await sql<{ n: number }>(`
     with u as (select id from auth.users where email like '${pattern}'),
     -- Zgłoszenia zostają po usunięciu konta (historia moderacji), więc testowe kasujemy jawnie.
@@ -93,4 +95,30 @@ export async function removeUserFiles(user: TestUser, bucket: string): Promise<n
   if (rows.length) await client.storage.from(bucket).remove(rows.map((r) => r.name));
   await client.auth.signOut();
   return rows.length;
+}
+
+/** Prefiks nazw części testowych (tworzonych bezpośrednio w bazie, poza prawdziwym katalogiem). */
+export const TEST_COMPONENT_PREFIX = "E2E-";
+
+/**
+ * Tworzy zatwierdzoną część testową w katalogu (np. z ceną i masą do testów kosztu i masy buildu),
+ * żeby testy nie zmieniały liczników prawdziwych części. Usuwa ją deleteTestComponents(tag).
+ */
+export async function createTestComponent(
+  tag: string,
+  o: { category: string; name: string; pricePln?: number | null; specs?: Record<string, unknown> },
+): Promise<{ id: string; name: string }> {
+  if (!/^[a-z0-9]+$/.test(tag) || !/^[a-z-]+$/.test(o.category)) throw new Error("invalid args");
+  const id = crypto.randomUUID();
+  const name = `${TEST_COMPONENT_PREFIX}${tag} ${o.name}`;
+  await sql(`
+    insert into public.components (id, category_id, name, manufacturer, specs, price_pln, source_url, status, verified, is_demo)
+    values (${lit(id)}, (select id from public.component_categories where slug = ${lit(o.category)}), ${lit(name)}, 'Test',
+      ${lit(JSON.stringify(o.specs ?? {}))}::jsonb, ${o.pricePln ?? "null"}, 'https://example.com/test', 'approved', false, false)`);
+  return { id, name };
+}
+
+export async function deleteTestComponents(tag: string): Promise<void> {
+  if (!/^[a-z0-9]+$/.test(tag)) throw new Error("invalid tag");
+  await sql(`delete from public.components where name like '${TEST_COMPONENT_PREFIX}${tag} %'`);
 }

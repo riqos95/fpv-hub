@@ -88,7 +88,28 @@ export const componentCategorySchema = articleCategorySchema.extend({
   specFields: specFieldsJsonSchema,
 });
 
-export const COMPONENT_FORM_LIMITS = { nameMax: 120, manufacturerMax: 80, descriptionMax: 5000, compatibilityMax: 2000, priceMax: 999_999 } as const;
+export const COMPONENT_FORM_LIMITS = {
+  nameMax: 120,
+  manufacturerMax: 80,
+  descriptionMax: 5000,
+  compatibilityMax: 2000,
+  priceMax: 999_999,
+  sourceUrlMax: 500,
+  submissionDescriptionMax: 1000,
+} as const;
+
+/** Adres https bez spacji (źródło specyfikacji). Inne schematy (http, javascript:) są odrzucane. */
+export function isHttpsUrl(v: string): boolean {
+  // Host: etykiety z liter/cyfr/myślników rozdzielone kropkami (min. jedna kropka), opcjonalny port i ścieżka.
+  return /^https:\/\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d{1,5})?(?:[/?#]\S*)?$/i.test(v);
+}
+
+const sourceUrl = trimmed.pipe(
+  z
+    .string()
+    .max(COMPONENT_FORM_LIMITS.sourceUrlMax, "admin.component.sourceUrl")
+    .refine((v) => v === "" || isHttpsUrl(v), "admin.component.sourceUrl"),
+);
 
 const optionalLong = (max: number, key: string) =>
   trimmed
@@ -120,11 +141,26 @@ export const componentFormSchema = z.object({
     }),
   description: optionalLong(COMPONENT_FORM_LIMITS.descriptionMax, "admin.component.descriptionLong"),
   compatibility: optionalLong(COMPONENT_FORM_LIMITS.compatibilityMax, "admin.component.compatibilityLong"),
+  sourceUrl: sourceUrl.optional().transform((v) => (v ? v : null)),
   isDemo: z.boolean(),
   verified: z.boolean(),
   specs: z.record(z.string(), z.union([z.string(), z.boolean(), z.number(), z.null()])).default({}),
 });
 export type ComponentFormInput = z.input<typeof componentFormSchema>;
+
+/**
+ * Zgłoszenie części przez użytkownika: bez ceny, zdjęcia i flag katalogu (status ustawia baza).
+ * Link do źródła (strona producenta / oficjalna specyfikacja) jest obowiązkowy.
+ */
+export const componentSubmissionSchema = z.object({
+  categoryId: z.uuid("admin.component.category"),
+  name: componentFormSchema.shape.name,
+  manufacturer: componentFormSchema.shape.manufacturer,
+  sourceUrl: sourceUrl.pipe(z.string().min(1, "admin.component.sourceUrlRequired")),
+  description: optionalLong(COMPONENT_FORM_LIMITS.submissionDescriptionMax, "admin.component.submissionDescriptionLong"),
+  specs: z.record(z.string(), z.union([z.string(), z.boolean(), z.number(), z.null()])).default({}),
+});
+export type ComponentSubmissionInput = z.input<typeof componentSubmissionSchema>;
 
 /**
  * Zamienia wartości specyfikacji z formularza na JSON zgodny z polami kategorii.

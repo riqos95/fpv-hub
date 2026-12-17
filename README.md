@@ -33,7 +33,7 @@ Testy e2e wymagają przeglądarki Playwright (`pnpm --filter @fpv/web exec playw
 | `pnpm test:db:remote` | testy SQL/RLS na prawdziwym projekcie (zmiany wycofywane) |
 | `pnpm test:api` | testy bezpośrednich zapytań do API Supabase |
 | `pnpm db:migrate` | wgranie nowych migracji do projektu Supabase |
-| `pnpm db:seed` | wgranie danych przykładowych (oznaczone „Przykładowe” / „Poradnik redakcji”; usuwanie: `delete from builds where is_demo; delete from components where is_demo; delete from articles where is_demo`) |
+| `pnpm db:seed` | wgranie katalogu części (prawdziwe produkty ze źródłem, `supabase/seed/10_components_catalog.sql`) i poradników redakcji (`is_demo`, „Poradnik redakcji”; usuwanie: `delete from articles where is_demo`) |
 | `pnpm check` | typecheck + lint + testy + build |
 | `pnpm db:types` | regeneracja typów bazy (`packages/db/src/types.generated.ts`) |
 | `pnpm owner:bootstrap` / `owner:recover` | jednorazowe nadanie / odzyskanie roli ownera (lokalnie, klucz `service_role` tylko w zmiennej środowiskowej) |

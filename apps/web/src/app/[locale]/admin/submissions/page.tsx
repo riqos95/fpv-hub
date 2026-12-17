@@ -1,0 +1,82 @@
+import type { Locale } from "@fpv/i18n";
+import { categoryName, listPendingComponents } from "@fpv/db";
+import { ExternalLink } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Link } from "@/i18n/navigation";
+import { SubmissionControls } from "@/modules/admin/controls";
+import { requireAdmin } from "@/modules/admin/server";
+import { AdminHeader, Empty, formatDateTime } from "@/modules/admin/ui";
+import { specLines } from "@/modules/catalog/spec-lines";
+
+/** Kolejka zgłoszonych części (moderator i owner z MFA). Odczyt i decyzję sprawdza baza. */
+export default async function Page({ params }: PageProps<"/[locale]/admin/submissions">) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const ctx = await requireAdmin(locale, "/admin/submissions");
+  if (!ctx) return null;
+  const t = await getTranslations("admin.submissions");
+  const tc = await getTranslations("catalog");
+  const items = await listPendingComponents(ctx.supabase);
+  const labels = { yes: tc("yes"), no: tc("no") };
+
+  return (
+    <>
+      <AdminHeader title={t("title")} description={t("description")} />
+      {items.length === 0 ? (
+        <Empty>{t("empty")}</Empty>
+      ) : (
+        <ul className="space-y-3" data-testid="submission-list">
+          {items.map((c) => {
+            const lines = specLines(c.category?.spec_fields, c.specs, locale, labels);
+            return (
+              <li key={c.id}>
+                <Card className="space-y-3 p-4" data-testid="submission-item">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <Badge variant="muted">{categoryName(c.category, locale)}</Badge>
+                    {c.author ? (
+                      <Link href={`/u/${c.author.username}`} className="hover:text-foreground">{`@${c.author.username}`}</Link>
+                    ) : (
+                      <span>{t("noAuthor")}</span>
+                    )}
+                    <span>{formatDateTime(c.created_at, locale)}</span>
+                  </div>
+                  <div>
+                    <p className="font-semibold">{c.name}</p>
+                    <p className="text-sm text-muted-foreground">{c.manufacturer}</p>
+                  </div>
+                  {c.source_url && (
+                    <a
+                      href={c.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="inline-flex max-w-full items-center gap-1.5 break-all text-sm text-accent hover:underline"
+                      data-testid="submission-source"
+                    >
+                      <ExternalLink className="size-3.5 shrink-0" aria-hidden />
+                      {c.source_url}
+                    </a>
+                  )}
+                  {lines.length > 0 && (
+                    <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
+                      {lines.map((l) => (
+                        <div key={l.key} className="flex gap-2">
+                          <dt className="text-muted-foreground">{l.label}:</dt>
+                          <dd className="font-medium">{l.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {c.description && <p className="whitespace-pre-line break-words text-sm">{c.description}</p>}
+                  <p className="text-xs text-muted-foreground">{t("checkHint")}</p>
+                  <SubmissionControls componentId={c.id} />
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </>
+  );
+}
