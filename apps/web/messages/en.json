@@ -43,6 +43,10 @@
       "title": "Knowledge",
       "description": "Guides from the basics to advanced topics."
     },
+    "cheatsheet": {
+      "title": "Cheat sheet",
+      "description": "Rules in a nutshell: zones, A1/A2/A3, limits and duties."
+    },
     "spots": {
       "title": "Flying spots",
       "description": "Community map of places to fly."
@@ -1158,6 +1162,248 @@
       "deleteConfirm": "Delete the article with its comments? This cannot be undone.",
       "imageType": "Supported formats: JPEG, PNG, WebP.",
       "uploadFailed": "Could not upload the image. Please try again."
+    },
+    "cheatsheetLink": "Pilot cheat sheet",
+    "cheatsheetDescription": "Zones, A1/A2/A3, limits and duties on one page."
+  },
+  "cheatsheet": {
+    "title": "Pilot cheat sheet",
+    "subtitle": "The key rules for flying in Poland in one place: limits, subcategories, zones and duties.",
+    "asOf": "As of December 2026 · open category (recreational)",
+    "print": "Print / save as PDF",
+    "toc": "Contents",
+    "jump": {
+      "limits": "Numbers",
+      "fpv": "Your FPV drone",
+      "subcategories": "A1 / A2 / A3",
+      "zones": "Zones",
+      "duties": "Duties",
+      "never": "Don'ts",
+      "checklist": "Before flight",
+      "sources": "Sources"
+    },
+    "limits": {
+      "title": "Key numbers",
+      "items": {
+        "height": {
+          "value": "120 m",
+          "label": "maximum height",
+          "note": "From the closest point of the ground. Near an obstacle taller than 105 m: up to 15 m above it, at its owner's request."
+        },
+        "mass": {
+          "value": "< 25 kg",
+          "label": "take-off mass in the open category",
+          "note": "Heavier drones fall under the specific category."
+        },
+        "a2": {
+          "value": "30 m / 5 m",
+          "label": "from uninvolved people in A2",
+          "note": "5 m only in low-speed mode (up to 3 m/s)."
+        },
+        "a3": {
+          "value": "150 m",
+          "label": "from built-up areas in A3",
+          "note": "From residential, commercial, industrial and recreational areas."
+        },
+        "age": {
+          "value": "14 years",
+          "label": "minimum pilot age",
+          "note": "Younger pilots only under supervision of a qualified person."
+        },
+        "vlos": {
+          "value": "VLOS",
+          "label": "drone always within sight",
+          "note": "Flying with goggles? An observer who sees the drone must stand next to you."
+        },
+        "insurance": {
+          "value": "250 g – 20 kg",
+          "label": "mandatory liability insurance",
+          "note": "Since 13.11.2025, also for recreational flying. No policy: fine up to PLN 4000."
+        },
+        "exam": {
+          "value": "75%",
+          "label": "A1/A3 test pass mark",
+          "note": "Free online training and test; the certificate is valid for 5 years."
+        }
+      }
+    },
+    "fpv": {
+      "title": "Your FPV drone: which subcategory do you fly in?",
+      "intro": "Most FPV drones are self-built or ready-made without a class label (C0–C4). For them, take-off mass decides:",
+      "under": {
+        "title": "Under 250 g",
+        "body": "Subcategory A1. Never over assemblies of people; avoid flying over uninvolved people."
+      },
+      "over": {
+        "title": "250 g and more (up to 25 kg)",
+        "body": "Subcategory A3: far from people, no uninvolved people in the flight area, 150 m from built-up areas. You need the A1/A3 certificate."
+      },
+      "note": "Drone with a camera = operator registration, even under 250 g (toys excepted)."
+    },
+    "subcategories": {
+      "title": "Subcategories A1, A2, A3",
+      "drones": "Drones",
+      "rules": "Rules",
+      "license": "Qualifications",
+      "a1": {
+        "name": "A1",
+        "tagline": "Over people (but not over crowds)",
+        "drones": [
+          "class C0 (under 250 g)",
+          "class C1 (under 900 g)",
+          "self-built or unclassed under 250 g"
+        ],
+        "rules": [
+          "never over assemblies of people",
+          "C0 and under 250 g: avoid flying over uninvolved people",
+          "C1: do not plan to fly over uninvolved people; keep any accidental overflight as short as possible"
+        ],
+        "license": [
+          "C0 and under 250 g: know the manufacturer's manual (A1/A3 training recommended)",
+          "C1: A1/A3 certificate (online training and test)"
+        ]
+      },
+      "a2": {
+        "name": "A2",
+        "tagline": "Close to people",
+        "drones": [
+          "class C2 (under 4 kg)"
+        ],
+        "rules": [
+          "at least 30 m horizontally from uninvolved people",
+          "5 m with low-speed mode on (up to 3 m/s)",
+          "never over uninvolved people"
+        ],
+        "license": [
+          "A1/A3 certificate",
+          "plus the A2 certificate: self-practical training and an additional theory exam"
+        ]
+      },
+      "a3": {
+        "name": "A3",
+        "tagline": "Far from people",
+        "drones": [
+          "classes C2, C3, C4 (under 25 kg)",
+          "self-built under 25 kg",
+          "unclassed drones placed on the market before 1.01.2024, under 25 kg"
+        ],
+        "rules": [
+          "no uninvolved people in the flight area",
+          "at least 150 m horizontally from residential, commercial, industrial and recreational areas"
+        ],
+        "license": [
+          "A1/A3 certificate (online training and test)"
+        ]
+      }
+    },
+    "zones": {
+      "title": "Drone zones in Poland",
+      "intro": "Check zones on the PANSA map (DroneMap) and in the DroneTower app. They can appear at any time, so check before every flight.",
+      "items": {
+        "p": {
+          "code": "DRA-P",
+          "name": "Prohibited zone",
+          "body": "No flying. Usually over government, military, power plant and other protected sites."
+        },
+        "r": {
+          "code": "DRA-R",
+          "name": "Restricted zone",
+          "body": "Flight only with the zone manager's consent or under set conditions. RH, RM and RL indicate a high, medium or low chance of approval."
+        },
+        "airport": {
+          "code": "CTR / ATZ",
+          "name": "Airport areas",
+          "body": "DRA-R zones surround airports. The closer to the airport, the stricter the conditions. Right next to an airport every flight needs approval and often a mission plan in drony.gov.pl."
+        },
+        "t": {
+          "code": "DRA-T",
+          "name": "Technical requirements",
+          "body": "Flight allowed if the drone meets the stated technical requirements."
+        },
+        "i": {
+          "code": "DRA-I",
+          "name": "Information zone",
+          "body": "No ban, but information relevant to flight safety. Read it before take-off."
+        },
+        "temp": {
+          "code": "Temporary",
+          "name": "Temporary zones",
+          "body": "Set up e.g. for events or for security reasons. They may apply even where flying was allowed yesterday."
+        }
+      },
+      "dronetower": "Before every flight, check in with PANSA's DroneTower app and make sure there are no restrictions at your location."
+    },
+    "duties": {
+      "title": "Duties: tick once, remember always",
+      "items": {
+        "register": {
+          "title": "Operator registration",
+          "body": "Free at drony.gov.pl. Required if the drone has a camera (toys excepted) or weighs 250 g or more."
+        },
+        "number": {
+          "title": "Operator number on the drone",
+          "body": "Put it on every drone. Class C1–C3 drones have Remote ID: enter your operator number there."
+        },
+        "a1a3": {
+          "title": "A1/A3 certificate",
+          "body": "Free online training and test (40 questions, 75% pass mark). Valid for 5 years."
+        },
+        "a2": {
+          "title": "A2 certificate",
+          "body": "Only for flying close to people with a class C2 drone. Requires A1/A3, practical training and an additional exam."
+        },
+        "insurance": {
+          "title": "Liability insurance",
+          "body": "Mandatory since 13.11.2025 for drones of 250 g – 20 kg, also for recreational flying."
+        },
+        "observer": {
+          "title": "Observer when flying with goggles",
+          "body": "Stands next to you, sees the drone and warns you about hazards. You must be able to hear each other."
+        },
+        "checkin": {
+          "title": "DroneTower check-in",
+          "body": "Before every flight, after checking the zone map."
+        },
+        "documents": {
+          "title": "Documents on you",
+          "body": "Pilot certificate, operator number and proof of insurance. A phone copy is fine."
+        }
+      }
+    },
+    "never": {
+      "title": "Don'ts",
+      "items": [
+        "Don't fly over assemblies of people (concerts, beaches, fairs, matches).",
+        "Don't fly in a DRA-P zone, or in DRA-R without approval.",
+        "Don't climb higher than 120 m above the ground.",
+        "Don't fly with goggles without an observer.",
+        "Don't carry dangerous goods and don't drop anything from the drone.",
+        "Don't fly near emergency operations (fire, accident) without the services' permission.",
+        "Don't record or publish images of people without their consent. Respect privacy and property."
+      ]
+    },
+    "checklist": {
+      "title": "Before flight in 60 seconds",
+      "items": [
+        "Zones checked, DroneTower check-in done",
+        "Observer next to me, no uninvolved people in the flight area",
+        "Weather and wind OK, good visibility",
+        "Props intact and tight, battery charged and not swollen",
+        "Failsafe tested, link (LQ/RSSI) fine",
+        "Video channel agreed with other pilots"
+      ],
+      "more": "Full checklist"
+    },
+    "sources": {
+      "title": "Official sources",
+      "intro": "This cheat sheet is a summary. Current law and official information always prevail:",
+      "links": {
+        "drony": "drony.gov.pl: registration, training, exams",
+        "ulc": "ULC: open category (PDF)",
+        "pansa": "PANSA: DroneMap zone map",
+        "easa": "EASA: FPV in the open category"
+      },
+      "article": "Read the guide “Regulations: where to start”"
     }
   },
   "spots": {

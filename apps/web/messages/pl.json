@@ -43,6 +43,10 @@
       "title": "Wiedza",
       "description": "Poradniki od podstaw do zaawansowanych tematów."
     },
+    "cheatsheet": {
+      "title": "Ściąga",
+      "description": "Przepisy w pigułce: strefy, A1/A2/A3, limity i obowiązki."
+    },
     "spots": {
       "title": "Miejscówki",
       "description": "Mapa miejsc do latania dodawanych przez społeczność."
@@ -1158,6 +1162,248 @@
       "deleteConfirm": "Usunąć artykuł razem z komentarzami? Tej operacji nie można cofnąć.",
       "imageType": "Obsługiwane formaty: JPEG, PNG, WebP.",
       "uploadFailed": "Nie udało się wysłać obrazu. Spróbuj ponownie."
+    },
+    "cheatsheetLink": "Ściąga pilota",
+    "cheatsheetDescription": "Strefy, A1/A2/A3, limity i obowiązki na jednej stronie."
+  },
+  "cheatsheet": {
+    "title": "Ściąga pilota",
+    "subtitle": "Najważniejsze zasady latania w Polsce w jednym miejscu: limity, podkategorie, strefy i obowiązki.",
+    "asOf": "Stan na grudzień 2026 · kategoria otwarta (rekreacyjnie)",
+    "print": "Drukuj / zapisz PDF",
+    "toc": "Spis",
+    "jump": {
+      "limits": "Liczby",
+      "fpv": "Twój dron FPV",
+      "subcategories": "A1 / A2 / A3",
+      "zones": "Strefy",
+      "duties": "Obowiązki",
+      "never": "Zakazy",
+      "checklist": "Przed lotem",
+      "sources": "Źródła"
+    },
+    "limits": {
+      "title": "Najważniejsze liczby",
+      "items": {
+        "height": {
+          "value": "120 m",
+          "label": "maksymalna wysokość",
+          "note": "Od najbliższego punktu terenu. Przy przeszkodzie wyższej niż 105 m: do 15 m ponad nią, na prośbę jej właściciela."
+        },
+        "mass": {
+          "value": "< 25 kg",
+          "label": "masa startowa w kategorii otwartej",
+          "note": "Cięższe drony to już kategoria szczególna."
+        },
+        "a2": {
+          "value": "30 m / 5 m",
+          "label": "od osób postronnych w A2",
+          "note": "5 m tylko w trybie niskiej prędkości (do 3 m/s)."
+        },
+        "a3": {
+          "value": "150 m",
+          "label": "od zabudowy w A3",
+          "note": "Od terenów mieszkalnych, handlowych, przemysłowych i rekreacyjnych."
+        },
+        "age": {
+          "value": "14 lat",
+          "label": "minimalny wiek pilota",
+          "note": "Młodsi tylko pod nadzorem osoby z uprawnieniami."
+        },
+        "vlos": {
+          "value": "VLOS",
+          "label": "dron zawsze w zasięgu wzroku",
+          "note": "Latasz w goglach? Obok ciebie musi stać obserwator, który widzi drona."
+        },
+        "insurance": {
+          "value": "250 g – 20 kg",
+          "label": "obowiązkowe OC",
+          "note": "Od 13.11.2025, także rekreacyjnie. Brak polisy: kara do 4000 zł."
+        },
+        "exam": {
+          "value": "75%",
+          "label": "próg testu A1/A3",
+          "note": "Szkolenie i test online za darmo; uprawnienia ważne 5 lat."
+        }
+      }
+    },
+    "fpv": {
+      "title": "Twój dron FPV: w której podkategorii latasz?",
+      "intro": "Większość dronów FPV to konstrukcje własne lub gotowce bez oznaczenia klasy (C0–C4). Dla nich liczy się masa startowa:",
+      "under": {
+        "title": "Poniżej 250 g",
+        "body": "Podkategoria A1. Nigdy nad zgromadzeniami ludzi, unikaj przelotów nad osobami postronnymi."
+      },
+      "over": {
+        "title": "250 g i więcej (do 25 kg)",
+        "body": "Podkategoria A3: z dala od ludzi, w obszarze lotu nie może być osób postronnych, 150 m od zabudowy. Potrzebujesz świadectwa A1/A3."
+      },
+      "note": "Dron z kamerą = rejestracja operatora, nawet poniżej 250 g (wyjątek: zabawki)."
+    },
+    "subcategories": {
+      "title": "Podkategorie A1, A2, A3",
+      "drones": "Drony",
+      "rules": "Zasady",
+      "license": "Uprawnienia",
+      "a1": {
+        "name": "A1",
+        "tagline": "Nad ludźmi (ale nie nad tłumem)",
+        "drones": [
+          "klasa C0 (poniżej 250 g)",
+          "klasa C1 (poniżej 900 g)",
+          "własna konstrukcja lub bez klasy poniżej 250 g"
+        ],
+        "rules": [
+          "nigdy nad zgromadzeniami ludzi",
+          "C0 i poniżej 250 g: unikaj przelotów nad osobami postronnymi",
+          "C1: nie planuj przelotów nad osobami postronnymi; przypadkowy przelot skróć do minimum"
+        ],
+        "license": [
+          "C0 i poniżej 250 g: znajomość instrukcji producenta (szkolenie A1/A3 zalecane)",
+          "C1: świadectwo A1/A3 (szkolenie i test online)"
+        ]
+      },
+      "a2": {
+        "name": "A2",
+        "tagline": "Blisko ludzi",
+        "drones": [
+          "klasa C2 (poniżej 4 kg)"
+        ],
+        "rules": [
+          "co najmniej 30 m w poziomie od osób postronnych",
+          "5 m, gdy włączony jest tryb niskiej prędkości (do 3 m/s)",
+          "nigdy nad osobami postronnymi"
+        ],
+        "license": [
+          "świadectwo A1/A3",
+          "plus świadectwo kompetencji A2: samodzielne szkolenie praktyczne i dodatkowy egzamin teoretyczny"
+        ]
+      },
+      "a3": {
+        "name": "A3",
+        "tagline": "Z dala od ludzi",
+        "drones": [
+          "klasy C2, C3, C4 (poniżej 25 kg)",
+          "własna konstrukcja poniżej 25 kg",
+          "drony bez klasy wprowadzone do obrotu przed 1.01.2024, poniżej 25 kg"
+        ],
+        "rules": [
+          "w obszarze lotu nie może być osób postronnych",
+          "co najmniej 150 m w poziomie od terenów mieszkalnych, handlowych, przemysłowych i rekreacyjnych"
+        ],
+        "license": [
+          "świadectwo A1/A3 (szkolenie i test online)"
+        ]
+      }
+    },
+    "zones": {
+      "title": "Strefy (geostrefy) w Polsce",
+      "intro": "Strefy sprawdzisz na mapie PAŻP (DroneMap) i w aplikacji DroneTower. Mogą pojawić się w każdej chwili, więc sprawdzaj je przed każdym lotem.",
+      "items": {
+        "p": {
+          "code": "DRA-P",
+          "name": "Strefa zakazana",
+          "body": "Lot zabroniony. Zwykle nad obiektami rządowymi, wojskowymi, elektrowniami i innymi obiektami chronionymi."
+        },
+        "r": {
+          "code": "DRA-R",
+          "name": "Strefa z ograniczeniami",
+          "body": "Lot tylko za zgodą zarządzającego strefą lub na określonych warunkach. Oznaczenia RH, RM i RL mówią, czy szansa na zgodę jest wysoka, średnia czy niska."
+        },
+        "airport": {
+          "code": "CTR / ATZ",
+          "name": "Rejony lotnisk",
+          "body": "Wokół lotnisk obowiązują strefy DRA-R. Im bliżej lotniska, tym ostrzejsze warunki. Tuż przy lotnisku każdy lot wymaga zgody, a często też planu misji w drony.gov.pl."
+        },
+        "t": {
+          "code": "DRA-T",
+          "name": "Wymagania techniczne",
+          "body": "Lot dozwolony, jeśli dron spełnia wskazane wymagania techniczne."
+        },
+        "i": {
+          "code": "DRA-I",
+          "name": "Strefa informacyjna",
+          "body": "Bez zakazu, ale z informacjami ważnymi dla bezpieczeństwa lotu. Przeczytaj je przed startem."
+        },
+        "temp": {
+          "code": "Tymczasowe",
+          "name": "Strefy czasowe",
+          "body": "Ustanawiane np. na czas wydarzeń lub ze względów bezpieczeństwa. Mogą obowiązywać nawet tam, gdzie wczoraj można było latać."
+        }
+      },
+      "dronetower": "Przed każdym lotem zgłoś lot (check-in) w aplikacji DroneTower PAŻP i sprawdź, czy w miejscu lotu nie ma ograniczeń."
+    },
+    "duties": {
+      "title": "Obowiązki: odhacz raz, pamiętaj zawsze",
+      "items": {
+        "register": {
+          "title": "Rejestracja operatora",
+          "body": "Bezpłatnie na drony.gov.pl. Wymagana, gdy dron ma kamerę (poza zabawkami) lub waży 250 g i więcej."
+        },
+        "number": {
+          "title": "Numer operatora na dronie",
+          "body": "Umieść go na każdym dronie. Drony z klasą C1–C3 mają Remote ID: wpisz do niego numer operatora."
+        },
+        "a1a3": {
+          "title": "Świadectwo A1/A3",
+          "body": "Darmowe szkolenie i test online (40 pytań, próg 75%). Ważne 5 lat."
+        },
+        "a2": {
+          "title": "Świadectwo A2",
+          "body": "Tylko do lotów blisko ludzi dronem klasy C2. Wymaga A1/A3, szkolenia praktycznego i dodatkowego egzaminu."
+        },
+        "insurance": {
+          "title": "Ubezpieczenie OC",
+          "body": "Obowiązkowe od 13.11.2025 dla dronów 250 g – 20 kg, także przy lotach rekreacyjnych."
+        },
+        "observer": {
+          "title": "Obserwator przy lotach w goglach",
+          "body": "Stoi obok ciebie, widzi drona i ostrzega przed zagrożeniami. Musicie się słyszeć."
+        },
+        "checkin": {
+          "title": "Check-in w DroneTower",
+          "body": "Przed każdym lotem, po sprawdzeniu stref na mapie."
+        },
+        "documents": {
+          "title": "Dokumenty przy sobie",
+          "body": "Świadectwo kompetencji, numer operatora i potwierdzenie OC. Mogą być w telefonie."
+        }
+      }
+    },
+    "never": {
+      "title": "Zakazy",
+      "items": [
+        "Nie lataj nad zgromadzeniami ludzi (koncerty, plaże, festyny, mecze).",
+        "Nie lataj w strefie DRA-P ani w DRA-R bez zgody.",
+        "Nie wznoś się wyżej niż 120 m nad terenem.",
+        "Nie lataj w goglach bez obserwatora.",
+        "Nie przewoź materiałów niebezpiecznych i niczego nie zrzucaj z drona.",
+        "Nie lataj w pobliżu akcji ratunkowych (pożar, wypadek) bez zgody służb.",
+        "Nie nagrywaj i nie publikuj wizerunku ludzi bez ich zgody. Szanuj prywatność i cudzą własność."
+      ]
+    },
+    "checklist": {
+      "title": "Przed lotem w 60 sekund",
+      "items": [
+        "Strefy sprawdzone, check-in w DroneTower zrobiony",
+        "Obserwator obok mnie, nikogo postronnego w obszarze lotu",
+        "Pogoda i wiatr w normie, dobra widoczność",
+        "Śmigła całe i dokręcone, bateria naładowana i nienapuchnięta",
+        "Failsafe przetestowany, łącze (LQ/RSSI) w porządku",
+        "Kanał wideo uzgodniony z innymi pilotami"
+      ],
+      "more": "Pełna lista kontrolna"
+    },
+    "sources": {
+      "title": "Oficjalne źródła",
+      "intro": "Ściąga to skrót. Rozstrzygające są aktualne przepisy i informacje urzędów:",
+      "links": {
+        "drony": "drony.gov.pl: rejestracja, szkolenia, egzaminy",
+        "ulc": "ULC: kategoria otwarta (PDF)",
+        "pansa": "PAŻP: mapa stref DroneMap",
+        "easa": "EASA: FPV w kategorii otwartej (EN)"
+      },
+      "article": "Przeczytaj poradnik „Przepisy: od czego zacząć”"
     }
   },
   "spots": {

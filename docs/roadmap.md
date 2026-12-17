@@ -10,6 +10,7 @@
 | 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | ✅ (14 kategorii, 14 poradników startowych redakcji (oznaczonych jako przygotowane z pomocą AI), edytor Markdown z podglądem i obrazami tylko dla redakcji z MFA; mapa Leaflet + OSM bez klucza, dokładna lokalizacja widoczna tylko dla autora; moderacja miejscówek w panelu admina od Etapu 7) |
 | 7 | Panel admina i moderacja | ✅ (`/admin` dla owner/moderator z MFA: przegląd z limitami planu Free, zgłoszenia, ukrywanie i usuwanie treści z plikami, blokady kont, czyszczenie profili, role moderatorów, artykuły, aktualności na dashboard; dla ownera: komponenty, kategorie, audit log tylko do odczytu) |
 | 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | ✅ (produkcja `fpv-hub-woad.vercel.app`; service worker z trybem offline i skrótami w manifeście; Lighthouse: dostępność 100 na kluczowych stronach; CI w GitHub Actions; `docs/deployment.md`) |
+| + | Ściąga pilota (`/cheatsheet`) | ✅ (przepisy w pigułce: limity, A1/A2/A3, strefy, obowiązki, zakazy; stan na grudzień 2026, ze źródłami ULC/PAŻP/EASA; wersja do druku/PDF; link w menu i w bazie wiedzy) |
 
 ## Co będzie wymagało Twoich danych
 

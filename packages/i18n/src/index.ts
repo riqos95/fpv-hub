@@ -24,7 +24,7 @@ export function resolveEnabledLocales(flag: string | undefined): Locale[] {
   return [...set];
 }
 
-type Json = { [key: string]: Json } | string;
+type Json = { [key: string]: Json } | Json[] | string;
 
 /** Spłaszcza drzewo komunikatów do listy kluczy "a.b.c" (do testów spójności). */
 export function flattenKeys(obj: Json, prefix = ""): string[] {

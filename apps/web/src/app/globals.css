@@ -90,3 +90,27 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Wydruk (np. ściąga pilota): jasne kolory niezależnie od motywu, bez tła i rozmycia. */
+@media print {
+  :root,
+  [data-theme="light"] {
+    --background: #fff;
+    --surface: #fff;
+    --surface-2: #f4f4f4;
+    --border: #bbb;
+    --foreground: #111;
+    --muted-foreground: #444;
+    --accent: #b4520a;
+    --accent-soft: #fdf0e4;
+    --warning: #8a6400;
+    color-scheme: light;
+  }
+  body {
+    background: #fff !important;
+  }
+  * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}

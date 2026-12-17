@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  ClipboardCheck,
   Cpu,
   FlaskConical,
   LayoutDashboard,
@@ -22,6 +23,7 @@ export const MODULES: readonly ModuleDefinition[] = [
   { id: "techlab", href: "/techlab", icon: FlaskConical, stage: 5, ready: true, mobilePrimary: true, audience: "everyone" },
   { id: "components", href: "/components", icon: Cpu, stage: 4, ready: true, audience: "everyone" },
   { id: "knowledge", href: "/knowledge", icon: BookOpen, stage: 6, ready: true, audience: "everyone" },
+  { id: "cheatsheet", href: "/cheatsheet", icon: ClipboardCheck, stage: 6, ready: true, audience: "everyone" },
   { id: "spots", href: "/spots", icon: MapPin, stage: 6, ready: true, audience: "everyone" },
   { id: "profile", href: "/profile", icon: User, stage: 2, ready: true, audience: "authenticated" },
   { id: "admin", href: "/admin", icon: Shield, stage: 7, ready: true, audience: "staff" },
