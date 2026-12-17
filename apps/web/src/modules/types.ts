@@ -8,6 +8,7 @@ export type ModuleId =
   | "techlab"
   | "knowledge"
   | "cheatsheet"
+  | "checklist"
   | "spots"
   | "profile"
   | "admin";

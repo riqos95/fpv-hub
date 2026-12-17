@@ -11,6 +11,15 @@
 | 7 | Panel admina i moderacja | ✅ (`/admin` dla owner/moderator z MFA: przegląd z limitami planu Free, zgłoszenia, ukrywanie i usuwanie treści z plikami, blokady kont, czyszczenie profili, role moderatorów, artykuły, aktualności na dashboard; dla ownera: komponenty, kategorie, audit log tylko do odczytu) |
 | 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | ✅ (produkcja `fpv-hub-woad.vercel.app`; service worker z trybem offline i skrótami w manifeście; Lighthouse: dostępność 100 na kluczowych stronach; CI w GitHub Actions; `docs/deployment.md`) |
 | + | Ściąga pilota (`/cheatsheet`) | ✅ (przepisy w pigułce: limity, A1/A2/A3, strefy, obowiązki, zakazy; stan na grudzień 2026, ze źródłami ULC/PAŻP/EASA; wersja do druku/PDF; link w menu i w bazie wiedzy) |
+| + | Lista przed lotem (`/checklist`) | ✅ (28 punktów w 3 sekcjach: przed wyjazdem, przed startem, po locie; zaznaczenia w przeglądarce, wygasają po 12 h, „Nowy lot” z cofnięciem; własne punkty w bazie `checklist_items` — RLS tylko właściciel, maks. 40, limit tempa) |
+
+## Zaplanowane (uzgodnione z właścicielem projektu)
+
+1. **Ściąga bez internetu**: service worker zapisuje `/cheatsheet` (strona statyczna, bez danych użytkownika) do użytku w terenie.
+2. **Dziennik lotów**: data, miejscówka, dron z buildów, liczba pakietów, notatki, kraksy; statystyki; dane prywatne z opcją udostępnienia.
+3. **Ewidencja pakietów LiPo**: numer pakietu, cykle, data zakupu, przypomnienie o pakiecie naładowanym zbyt długo, pakiety do wycofania; powiązanie z dziennikiem lotów.
+4. **Pogoda do latania**: wiatr, porywy, opady, temperatura dla miejscówki (Open-Meteo, bez klucza i bez kosztów); wymaga dopuszczenia hosta w ustawieniach sieci środowiska.
+5. **Wydarzenia i wspólne latanie**: ogłoszenia spotkań z zapisami i komentarzami.
 
 ## Co będzie wymagało Twoich danych
 
