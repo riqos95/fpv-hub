@@ -9,6 +9,10 @@ import {
   postMediaPath,
   reportSchema,
   scaleToFit,
+  needsThumbnail,
+  thumbnailSize,
+  thumbnailPath,
+  imageSrcSet,
   tokenizeText,
   validatePostFiles,
   videoExtension,
@@ -96,5 +100,27 @@ describe("tokenizeText", () => {
   it("does not link javascript: or HTML", () => {
     const tokens = tokenizeText('javascript:alert(1) <img src=x onerror="x">');
     expect(tokens).toEqual([{ type: "text", value: 'javascript:alert(1) <img src=x onerror="x">' }]);
+  });
+});
+
+describe("thumbnails", () => {
+  it("needs a thumbnail only for images larger than the thumbnail", () => {
+    expect(needsThumbnail(1600, 1200)).toBe(true);
+    expect(needsThumbnail(640, 480)).toBe(false);
+    expect(needsThumbnail(300, 900)).toBe(true);
+  });
+  it("scales to 640 px on the longer side", () => {
+    expect(thumbnailSize(1600, 1200)).toEqual({ width: 640, height: 480 });
+    expect(thumbnailSize(900, 1600)).toEqual({ width: 360, height: 640 });
+  });
+  it("puts the thumbnail next to the original", () => {
+    expect(thumbnailPath("u/b/1-123.webp", "webp")).toBe("u/b/1-123-t.webp");
+    expect(thumbnailPath("u/b/1-123.jpg", "webp")).toBe("u/b/1-123-t.webp");
+    expect(thumbnailPath("u/b.x/1", "jpg")).toBe("u/b.x/1-t.jpg");
+  });
+  it("builds srcset only when a thumbnail and dimensions exist", () => {
+    expect(imageSrcSet({ fullUrl: "f", thumbUrl: "t", width: 1600, height: 900 })).toBe("t 640w, f 1600w");
+    expect(imageSrcSet({ fullUrl: "f", thumbUrl: null, width: 1600, height: 900 })).toBeUndefined();
+    expect(imageSrcSet({ fullUrl: "f", thumbUrl: "t", width: null, height: null })).toBeUndefined();
   });
 });

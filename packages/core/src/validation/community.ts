@@ -183,3 +183,45 @@ export function tokenizeText(text: string): TextToken[] {
   if (last < text.length) out.push({ type: "text", value: text.slice(last) });
   return out;
 }
+
+/**
+ * Miniatury zdjęć (posty, buildy, miejscówki): drugi, mały plik zapisywany przy wysyłce obok oryginału.
+ * Listy i karty pobierają miniaturę zamiast pełnego zdjęcia 1600 px (mniej transferu z planu Free,
+ * szybsze ładowanie). Bez płatnych transformacji obrazów po stronie serwera.
+ */
+export const THUMBNAIL_LIMITS = {
+  maxSide: 640,
+  quality: 0.75,
+  maxUploadBytes: 300 * 1024,
+} as const;
+
+/** Czy zdjęcie o tych wymiarach potrzebuje miniatury (mniejsze niż miniatura — nie). */
+export function needsThumbnail(width: number, height: number): boolean {
+  return Math.max(width, height) > THUMBNAIL_LIMITS.maxSide;
+}
+
+/** Wymiary miniatury dla zdjęcia o podanych wymiarach. */
+export function thumbnailSize(width: number, height: number): { width: number; height: number } {
+  return scaleToFit(width, height, THUMBNAIL_LIMITS.maxSide);
+}
+
+/** Ścieżka miniatury: ten sam folder co oryginał, sufiks "-t" (np. a/b/1-123.webp → a/b/1-123-t.jpg). */
+export function thumbnailPath(path: string, ext: "webp" | "jpg"): string {
+  return `${path.replace(/\.[^./]+$/, "")}-t.${ext}`;
+}
+
+/**
+ * Atrybut srcset dla zdjęcia z miniaturą: przeglądarka sama wybierze mniejszy plik, gdy wystarczy
+ * (z uwzględnieniem gęstości ekranu i `sizes`). Bez miniatury lub wymiarów — undefined (tylko src).
+ */
+export function imageSrcSet(input: {
+  fullUrl: string;
+  thumbUrl: string | null;
+  width: number | null;
+  height: number | null;
+}): string | undefined {
+  const { fullUrl, thumbUrl, width, height } = input;
+  if (!thumbUrl || !width || !height) return undefined;
+  const thumb = thumbnailSize(width, height);
+  return `${thumbUrl} ${thumb.width}w, ${fullUrl} ${width}w`;
+}

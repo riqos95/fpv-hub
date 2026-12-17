@@ -65,14 +65,24 @@ test.describe("images without WebP encoding (iPhone Safari)", () => {
     const img = card.locator("img[src*='/post-media/']");
     await expect(img).toHaveCount(1);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-    expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1600);
+    // Post szerokości 860 px na desktopie: przeglądarka wybiera z srcset pełne zdjęcie, nie miniaturę.
+    expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/\/\d+-\d+\.jpg$/);
+    const media = await sql<{ width: number }>(
+      `select m.width from post_media m join posts p on p.id = m.post_id where p.author_id = '${user.id}'`,
+    );
+    expect(media[0]?.width).toBe(1600);
 
     const files = await sql<{ name: string; mime: string }>(
       `select name, metadata->>'mimetype' as mime from storage.objects where bucket_id = 'post-media' and name like '${user.id}/%'`,
     );
-    expect(files).toHaveLength(1);
-    expect(files[0]?.name).toMatch(/\.jpg$/);
-    expect(files[0]?.mime).toBe("image/jpeg");
+    // Zdjęcie 1600 px + miniatura 640 px, oba jako JPEG.
+    expect(files).toHaveLength(2);
+    for (const f of files) {
+      expect(f.name).toMatch(/\.jpg$/);
+      expect(f.mime).toBe("image/jpeg");
+    }
+    expect(files.filter((f) => f.name.endsWith("-t.jpg"))).toHaveLength(1);
+    await expect(img).toHaveAttribute("srcset", /-t\.jpg 640w, .+\.jpg 1600w/);
   });
 
   test("avatar is saved as JPEG", async ({ page }) => {

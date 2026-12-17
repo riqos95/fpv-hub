@@ -25,7 +25,7 @@ import { useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { useMessage } from "@/modules/auth/form-parts";
 import { createPostAction, deletePostAction, publishPostAction } from "./actions";
-import { compressPostImage, readVideoInfo } from "./media";
+import { compressPostImage, readVideoInfo, uploadImageWithThumb } from "./media";
 
 type Picked = { file: File; preview: string; kind: "image" | "video" };
 
@@ -103,12 +103,20 @@ export function PostComposer() {
     let postId: string | null = null;
     try {
       // 1. Przygotowanie plików na urządzeniu (kompresja zdjęć, sprawdzenie długości filmu).
-      const prepared: { blob: Blob; kind: "image" | "video"; ext: string; type: string; width: number | null; height: number | null }[] = [];
+      const prepared: {
+        blob: Blob;
+        kind: "image" | "video";
+        ext: string;
+        type: string;
+        width: number | null;
+        height: number | null;
+        image?: Awaited<ReturnType<typeof compressPostImage>>;
+      }[] = [];
       for (const f of files) {
         if (f.kind === "image") {
-          const img = await compressPostImage(f.file).catch(() => null);
+          const img = await compressPostImage(f.file, { thumbnail: true }).catch(() => null);
           if (!img) throw new Error("community.errors.imageDecode");
-          prepared.push({ blob: img.blob, kind: "image", ext: imageExtension(img.type) ?? "webp", type: img.type, width: img.width, height: img.height });
+          prepared.push({ blob: img.blob, kind: "image", ext: imageExtension(img.type) ?? "webp", type: img.type, width: img.width, height: img.height, image: img });
         } else {
           const info = await readVideoInfo(f.file);
           if (info.duration > POST_MEDIA_LIMITS.videoMaxSeconds) throw new Error("community.errors.videoTooLong");
@@ -138,11 +146,16 @@ export function PostComposer() {
         const items = [];
         for (const [i, p] of prepared.entries()) {
           const path = postMediaPath(auth.user.id, postId, i, p.ext);
-          const { error } = await supabase.storage
-            .from(POST_MEDIA_BUCKET)
-            .upload(path, p.blob, { contentType: p.type, upsert: false, cacheControl: "31536000" });
-          if (error) throw new Error("community.errors.upload");
-          items.push({ kind: p.kind, path, position: i, width: p.width, height: p.height });
+          let thumbPath: string | null = null;
+          if (p.image) {
+            thumbPath = (await uploadImageWithThumb(supabase, POST_MEDIA_BUCKET, path, p.image)).thumb_path;
+          } else {
+            const { error } = await supabase.storage
+              .from(POST_MEDIA_BUCKET)
+              .upload(path, p.blob, { contentType: p.type, upsert: false, cacheControl: "31536000" });
+            if (error) throw new Error("community.errors.upload");
+          }
+          items.push({ kind: p.kind, path, thumb_path: thumbPath, position: i, width: p.width, height: p.height });
           setBusy({ done: i + 1, total: prepared.length });
         }
         const published = await publishPostAction(postId, items);

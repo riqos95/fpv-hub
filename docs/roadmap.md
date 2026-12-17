@@ -29,7 +29,7 @@
 - **Monetyzacja** (Premium, afiliacje, reklamy, marketplace): regulamin Vercel Hobby dopuszcza tylko użycie niekomercyjne, więc potrzebny będzie Vercel Pro lub inny hosting. Patrz `docs/free-tier-limits.md`.
 - **Supabase Pro**: gdy zabraknie 1 GB storage / 5 GB transferu, potrzebne będą backupy, albo projekt nie może być wstrzymywany po tygodniu bezczynności.
 - **Domena własna**: obecnie adres `*.vercel.app` (koszt rejestracji domeny, zwykle kilkadziesiąt zł rocznie).
-- **Optymalizacja obrazów** (miniatury generowane na serwerze): Supabase Image Transformations są płatne (plan Pro), a optymalizacja obrazów Vercel ma limit w Hobby. Obecnie zdjęcia są skalowane w przeglądarce przed wysłaniem (1600 px). Bezpłatna alternatywa na przyszłość: zapisywanie dodatkowej miniatury przy wysyłce.
+- **Optymalizacja obrazów na serwerze** (dowolne rozmiary, AVIF): Supabase Image Transformations są płatne (plan Pro), a optymalizacja obrazów Vercel ma limit w Hobby. Niepotrzebne na obecnym etapie: miniatury 640 px są zapisywane bezpłatnie przy wysyłce (od 2026-12-17).
 - **Asystent AI**: płatne API modeli; na razie tylko interfejs i tabele.
 - **Sklepy z aplikacjami** (Expo / React Native): konta deweloperskie Google Play i Apple.
 

@@ -351,6 +351,7 @@ export type Database = {
           id: string
           path: string
           position: number
+          thumb_path: string | null
           width: number | null
         }
         ComputedFields: never
@@ -361,6 +362,7 @@ export type Database = {
           id?: string
           path: string
           position?: number
+          thumb_path?: string | null
           width?: number | null
         }
         Update: {
@@ -370,6 +372,7 @@ export type Database = {
           id?: string
           path?: string
           position?: number
+          thumb_path?: string | null
           width?: number | null
         }
         Relationships: [
@@ -950,6 +953,7 @@ export type Database = {
           path: string
           position: number
           post_id: string
+          thumb_path: string | null
           width: number | null
         }
         ComputedFields: never
@@ -961,6 +965,7 @@ export type Database = {
           path: string
           position?: number
           post_id: string
+          thumb_path?: string | null
           width?: number | null
         }
         Update: {
@@ -971,6 +976,7 @@ export type Database = {
           path?: string
           position?: number
           post_id?: string
+          thumb_path?: string | null
           width?: number | null
         }
         Relationships: [
@@ -1273,6 +1279,7 @@ export type Database = {
           path: string
           position: number
           spot_id: string
+          thumb_path: string | null
           width: number | null
         }
         ComputedFields: never
@@ -1283,6 +1290,7 @@ export type Database = {
           path: string
           position?: number
           spot_id: string
+          thumb_path?: string | null
           width?: number | null
         }
         Update: {
@@ -1292,6 +1300,7 @@ export type Database = {
           path?: string
           position?: number
           spot_id?: string
+          thumb_path?: string | null
           width?: number | null
         }
         Relationships: [

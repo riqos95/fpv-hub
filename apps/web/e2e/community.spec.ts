@@ -79,8 +79,10 @@ test.describe("community (Supabase)", () => {
     const files = await sql<{ name: string }>(
       `select name from storage.objects where bucket_id = 'post-media' and name like '${alice.id}/%'`,
     );
+    // Małe zdjęcie (mniejsze niż miniatura 640 px): bez osobnej miniatury.
     expect(files).toHaveLength(1);
     expect(files[0]?.name).toMatch(/\.webp$/);
+    await expect(img).not.toHaveAttribute("srcset", /.+/);
 
     // Strona główna: lista najnowszych postów pokazuje miniaturkę zdjęcia.
     const latest = page.getByTestId("latest-post").filter({ hasText: "E2E lot o świcie" }).first();

@@ -66,6 +66,9 @@ Szczegóły modelu uprawnień: `docs/security.md` (Etap 2).
 ## Wydajność
 
 - Pierwsze zdjęcie na listach (posty, buildy, miejscówki) ładowane od razu z `fetchpriority="high"`, pozostałe leniwie.
+- Miniatury 640 px tworzone w przeglądarce przy wysyłce (`compressPostImage(file, { thumbnail: true })` + `uploadImageWithThumb` w `modules/community/media.ts`),
+  zapisywane obok oryginału; ścieżka w `thumb_path` (walidowana w bazie: ten sam folder, format, istnienie pliku, właściciel).
+  Karty i dashboard używają miniatury, galerie postów — `srcset` (`imageSrcSet` w `@fpv/core`). Usuwanie treści kasuje oba pliki.
 - `<link rel="preconnect">` do domeny Supabase (zdjęcia ze Storage).
 - Animacja wejścia nie startuje od pełnej przezroczystości (nie opóźnia LCP).
 - Lighthouse (telefon, symulowane 4G, lokalny build produkcyjny, 2026-12-17): dostępność 100, SEO 100, best practices 96–100

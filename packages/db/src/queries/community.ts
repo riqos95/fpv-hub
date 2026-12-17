@@ -4,7 +4,7 @@ import type { DbClient } from "./profiles";
 export const POST_MEDIA_BUCKET = "post-media";
 
 export type AuthorSummary = Pick<Profile, "id" | "username" | "display_name" | "avatar_path">;
-export type MediaItem = Pick<PostMedia, "id" | "kind" | "path" | "position" | "width" | "height">;
+export type MediaItem = Pick<PostMedia, "id" | "kind" | "path" | "thumb_path" | "position" | "width" | "height">;
 export type PostWithAuthor = Pick<
   Post,
   | "id"
@@ -54,7 +54,7 @@ export type NotificationItem = Pick<
 };
 
 const AUTHOR = "id, username, display_name, avatar_path";
-const POST_SELECT = `id, author_id, category, body, published_at, edited_at, comment_count, reaction_count, hidden_at, hidden_reason, created_at, author:profiles!posts_author_id_fkey(${AUTHOR}), media:post_media(id, kind, path, position, width, height)`;
+const POST_SELECT = `id, author_id, category, body, published_at, edited_at, comment_count, reaction_count, hidden_at, hidden_reason, created_at, author:profiles!posts_author_id_fkey(${AUTHOR}), media:post_media(id, kind, path, thumb_path, position, width, height)`;
 const COMMENT_SELECT = `id, post_id, build_id, article_id, spot_id, author_id, parent_id, body, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
 
 function sortMedia(p: PostWithAuthor): PostWithAuthor {

@@ -57,6 +57,7 @@ export async function createPostAction(input: { category: string; body: string; 
 const mediaItemSchema = z.object({
   kind: z.enum(["image", "video"]),
   path: z.string().min(1).max(200),
+  thumb_path: z.string().min(1).max(200).nullable().optional(),
   position: z.number().int().min(0).max(4),
   width: z.number().int().min(1).max(10000).nullable(),
   height: z.number().int().min(1).max(10000).nullable(),
@@ -71,7 +72,9 @@ export async function publishPostAction(postId: string, media: unknown): Promise
   if (!id.success || !items.success) return { ok: false, error: "community.errors.generic" };
 
   const prefix = `${ctx.user.id}/${id.data}/`;
-  if (items.data.some((m) => !m.path.startsWith(prefix))) return { ok: false, error: "community.errors.notAllowed" };
+  if (items.data.some((m) => !m.path.startsWith(prefix) || (m.thumb_path && !m.thumb_path.startsWith(prefix)))) {
+    return { ok: false, error: "community.errors.notAllowed" };
+  }
 
   if (items.data.length) {
     const { error } = await ctx.supabase.from("post_media").insert(items.data.map((m) => ({ ...m, post_id: id.data })));
