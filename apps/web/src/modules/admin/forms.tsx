@@ -288,8 +288,8 @@ export function ComponentForm({ categories, initial }: { categories: ComponentCa
         <Field id="cmp-price" label={t("price")} hint={t("priceHint")} error={errors.pricePln}>
           <Input {...fieldAria("cmp-price", errors.pricePln, true)} inputMode="decimal" value={v.pricePln} onChange={(e) => setV({ ...v, pricePln: e.target.value })} />
         </Field>
-        <Field id="cmp-name" label={t("name")} error={errors.name}>
-          <Input {...fieldAria("cmp-name", errors.name)} value={v.name} maxLength={120} onChange={(e) => setV({ ...v, name: e.target.value })} />
+        <Field id="cmp-model" label={t("name")} error={errors.name}>
+          <Input {...fieldAria("cmp-model", errors.name)} value={v.name} maxLength={120} onChange={(e) => setV({ ...v, name: e.target.value })} />
         </Field>
         <Field id="cmp-manufacturer" label={t("manufacturer")} error={errors.manufacturer}>
           <Input {...fieldAria("cmp-manufacturer", errors.manufacturer)} value={v.manufacturer} maxLength={80} onChange={(e) => setV({ ...v, manufacturer: e.target.value })} />

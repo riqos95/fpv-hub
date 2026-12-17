@@ -81,8 +81,8 @@ export function SubmitComponentForm({ categories }: { categories: SubmitCategory
         <Field id="sub-manufacturer" label={tf("manufacturer")} error={errors.manufacturer}>
           <Input {...fieldAria("sub-manufacturer", errors.manufacturer)} value={v.manufacturer} maxLength={80} onChange={(e) => setV({ ...v, manufacturer: e.target.value })} />
         </Field>
-        <Field id="sub-name" label={tf("name")} error={errors.name}>
-          <Input {...fieldAria("sub-name", errors.name)} value={v.name} maxLength={120} onChange={(e) => setV({ ...v, name: e.target.value })} />
+        <Field id="sub-model" label={tf("name")} error={errors.name}>
+          <Input {...fieldAria("sub-model", errors.name)} value={v.name} maxLength={120} onChange={(e) => setV({ ...v, name: e.target.value })} />
         </Field>
         <Field id="sub-source" label={t("source")} hint={t("sourceHint")} error={errors.sourceUrl}>
           <Input
