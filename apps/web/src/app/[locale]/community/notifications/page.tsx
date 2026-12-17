@@ -47,7 +47,11 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
           {items.map((n) => {
             const actorName = n.actor?.display_name ?? n.actor?.username ?? t("someone");
             const href =
-              n.type === "follow" && n.actor
+              n.type === "removed"
+                ? n.detail === "profile"
+                  ? "/settings/profile"
+                  : "/community"
+                : n.type === "follow" && n.actor
                 ? `/u/${n.actor.username}`
                 : n.post_id
                   ? `/community/post/${n.post_id}`
@@ -60,7 +64,12 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                         : "/community";
             // Komentarze pod buildami, artykułami i miejscówkami mają osobny tekst („Twój build” itd.).
             const suffix = n.build_id ? "Build" : n.article_id ? "Article" : n.spot_id ? "Spot" : "";
-            const typeKey = suffix && (n.type === "comment" || n.type === "moderation") ? `${n.type}${suffix}` : n.type;
+            const typeKey =
+              n.type === "removed"
+                ? `removed_${n.detail ?? "post"}`
+                : suffix && (n.type === "comment" || n.type === "moderation")
+                  ? `${n.type}${suffix}`
+                  : n.type;
             return (
               <li key={n.id}>
                 <Link

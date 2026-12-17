@@ -44,7 +44,7 @@ export type CommentTarget =
 
 export type NotificationItem = Pick<
   Notification,
-  "id" | "type" | "post_id" | "comment_id" | "build_id" | "article_id" | "spot_id" | "read_at" | "created_at"
+  "id" | "type" | "detail" | "post_id" | "comment_id" | "build_id" | "article_id" | "spot_id" | "read_at" | "created_at"
 > & {
   actor: AuthorSummary | null;
   post: { id: string; body: string } | null;
@@ -269,7 +269,7 @@ export async function listNotifications(db: DbClient, userId: string, limit = 50
   const { data, error } = await db
     .from("notifications")
     .select(
-      `id, type, post_id, comment_id, build_id, article_id, spot_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body), build:builds(id, name), article:articles(id, slug, title), spot:spots(id, name)`,
+      `id, type, detail, post_id, comment_id, build_id, article_id, spot_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body), build:builds(id, name), article:articles(id, slug, title), spot:spots(id, name)`,
     )
     .eq("recipient_id", userId)
     .order("created_at", { ascending: false })

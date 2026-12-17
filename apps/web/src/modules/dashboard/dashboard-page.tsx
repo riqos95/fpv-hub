@@ -110,6 +110,8 @@ export type DashboardBuild = {
   isDemo: boolean;
   thumbnail: string | null;
 };
+export type DashboardGuide = { slug: string; title: string; category: string; isDemo: boolean };
+export type DashboardNews = { id: string; title: string; body: string; linkUrl: string | null; publishedAt: string };
 export type DashboardComponent = {
   id: string;
   name: string;
@@ -355,16 +357,77 @@ function ActivityCard({ activity }: { activity: DashboardActivity }) {
   );
 }
 
+function FeaturedGuides({ guides }: { guides: DashboardGuide[] }) {
+  const t = useTranslations();
+  return (
+    <ListCard section="featuredGuides" icon={BookOpen} href="/knowledge" empty={guides.length === 0} emptyCta={t("dashboard.goToKnowledge")}>
+      <ul className="divide-y divide-border [&>li:first-child>a]:pt-0">
+        {guides.map((g) => (
+          <li key={g.slug}>
+            <Link href={`/knowledge/${g.slug}`} className="flex flex-col gap-1 py-3 hover:text-accent" data-testid="featured-guide">
+              <span className="line-clamp-1 text-sm font-medium">{g.title}</span>
+              <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                {g.category && <span>{g.category}</span>}
+                {g.isDemo && <DemoBadge label={t("knowledge.demo")} />}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </ListCard>
+  );
+}
+
+function NewsCard({ news }: { news: DashboardNews[] }) {
+  const t = useTranslations("dashboard");
+  const locale = useLocale();
+  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "Europe/Warsaw" });
+  return (
+    <Card data-testid="section-news">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Megaphone className="size-4 text-accent" aria-hidden />
+          {t("sections.news")}
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        {news.length === 0 ? (
+          <p className="rounded-md border border-dashed border-border bg-background/40 p-4 text-sm text-muted-foreground">{t("empty.news")}</p>
+        ) : (
+          <ul className="space-y-4">
+            {news.map((n) => (
+              <li key={n.id} className="space-y-1" data-testid="news-entry">
+                <p className="text-xs text-muted-foreground">{fmt.format(new Date(n.publishedAt))}</p>
+                <p className="text-sm font-medium">{n.title}</p>
+                <p className="whitespace-pre-line text-sm text-muted-foreground">{n.body}</p>
+                {n.linkUrl && (
+                  <a href={n.linkUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex text-xs font-medium text-accent hover:underline">
+                    {t("newsLink")}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export function DashboardPage({
   latestPosts,
   activity,
   popularBuilds,
   newComponents,
+  guides,
+  news,
 }: {
   latestPosts: DashboardPost[] | null;
   activity: DashboardActivity | null;
   popularBuilds: DashboardBuild[] | null;
   newComponents: DashboardComponent[] | null;
+  guides: DashboardGuide[] | null;
+  news: DashboardNews[] | null;
 }) {
   const t = useTranslations();
 
@@ -407,7 +470,7 @@ export function DashboardPage({
           ) : (
             <FeedSection section="popularBuilds" icon={Wrench} moduleId="builds" stage={4} />
           )}
-          <FeedSection section="featuredGuides" icon={BookOpen} moduleId="knowledge" stage={6} />
+          {guides ? <FeaturedGuides guides={guides} /> : <FeedSection section="featuredGuides" icon={BookOpen} moduleId="knowledge" stage={6} />}
           {newComponents ? (
             <NewComponents components={newComponents} />
           ) : (
@@ -442,7 +505,7 @@ export function DashboardPage({
               </ul>
             </CardContent>
           </Card>
-          <FeedSection section="news" icon={Megaphone} stage={7} />
+          {news ? <NewsCard news={news} /> : <FeedSection section="news" icon={Megaphone} stage={7} />}
           {activity ? <ActivityCard activity={activity} /> : <FeedSection section="activity" icon={Activity} moduleId="community" stage={3} />}
         </div>
       </div>

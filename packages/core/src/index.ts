@@ -11,3 +11,4 @@ export * from "./techlab/calculators";
 export * from "./markdown/markdown";
 export * from "./validation/knowledge";
 export * from "./validation/spots";
+export * from "./validation/admin";

@@ -80,6 +80,9 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
   dla umiarkowanego ruchu; przy dużym ruchu (wiele tysięcy użytkowników dziennie) trzeba będzie przejść na innego dostawcę
   kafelków (część ma darmowe progi, ale wymagają klucza i mogą naliczać opłaty: wtedy zapytam o zgodę).
 - Mapa ładuje do 500 miejscówek naraz (bez klastrowania); przy większej liczbie dodam stronicowanie po widocznym obszarze.
+- Panel admina (przegląd) pokazuje bieżący rozmiar bazy (`pg_database_size`) i plików (suma rozmiarów w Storage) względem
+  limitów 500 MB / 1 GB, z ostrzeżeniem od 80%. To szacunek z bazy; oficjalne zużycie (także transfer) jest w panelu Supabase: **Usage**.
+- Usuwanie treści przez moderację kasuje też ich pliki (posty, buildy, miejscówki, awatar przy czyszczeniu profilu), więc nie zostają osierocone pliki.
 
 ## Kiedy ostrzegę
 

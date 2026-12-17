@@ -1,11 +1,13 @@
 import type { Locale } from "@fpv/i18n";
-import { BUILD_MEDIA_BUCKET, categoryName, listBuilds, listComponents, postMediaUrl, publicStorageUrl } from "@fpv/db";
+import { BUILD_MEDIA_BUCKET, categoryName, listArticles, listBuilds, listComponents, listPublishedNews, postMediaUrl, publicStorageUrl } from "@fpv/db";
 import { setRequestLocale } from "next-intl/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   type DashboardActivity,
   type DashboardBuild,
   type DashboardComponent,
+  type DashboardGuide,
+  type DashboardNews,
   type DashboardPost,
   DashboardPage,
 } from "@/modules/dashboard/dashboard-page";
@@ -18,9 +20,32 @@ type DashboardData = {
   activity: DashboardActivity | null;
   popularBuilds: DashboardBuild[] | null;
   newComponents: DashboardComponent[] | null;
+  guides: DashboardGuide[] | null;
+  news: DashboardNews[] | null;
 };
 
-const EMPTY: DashboardData = { latestPosts: null, activity: null, popularBuilds: null, newComponents: null };
+const EMPTY: DashboardData = { latestPosts: null, activity: null, popularBuilds: null, newComponents: null, guides: null, news: null };
+
+/** Poradniki i aktualności (z panelu admina): osobno, błąd nie wyłącza reszty strony. */
+async function loadEditorial(db: NonNullable<ReturnType<typeof createPublicClient>>, locale: string) {
+  const [guides, news] = await Promise.all([
+    listArticles(db, { limit: 4 }).then(
+      (r) =>
+        r.articles.map((a) => ({
+          slug: a.slug,
+          title: a.title,
+          category: a.category ? (locale === "en" ? a.category.name_en : a.category.name_pl) : "",
+          isDemo: a.is_demo,
+        })),
+      () => null,
+    ),
+    listPublishedNews(db, 4).then(
+      (r) => r.map((n) => ({ id: n.id, title: n.title, body: n.body, linkUrl: n.link_url, publishedAt: n.published_at ?? n.created_at })),
+      () => null,
+    ),
+  ]);
+  return { guides, news };
+}
 
 /** Buildy i komponenty: osobno, żeby błąd jednej sekcji nie wyłączał pozostałych. */
 async function loadCatalog(db: NonNullable<ReturnType<typeof createPublicClient>>, locale: string, baseUrl: string) {
@@ -59,7 +84,7 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
   const db = createPublicClient();
   if (!db) return EMPTY;
   const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-  const catalog = await loadCatalog(db, locale, baseUrl);
+  const [catalog, editorial] = await Promise.all([loadCatalog(db, locale, baseUrl), loadEditorial(db, locale)]);
   try {
     const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
     const [posts, p7, c7, members] = await Promise.all([
@@ -79,6 +104,7 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
     if (posts.error) throw posts.error;
     return {
       ...catalog,
+      ...editorial,
       latestPosts: (posts.data ?? []).map((p) => {
         // Miniaturka: pierwsze zdjęcie posta (ten sam plik co w feedzie, więc zwykle jest już w cache przeglądarki).
         const media = [...(p.media ?? [])].sort((a, b) => a.position - b.position);
@@ -99,7 +125,7 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
     };
   } catch {
     // Brak połączenia z bazą nie może zablokować strony głównej.
-    return { ...EMPTY, ...catalog };
+    return { ...EMPTY, ...catalog, ...editorial };
   }
 }
 

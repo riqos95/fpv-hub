@@ -2,7 +2,7 @@
 
 Platforma społeczności FPV (First Person View) w języku polskim, z architekturą gotową na kolejne języki.
 
-> Status: Etapy 1–6 ukończone (fundament, konta i bezpieczeństwo, społeczność, buildy i baza komponentów, Tech Lab, baza wiedzy i miejscówki). Plan etapów: [docs/roadmap.md](docs/roadmap.md).
+> Status: Etapy 1–7 ukończone (fundament, konta i bezpieczeństwo, społeczność, buildy i baza komponentów, Tech Lab, baza wiedzy i miejscówki, panel admina i moderacja). Plan etapów: [docs/roadmap.md](docs/roadmap.md).
 
 ## Szybki start
 
