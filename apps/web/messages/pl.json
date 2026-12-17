@@ -1091,7 +1091,7 @@
     "drafts": "Szkice redakcji",
     "count": "{count, plural, =0 {Brak artykułów} one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}",
     "empty": "Brak artykułów dla wybranych filtrów.",
-    "demo": "Szkielet (przykład)",
+    "demo": "Poradnik redakcji",
     "draft": "Szkic",
     "levels": {
       "beginner": "Początkujący",
@@ -1104,7 +1104,7 @@
     "edited": "edytowano",
     "readingTime": "{minutes} min czytania",
     "edit": "Edytuj",
-    "demoNote": "To szkielet artykułu z przykładową strukturą. Treść nie jest zweryfikowanym poradnikiem i będzie uzupełniana przez redakcję.",
+    "demoNote": "Poradnik startowy redakcji FPV HUB, przygotowany z pomocą AI. Ustawienia zależą od wersji sprzętu i oprogramowania — w razie wątpliwości korzystaj z oficjalnej dokumentacji producenta. Znalazłeś błąd? Napisz w komentarzu.",
     "toc": "Spis treści",
     "regulations": {
       "title": "Przepisy: obowiązuje aktualne prawo",
@@ -1439,7 +1439,7 @@
       },
       "search": "Szukaj po tytule",
       "empty": "Brak artykułów.",
-      "demo": "Szkielet (przykład)",
+      "demo": "Poradnik redakcji",
       "editorial": "Redakcja FPV HUB",
       "updated": "Zmieniono {date}",
       "edit": "Edytuj"

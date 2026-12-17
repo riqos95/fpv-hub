@@ -1091,7 +1091,7 @@
     "drafts": "Editorial drafts",
     "count": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
     "empty": "No articles match the selected filters.",
-    "demo": "Skeleton (example)",
+    "demo": "Editorial guide",
     "draft": "Draft",
     "levels": {
       "beginner": "Beginner",
@@ -1104,7 +1104,7 @@
     "edited": "edited",
     "readingTime": "{minutes} min read",
     "edit": "Edit",
-    "demoNote": "This is an article skeleton with an example structure. It is not a verified guide and will be completed by the editorial team.",
+    "demoNote": "A starter guide by the FPV HUB editorial team, prepared with the help of AI (in Polish). Settings depend on hardware and software versions — when in doubt, follow the manufacturer's official documentation. Found a mistake? Let us know in the comments.",
     "toc": "Contents",
     "regulations": {
       "title": "Regulations: current law applies",
@@ -1439,7 +1439,7 @@
       },
       "search": "Search by title",
       "empty": "No articles.",
-      "demo": "Skeleton (example)",
+      "demo": "Editorial guide",
       "editorial": "FPV HUB editorial",
       "updated": "Updated {date}",
       "edit": "Edit"
