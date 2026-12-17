@@ -48,7 +48,7 @@ export async function updateProfileAction(_prev: FormState, form: FormData): Pro
 export async function setAvatarAction(path: string | null): Promise<{ ok: boolean; error?: string }> {
   const { supabase, user } = await getCurrentUser();
   if (!supabase || !user) return { ok: false, error: "auth.errors.sessionExpired" };
-  if (path !== null && !new RegExp(`^${user.id}/avatar-\\d{10,16}\\.webp$`).test(path)) {
+  if (path !== null && !new RegExp(`^${user.id}/avatar-\\d{10,16}\\.(webp|jpg)$`).test(path)) {
     return { ok: false, error: "profile.errors.avatarInvalid" };
   }
 

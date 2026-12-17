@@ -1,10 +1,12 @@
-import { POST_MEDIA_LIMITS, scaleToFit } from "@fpv/core";
+import { POST_MEDIA_LIMITS, scaleToFit, type ImageOutputType } from "@fpv/core";
+import { encodeCanvas } from "@/lib/image-encode";
 
 /**
- * Zmniejsza zdjęcie w przeglądarce (dłuższy bok do 1600 px) i zapisuje jako WebP.
+ * Zmniejsza zdjęcie w przeglądarce (dłuższy bok do 1600 px) i zapisuje jako WebP
+ * (albo JPEG, gdy przeglądarka nie koduje WebP, np. Safari na iPhonie).
  * Rysowanie na canvas usuwa metadane EXIF (np. położenie GPS).
  */
-export async function compressPostImage(file: File): Promise<{ blob: Blob; width: number; height: number }> {
+export async function compressPostImage(file: File): Promise<{ blob: Blob; type: ImageOutputType; width: number; height: number }> {
   const bitmap = await createImageBitmap(file);
   try {
     const { width, height } = scaleToFit(bitmap.width, bitmap.height, POST_MEDIA_LIMITS.imageMaxSide);
@@ -16,16 +18,14 @@ export async function compressPostImage(file: File): Promise<{ blob: Blob; width
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(bitmap, 0, 0, width, height);
     let quality: number = POST_MEDIA_LIMITS.imageQuality;
-    let blob: Blob | null = null;
-    // Jeśli wynik przekracza limit, obniżamy jakość (rzadkie przy 1600 px).
-    for (let i = 0; i < 4; i++) {
-      blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, POST_MEDIA_LIMITS.imageOutputType, quality));
-      if (!blob || blob.type !== POST_MEDIA_LIMITS.imageOutputType) throw new Error("encode");
-      if (blob.size <= POST_MEDIA_LIMITS.imageMaxUploadBytes) break;
+    let out = await encodeCanvas(canvas, quality);
+    // Jeśli wynik przekracza limit, obniżamy jakość w tym samym formacie (rzadkie przy 1600 px).
+    for (let i = 0; i < 3 && out.blob.size > POST_MEDIA_LIMITS.imageMaxUploadBytes; i++) {
       quality -= 0.15;
+      out = await encodeCanvas(canvas, quality, [out.type]);
     }
-    if (!blob || blob.size > POST_MEDIA_LIMITS.imageMaxUploadBytes) throw new Error("tooLarge");
-    return { blob, width, height };
+    if (out.blob.size > POST_MEDIA_LIMITS.imageMaxUploadBytes) throw new Error("tooLarge");
+    return { blob: out.blob, type: out.type, width, height };
   } finally {
     bitmap.close();
   }

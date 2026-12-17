@@ -30,7 +30,7 @@ export const COMMUNITY_LIMITS = {
 
 /**
  * Limity mediów (plan Free: 1 GB storage i 5 GB transferu miesięcznie).
- * Zdjęcia kompresowane w przeglądarce do WebP; filmy bez transkodowania, więc twardy limit rozmiaru.
+ * Zdjęcia kompresowane w przeglądarce do WebP (Safari na iPhonie: JPEG); filmy bez transkodowania, więc twardy limit rozmiaru.
  * Te same limity wymusza baza (liczba plików, typy) i bucket (20 MB na plik).
  */
 export const POST_MEDIA_LIMITS = {
@@ -40,7 +40,6 @@ export const POST_MEDIA_LIMITS = {
   imageMaxUploadBytes: 2 * 1024 * 1024,
   imageMaxSide: 1600,
   imageQuality: 0.82,
-  imageOutputType: "image/webp",
   imageAcceptedTypes: ["image/jpeg", "image/png", "image/webp"] as const,
   videoMaxBytes: 20 * 1024 * 1024,
   videoMaxSeconds: 120,

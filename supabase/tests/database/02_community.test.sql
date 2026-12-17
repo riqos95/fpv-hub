@@ -27,7 +27,9 @@ do $$ begin
     ('10000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-0000000000a1', 'news', 'Post ownera', now());
   -- Plik w storage należący do alice (jak po wysłaniu przez API storage).
   insert into storage.objects (bucket_id, name, owner_id) values
-    ('post-media', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/a.webp', '00000000-0000-0000-0000-0000000000c1');
+    ('post-media', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/a.webp', '00000000-0000-0000-0000-0000000000c1'),
+    ('post-media', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/c.jpg', '00000000-0000-0000-0000-0000000000c1'),
+    ('post-media', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/d.png', '00000000-0000-0000-0000-0000000000c1');
 end $$;
 
 -- ---------------------------------------------------------------- anon
@@ -58,6 +60,8 @@ select throws_ok($$ update public.posts set hidden_at = null where id = '1000000
 
 -- Media: tylko do własnego szkicu, plik musi istnieć w storage.
 select lives_ok($$ insert into public.post_media (post_id, kind, path) values ('10000000-0000-0000-0000-000000000002', 'image', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/a.webp') $$, 'author attaches uploaded image to own draft');
+select lives_ok($$ insert into public.post_media (post_id, kind, path, position) values ('10000000-0000-0000-0000-000000000002', 'image', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/c.jpg', 1) $$, 'JPEG image allowed (iPhone Safari fallback)');
+select throws_ok($$ insert into public.post_media (post_id, kind, path, position) values ('10000000-0000-0000-0000-000000000002', 'image', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/d.png', 2) $$, '22023', 'images must be webp or jpg', 'PNG image refused');
 select throws_ok($$ insert into public.post_media (post_id, kind, path) values ('10000000-0000-0000-0000-000000000002', 'image', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000002/missing.webp') $$, '22023', 'media file not found', 'media requires an existing file');
 select throws_ok($$ insert into public.post_media (post_id, kind, path) values ('10000000-0000-0000-0000-000000000002', 'image', '00000000-0000-0000-0000-0000000000e1/10000000-0000-0000-0000-000000000002/a.webp') $$, '22023', null, 'media path must be in author folder');
 select throws_ok($$ insert into public.post_media (post_id, kind, path) values ('10000000-0000-0000-0000-000000000001', 'image', '00000000-0000-0000-0000-0000000000c1/10000000-0000-0000-0000-000000000001/a.webp') $$, '42501', null, 'media cannot be added to a published post');

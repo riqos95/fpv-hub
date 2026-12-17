@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { AVATAR_LIMITS, avatarObjectPath, centerSquareCrop, isAcceptedImageType } from "./media";
+import { AVATAR_LIMITS, avatarObjectPath, centerSquareCrop, imageExtension, isAcceptedImageType } from "./media";
 
 describe("media helpers", () => {
   it("builds avatar path inside the user's folder", () => {
     expect(avatarObjectPath("abc-123", 42)).toBe("abc-123/avatar-42.webp");
+    expect(avatarObjectPath("abc-123", 42, "jpg")).toBe("abc-123/avatar-42.jpg");
   });
   it("accepts only image types", () => {
     expect(isAcceptedImageType("image/png")).toBe(true);
@@ -16,5 +17,13 @@ describe("media helpers", () => {
   });
   it("keeps upload limit within the storage bucket limit (2 MB)", () => {
     expect(AVATAR_LIMITS.maxUploadBytes).toBeLessThanOrEqual(2 * 1024 * 1024);
+  });
+});
+
+describe("imageExtension", () => {
+  it("maps encoder output types to file extensions", () => {
+    expect(imageExtension("image/webp")).toBe("webp");
+    expect(imageExtension("image/jpeg")).toBe("jpg");
+    expect(imageExtension("image/png")).toBeNull();
   });
 });

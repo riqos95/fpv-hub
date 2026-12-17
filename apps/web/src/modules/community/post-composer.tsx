@@ -5,6 +5,7 @@ import {
   POST_MEDIA_LIMITS,
   USER_POST_CATEGORIES,
   fieldErrors,
+  imageExtension,
   isAcceptedPostImage,
   postCreateSchema,
   postMediaPath,
@@ -107,7 +108,7 @@ export function PostComposer() {
         if (f.kind === "image") {
           const img = await compressPostImage(f.file).catch(() => null);
           if (!img) throw new Error("community.errors.imageDecode");
-          prepared.push({ blob: img.blob, kind: "image", ext: "webp", type: "image/webp", width: img.width, height: img.height });
+          prepared.push({ blob: img.blob, kind: "image", ext: imageExtension(img.type) ?? "webp", type: img.type, width: img.width, height: img.height });
         } else {
           const info = await readVideoInfo(f.file);
           if (info.duration > POST_MEDIA_LIMITS.videoMaxSeconds) throw new Error("community.errors.videoTooLong");

@@ -1,6 +1,6 @@
 "use client";
 
-import { AVATAR_LIMITS, avatarObjectPath, isAcceptedImageType } from "@fpv/core";
+import { AVATAR_LIMITS, avatarObjectPath, imageExtension, isAcceptedImageType } from "@fpv/core";
 import { AVATAR_BUCKET } from "@fpv/db";
 import { Camera, Loader2, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -31,12 +31,12 @@ export function AvatarUploader({ userId, name, src }: { userId: string; name: st
 
     setBusy(true);
     try {
-      const blob = await compressAvatar(file);
+      const { blob, type } = await compressAvatar(file);
       if (blob.size > AVATAR_LIMITS.maxUploadBytes) throw new Error("size");
-      const path = avatarObjectPath(userId);
+      const path = avatarObjectPath(userId, Date.now(), imageExtension(type) ?? "webp");
       const { error: upErr } = await supabase.storage
         .from(AVATAR_BUCKET)
-        .upload(path, blob, { contentType: AVATAR_LIMITS.outputType, cacheControl: "31536000", upsert: false });
+        .upload(path, blob, { contentType: type, cacheControl: "31536000", upsert: false });
       if (upErr) throw upErr;
       const res = await setAvatarAction(path);
       if (!res.ok) {
