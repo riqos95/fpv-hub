@@ -104,3 +104,25 @@ test.describe("PWA", () => {
     await expect(page.locator('meta[name="apple-mobile-web-app-capable"], meta[name="mobile-web-app-capable"]').first()).toHaveCount(1);
   });
 });
+
+test.describe("installed app on iPhone (safe area)", () => {
+  test("header buttons sit below the status bar and stay clickable", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "phone layout only");
+    await page.goto("/pl");
+    // Chromium nie ma paska statusu: symulujemy wcięcie jak na iPhonie (env(safe-area-inset-top) ≈ 59 px).
+    await page.addStyleTag({ content: '[data-testid="mobile-header"] { padding-top: 59px !important; }' });
+    const header = page.getByTestId("mobile-header");
+    const row = page.getByTestId("mobile-header-row");
+    const headerBox = (await header.boundingBox())!;
+    const rowBox = (await row.boundingBox())!;
+    expect(Math.round(rowBox.height)).toBe(56);
+    expect(rowBox.y).toBeGreaterThanOrEqual(59);
+    expect(Math.round(headerBox.height)).toBeGreaterThanOrEqual(59 + 56);
+    // Przyciski w rzędzie są w całości poniżej paska statusu i reagują na kliknięcie.
+    const login = row.getByRole("link", { name: "Zaloguj" });
+    const loginBox = (await login.boundingBox())!;
+    expect(loginBox.y).toBeGreaterThanOrEqual(59);
+    await login.click();
+    await expect(page).toHaveURL(/\/pl\/auth\/login/);
+  });
+});
