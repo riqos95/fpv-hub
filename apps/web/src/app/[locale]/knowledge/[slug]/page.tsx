@@ -1,5 +1,6 @@
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/og/meta";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -13,8 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/knowledg
   const article = await loadArticle(slug);
   if (!article) return {};
   return {
-    title: article.title,
-    description: article.excerpt ?? undefined,
+    ...(await pageMeta({ title: article.title, description: article.excerpt })),
     robots: article.published_at ? undefined : { index: false },
   };
 }

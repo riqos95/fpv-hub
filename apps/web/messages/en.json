@@ -62,6 +62,10 @@
     "admin": {
       "title": "Admin panel",
       "description": "Moderation, reports, components, articles and users."
+    },
+    "quiz": {
+      "title": "Exam quiz",
+      "description": "Practice questions for the A1/A3 test and the A2 exam, with explanations."
     }
   },
   "moduleStatus": {
@@ -1921,5 +1925,620 @@
       "alreadyReviewed": "This submission was already reviewed or no longer exists.",
       "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page)."
     }
+  },
+  "quiz": {
+    "title": "Exam practice quiz",
+    "subtitle": "Test yourself before the A1/A3 test and the A2 exam. Every answer comes with a short explanation.",
+    "disclaimer": "The questions are examples and do not come from the official exam bank. You take the official test on drony.gov.pl. Rules as of the cheat sheet (December 2026).",
+    "modes": {
+      "quick": {
+        "title": "Quick review",
+        "body": "10 random questions from the A1/A3 syllabus."
+      },
+      "exam": {
+        "title": "A1/A3 mock test",
+        "body": "40 questions and a 75% pass mark, like the online test."
+      },
+      "a2": {
+        "title": "A2 syllabus",
+        "body": "Weather, drone performance and safety near people."
+      }
+    },
+    "questionsCount": "{count} questions",
+    "start": "Start",
+    "progress": "Question {current} of {total}",
+    "progressLabel": "Quiz progress",
+    "answersLabel": "Answers",
+    "correct": "Correct!",
+    "wrong": "Sorry, that's wrong.",
+    "correctAnswer": "Correct answer: {answer}",
+    "seeCheatsheet": "More in the cheat sheet",
+    "next": "Next",
+    "finish": "See result",
+    "quit": "Quit",
+    "result": {
+      "title": "Your result",
+      "score": "{correct} of {total} correct",
+      "passed": "Passed! The pass mark is 75%.",
+      "failed": "Not this time. The pass mark is 75%, review the topics below.",
+      "estimate": "This is practice, not the exam. Only the test on drony.gov.pl gives an official result.",
+      "mistakes": "To review",
+      "noMistakes": "Not a single mistake. Well done!",
+      "yourAnswer": "Your answer: {answer}",
+      "retry": "Try again",
+      "otherMode": "Pick another mode",
+      "official": "Official test on drony.gov.pl",
+      "shareText": "My score in the \"{mode}\" quiz on FPV HUB: {percent}%. Test yourself before your drone exam!"
+    },
+    "cta": "Test yourself with the exam quiz",
+    "q": {
+      "height": {
+        "q": "What is the maximum flight height in the open category?",
+        "a": [
+          "120 m from the closest point of the earth's surface",
+          "150 m from the take-off point",
+          "100 m above sea level",
+          "No limit as long as the drone stays in sight"
+        ],
+        "why": "In the open category the drone may fly at most 120 m from the closest point of the earth's surface."
+      },
+      "obstacle": {
+        "q": "At the request of the owner of an obstacle taller than 105 m (e.g. a chimney) you may fly near it. How high?",
+        "a": [
+          "Up to 15 m above the obstacle",
+          "Up to 50 m above the obstacle",
+          "Up to 120 m above the obstacle",
+          "You must never approach such obstacles"
+        ],
+        "why": "Near an obstacle taller than 105 m you may climb up to 15 m above it, but only at the request of its owner."
+      },
+      "valley": {
+        "q": "You take off from a cliff edge and fly out over a valley. What is the 120 m limit measured from?",
+        "a": [
+          "The closest point of the earth's surface, i.e. the valley floor below the drone",
+          "The take-off point on the cliff",
+          "Sea level",
+          "The highest point nearby"
+        ],
+        "why": "Height is measured from the closest point of the terrain. Over a valley the 120 m limit is measured from its floor, not from the take-off point."
+      },
+      "mass": {
+        "q": "What is the maximum take-off mass of a drone in the open category?",
+        "a": [
+          "Less than 25 kg",
+          "Less than 4 kg",
+          "Less than 900 g",
+          "Less than 50 kg"
+        ],
+        "why": "The open category covers drones with a take-off mass below 25 kg. Heavier ones fall into the specific category."
+      },
+      "mtom_camera": {
+        "q": "Your unclassed FPV drone weighs 230 g, and 300 g with an action camera mounted. Which subcategory do you fly in?",
+        "a": [
+          "A3, because the take-off mass with camera and battery counts",
+          "A1, because the drone itself is under 250 g",
+          "A2, because it is an FPV drone",
+          "None, FPV drones require the specific category"
+        ],
+        "why": "The full take-off mass counts, including the battery and anything mounted. 300 g is 250 g or more, so an unclassed drone flies in A3."
+      },
+      "under250": {
+        "q": "In which subcategory may a home-built drone with a take-off mass of 240 g fly?",
+        "a": [
+          "A1",
+          "Only A3",
+          "Only A2",
+          "Only in the specific category"
+        ],
+        "why": "A home-built drone under 250 g may fly in A1 (never over assemblies, avoiding overflights of uninvolved people)."
+      },
+      "a3_distance": {
+        "q": "What minimum horizontal distance from residential, commercial, industrial and recreational areas applies in A3?",
+        "a": [
+          "150 m",
+          "30 m",
+          "50 m",
+          "500 m"
+        ],
+        "why": "In subcategory A3 you stay at least 150 m horizontally from such areas."
+      },
+      "a3_people": {
+        "q": "You are flying in A3. What about uninvolved people in the area of operation?",
+        "a": [
+          "None may be present; if someone appears, you stop or move the flight",
+          "They may be present if you keep 30 m away",
+          "They may be present if you fly below 30 m",
+          "They may be present if you warned them beforehand"
+        ],
+        "why": "In A3 no uninvolved people may be in the area of operation. If someone enters it, end the flight safely or move away."
+      },
+      "assembly": {
+        "q": "Which of these places must you never fly over in any open-category subcategory?",
+        "a": [
+          "A crowded beach in summer",
+          "An empty field",
+          "Your own garden with nobody in it",
+          "A forest track with nobody on it"
+        ],
+        "why": "In the open category you must never fly over assemblies of people: concerts, festivals, crowded beaches, matches."
+      },
+      "assembly_def": {
+        "q": "What do the rules mean by an \"assembly of people\"?",
+        "a": [
+          "A gathering so dense that people cannot quickly move away",
+          "Any two people standing next to each other",
+          "Only events registered with the authorities",
+          "A group of at least 100 people"
+        ],
+        "why": "An assembly is a gathering where people cannot move away because of the density. It is not about a specific head count."
+      },
+      "uninvolved": {
+        "q": "Who is an \"uninvolved person\"?",
+        "a": [
+          "Someone who does not take part in the flight and does not know the operator's safety instructions",
+          "Anyone without a competency certificate",
+          "Only a child under 14",
+          "The observer standing next to the pilot"
+        ],
+        "why": "An uninvolved person is not part of the operation and has not been briefed on safety. The observer is not one."
+      },
+      "vlos": {
+        "q": "What does visual line of sight (VLOS) mean?",
+        "a": [
+          "The pilot or observer can see the drone with the naked eye at all times",
+          "The pilot sees the drone's camera feed",
+          "The drone is within radio range",
+          "The pilot sees the drone through binoculars"
+        ],
+        "why": "VLOS means constant unaided visual contact with the drone (corrective glasses are fine). The camera feed does not count."
+      },
+      "fpv_observer": {
+        "q": "You fly with FPV goggles. What is required?",
+        "a": [
+          "An observer who can see the drone and warn you",
+          "Nothing, the goggles replace visual contact",
+          "Authority approval for every flight",
+          "Flying only below 30 m"
+        ],
+        "why": "In goggles you cannot see the drone, so an observer must keep it in sight and warn you about hazards."
+      },
+      "observer_where": {
+        "q": "Where should the observer stand during an FPV flight?",
+        "a": [
+          "Right next to the pilot so they can talk",
+          "At the far end of the flight path",
+          "By the car you took off from",
+          "Anywhere, as long as they have a phone"
+        ],
+        "why": "The observer stands next to the pilot, keeps the drone in sight and can pass on a warning immediately."
+      },
+      "registration": {
+        "q": "When must you register as an operator?",
+        "a": [
+          "When the drone has a camera (except toys) or weighs 250 g or more",
+          "Only when the drone weighs over 4 kg",
+          "Only for commercial flights",
+          "Never, registration is optional"
+        ],
+        "why": "Operator registration is mandatory for drones with a camera (except toys) and for drones of 250 g or more."
+      },
+      "reg_where": {
+        "q": "Where do you register as a drone operator in Poland?",
+        "a": [
+          "On drony.gov.pl, free of charge",
+          "At the municipal office, for a fee",
+          "With the drone seller",
+          "In the drone maker's app"
+        ],
+        "why": "Operator registration is done on the drony.gov.pl portal and is free."
+      },
+      "op_number": {
+        "q": "Where do you put your operator number?",
+        "a": [
+          "On every drone you fly",
+          "Only on the radio",
+          "Only in the documents you carry",
+          "Nowhere, you just need to remember it"
+        ],
+        "why": "The operator number must be displayed on every drone. Drones with Remote ID also have it entered in the system."
+      },
+      "remote_id": {
+        "q": "Your drone is class C1 with Remote ID. What must you do?",
+        "a": [
+          "Enter your operator number into Remote ID",
+          "Switch Remote ID off before flying",
+          "Email the authority about every flight",
+          "Nothing, Remote ID only applies in the specific category"
+        ],
+        "why": "Class C1–C3 drones broadcast remote identification. The operator uploads their registration number to it."
+      },
+      "cert_validity": {
+        "q": "How long is the A1/A3 certificate valid?",
+        "a": [
+          "5 years",
+          "1 year",
+          "2 years",
+          "Indefinitely"
+        ],
+        "why": "The A1/A3 proof of competency is valid for 5 years."
+      },
+      "exam_format": {
+        "q": "What does the A1/A3 online exam look like?",
+        "a": [
+          "40 questions, 75% pass mark",
+          "20 questions, 50% pass mark",
+          "An oral exam at the authority",
+          "A practical flight with an examiner"
+        ],
+        "why": "The A1/A3 test has 40 single-choice questions; you pass with 75% correct answers."
+      },
+      "a2_cert": {
+        "q": "What do you need for the A2 certificate of competency?",
+        "a": [
+          "The A1/A3 certificate, self-practical training and an additional theory exam",
+          "The A1/A3 certificate alone",
+          "An aeroplane pilot licence",
+          "Only a flight supervised by an instructor"
+        ],
+        "why": "A2 requires holding A1/A3, completing (and declaring) practical training, and passing an additional theory exam."
+      },
+      "a2_distance": {
+        "q": "You fly a class C2 drone in A2. What is the minimum distance from uninvolved people?",
+        "a": [
+          "30 m, or 5 m in low-speed mode",
+          "Always 150 m",
+          "1 m if the wind is light",
+          "There is no minimum distance"
+        ],
+        "why": "In A2 you keep 30 m horizontally from uninvolved people; with low-speed mode on (up to 3 m/s) you may come as close as 5 m."
+      },
+      "c1_mass": {
+        "q": "What is the mass of a class C1 drone?",
+        "a": [
+          "Less than 900 g",
+          "Less than 250 g",
+          "Less than 4 kg",
+          "Less than 25 kg"
+        ],
+        "why": "Class C1 drones weigh less than 900 g (C0: below 250 g, C2: below 4 kg)."
+      },
+      "c0_where": {
+        "q": "In which subcategory does a class C0 drone fly?",
+        "a": [
+          "A1",
+          "Only A2",
+          "Only A3",
+          "Only in the specific category"
+        ],
+        "why": "C0 drones (below 250 g) fly in A1. Never over assemblies, avoiding overflights of people."
+      },
+      "dra_p": {
+        "q": "What does a DRA-P zone mean?",
+        "a": [
+          "Flying is prohibited",
+          "Flying only needs a check-in",
+          "An information zone with no restrictions",
+          "A zone for drones under 250 g"
+        ],
+        "why": "DRA-P is a prohibited zone, usually over government, military and other protected sites."
+      },
+      "dra_r": {
+        "q": "The map shows a DRA-R zone. What does it mean?",
+        "a": [
+          "Flying only with the zone manager's approval or under set conditions",
+          "Flying is completely prohibited",
+          "Flying is allowed with no conditions",
+          "A zone reserved for racing drones"
+        ],
+        "why": "DRA-R is a restricted zone. The RH, RM and RL markings indicate a high, medium or low chance of approval."
+      },
+      "zones_check": {
+        "q": "Where do you check zones before a flight in Poland?",
+        "a": [
+          "On the PANSA map (DroneMap) or in the DroneTower app",
+          "On Google Maps",
+          "In the drone's manual",
+          "No need, zones never change"
+        ],
+        "why": "Current zones are published by PANSA: on the DroneMap map and in the DroneTower app."
+      },
+      "temp_zones": {
+        "q": "Yesterday you flew here without restrictions. May you skip the zone check today?",
+        "a": [
+          "No, temporary zones can appear at any time",
+          "Yes, zones change once a year",
+          "Yes, if you fly lower than yesterday",
+          "Yes, if you hold an A2 certificate"
+        ],
+        "why": "Temporary zones are set up e.g. for events. Check zones before every flight."
+      },
+      "manned": {
+        "q": "A helicopter or other manned aircraft appears nearby. What do you do?",
+        "a": [
+          "Give way: descend and land if needed",
+          "Carry on, the drone has right of way",
+          "Climb to see it better",
+          "Fly closer to film it"
+        ],
+        "why": "A drone always gives way to manned aircraft. When a plane or helicopter approaches, descend or land."
+      },
+      "emergency": {
+        "q": "A fire brigade operation is under way nearby. May you fly there?",
+        "a": [
+          "No, without the services' permission you don't fly near emergency operations",
+          "Yes, if you stay above 50 m",
+          "Yes, if you are not recording",
+          "Yes, if the drone is under 250 g"
+        ],
+        "why": "A drone can endanger helicopters and responders. Near an emergency operation you fly only with the services' permission."
+      },
+      "dangerous": {
+        "q": "May you drop anything from a drone in the open category?",
+        "a": [
+          "No, dropping anything and carrying dangerous goods are prohibited",
+          "Yes, if it weighs under 100 g",
+          "Yes, over your own land",
+          "Yes, if nobody is nearby"
+        ],
+        "why": "In the open category you may not drop anything or carry dangerous goods."
+      },
+      "alcohol": {
+        "q": "You had a beer and took a medicine that makes you drowsy. May you fly?",
+        "a": [
+          "No, alcohol, drugs and impairing medication rule out flying",
+          "Yes, it's only a recreational flight",
+          "Yes, if the drone is under 250 g",
+          "Yes, if the observer is sober"
+        ],
+        "why": "The pilot must be fully fit. Alcohol, drugs and impairing medication rule out flying."
+      },
+      "fatigue": {
+        "q": "You are very tired after a sleepless night. What do you do?",
+        "a": [
+          "Postpone the flight, as fatigue slows reactions and judgement",
+          "Fly, but only with goggles",
+          "Fly faster to finish sooner",
+          "Fly, fatigue doesn't matter with drones"
+        ],
+        "why": "Fatigue, stress and illness impair reactions and decisions. The pilot is responsible for judging their own fitness before flying."
+      },
+      "privacy": {
+        "q": "Drone footage shows identifiable people. What do you do with it?",
+        "a": [
+          "Don't publish it without their consent; a person's image is personal data",
+          "Publish it, aerial filming is always allowed",
+          "Publish it if the flight was legal",
+          "Publish it if you add music"
+        ],
+        "why": "An identifiable person's image is personal data (GDPR). Respect privacy and don't publish footage without consent."
+      },
+      "insurance": {
+        "q": "When do you need third-party liability insurance for drone flights in Poland?",
+        "a": [
+          "For drones from 250 g to 20 kg, including recreational flights",
+          "Only for commercial flights",
+          "Only for drones over 25 kg",
+          "Never, insurance is optional"
+        ],
+        "why": "Since 13 Nov 2025 liability insurance is mandatory for drones from 250 g to 20 kg, recreational flights included. Flying without it risks a fine."
+      },
+      "documents": {
+        "q": "What should you carry during a flight?",
+        "a": [
+          "Your competency certificate, operator number and proof of insurance (a phone copy is fine)",
+          "Your passport and the drone's receipt",
+          "A printed zone map",
+          "Nothing, the data is only in the system"
+        ],
+        "why": "In a check you will need your competency certificate, operator number and proof of insurance. A copy on your phone is enough."
+      },
+      "responsibility": {
+        "q": "Who is responsible for conducting the flight safely?",
+        "a": [
+          "The remote pilot and the drone operator",
+          "The drone manufacturer",
+          "The owner of the land you fly over",
+          "The shop that sold the drone"
+        ],
+        "why": "The operator and the remote pilot are responsible: for preparation, the drone's condition and following the rules."
+      },
+      "preflight": {
+        "q": "What do you check before every flight?",
+        "a": [
+          "Zones, weather, the drone and battery condition, and the surroundings",
+          "Only the battery level",
+          "Only that the camera records",
+          "Nothing if the drone flew the day before"
+        ],
+        "why": "Before flying you check zones, weather, technical condition (props, battery, link) and the flight area."
+      },
+      "failsafe": {
+        "q": "Why do you set up and test failsafe?",
+        "a": [
+          "So the drone behaves predictably when it loses the radio link",
+          "So the drone flies faster",
+          "So the goggle image is sharper",
+          "Failsafe is only needed for racing"
+        ],
+        "why": "Failsafe defines what the drone does after link loss (e.g. disarm or land). Check it before flying, not in the air."
+      },
+      "battery_puffed": {
+        "q": "A LiPo pack is swollen. What do you do?",
+        "a": [
+          "Stop using it and dispose of it safely",
+          "Fly short flights, to half capacity",
+          "Charge it faster so it regains its shape",
+          "Tape it tight and keep flying"
+        ],
+        "why": "A swollen LiPo is damaged and may catch fire. Don't charge or fly it; take it for disposal."
+      },
+      "cold": {
+        "q": "It is freezing. How does that affect the battery?",
+        "a": [
+          "Shorter flight time and bigger voltage sag",
+          "Longer flight time",
+          "No effect at all",
+          "It increases battery capacity"
+        ],
+        "why": "A cold LiPo delivers less energy and sags more under load. Keep packs warm until take-off."
+      },
+      "accident": {
+        "q": "The drone crashed and someone is injured. What do you do first?",
+        "a": [
+          "Give first aid, call emergency services and secure the scene",
+          "Pick up the drone and leave",
+          "Check whether the footage was saved",
+          "Wait for someone else to call for help"
+        ],
+        "why": "People come first: help and call the services. Then secure the scene and report the occurrence to the proper authorities."
+      },
+      "checkin": {
+        "q": "Where do you check in a flight before take-off in Poland?",
+        "a": [
+          "In the PANSA DroneTower app",
+          "By text message to the police",
+          "In a Facebook group",
+          "Nowhere, check-in doesn't exist"
+        ],
+        "why": "You check in with the DroneTower app, after checking the zones on the map."
+      },
+      "a2_low_speed": {
+        "q": "What is the maximum speed in the low-speed mode of a class C2 drone?",
+        "a": [
+          "3 m/s",
+          "10 m/s",
+          "1 km/h",
+          "19 m/s"
+        ],
+        "why": "Low-speed mode limits a C2 drone to 3 m/s, which lets you come within 5 m of uninvolved people in A2."
+      },
+      "a2_wind_alt": {
+        "q": "How does wind usually change with height?",
+        "a": [
+          "It is stronger higher up than near the ground",
+          "It is weaker higher up than near the ground",
+          "It does not change",
+          "It always reverses direction"
+        ],
+        "why": "Near the ground friction with terrain and obstacles slows the wind. Higher up it is usually stronger, so the drone may drift more than at take-off."
+      },
+      "a2_lee": {
+        "q": "Where do you expect turbulence in windy conditions?",
+        "a": [
+          "On the lee side of buildings, trees and hills",
+          "Only over water",
+          "Only at high altitude",
+          "Nowhere, wind is always smooth"
+        ],
+        "why": "Behind obstacles (on the lee side) the air swirls. The drone may suddenly lose height or be pushed around there."
+      },
+      "a2_density": {
+        "q": "Hot weather and flying high in the mountains. How does it affect the drone?",
+        "a": [
+          "Thinner air reduces propeller thrust and performance",
+          "It increases propeller thrust",
+          "It has no effect on performance",
+          "It extends flight time"
+        ],
+        "why": "In heat and at high elevation the air is thinner. Props produce less thrust, the drone responds worse and uses more energy."
+      },
+      "a2_payload": {
+        "q": "You mount a heavier camera. What do you expect?",
+        "a": [
+          "Shorter flight time and slower responses",
+          "Longer flight time",
+          "Better agility",
+          "No change"
+        ],
+        "why": "More mass needs more thrust: the battery drains faster and the drone accelerates and brakes more slowly."
+      },
+      "a2_cg": {
+        "q": "The drone's centre of gravity is far off. What does it cause?",
+        "a": [
+          "Worse handling and uneven motor load",
+          "Better stability",
+          "Longer flight time",
+          "Nothing, the flight controller fixes it at no cost"
+        ],
+        "why": "An off-centre CG makes some motors work harder. The drone handles worse and drains the battery faster."
+      },
+      "a2_buffer": {
+        "q": "Why keep a buffer distance from people?",
+        "a": [
+          "Because after a failure the drone can fall or drift out of the planned area",
+          "Because the camera maker requires it",
+          "To get better footage",
+          "The buffer is only needed at night"
+        ],
+        "why": "A failure, a gust or link loss can push the drone out of the flight area. The buffer grows with height and speed."
+      },
+      "a2_geoawareness": {
+        "q": "What is the geo-awareness function in classed drones for?",
+        "a": [
+          "It warns about geographical zones, e.g. prohibited ones",
+          "It extends radio range",
+          "It avoids obstacles automatically",
+          "It extends flight time"
+        ],
+        "why": "Geo-awareness uses zone data and warns the pilot when the drone approaches a restricted zone."
+      },
+      "a2_practical": {
+        "q": "What does the A2 practical training look like?",
+        "a": [
+          "The pilot completes it on their own and declares completion",
+          "It is a flight-school course with a licence",
+          "It consists of watching a video",
+          "There is no practical training"
+        ],
+        "why": "For A2 the pilot practises on their own, away from people, and declares completion of the practical training."
+      },
+      "a2_visibility": {
+        "q": "Fog is rolling in and visibility drops. What do you do?",
+        "a": [
+          "End the flight before you lose sight of the drone",
+          "Climb above the fog",
+          "Carry on using only the camera feed",
+          "Turn on the lights and continue as before"
+        ],
+        "why": "The flight must stay within visual line of sight. When visibility deteriorates, land safely."
+      },
+      "a2_gnss": {
+        "q": "The drone loses GPS and switches to a mode without position hold. What do you expect?",
+        "a": [
+          "Drift with the wind; you must actively fly and correct its position",
+          "It will return home by itself",
+          "It will hover perfectly in place",
+          "An immediate landing at the take-off point"
+        ],
+        "why": "Without GNSS the drone cannot hold position and drifts with the wind. The pilot must take manual control."
+      },
+      "a2_interference": {
+        "q": "You plan to fly near high-voltage lines and transmitter masts. What do you watch for?",
+        "a": [
+          "Link and compass interference, so you keep your distance",
+          "Nothing, the lines improve range",
+          "Only birds",
+          "Only wind"
+        ],
+        "why": "Strong electromagnetic fields can disturb the link, compass and video. Keep well away from them."
+      }
+    }
+  },
+  "share": {
+    "button": "Share",
+    "copied": "Link copied",
+    "failed": "Couldn't copy the link"
+  },
+  "og": {
+    "build": "FPV build",
+    "component": "FPV part",
+    "author": "by {name}",
+    "weight": "{grams} g",
+    "rating": "★ {rating}",
+    "cost": "approx. {cost}",
+    "quizTitle": "Ready for the A1/A3 drone test?",
+    "quizSubtitle": "{count} practice questions with explanations. Free, no account needed.",
+    "cheatsheetTitle": "Drone pilot rules in one place",
+    "cheatsheetSubtitle": "Limits, A1/A2/A3 subcategories, zones and duties. Printable and on your phone."
   }
 }

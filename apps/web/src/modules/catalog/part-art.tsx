@@ -263,6 +263,14 @@ const ART: Record<string, () => ReactNode> = {
   chargers: Charger,
 };
 
+/** Rysunek typu części bez opakowania <svg> (np. do obrazków podglądu linków). Rysunki nie mają hooków. */
+export function partArtNode(slug: string | null | undefined): ReactNode {
+  return ((slug && ART[slug]) || Generic)();
+}
+
+/** Kolor akcentu w rysunkach (zmienna CSS motywu). */
+export const PART_ART_ACCENT = A;
+
 /** Ilustracja typu części (dekoracyjna: nazwa części jest obok, więc aria-hidden). */
 export function PartArt({ slug, className }: { slug: string | null | undefined; className?: string }) {
   const Art = (slug && ART[slug]) || Generic;

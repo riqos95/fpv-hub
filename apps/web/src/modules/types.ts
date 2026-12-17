@@ -9,6 +9,7 @@ export type ModuleId =
   | "knowledge"
   | "cheatsheet"
   | "checklist"
+  | "quiz"
   | "spots"
   | "profile"
   | "admin";

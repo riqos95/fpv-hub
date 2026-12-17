@@ -14,3 +14,5 @@ export * from "./validation/spots";
 export * from "./validation/admin";
 export * from "./validation/checklist";
 export * from "./catalog/key-spec";
+export * from "./quiz/quiz";
+export * from "./quiz/bank";

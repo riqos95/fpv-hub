@@ -8,6 +8,7 @@ import {
 import type { Locale } from "@fpv/i18n";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/og/meta";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/communit
   const post = await load(id);
   if (!post) return {};
   const author = post.author?.display_name ?? post.author?.username ?? "";
-  return { title: `${author}: ${post.body.slice(0, 60)}`, description: post.body.slice(0, 160) };
+  return await pageMeta({ title: `${author}: ${post.body.slice(0, 60)}`, description: post.body.slice(0, 160), defaultImage: true });
 }
 
 export default async function PostPage({ params }: PageProps<"/[locale]/community/post/[id]">) {
