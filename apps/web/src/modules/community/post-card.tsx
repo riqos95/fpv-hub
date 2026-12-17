@@ -161,7 +161,7 @@ export function PostCard({
           </Link>
           <span className="ml-auto" />
           {copied && <span className="text-xs text-success">{t("actions.copied")}</span>}
-          {loggedIn && <BookmarkButton postId={post.id} initial={viewer.saved.includes(post.id)} />}
+          {loggedIn && <BookmarkButton targetId={post.id} initial={viewer.saved.includes(post.id)} />}
         </footer>
         {error && <Alert variant="danger">{msg(error)}</Alert>}
         {pending && <span className="sr-only" aria-live="polite" />}

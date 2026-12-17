@@ -1,15 +1,65 @@
 import type { Locale } from "@fpv/i18n";
-import { postMediaUrl } from "@fpv/db";
+import { BUILD_MEDIA_BUCKET, categoryName, listBuilds, listComponents, postMediaUrl, publicStorageUrl } from "@fpv/db";
 import { setRequestLocale } from "next-intl/server";
 import { createPublicClient } from "@/lib/supabase/public";
-import { type DashboardActivity, type DashboardPost, DashboardPage } from "@/modules/dashboard/dashboard-page";
+import {
+  type DashboardActivity,
+  type DashboardBuild,
+  type DashboardComponent,
+  type DashboardPost,
+  DashboardPage,
+} from "@/modules/dashboard/dashboard-page";
 
 // Publiczne dane odświeżane co minutę (ISR): mało zapytań do bazy w planie Free.
 export const revalidate = 60;
 
-async function loadDashboard(): Promise<{ latestPosts: DashboardPost[] | null; activity: DashboardActivity | null }> {
+type DashboardData = {
+  latestPosts: DashboardPost[] | null;
+  activity: DashboardActivity | null;
+  popularBuilds: DashboardBuild[] | null;
+  newComponents: DashboardComponent[] | null;
+};
+
+const EMPTY: DashboardData = { latestPosts: null, activity: null, popularBuilds: null, newComponents: null };
+
+/** Buildy i komponenty: osobno, żeby błąd jednej sekcji nie wyłączał pozostałych. */
+async function loadCatalog(db: NonNullable<ReturnType<typeof createPublicClient>>, locale: string, baseUrl: string) {
+  try {
+    const [builds, components] = await Promise.all([
+      listBuilds(db, { sort: "top", limit: 4 }),
+      listComponents(db, { sort: "new", limit: 6 }),
+    ]);
+    return {
+      popularBuilds: builds.builds.map((b) => ({
+        id: b.id,
+        name: b.name,
+        category: b.category,
+        cost: b.est_cost_pln === null ? null : Number(b.est_cost_pln),
+        ratingAvg: b.rating_avg === null ? null : Number(b.rating_avg),
+        ratingCount: b.rating_count,
+        isDemo: b.is_demo,
+        thumbnail: b.media[0] ? publicStorageUrl(baseUrl, BUILD_MEDIA_BUCKET, b.media[0].path) : null,
+      })),
+      newComponents: components.components.map((c) => ({
+        id: c.id,
+        name: c.name,
+        manufacturer: c.manufacturer,
+        category: categoryName(c.category, locale),
+        icon: c.category?.icon ?? null,
+        price: c.price_pln === null ? null : Number(c.price_pln),
+        isDemo: c.is_demo,
+      })),
+    };
+  } catch {
+    return { popularBuilds: null, newComponents: null };
+  }
+}
+
+async function loadDashboard(locale: string): Promise<DashboardData> {
   const db = createPublicClient();
-  if (!db) return { latestPosts: null, activity: null };
+  if (!db) return EMPTY;
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const catalog = await loadCatalog(db, locale, baseUrl);
   try {
     const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
     const [posts, p7, c7, members] = await Promise.all([
@@ -27,8 +77,8 @@ async function loadDashboard(): Promise<{ latestPosts: DashboardPost[] | null; a
       db.from("profiles").select("id", { count: "exact", head: true }),
     ]);
     if (posts.error) throw posts.error;
-    const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
     return {
+      ...catalog,
       latestPosts: (posts.data ?? []).map((p) => {
         // Miniaturka: pierwsze zdjęcie posta (ten sam plik co w feedzie, więc zwykle jest już w cache przeglądarki).
         const media = [...(p.media ?? [])].sort((a, b) => a.position - b.position);
@@ -49,13 +99,13 @@ async function loadDashboard(): Promise<{ latestPosts: DashboardPost[] | null; a
     };
   } catch {
     // Brak połączenia z bazą nie może zablokować strony głównej.
-    return { latestPosts: null, activity: null };
+    return { ...EMPTY, ...catalog };
   }
 }
 
 export default async function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  const data = await loadDashboard();
-  return <DashboardPage latestPosts={data.latestPosts} activity={data.activity} />;
+  const data = await loadDashboard(locale);
+  return <DashboardPage {...data} />;
 }

@@ -91,7 +91,9 @@
       "posts7d": "Posts (7 days)",
       "comments7d": "Comments (7 days)",
       "members": "Pilots"
-    }
+    },
+    "goToBuilds": "See builds",
+    "goToComponents": "Browse database"
   },
   "techlab": {
     "calculators": {
@@ -218,7 +220,8 @@
       "body": {
         "required": "Enter a comment.",
         "tooLong": "The comment is too long (max 2000 characters)."
-      }
+      },
+      "target": "Cannot add a comment."
     },
     "report": {
       "reason": "Choose a reason.",
@@ -230,6 +233,26 @@
       "tooManyVideos": "Up to 1 video.",
       "imageTooLarge": "The photo is too large (max 15 MB before resizing).",
       "videoTooLarge": "The video is too large (max 20 MB)."
+    },
+    "build": {
+      "nameRequired": "Enter a build name.",
+      "nameTooLong": "Name is too long (max 100 characters).",
+      "category": "Pick a size.",
+      "purpose": "Pick a purpose.",
+      "videoSystem": "Pick a video system.",
+      "controlSystem": "Pick a control link.",
+      "weight": "Enter weight in grams (1–20000).",
+      "descriptionTooLong": "Description is too long (max 5000 characters).",
+      "tooManyParts": "Up to 30 parts.",
+      "partNameTooLong": "Part name is too long (max 120 characters).",
+      "quantity": "Quantity from 1 to 16.",
+      "price": "Enter a price from 0 to 99,999.99 PLN.",
+      "notesTooLong": "Notes are too long (max 300 characters).",
+      "partRequired": "Pick a database part or type a name."
+    },
+    "review": {
+      "rating": "Pick a rating from 1 to 5.",
+      "bodyTooLong": "Review is too long (max 2000 characters)."
     }
   },
   "settings": {
@@ -279,7 +302,10 @@
       "avatarInvalid": "Invalid file."
     },
     "noPosts": "No published posts.",
-    "postsCount": "{count, plural, one {# post} other {# posts}}"
+    "postsCount": "{count, plural, one {# post} other {# posts}}",
+    "noBuilds": "No published builds.",
+    "buildsCount": "{count, plural, one {# build} other {# builds}}",
+    "drafts": "Your drafts"
   },
   "security": {
     "passwordChanged": "Your password has been changed.",
@@ -348,6 +374,57 @@
       "cinematic": "Cinematic",
       "long_range": "Long range",
       "micro": "Micro / whoop",
+      "other": "Other"
+    },
+    "droneCategory": {
+      "whoop": "Whoop",
+      "toothpick": "Toothpick",
+      "cinewhoop": "Cinewhoop",
+      "3inch": "3 inch",
+      "4inch": "4 inch",
+      "5inch": "5 inch",
+      "6inch": "6 inch",
+      "7inch": "7 inch",
+      "long_range": "Long Range",
+      "other": "Other"
+    },
+    "video": {
+      "analog": "Analog",
+      "dji_o3": "DJI O3",
+      "dji_o4": "DJI O4",
+      "walksnail": "Walksnail",
+      "hdzero": "HDZero",
+      "other": "Other"
+    },
+    "control": {
+      "elrs": "ExpressLRS",
+      "crossfire": "TBS Crossfire",
+      "tracer": "TBS Tracer",
+      "ghost": "ImmersionRC Ghost",
+      "frsky": "FrSky",
+      "other": "Other"
+    },
+    "purpose": {
+      "freestyle": "Freestyle",
+      "racing": "Racing",
+      "cinematic": "Cinematic",
+      "long_range": "Long Range",
+      "indoor": "Indoor",
+      "learning": "Learning",
+      "other": "Other"
+    },
+    "slot": {
+      "frame": "Frame",
+      "fc": "Flight controller",
+      "esc": "ESC",
+      "motors": "Motors",
+      "props": "Props",
+      "camera": "Camera",
+      "vtx": "VTX",
+      "receiver": "RC receiver",
+      "antenna": "Antenna",
+      "gps": "GPS",
+      "battery": "Battery",
       "other": "Other"
     }
   },
@@ -421,7 +498,8 @@
       "unsave": "Remove from saved",
       "reply": "Reply",
       "share": "Copy link",
-      "copied": "Link copied."
+      "copied": "Link copied.",
+      "saved": "Saved"
     },
     "reaction": {
       "label": "Reaction",
@@ -477,8 +555,15 @@
       "empty": "No users found."
     },
     "savedPage": {
-      "title": "Saved posts",
-      "empty": "No saved posts. Use the bookmark icon on a post."
+      "title": "Saved",
+      "empty": "No saved posts. Use the bookmark icon on a post.",
+      "tabs": {
+        "posts": "Posts",
+        "builds": "Builds",
+        "components": "Components"
+      },
+      "emptyBuilds": "You have no saved builds.",
+      "emptyComponents": "You have no saved components."
     },
     "notificationsPage": {
       "title": "Notifications",
@@ -490,7 +575,10 @@
         "comment": "{actor} commented on your post",
         "reply": "{actor} replied to your comment",
         "reaction": "{actor} reacted to your content",
-        "moderation": "Your content was hidden by moderators"
+        "moderation": "Your content was hidden by moderators",
+        "rating": "{actor} rated your build",
+        "commentBuild": "{actor} commented on your build",
+        "moderationBuild": "Your build was hidden by moderators"
       },
       "someone": "Someone"
     },
@@ -505,6 +593,219 @@
     },
     "time": {
       "justNow": "just now"
+    }
+  },
+  "builds": {
+    "title": "Builds",
+    "subtitle": "Community drone builds: parts, weight, estimated cost and ratings.",
+    "new": "New build",
+    "mine": "My builds",
+    "count": "{count, plural, =0 {No builds} one {# build} other {# builds}}",
+    "empty": "No builds match these filters.",
+    "loginToCreate": "Sign in to add your own build.",
+    "demo": "Sample",
+    "demoAuthor": "FPV HUB (sample)",
+    "demoNote": "This is a sample build with indicative values. It is not a recommendation of specific products.",
+    "draft": "Draft",
+    "hidden": "Hidden by moderators",
+    "hiddenReason": "Reason: {reason}",
+    "cost": "Estimated cost",
+    "costValue": "approx. {value}",
+    "costNone": "no prices",
+    "costHint": "Sum of part prices (from the database or entered) × quantity. Indicative prices: excludes wires, screws and shipping.",
+    "costPartial": "{count, plural, one {# part without price} other {# parts without price}}",
+    "weight": "Weight",
+    "weightValue": "{value} g",
+    "rating": "Rating",
+    "ratingValue": "{avg} / 5 ({count})",
+    "noRating": "No ratings",
+    "commentsCount": "{count, plural, =0 {No comments} one {# comment} other {# comments}}",
+    "copies": "{count, plural, one {# copy} other {# copies}}",
+    "filters": {
+      "title": "Filters",
+      "category": "Size",
+      "video": "Video system",
+      "purpose": "Purpose",
+      "priceMin": "Cost from (PLN)",
+      "priceMax": "Cost to (PLN)",
+      "sort": "Sort",
+      "apply": "Apply",
+      "reset": "Reset",
+      "any": "All"
+    },
+    "sort": {
+      "new": "Newest",
+      "top": "Top rated",
+      "price_asc": "Cheapest",
+      "price_desc": "Most expensive"
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}"
+    },
+    "detail": {
+      "specs": "Specs",
+      "parts": "Parts",
+      "description": "Description and purpose",
+      "author": "Author",
+      "copiedFrom": "Copy of another build",
+      "openOriginal": "See original",
+      "edited": "edited",
+      "noParts": "No parts.",
+      "noDescription": "No description.",
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "fromCatalog": "from database",
+      "customPart": "custom",
+      "back": "All builds",
+      "notFound": "Build not found or you do not have access.",
+      "category": "Size",
+      "purpose": "Purpose",
+      "video": "Video system",
+      "control": "Control link",
+      "published": "Published",
+      "gallery": "Build photos"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this build? This cannot be undone.",
+      "copy": "Copy to my builds",
+      "copied": "Copied. You can now edit your copy.",
+      "compare": "Compare",
+      "compareRemove": "Remove from compare",
+      "report": "Report",
+      "loginToCopy": "Sign in to copy"
+    },
+    "rate": {
+      "title": "Your rating",
+      "hint": "Rate this build from 1 to 5.",
+      "remove": "Remove rating",
+      "own": "You cannot rate your own build.",
+      "login": "Sign in to rate.",
+      "star": "{n} of 5",
+      "saved": "Rating saved."
+    },
+    "editor": {
+      "titleNew": "New build",
+      "titleEdit": "Edit build",
+      "basics": "Basics",
+      "name": "Name",
+      "namePlaceholder": "e.g. My 5\" freestyle",
+      "category": "Size",
+      "purpose": "Purpose",
+      "video": "Video system",
+      "control": "Control link",
+      "weight": "All-up weight (g)",
+      "weightHint": "Optional.",
+      "description": "Description and purpose",
+      "descriptionHint": "Max {max} characters.",
+      "parts": "Parts",
+      "partsHint": "Pick a part from the database or type your own name. Empty price = database price (if any).",
+      "addPart": "Add part",
+      "removePart": "Remove part",
+      "slot": "Type",
+      "component": "Part",
+      "searchPlaceholder": "Search the database or type a name…",
+      "searching": "Searching…",
+      "noResults": "No database results: the typed name will be saved.",
+      "fromCatalog": "From database",
+      "clearComponent": "Change",
+      "quantity": "Qty",
+      "price": "Unit price (PLN)",
+      "notes": "Notes",
+      "catalogPrice": "database: {value}",
+      "images": "Photos",
+      "imagesHint": "Up to 4 photos (JPG, PNG, WebP). Resized on your device, GPS metadata removed.",
+      "addImages": "Add photos",
+      "removeImage": "Remove photo",
+      "publish": "Publish (visible to everyone)",
+      "publishHint": "If unchecked, the build is saved as a draft visible only to you.",
+      "save": "Save build",
+      "saving": "Saving…",
+      "uploading": "Uploading photos {done}/{total}",
+      "cancel": "Cancel",
+      "estimate": "Estimated cost: {value}",
+      "estimateNone": "Estimated cost: no prices",
+      "tooManyImages": "Up to {max} photos."
+    },
+    "compare": {
+      "title": "Compare builds",
+      "subtitle": "Highlighted rows differ between builds.",
+      "empty": "Pick 2–3 builds with the “Compare” button in the list.",
+      "tray": "To compare: {count}/{max}",
+      "open": "Compare",
+      "clear": "Clear",
+      "full": "You can compare up to {max}.",
+      "remove": "Remove from compare",
+      "parameter": "Parameter"
+    }
+  },
+  "catalog": {
+    "title": "Components database",
+    "subtitle": "Frames, motors, flight controllers, ESCs, cameras, VTXs and more.",
+    "disclaimer": "Items marked “Sample” are illustrative and do not describe real products. Prices are indicative. Check the manufacturer's specification before buying.",
+    "addedByAdmin": "New items and categories are added by the administrator.",
+    "search": "Search by name or manufacturer",
+    "searchSubmit": "Search",
+    "allCategories": "All",
+    "filters": {
+      "title": "Filters",
+      "priceMin": "Price from (PLN)",
+      "priceMax": "Price to (PLN)",
+      "verifiedOnly": "Verified only",
+      "sort": "Sort",
+      "apply": "Apply",
+      "reset": "Reset"
+    },
+    "sort": {
+      "new": "Newest",
+      "name": "Name A–Z",
+      "top": "Top rated",
+      "price_asc": "Cheapest",
+      "price_desc": "Most expensive"
+    },
+    "count": "{count, plural, =0 {No components} one {# component} other {# components}}",
+    "empty": "No components match these filters.",
+    "demo": "Sample",
+    "verified": "Verified",
+    "price": "Indicative price",
+    "priceValue": "approx. {value}",
+    "noPrice": "no price",
+    "manufacturer": "Manufacturer",
+    "category": "Category",
+    "specs": "Specification",
+    "noSpecs": "No specification data.",
+    "description": "Description",
+    "compatibility": "Compatibility",
+    "usedIn": "Used in builds",
+    "usedInEmpty": "This component is not used in any published build yet.",
+    "back": "Components database",
+    "notFound": "Component not found.",
+    "yes": "Yes",
+    "no": "No",
+    "rating": "{avg} / 5 ({count})",
+    "noRating": "No reviews",
+    "compare": {
+      "title": "Compare components",
+      "subtitle": "Best for parts in the same category. Highlighted rows differ.",
+      "empty": "Pick 2–3 components with the “Compare” button."
+    },
+    "review": {
+      "title": "Reviews",
+      "yours": "Your review",
+      "rating": "Rating",
+      "body": "Review (optional)",
+      "submit": "Add review",
+      "update": "Update review",
+      "delete": "Delete review",
+      "deleteConfirm": "Delete your review?",
+      "saved": "Review saved.",
+      "login": "Sign in to add a review.",
+      "empty": "No reviews yet. Be the first!",
+      "hidden": "Hidden by moderators",
+      "report": "Report review"
     }
   }
 }

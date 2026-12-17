@@ -106,11 +106,15 @@ export const postUpdateSchema = z.object({
   body: trimmed(COMMUNITY_LIMITS.postBodyMax, "post.body"),
 });
 
-export const commentSchema = z.object({
-  postId: z.uuid(),
-  parentId: z.uuid().nullable().optional(),
-  body: trimmed(COMMUNITY_LIMITS.commentBodyMax, "comment.body"),
-});
+/** Komentarz pod postem albo buildem (dokładnie jeden cel). */
+export const commentSchema = z
+  .object({
+    postId: z.uuid().optional(),
+    buildId: z.uuid().optional(),
+    parentId: z.uuid().nullable().optional(),
+    body: trimmed(COMMUNITY_LIMITS.commentBodyMax, "comment.body"),
+  })
+  .refine((c) => !c.postId !== !c.buildId, { message: "comment.target", path: ["postId"] });
 
 export const reportSchema = z.object({
   targetType: z.enum(REPORT_TARGETS),

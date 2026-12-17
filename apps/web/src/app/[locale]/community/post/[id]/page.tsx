@@ -66,7 +66,8 @@ export default async function PostPage({ params }: PageProps<"/[locale]/communit
       <PostCard post={post} viewer={viewer} supabaseUrl={env.url} now={now} variant="detail" />
       <Card className="p-4 md:p-5">
         <CommentsSection
-          postId={post.id}
+          target={{ postId: post.id }}
+          path={`/community/post/${post.id}`}
           threads={threadComments(comments)}
           viewerId={user?.id ?? null}
           reactions={myCommentReactions}

@@ -1,13 +1,13 @@
 import { USERNAME_PATTERN } from "@fpv/core";
-import { avatarUrl, countPosts, getFollowCounts, getProfileByUsername, isFollowing, listPosts } from "@fpv/db";
+import { avatarUrl, countBuilds, countPosts, getFollowCounts, getProfileByUsername, isFollowing, listBuilds, listPosts } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
+import type { BuildSummary } from "@fpv/db";
 import { CalendarDays, Gauge, MapPin, Wind } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
@@ -48,16 +48,20 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
   const name = profile.display_name ?? profile.username;
   const env = getSupabaseEnv()!;
 
-  const [counts, postCount, following, feed] = await Promise.all([
+  const [counts, postCount, following, feed, buildCount, builds, drafts] = await Promise.all([
     getFollowCounts(supabase, profile.id),
     countPosts(supabase, profile.id),
     user && !isSelf ? isFollowing(supabase, user.id, profile.id) : Promise.resolve(false),
     listPosts(supabase, { authorId: profile.id, limit: 10 }),
+    countBuilds(supabase, profile.id),
+    listBuilds(supabase, { authorId: profile.id, limit: 6 }),
+    // Szkice widzi tylko autor (RLS), więc pobieramy je wyłącznie na własnym profilu.
+    isSelf ? listBuilds(supabase, { authorId: profile.id, publishedOnly: false, limit: 50 }) : Promise.resolve(null),
   ]);
+  const draftBuilds = drafts ? drafts.builds.filter((b) => !b.published_at) : [];
   const viewer = await loadViewer(supabase, user?.id ?? null, feed.posts.map((p) => p.id));
   const now = new Date().toISOString();
 
-  // Buildy pojawią się wraz z modułem Drone Builds (etap 4).
   return (
     <div className="animate-fade-up space-y-6">
       <section className="flex flex-col gap-5 rounded-xl border border-border bg-surface p-6 md:flex-row md:items-center md:p-8">
@@ -94,6 +98,7 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
           </ul>
           <p className="flex flex-wrap gap-x-4 text-sm">
             <span data-testid="post-count">{t("profile.postsCount", { count: postCount })}</span>
+            <span data-testid="build-count-profile">{t("profile.buildsCount", { count: buildCount })}</span>
             <Link href={`/u/${profile.username}/followers`} className="hover:underline" data-testid="followers-link">
               <strong className="tabular-nums">{counts.followers}</strong> {t("community.follow.followers")}
             </Link>
@@ -134,10 +139,29 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
             <CardHeader>
               <CardTitle>{t("profile.sections.builds")}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <Badge variant="muted">{t("dashboard.availableFrom", { stage: 4 })}</Badge>
+            <CardContent className="space-y-3" data-testid="profile-builds">
+              {builds.builds.length === 0 ? (
+                <p className="text-sm text-muted-foreground">{t("profile.noBuilds")}</p>
+              ) : (
+                <BuildLinks builds={builds.builds} />
+              )}
+              {isSelf && (
+                <Button asChild size="sm" variant="secondary" className="w-full">
+                  <Link href="/builds/new">{t("builds.new")}</Link>
+                </Button>
+              )}
             </CardContent>
           </Card>
+          {isSelf && draftBuilds.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>{t("profile.drafts")}</CardTitle>
+              </CardHeader>
+              <CardContent data-testid="profile-drafts">
+                <BuildLinks builds={draftBuilds} />
+              </CardContent>
+            </Card>
+          )}
           {isSelf && (
             <Card className="p-2">
               <Link href="/community/saved" className="block rounded-md px-3 py-2 text-sm hover:bg-surface-2">
@@ -148,5 +172,19 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
         </aside>
       </div>
     </div>
+  );
+}
+
+function BuildLinks({ builds }: { builds: BuildSummary[] }) {
+  return (
+    <ul className="space-y-1">
+      {builds.map((b) => (
+        <li key={b.id}>
+          <Link href={`/builds/${b.id}`} className="block truncate rounded-md px-2 py-1.5 text-sm hover:bg-surface-2 hover:text-accent">
+            {b.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
