@@ -7,3 +7,4 @@ export * from "./validation/auth";
 export * from "./validation/media";
 export * from "./validation/community";
 export * from "./validation/builds";
+export * from "./techlab/calculators";

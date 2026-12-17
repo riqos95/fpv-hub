@@ -96,6 +96,25 @@
     "goToComponents": "Przeglądaj bazę"
   },
   "techlab": {
+    "title": "Tech Lab",
+    "subtitle": "Kalkulatory dla pilotów FPV. Wyniki to szacunki: pod każdym kalkulatorem są założenia i ograniczenia obliczeń.",
+    "disclaimer": "Kalkulatory pokazują szacunki, nie gwarancje. Rzeczywiste wartości zależą od sprzętu, stylu lotu, temperatury i stanu baterii. Przed lotem sprawdź dane producenta.",
+    "nav": "Kalkulatory",
+    "assumptions": "Założenia i ograniczenia",
+    "result": "Wynik",
+    "fillToCalculate": "Uzupełnij pola, aby zobaczyć wynik.",
+    "fromBuild": "Wczytaj z buildu",
+    "fromBuildHint": "Wpisz nazwę buildu (opublikowanego albo własnego).",
+    "fromBuildSearch": "Szukaj buildu…",
+    "fromBuildLoaded": "Wczytano: {name}",
+    "fromBuildNoResults": "Brak buildów o tej nazwie.",
+    "reset": "Wyczyść",
+    "errors": {
+      "required": "Uzupełnij pole.",
+      "number": "Wpisz liczbę.",
+      "range": "Dozwolony zakres: {min}–{max}.",
+      "integer": "Wpisz liczbę całkowitą."
+    },
     "calculators": {
       "flight_time": "Czas lotu",
       "battery": "Baterie",
@@ -104,6 +123,183 @@
       "kv_propulsion": "KV i napęd",
       "vtx_power": "Moc VTX (mW / dBm)",
       "video_systems": "Systemy wideo"
+    },
+    "descriptions": {
+      "flight_time": "Szacowany czas lotu z pojemności baterii i średniego prądu.",
+      "battery": "Napięcia pakietu, energia (Wh), prąd z deklaracji C i gęstość energii.",
+      "weight": "Masa startowa, udziały części i stosunek ciągu do masy.",
+      "cost": "Porównanie kosztów buildów w podziale na części.",
+      "kv_propulsion": "Obroty silnika, prędkość końcówek śmigieł i teoretyczna prędkość.",
+      "vtx_power": "Przeliczanie mW ↔ dBm i porównanie poziomów mocy.",
+      "video_systems": "Ogólne porównanie systemów wideo FPV."
+    },
+    "flight": {
+      "capacity": "Pojemność baterii (mAh)",
+      "usable": "Planowane zużycie (%)",
+      "usableHint": "Np. 80%: zostawiasz zapas na lądowanie i dla żywotności ogniw.",
+      "current": "Średni prąd (A)",
+      "currentHint": "Średni prąd z OSD lub logów. Nie znasz? Policz z poprzedniego lotu poniżej.",
+      "fromLog": "Średni prąd z poprzedniego lotu",
+      "consumed": "Zużyte mAh",
+      "seconds": "Czas lotu (s)",
+      "useCurrent": "Użyj {value} A",
+      "minutes": "Szacowany czas lotu",
+      "usableMah": "Użyteczna pojemność",
+      "minutesValue": "{value} min",
+      "a1": "Średni prąd jest stały przez cały lot; w praktyce zmienia się z każdym manewrem (freestyle i wyścigi dają duże skoki prądu).",
+      "a2": "Pojemność to wartość nominalna; starsze lub zimne baterie oddają mniej.",
+      "a3": "Nie uwzględnia spadku napięcia pod obciążeniem ani ostrzeżeń o niskim napięciu: ląduj według napięcia, nie według zegara."
+    },
+    "battery": {
+      "chemistry": "Rodzaj ogniw",
+      "chemistries": {
+        "lipo": "LiPo",
+        "lihv": "LiHV",
+        "liion": "Li-ion"
+      },
+      "cells": "Liczba ogniw (S)",
+      "capacity": "Pojemność (mAh)",
+      "cRating": "Współczynnik C (opcjonalnie)",
+      "mass": "Masa pakietu w g (opcjonalnie)",
+      "nominal": "Napięcie nominalne",
+      "full": "Pełne naładowanie",
+      "storage": "Napięcie przechowywania",
+      "minLoaded": "Orientacyjne minimum pod obciążeniem",
+      "energy": "Energia",
+      "maxCurrent": "Prąd ciągły wg deklaracji C",
+      "density": "Gęstość energii",
+      "a1": "Napięcia ogniw to wartości typowe dla danej chemii (LiPo 3,7 / 4,2 V, LiHV 3,8 / 4,35 V, Li-ion 3,6 / 4,2 V); obowiązuje karta producenta.",
+      "a2": "Deklarowane C bywa zawyżone; rzeczywisty bezpieczny prąd jest zwykle niższy.",
+      "a3": "Energia liczona z napięcia nominalnego; część energii nie jest dostępna przy wysokim obciążeniu."
+    },
+    "weight": {
+      "items": "Części",
+      "name": "Nazwa",
+      "grams": "Masa (g)",
+      "quantity": "Ilość",
+      "isBattery": "Bateria",
+      "add": "Dodaj pozycję",
+      "remove": "Usuń pozycję",
+      "thrust": "Ciąg jednego silnika (g, opcjonalnie)",
+      "motors": "Liczba silników",
+      "total": "Masa startowa",
+      "battery": "Bateria",
+      "dry": "Bez baterii",
+      "ratio": "Ciąg do masy (T/W)",
+      "share": "Udział",
+      "fromBuildNote": "Masy części z bazy komponentów (jeśli są podane). Uzupełnij brakujące.",
+      "a1": "Wynik to suma wpisanych mas; nie zawiera kabli, śrub, taśm i lutowia, chyba że je dopiszesz.",
+      "a2": "Ciąg z danych producenta lub testów statycznych; w locie i przy niższym napięciu jest mniejszy.",
+      "a3": "T/W to wskaźnik orientacyjny; nie mówi nic o sprawności ani czasie lotu.",
+      "missing": "{count, plural, one {# część bez masy: nie jest wliczona do wyniku.} few {# części bez masy: nie są wliczone do wyniku.} many {# części bez masy: nie są wliczone do wyniku.} other {# części bez masy: nie są wliczone do wyniku.}}"
+    },
+    "cost": {
+      "builds": "Buildy do porównania",
+      "add": "Dodaj build",
+      "remove": "Usuń",
+      "empty": "Wybierz 1–3 buildy, aby porównać koszty.",
+      "slot": "Część",
+      "total": "Razem",
+      "delta": "Różnica do najtańszego",
+      "unpriced": "{count, plural, one {# część bez ceny} few {# części bez ceny} many {# części bez ceny} other {# części bez ceny}}",
+      "a1": "Ceny są orientacyjne: z bazy komponentów albo wpisane przez autora buildu.",
+      "a2": "Nie obejmuje przesyłki, kabli, śrub, narzędzi, gogli ani aparatury (chyba że są w buildzie).",
+      "a3": "Części bez ceny są pomijane w sumie, więc koszt może być zaniżony."
+    },
+    "propulsion": {
+      "kv": "KV silnika",
+      "cells": "Liczba ogniw (S)",
+      "cellVoltage": "Napięcie ogniwa pod obciążeniem (V)",
+      "cellVoltageHint": "Dla LiPo zwykle ok. 3,5–3,8 V w locie.",
+      "load": "Obroty pod obciążeniem (% obrotów bez obciążenia)",
+      "loadHint": "Założenie: zależy od śmigła i silnika; sprawdź w testach lub logach RPM.",
+      "diameter": "Średnica śmigła (cale)",
+      "pitch": "Skok śmigła (cale)",
+      "voltage": "Napięcie",
+      "noLoad": "Obroty bez obciążenia",
+      "loaded": "Szacowane obroty pod obciążeniem",
+      "tip": "Prędkość końcówki łopaty",
+      "mach": "Ułamek prędkości dźwięku",
+      "pitchSpeed": "Teoretyczna prędkość skoku",
+      "machWarning": "Końcówki łopat zbliżają się do prędkości dźwięku: spada sprawność i rośnie hałas.",
+      "rpmValue": "{value} obr./min",
+      "msValue": "{value} m/s",
+      "kmhValue": "{value} km/h",
+      "vValue": "{value} V",
+      "a1": "Obroty = KV × napięcie; współczynnik obciążenia jest założeniem, nie pomiarem.",
+      "a2": "Prędkość skoku pomija poślizg śmigła i opór powietrza; realna prędkość drona jest wyraźnie niższa.",
+      "a3": "Nie liczy prądu ani ciągu: do tego potrzebne są testy silnika ze śmigłem."
+    },
+    "vtx": {
+      "mw": "Moc (mW)",
+      "dbm": "Moc (dBm)",
+      "table": "Typowe poziomy mocy",
+      "compare": "Porównanie dwóch mocy",
+      "from": "Z (mW)",
+      "to": "Do (mW)",
+      "delta": "Zmiana",
+      "range": "Teoretyczny mnożnik zasięgu",
+      "dbValue": "{value} dB",
+      "mwValue": "{value} mW",
+      "dbmValue": "{value} dBm",
+      "factor": "× {value}",
+      "legal": "Dopuszczalna moc nadajnika i częstotliwości zależą od przepisów w Twoim kraju i od Twoich uprawnień. Sprawdź aktualne przepisy i oficjalne źródła.",
+      "a1": "Zasięg w wolnej przestrzeni rośnie z pierwiastkiem mocy: 4 × moc ≈ 2 × zasięg.",
+      "a2": "W praktyce zasięg bardziej zależy od anten, ich polaryzacji, przeszkód, zakłóceń i odbiornika niż od samej mocy.",
+      "a3": "Deklarowana moc VTX bywa różna od rzeczywistej."
+    },
+    "video": {
+      "intro": "Ogólne porównanie systemów. Dane orientacyjne, do weryfikacji: parametry zależą od generacji sprzętu i firmware.",
+      "aspect": "Cecha",
+      "levels": {
+        "low": "niskie",
+        "medium": "średnie",
+        "high": "wysokie"
+      },
+      "aspects": {
+        "signal": "Sygnał",
+        "latency": "Opóźnienie",
+        "image": "Jakość obrazu",
+        "cost": "Koszt zestawu",
+        "weight": "Masa jednostki na dronie",
+        "degradation": "Zachowanie przy słabym sygnale",
+        "recording": "Nagrywanie",
+        "ecosystem": "Zgodność"
+      },
+      "signal": {
+        "analog": "analogowy",
+        "digital": "cyfrowy"
+      },
+      "notes": {
+        "analog": {
+          "degradation": "obraz stopniowo szumi",
+          "recording": "zwykle w goglach (DVR) lub osobną kamerą",
+          "ecosystem": "szeroka zgodność między producentami"
+        },
+        "dji_o3": {
+          "degradation": "obraz może się zatrzymać lub zerwać",
+          "recording": "nagrywanie w jednostce na dronie",
+          "ecosystem": "gogle i jednostki DJI"
+        },
+        "dji_o4": {
+          "degradation": "obraz może się zatrzymać lub zerwać",
+          "recording": "nagrywanie w jednostce na dronie",
+          "ecosystem": "gogle i jednostki DJI (sprawdź zgodność modeli)"
+        },
+        "walksnail": {
+          "degradation": "obraz może się zatrzymać lub zerwać",
+          "recording": "nagrywanie w jednostce na dronie",
+          "ecosystem": "gogle Walksnail i zgodne"
+        },
+        "hdzero": {
+          "degradation": "obraz pogarsza się zamiast zamrażać się",
+          "recording": "zwykle w goglach (DVR)",
+          "ecosystem": "gogle HDZero"
+        }
+      },
+      "a1": "Oceny jakościowe (niskie / średnie / wysokie) są uogólnieniem, nie wynikiem pomiarów.",
+      "a2": "Opóźnienie, zasięg i jakość zależą od trybu, ustawień, anten i wersji firmware.",
+      "a3": "Ceny i dostępność zmieniają się; sprawdź aktualną ofertę i specyfikację producenta."
     }
   },
   "notFound": {
