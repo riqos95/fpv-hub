@@ -1,4 +1,4 @@
-import { listBookmarkedBuilds, listBookmarkedComponents, listBookmarkedPosts } from "@fpv/db";
+import { listBookmarkedArticles, listBookmarkedBuilds, listBookmarkedComponents, listBookmarkedPosts, listBookmarkedSpots } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,6 +11,8 @@ import { Pill } from "@/modules/builds/ui";
 import { ComponentCard } from "@/modules/catalog/component-card";
 import { PostCard } from "@/modules/community/post-card";
 import { loadViewer } from "@/modules/community/server";
+import { ArticleCard } from "@/modules/knowledge/article-card";
+import { SpotCard } from "@/modules/spots/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), robots: { index: false } };
 }
 
-const TABS = ["posts", "builds", "components"] as const;
+const TABS = ["posts", "builds", "components", "articles", "spots"] as const;
 
 export default async function SavedPage({ params, searchParams }: PageProps<"/[locale]/community/saved">) {
   const { locale } = await params;
@@ -45,6 +47,34 @@ export default async function SavedPage({ params, searchParams }: PageProps<"/[l
           {builds.map((b) => (
             <li key={b.id}>
               <BuildCard build={b} supabaseUrl={env.url} showCompare={false} />
+            </li>
+          ))}
+        </ul>
+      );
+  } else if (tab === "articles") {
+    const articles = await listBookmarkedArticles(supabase, user.id);
+    content =
+      articles.length === 0 ? (
+        <Card className="p-6 text-center text-sm text-muted-foreground">{t("emptyArticles")}</Card>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {articles.map((a) => (
+            <li key={a.id}>
+              <ArticleCard article={a} />
+            </li>
+          ))}
+        </ul>
+      );
+  } else if (tab === "spots") {
+    const spots = await listBookmarkedSpots(supabase, user.id);
+    content =
+      spots.length === 0 ? (
+        <Card className="p-6 text-center text-sm text-muted-foreground">{t("emptySpots")}</Card>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {spots.map((s) => (
+            <li key={s.id}>
+              <SpotCard spot={s} supabaseUrl={env.url} />
             </li>
           ))}
         </ul>

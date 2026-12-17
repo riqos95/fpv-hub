@@ -53,9 +53,14 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                   ? `/community/post/${n.post_id}`
                   : n.build_id
                     ? `/builds/${n.build_id}`
-                    : "/community";
-            // Komentarze i odpowiedzi pod buildami mają osobny tekst („Twój build”).
-            const typeKey = n.build_id && (n.type === "comment" || n.type === "moderation") ? `${n.type}Build` : n.type;
+                    : n.article
+                      ? `/knowledge/${n.article.slug}`
+                      : n.spot_id
+                        ? `/spots/${n.spot_id}`
+                        : "/community";
+            // Komentarze pod buildami, artykułami i miejscówkami mają osobny tekst („Twój build” itd.).
+            const suffix = n.build_id ? "Build" : n.article_id ? "Article" : n.spot_id ? "Spot" : "";
+            const typeKey = suffix && (n.type === "comment" || n.type === "moderation") ? `${n.type}${suffix}` : n.type;
             return (
               <li key={n.id}>
                 <Link
@@ -71,6 +76,8 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                     <span className="block text-sm">{t(`types.${typeKey as "follow"}`, { actor: actorName })}</span>
                     {n.post && <span className="block truncate text-xs text-muted-foreground">{n.post.body}</span>}
                     {n.build && <span className="block truncate text-xs text-muted-foreground">{n.build.name}</span>}
+                    {n.article && <span className="block truncate text-xs text-muted-foreground">{n.article.title}</span>}
+                    {n.spot && <span className="block truncate text-xs text-muted-foreground">{n.spot.name}</span>}
                     <span className="block text-xs text-muted-foreground">
                       <TimeAgo date={n.created_at} now={now} />
                     </span>

@@ -449,6 +449,26 @@
     "review": {
       "rating": "Wybierz ocenę od 1 do 5.",
       "bodyTooLong": "Opinia jest za długa (maks. 2000 znaków)."
+    },
+    "article": {
+      "titleLength": "Tytuł musi mieć od 3 do 160 znaków.",
+      "slug": "Adres może zawierać małe litery, cyfry i pojedyncze myślniki (3–100 znaków).",
+      "slugTaken": "Artykuł o takim adresie już istnieje.",
+      "category": "Wybierz kategorię.",
+      "level": "Wybierz poziom trudności.",
+      "excerptTooLong": "Zajawka może mieć maksymalnie 300 znaków.",
+      "bodyRequired": "Wpisz treść artykułu.",
+      "bodyTooLong": "Treść może mieć maksymalnie 50 000 znaków."
+    },
+    "spot": {
+      "nameLength": "Nazwa musi mieć od 3 do 100 znaków.",
+      "descriptionTooLong": "Opis może mieć maksymalnie 3000 znaków.",
+      "obstaclesTooLong": "Opis przeszkód może mieć maksymalnie 500 znaków.",
+      "terrain": "Wybierz rodzaj terenu.",
+      "access": "Wybierz dostępność.",
+      "location": "Zaznacz miejsce na mapie.",
+      "lat": "Nieprawidłowa szerokość geograficzna.",
+      "lng": "Nieprawidłowa długość geograficzna."
     }
   },
   "settings": {
@@ -756,10 +776,14 @@
       "tabs": {
         "posts": "Posty",
         "builds": "Buildy",
-        "components": "Komponenty"
+        "components": "Komponenty",
+        "articles": "Artykuły",
+        "spots": "Miejscówki"
       },
       "emptyBuilds": "Nie masz zapisanych buildów.",
-      "emptyComponents": "Nie masz zapisanych komponentów."
+      "emptyComponents": "Nie masz zapisanych komponentów.",
+      "emptyArticles": "Nie masz zapisanych artykułów.",
+      "emptySpots": "Nie masz zapisanych miejscówek."
     },
     "notificationsPage": {
       "title": "Powiadomienia",
@@ -774,7 +798,11 @@
         "moderation": "Twoja treść została ukryta przez moderację",
         "rating": "{actor} ocenił(a) Twój build",
         "commentBuild": "{actor} skomentował(a) Twój build",
-        "moderationBuild": "Twój build został ukryty przez moderację"
+        "moderationBuild": "Twój build został ukryty przez moderację",
+        "commentArticle": "{actor} skomentował(a) Twój artykuł",
+        "moderationArticle": "Twój artykuł został ukryty przez moderację",
+        "commentSpot": "{actor} skomentował(a) Twoją miejscówkę",
+        "moderationSpot": "Twoja miejscówka została ukryta przez moderację"
       },
       "someone": "Ktoś"
     },
@@ -881,7 +909,8 @@
       "own": "Nie można ocenić własnego buildu.",
       "login": "Zaloguj się, aby ocenić.",
       "star": "{n} na 5",
-      "saved": "Zapisano ocenę."
+      "saved": "Zapisano ocenę.",
+      "hintSpot": "Oceń miejscówkę w skali 1–5."
     },
     "editor": {
       "titleNew": "Nowy build",
@@ -1002,6 +1031,206 @@
       "empty": "Brak opinii. Bądź pierwszy!",
       "hidden": "Ukryte przez moderację",
       "report": "Zgłoś opinię"
+    }
+  },
+  "knowledge": {
+    "title": "Baza wiedzy",
+    "subtitle": "Poradniki FPV od podstaw po zaawansowane tematy: konfiguracja, sprzęt, bezpieczeństwo i przepisy.",
+    "new": "Nowy artykuł",
+    "search": "Szukaj",
+    "searchPlaceholder": "np. failsafe, LiPo, ExpressLRS",
+    "searchButton": "Szukaj",
+    "level": "Poziom",
+    "anyLevel": "Każdy poziom",
+    "categories": "Kategorie",
+    "allCategories": "Wszystkie",
+    "drafts": "Szkice redakcji",
+    "count": "{count, plural, =0 {Brak artykułów} one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}",
+    "empty": "Brak artykułów dla wybranych filtrów.",
+    "demo": "Szkielet (przykład)",
+    "draft": "Szkic",
+    "levels": {
+      "beginner": "Początkujący",
+      "intermediate": "Średniozaawansowany",
+      "advanced": "Zaawansowany"
+    },
+    "back": "Wszystkie artykuły",
+    "editorialTeam": "Redakcja FPV HUB",
+    "published": "Opublikowano",
+    "edited": "edytowano",
+    "readingTime": "{minutes} min czytania",
+    "edit": "Edytuj",
+    "demoNote": "To szkielet artykułu z przykładową strukturą. Treść nie jest zweryfikowanym poradnikiem i będzie uzupełniana przez redakcję.",
+    "toc": "Spis treści",
+    "regulations": {
+      "title": "Przepisy: obowiązuje aktualne prawo",
+      "body": "Treści w tej kategorii mają charakter informacyjny i mogą być nieaktualne. Zawsze sprawdzaj aktualne przepisy i informacje w oficjalnych źródłach (np. urząd lotnictwa cywilnego, oficjalne mapy stref lotów) przed każdym lotem.",
+      "footer": "Artykuł nie jest poradą prawną. Rozstrzygające są wyłącznie aktualne przepisy i oficjalne źródła."
+    },
+    "editor": {
+      "titleNew": "Nowy artykuł",
+      "titleEdit": "Edycja artykułu",
+      "intro": "Treść piszesz w Markdown. Podgląd pokazuje artykuł tak, jak zobaczą go czytelnicy. Zmiany zapisują się w dzienniku audytu.",
+      "mfaTitle": "Wymagane potwierdzenie MFA",
+      "mfaBody": "Artykuły mogą pisać i edytować tylko osoby z rolą redakcji w sesji potwierdzonej kodem z aplikacji uwierzytelniającej (MFA).",
+      "mfaConfirm": "Potwierdź kodem MFA",
+      "mfaSetup": "Ustawienia bezpieczeństwa",
+      "title": "Tytuł",
+      "slug": "Adres (slug)",
+      "slugHint": "Puste: utworzony z tytułu. Małe litery, cyfry i myślniki.",
+      "category": "Kategoria",
+      "level": "Poziom trudności",
+      "excerpt": "Zajawka",
+      "excerptHint": "Krótki opis na liście artykułów. Puste: pierwsze zdania treści.",
+      "toolbar": "Formatowanie",
+      "tools": {
+        "heading": "Nagłówek",
+        "bold": "Pogrubienie",
+        "boldText": "pogrubiony tekst",
+        "italic": "Kursywa",
+        "italicText": "kursywa",
+        "list": "Lista",
+        "quote": "Cytat",
+        "code": "Kod",
+        "link": "Link",
+        "linkText": "tekst linku",
+        "image": "Wstaw obraz"
+      },
+      "imageAlt": "opis obrazu",
+      "tabs": {
+        "write": "Treść",
+        "preview": "Podgląd"
+      },
+      "body": "Treść (Markdown)",
+      "bodyHint": "Obsługiwane: ## nagłówki, **pogrubienie**, *kursywa*, listy, > cytaty, `kod`, bloki ```, [linki](https://…) i obrazy wysłane przyciskiem.",
+      "preview": "Podgląd",
+      "previewEmpty": "Podgląd pojawi się po wpisaniu treści.",
+      "publish": "Opublikuj",
+      "publishHint": "Bez zaznaczenia artykuł zostaje szkicem widocznym tylko dla redakcji.",
+      "save": "Zapisz",
+      "saving": "Zapisywanie…",
+      "cancel": "Anuluj",
+      "delete": "Usuń artykuł",
+      "deleteConfirm": "Usunąć artykuł razem z komentarzami? Tej operacji nie można cofnąć.",
+      "imageType": "Obsługiwane formaty: JPEG, PNG, WebP.",
+      "uploadFailed": "Nie udało się wysłać obrazu. Spróbuj ponownie."
+    }
+  },
+  "spots": {
+    "title": "Miejscówki",
+    "subtitle": "Mapa miejsc do latania dodawanych przez społeczność: teren, przeszkody, dostępność i oceny.",
+    "new": "Dodaj miejscówkę",
+    "loginToAdd": "Zaloguj się, aby dodać miejscówkę",
+    "disclaimer": {
+      "title": "Mapa nie oznacza, że lot jest legalny",
+      "body": "Miejscówki dodają użytkownicy. Obecność na mapie nie oznacza zgody na loty ani zgodności z przepisami. Przed każdym lotem sprawdź aktualne przepisy, strefy lotów w oficjalnych źródłach i zgodę właściciela terenu. Za lot odpowiada pilot.",
+      "short": "Dodanie miejscówki nie oznacza, że loty są tam legalne. Opisz teren rzetelnie i nie publikuj miejsc, w których latanie jest zabronione."
+    },
+    "filters": {
+      "terrain": "Teren",
+      "access": "Dostępność",
+      "rating": "Ocena",
+      "any": "Dowolna",
+      "ratingMin": "{n}+ gwiazdki",
+      "apply": "Filtruj",
+      "reset": "Wyczyść"
+    },
+    "map": {
+      "label": "Mapa miejscówek",
+      "failed": "Nie udało się załadować mapy.",
+      "privacyNote": "Kółko wokół punktu oznacza pozycję przybliżoną (ok. 1,5 km): autor ukrył dokładną lokalizację."
+    },
+    "count": "{count, plural, =0 {Brak miejscówek} one {# miejscówka} few {# miejscówki} many {# miejscówek} other {# miejscówki}}",
+    "empty": "Nie ma jeszcze miejscówek. Dodaj pierwszą.",
+    "emptyFiltered": "Brak miejscówek dla wybranych filtrów.",
+    "terrain": {
+      "field": "Pole / łąka",
+      "forest": "Las",
+      "urban": "Miasto",
+      "industrial": "Teren przemysłowy",
+      "park": "Park",
+      "beach": "Plaża",
+      "mountain": "Góry",
+      "water": "Woda",
+      "other": "Inny"
+    },
+    "access": {
+      "public": "Ogólnodostępny teren",
+      "permission": "Wymaga zgody",
+      "restricted": "Ograniczony dostęp",
+      "unknown": "Nieznana"
+    },
+    "accessHint": "Dostępność opisuje autor; to nie jest informacja o legalności lotów.",
+    "approxShort": "Pozycja przybliżona",
+    "closeSelected": "Zamknij",
+    "hiddenBadge": "Ukryta",
+    "noRating": "Brak ocen",
+    "back": "Wszystkie miejscówki",
+    "added": "Dodano",
+    "edited": "edytowano",
+    "ratingValue": "{avg} ({count, plural, one {# ocena} few {# oceny} many {# ocen} other {# oceny}})",
+    "hidden": "Miejscówka została ukryta przez moderację i jest widoczna tylko dla Ciebie.",
+    "hiddenReason": "Powód: {reason}",
+    "positionAuthorHidden": "Widzisz dokładną pozycję, bo jesteś autorem. Inni widzą tylko pozycję przybliżoną (ok. 1,5 km).",
+    "positionAuthorPublic": "Dokładna pozycja jest publiczna. Możesz ją ukryć w edycji.",
+    "positionApprox": "Autor ukrył dokładną lokalizację: zaznaczony obszar to przybliżenie (ok. 1,5 km).",
+    "positionExact": "Pozycja podana przez autora.",
+    "noPosition": "Ta miejscówka nie ma jeszcze ustawionej pozycji.",
+    "photos": "Zdjęcia",
+    "description": "Opis",
+    "noDescription": "Brak opisu.",
+    "info": "Informacje",
+    "fields": {
+      "terrain": "Teren",
+      "access": "Dostępność",
+      "obstacles": "Przeszkody",
+      "position": "Pozycja",
+      "positionApprox": "Pozycja (przybliżona)"
+    },
+    "actions": {
+      "edit": "Edytuj",
+      "report": "Zgłoś",
+      "login": "Zaloguj się, aby zapisać lub ocenić"
+    },
+    "picker": {
+      "hint": "Kliknij mapę, użyj swojej lokalizacji albo wklej współrzędne.",
+      "label": "Wybór lokalizacji",
+      "coords": "Współrzędne (szerokość, długość)",
+      "coordsPlaceholder": "np. 52.2297, 21.0122",
+      "apply": "Ustaw",
+      "locate": "Moja lokalizacja",
+      "coordsInvalid": "Nieprawidłowe współrzędne. Wpisz np. 52.2297, 21.0122.",
+      "geoUnavailable": "Twoja przeglądarka nie udostępnia lokalizacji.",
+      "geoDenied": "Nie udało się pobrać lokalizacji (brak zgody lub sygnału).",
+      "publicApprox": "Inni zobaczą pozycję przybliżoną: {lat}, {lng} (obszar ok. 1,5 km).",
+      "publicExact": "Inni zobaczą dokładną pozycję: {lat}, {lng}."
+    },
+    "editor": {
+      "titleNew": "Nowa miejscówka",
+      "titleEdit": "Edycja miejscówki",
+      "basics": "Opis miejsca",
+      "name": "Nazwa",
+      "namePlaceholder": "np. Łąka za lasem",
+      "terrain": "Rodzaj terenu",
+      "access": "Dostępność",
+      "accessHint": "Twoja ocena dostępności terenu, a nie informacja o legalności lotów.",
+      "obstacles": "Przeszkody",
+      "obstaclesHint": "np. linia energetyczna, drzewa, droga, ludzie w weekendy.",
+      "description": "Opis",
+      "location": "Lokalizacja",
+      "hideExact": "Ukryj dokładną lokalizację",
+      "hideExactHint": "Inni zobaczą tylko przybliżony obszar (ok. 1,5 km). Dokładny punkt widzisz wyłącznie Ty.",
+      "photos": "Zdjęcia",
+      "photosHint": "Do {max} zdjęć. Są zmniejszane na urządzeniu, a metadane (w tym GPS) są usuwane.",
+      "removePhoto": "Usuń zdjęcie",
+      "addPhotos": "Dodaj zdjęcia",
+      "photoType": "Obsługiwane formaty: JPEG, PNG, WebP.",
+      "save": "Zapisz",
+      "saving": "Zapisywanie…",
+      "uploading": "Wysyłanie zdjęć {done}/{total}…",
+      "cancel": "Anuluj",
+      "delete": "Usuń miejscówkę",
+      "deleteConfirm": "Usunąć miejscówkę razem ze zdjęciami i komentarzami? Tej operacji nie można cofnąć."
     }
   }
 }

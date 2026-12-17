@@ -127,6 +127,8 @@ export async function deletePostAction(postId: string): Promise<ActionResult> {
 export async function addCommentAction(input: {
   postId?: string;
   buildId?: string;
+  articleId?: string;
+  spotId?: string;
   parentId?: string | null;
   body: string;
 }): Promise<{ ok: true } | { ok: false; error?: string; fieldErrors?: Record<string, string> }> {
@@ -137,6 +139,8 @@ export async function addCommentAction(input: {
   const { error } = await ctx.supabase.from("comments").insert({
     post_id: parsed.data.postId ?? null,
     build_id: parsed.data.buildId ?? null,
+    article_id: parsed.data.articleId ?? null,
+    spot_id: parsed.data.spotId ?? null,
     parent_id: parsed.data.parentId ?? null,
     body: parsed.data.body,
   });
@@ -184,10 +188,16 @@ export async function setReactionAction(input: { postId?: string; commentId?: st
   return { ok: true };
 }
 
-const BOOKMARK_COLUMN = { post: "post_id", build: "build_id", component: "component_id" } as const;
+const BOOKMARK_COLUMN = {
+  post: "post_id",
+  build: "build_id",
+  component: "component_id",
+  article: "article_id",
+  spot: "spot_id",
+} as const;
 export type BookmarkKind = keyof typeof BOOKMARK_COLUMN;
 
-/** Zapisuje albo usuwa z zapisanych post, build lub komponent. */
+/** Zapisuje albo usuwa z zapisanych post, build, komponent, artykuł lub miejscówkę. */
 export async function setBookmarkAction(targetId: string, saved: boolean, kind: BookmarkKind = "post"): Promise<ActionResult> {
   const ctx = await requireUser();
   if (!ctx) return { ok: false, error: SESSION_EXPIRED };
@@ -195,7 +205,7 @@ export async function setBookmarkAction(targetId: string, saved: boolean, kind: 
   const column = BOOKMARK_COLUMN[kind];
   if (!id.success || !column) return { ok: false, error: "community.errors.generic" };
   const { error } = saved
-    ? await ctx.supabase.from("bookmarks").insert({ [column]: id.data } as { post_id?: string; build_id?: string; component_id?: string })
+    ? await ctx.supabase.from("bookmarks").insert({ [column]: id.data } as Partial<Record<(typeof BOOKMARK_COLUMN)[BookmarkKind], string>>)
     : await ctx.supabase.from("bookmarks").delete().eq("user_id", ctx.user.id).eq(column, id.data);
   if (error && error.code !== "23505") return { ok: false, error: communityErrorKey(error) };
   return { ok: true };
@@ -232,6 +242,7 @@ export async function reportAction(input: {
     profile_id: targetType === "profile" ? targetId : null,
     build_id: targetType === "build" ? targetId : null,
     review_id: targetType === "review" ? targetId : null,
+    spot_id: targetType === "spot" ? targetId : null,
     reason,
     details,
   });

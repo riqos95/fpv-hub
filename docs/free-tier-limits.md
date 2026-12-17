@@ -72,7 +72,14 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 - Tech Lab: strona statyczna, obliczenia w przeglądarce; baza tylko przy wczytaniu buildu do kalkulatora masy lub kosztu.
 - Dashboard generowany statycznie i odświeżany co 60 s (ISR) zamiast przy każdym wejściu.
 - Statyczne strony tam, gdzie się da (mniej wywołań funkcji), cache odpowiedzi publicznych.
-- Kafelki mapy z OSM (Etap 6) nie obciążają Supabase ani Vercel, ale podlegają polityce użycia OSM.
+- Zdjęcia miejscówek: jak buildy (bucket `spot-media`, 2 MB, maks. 4 na miejscówkę, 30 plików na dobę).
+- Obrazy artykułów: bucket `article-media` (2 MB, kompresja w przeglądarce, tylko redakcja, 50 na dobę); usunięcie artykułu usuwa jego obrazy.
+- Mapa: Leaflet (MIT) + kafelki `tile.openstreetmap.org`, bez klucza i opłat; nie obciążają Supabase ani Vercel.
+  Zasady [polityki kafelków OSM](https://operations.osmfoundation.org/policies/tiles/): widoczna atrybucja „© OpenStreetMap”,
+  zoom maks. 19, bez pobierania hurtowego i prefetchu, przeglądarka wysyła nagłówek Referer. Kafelki OSM są przeznaczone
+  dla umiarkowanego ruchu; przy dużym ruchu (wiele tysięcy użytkowników dziennie) trzeba będzie przejść na innego dostawcę
+  kafelków (część ma darmowe progi, ale wymagają klucza i mogą naliczać opłaty: wtedy zapytam o zgodę).
+- Mapa ładuje do 500 miejscówek naraz (bez klastrowania); przy większej liczbie dodam stronicowanie po widocznym obszarze.
 
 ## Kiedy ostrzegę
 

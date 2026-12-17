@@ -22,21 +22,40 @@ export type PostWithAuthor = Pick<
 
 export type CommentWithAuthor = Pick<
   Comment,
-  "id" | "post_id" | "build_id" | "author_id" | "parent_id" | "body" | "edited_at" | "hidden_at" | "created_at"
+  | "id"
+  | "post_id"
+  | "build_id"
+  | "article_id"
+  | "spot_id"
+  | "author_id"
+  | "parent_id"
+  | "body"
+  | "edited_at"
+  | "hidden_at"
+  | "created_at"
 > & { author: AuthorSummary | null };
 
-/** Komentarze są wspólne dla postów i buildów (dokładnie jeden cel). */
-export type CommentTarget = { postId: string; buildId?: undefined } | { buildId: string; postId?: undefined };
+/** Komentarze są wspólne dla postów, buildów, artykułów i miejscówek (dokładnie jeden cel). */
+export type CommentTarget =
+  | { postId: string; buildId?: undefined; articleId?: undefined; spotId?: undefined }
+  | { buildId: string; postId?: undefined; articleId?: undefined; spotId?: undefined }
+  | { articleId: string; postId?: undefined; buildId?: undefined; spotId?: undefined }
+  | { spotId: string; postId?: undefined; buildId?: undefined; articleId?: undefined };
 
-export type NotificationItem = Pick<Notification, "id" | "type" | "post_id" | "comment_id" | "build_id" | "read_at" | "created_at"> & {
+export type NotificationItem = Pick<
+  Notification,
+  "id" | "type" | "post_id" | "comment_id" | "build_id" | "article_id" | "spot_id" | "read_at" | "created_at"
+> & {
   actor: AuthorSummary | null;
   post: { id: string; body: string } | null;
   build: { id: string; name: string } | null;
+  article: { id: string; slug: string; title: string } | null;
+  spot: { id: string; name: string } | null;
 };
 
 const AUTHOR = "id, username, display_name, avatar_path";
 const POST_SELECT = `id, author_id, category, body, published_at, edited_at, comment_count, reaction_count, hidden_at, hidden_reason, created_at, author:profiles!posts_author_id_fkey(${AUTHOR}), media:post_media(id, kind, path, position, width, height)`;
-const COMMENT_SELECT = `id, post_id, build_id, author_id, parent_id, body, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
+const COMMENT_SELECT = `id, post_id, build_id, article_id, spot_id, author_id, parent_id, body, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
 
 function sortMedia(p: PostWithAuthor): PostWithAuthor {
   return { ...p, media: [...(p.media ?? [])].sort((a, b) => a.position - b.position) };
@@ -98,7 +117,14 @@ export async function getPost(db: DbClient, id: string): Promise<PostWithAuthor 
 
 export async function listComments(db: DbClient, target: CommentTarget): Promise<CommentWithAuthor[]> {
   const base = db.from("comments").select(COMMENT_SELECT);
-  const filtered = target.postId !== undefined ? base.eq("post_id", target.postId) : base.eq("build_id", target.buildId as string);
+  const filtered =
+    target.postId !== undefined
+      ? base.eq("post_id", target.postId)
+      : target.buildId !== undefined
+        ? base.eq("build_id", target.buildId)
+        : target.articleId !== undefined
+          ? base.eq("article_id", target.articleId)
+          : base.eq("spot_id", target.spotId);
   const { data, error } = await filtered
     .order("created_at", { ascending: true })
     .limit(500);
@@ -243,7 +269,7 @@ export async function listNotifications(db: DbClient, userId: string, limit = 50
   const { data, error } = await db
     .from("notifications")
     .select(
-      `id, type, post_id, comment_id, build_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body), build:builds(id, name)`,
+      `id, type, post_id, comment_id, build_id, article_id, spot_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body), build:builds(id, name), article:articles(id, slug, title), spot:spots(id, name)`,
     )
     .eq("recipient_id", userId)
     .order("created_at", { ascending: false })
