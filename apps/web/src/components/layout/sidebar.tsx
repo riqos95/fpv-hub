@@ -17,7 +17,7 @@ export function Sidebar() {
   const items = getNavModules(useSession());
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-border bg-surface/70 backdrop-blur-md md:flex lg:w-(--sidebar-width)">
+    <aside className="print:hidden fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-border bg-surface/70 backdrop-blur-md md:flex lg:w-(--sidebar-width)">
       <div className="flex h-16 items-center justify-center px-4 lg:justify-start lg:px-5">
         <Logo compact className="lg:hidden" />
         <Logo className="hidden lg:flex" />

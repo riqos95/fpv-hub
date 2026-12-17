@@ -1,6 +1,6 @@
 import { ARTICLE_LEVELS, ARTICLE_LIMITS, type KnowledgeFilters } from "@fpv/core";
 import { countArticlesByCategory, listArticleCategories, listArticles } from "@fpv/db";
-import { Plus, Search } from "lucide-react";
+import { ArrowRight, ClipboardCheck, Plus, Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -57,6 +57,19 @@ export async function KnowledgeListPage({ filters }: { filters: KnowledgeFilters
           </Button>
         )}
       </header>
+
+      <Link
+        href="/cheatsheet"
+        className="flex items-center gap-3 rounded-xl border border-accent/40 bg-accent-soft p-4 transition-colors hover:border-accent"
+        data-testid="cheatsheet-link"
+      >
+        <ClipboardCheck className="size-6 shrink-0 text-accent" aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">{t("cheatsheetLink")}</span>
+          <span className="block text-sm text-muted-foreground">{t("cheatsheetDescription")}</span>
+        </span>
+        <ArrowRight className="size-5 shrink-0 text-accent" aria-hidden />
+      </Link>
 
       <form action={`/${locale}/knowledge`} method="get" className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem_auto] sm:items-end" role="search" data-testid="knowledge-search">
         {filters.category && <input type="hidden" name="category" value={filters.category} />}

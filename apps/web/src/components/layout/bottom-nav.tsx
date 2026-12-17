@@ -33,7 +33,7 @@ export function BottomNav() {
     <>
       <nav
         aria-label={t("nav.mainLabel")}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="print:hidden fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
         <ul className="grid h-(--bottom-nav-height) grid-cols-5">
           {primary.map((m) => {

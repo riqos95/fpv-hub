@@ -16,15 +16,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         {t("nav.skipToContent")}
       </a>
       <Sidebar />
-      <div className="md:pl-20 lg:pl-(--sidebar-width)">
+      <div className="md:pl-20 lg:pl-(--sidebar-width) print:pl-0">
         <MobileHeader />
         <main
           id="main"
-          className="mx-auto w-full max-w-[1600px] px-4 pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom)+1.5rem)] pt-5 sm:px-6 md:pb-10 md:pt-8 lg:px-10"
+          className="mx-auto w-full max-w-[1600px] px-4 pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom)+1.5rem)] pt-5 sm:px-6 md:pb-10 md:pt-8 lg:px-10 print:p-0"
         >
           {children}
         </main>
-        <footer className="mx-auto hidden max-w-[1600px] px-10 pb-8 text-xs text-muted-foreground md:block">
+        <footer className="print:hidden mx-auto hidden max-w-[1600px] px-10 pb-8 text-xs text-muted-foreground md:block">
           {t("footer.disclaimer")}
         </footer>
       </div>

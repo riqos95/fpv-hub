@@ -8,7 +8,7 @@ import {
   listComments,
   threadComments,
 } from "@fpv/db";
-import { ArrowLeft, Pencil, Scale } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Pencil, Scale } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
@@ -109,6 +109,14 @@ export async function ArticlePage({ article, supabaseUrl }: { article: ArticleDe
       </header>
 
       {isRegulations && <RegulationsWarning />}
+      {isRegulations && (
+        <Button asChild variant="secondary" className="print:hidden">
+          <Link href="/cheatsheet" data-testid="cheatsheet-link">
+            <ClipboardCheck aria-hidden />
+            {t("cheatsheetLink")}
+          </Link>
+        </Button>
+      )}
       {article.is_demo && <Alert variant="info">{t("demoNote")}</Alert>}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_16rem]">

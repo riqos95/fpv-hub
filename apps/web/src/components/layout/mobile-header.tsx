@@ -8,7 +8,7 @@ export function MobileHeader() {
     // W aplikacji zainstalowanej na iPhonie strona sięga pod pasek statusu (viewport-fit=cover):
     // odstęp env(safe-area-inset-top) dokłada się NAD rzędem przycisków, który zawsze ma 56 px.
     <header
-      className="sticky top-0 z-20 border-b border-border bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-md md:hidden"
+      className="print:hidden sticky top-0 z-20 border-b border-border bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-md md:hidden"
       data-testid="mobile-header"
     >
       <div className="flex h-14 items-center justify-between gap-2 px-4" data-testid="mobile-header-row">

@@ -17,3 +17,9 @@ describe("flattenKeys", () => {
     expect(flattenKeys({ a: { b: "x", c: { d: "y" } }, e: "z" })).toEqual(["a.b", "a.c.d", "e"]);
   });
 });
+
+describe("flattenKeys with arrays", () => {
+  it("indexes list items so locales must have equally long lists", () => {
+    expect(flattenKeys({ a: ["x", "y"] })).toEqual(["a.0", "a.1"]);
+  });
+});
