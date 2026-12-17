@@ -86,7 +86,10 @@ export async function listBuilds(db: DbClient, o: BuildListOptions = {}): Promis
   if (o.priceMax !== undefined) q = q.lte("est_cost_pln", o.priceMax);
   switch (o.sort) {
     case "top":
-      q = q.order("rating_avg", { ascending: false, nullsFirst: false }).order("rating_count", { ascending: false });
+      q = q
+        .order("rating_avg", { ascending: false, nullsFirst: false })
+        .order("rating_count", { ascending: false })
+        .order("published_at", { ascending: false });
       break;
     case "price_asc":
       q = q.order("est_cost_pln", { ascending: true, nullsFirst: false });

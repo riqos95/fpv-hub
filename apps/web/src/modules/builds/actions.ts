@@ -153,6 +153,8 @@ export async function attachBuildMediaAction(buildId: string, media: unknown): P
   if (!items.data.length) return { ok: true };
   const { error } = await ctx.supabase.from("build_media").insert(items.data.map((m) => ({ build_id: id.data, ...m })));
   if (error) return { ok: false, error: communityErrorKey(error) };
+  // Miniaturka na stronie głównej (ISR) ma się pojawić od razu, a nie dopiero po wygaśnięciu cache.
+  refreshPublicPages();
   return { ok: true };
 }
 
@@ -172,6 +174,7 @@ export async function removeBuildMediaAction(buildId: string, mediaIds: string[]
   if (error) return { ok: false, error: communityErrorKey(error) };
   const paths = (data ?? []).map((m) => m.path).filter((p) => p.startsWith(`${ctx.user.id}/`));
   if (paths.length) await ctx.supabase.storage.from(BUILD_MEDIA_BUCKET).remove(paths);
+  refreshPublicPages();
   return { ok: true };
 }
 

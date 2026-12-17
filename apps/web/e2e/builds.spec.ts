@@ -118,6 +118,15 @@ test.describe("builds & components (Supabase)", () => {
     await expect(img).toHaveCount(1);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
 
+    // Strona główna (ISR) pokazuje nowy build z miniaturką od razu po zapisie zdjęcia.
+    await expect
+      .poll(async () => {
+        await page.goto("/pl");
+        return page.getByTestId("popular-build").filter({ hasText: name }).locator("img").count();
+      }, { timeout: 30_000 })
+      .toBe(1);
+    await page.goto(`/pl/builds/${buildId}`);
+
     const row = await one<{ est_cost_pln: string; parts: number; media: number; path: string }>(
       `select b.est_cost_pln::text, (select count(*)::int from build_components where build_id = b.id) as parts,
               (select count(*)::int from build_media where build_id = b.id) as media,
