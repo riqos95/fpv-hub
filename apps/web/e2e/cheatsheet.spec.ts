@@ -29,14 +29,17 @@ test.describe("pilot cheat sheet", () => {
     await expect(page.getByRole("heading", { level: 2, name: /Strefy/ })).toBeInViewport();
   });
 
-  test("is reachable from the navigation and the knowledge base", async ({ page }) => {
+  test("is linked from the knowledge base", async ({ page }) => {
+    test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL, "knowledge base needs Supabase");
     await page.goto("/pl/knowledge");
     await page.getByTestId("cheatsheet-link").click();
     await expect(page).toHaveURL(/\/pl\/cheatsheet$/);
 
     await page.goto("/pl/knowledge/przepisy-od-czego-zaczac");
     await expect(page.getByTestId("cheatsheet-link")).toHaveAttribute("href", "/pl/cheatsheet");
+  });
 
+  test("is reachable from the main navigation", async ({ page }) => {
     await page.goto("/pl");
     const nav = page.getByRole("navigation", { name: "Nawigacja główna" }).filter({ visible: true }).first();
     const direct = nav.getByRole("link", { name: /Ściąga/ });
