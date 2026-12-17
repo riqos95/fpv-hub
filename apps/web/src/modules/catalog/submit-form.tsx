@@ -11,6 +11,8 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { useRouter } from "@/i18n/navigation";
 import { useMessage } from "@/modules/auth/form-parts";
 import { deleteSubmissionAction, submitComponentAction } from "./actions";
+import { type PhotoChoice, PhotoPicker } from "./photo-field";
+import { uploadComponentPhoto } from "./photo-upload";
 
 export type SubmitCategory = { id: string; name: string; fields: SpecField[] };
 
@@ -27,6 +29,9 @@ export function SubmitComponentForm({ categories }: { categories: SubmitCategory
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [photo, setPhoto] = useState<PhotoChoice>({ file: null, own: false });
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [photoWarning, setPhotoWarning] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const fields = categories.find((c) => c.id === v.categoryId)?.fields ?? [];
 
@@ -34,6 +39,12 @@ export function SubmitComponentForm({ categories }: { categories: SubmitCategory
     e.preventDefault();
     setError(null);
     setSent(false);
+    setPhotoWarning(null);
+    setPhotoError(null);
+    if (photo.file && !photo.own) {
+      setPhotoError(t("photoOwnRequired"));
+      return;
+    }
     start(async () => {
       const res = await submitComponentAction(v);
       if (!res.ok) {
@@ -41,8 +52,14 @@ export function SubmitComponentForm({ categories }: { categories: SubmitCategory
         setError(res.error ? msg(res.error) : res.fieldErrors ? msg("admin.errors.fix") : null);
         return;
       }
+      // Zdjęcie po utworzeniu zgłoszenia (folder <uid>/<id części>/); błąd zdjęcia nie cofa zgłoszenia.
+      if (photo.file) {
+        const err = await uploadComponentPhoto(res.id, photo.file);
+        if (err) setPhotoWarning(`${t("photoFailed")} ${msg(err) ?? ""}`.trim());
+      }
       setErrors({});
       setV(EMPTY);
+      setPhoto({ file: null, own: false });
       setSent(true);
       router.refresh();
     });
@@ -110,7 +127,9 @@ export function SubmitComponentForm({ categories }: { categories: SubmitCategory
       <Field id="sub-description" label={t("note")} hint={t("noteHint")} error={errors.description}>
         <Textarea {...fieldAria("sub-description", errors.description, true)} rows={3} maxLength={1000} value={v.description} onChange={(e) => setV({ ...v, description: e.target.value })} />
       </Field>
+      <PhotoPicker value={photo} onChange={setPhoto} error={photoError} />
       {error && <Alert variant="danger">{error}</Alert>}
+      {photoWarning && <Alert variant="warning">{photoWarning}</Alert>}
       {sent && (
         <Alert variant="success" data-testid="submit-component-sent">
           {t("sent")}

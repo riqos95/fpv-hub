@@ -13,3 +13,4 @@ export * from "./validation/knowledge";
 export * from "./validation/spots";
 export * from "./validation/admin";
 export * from "./validation/checklist";
+export * from "./catalog/key-spec";

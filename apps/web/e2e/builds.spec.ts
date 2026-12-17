@@ -84,6 +84,9 @@ test.describe("builds & components (Supabase)", () => {
     await page.getByRole("button", { name: "Filtruj" }).click();
     await expect(cards).toHaveCount(1);
     await expect(cards.first().getByTestId("demo-badge")).toHaveCount(0);
+    // Bez zdjęcia: ilustracja typu części i kluczowy parametr (rozmiar śmigieł).
+    await expect(cards.first().getByTestId("part-art")).toHaveAttribute("data-kind", "frames");
+    await expect(cards.first().getByTestId("part-key-spec")).toHaveText('5"');
     await expect(cards.first()).toContainText("Zweryfikowane");
     await cards.first().getByRole("link").first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Source One V5/);

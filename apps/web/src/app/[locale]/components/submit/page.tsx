@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link, redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/supabase/server";
+import { PartThumb } from "@/modules/catalog/part-thumb";
 import { DeleteSubmissionButton, SubmitComponentForm } from "@/modules/catalog/submit-form";
 
 export const dynamic = "force-dynamic";
@@ -63,6 +64,7 @@ export default async function Page({ params }: PageProps<"/[locale]/components/s
             <ul className="divide-y divide-border" data-testid="my-submissions">
               {mine.map((c) => (
                 <li key={c.id} className="flex flex-wrap items-start gap-3 py-3" data-testid="my-submission">
+                  <PartThumb part={c} size="sm" />
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Link href={`/components/${c.id}`} className="font-medium hover:text-accent">

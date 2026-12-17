@@ -263,9 +263,13 @@ export async function deleteComponentAction(componentId: string): Promise<Action
   if (!ctx) return { ok: false, error: SESSION_EXPIRED };
   const id = z.uuid().safeParse(componentId);
   if (!id.success) return { ok: false, error: GENERIC };
+  const { data: row } = await ctx.supabase.from("components").select("image_path, image_thumb_path").eq("id", id.data).maybeSingle();
   const { data, error } = await ctx.supabase.from("components").delete().eq("id", id.data).select("id");
   if (error) return { ok: false, error: communityErrorKey(error) };
   if (!data?.length) return { ok: false, error: NOT_ALLOWED };
+  // Zdjęcie części (staff z MFA może usuwać pliki w component-media); błąd plików nie cofa usunięcia.
+  const files = [row?.image_path, row?.image_thumb_path].filter((p): p is string => !!p);
+  if (files.length) await ctx.supabase.storage.from("component-media").remove(files);
   done();
   return { ok: true };
 }

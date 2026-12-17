@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
+import { PhotoManager } from "@/modules/catalog/photo-field";
 import { ComponentForm } from "./forms";
 import type { AdminContext } from "./server";
 import { AdminHeader } from "./ui";
@@ -40,6 +41,14 @@ export async function ComponentEditPage({ ctx, component }: { ctx: NonNullable<A
             specs,
           }}
         />
+      </Card>
+      <Card className="space-y-3 p-5">
+        <h2 className="font-semibold">{t("photoTitle")}</h2>
+        {component ? (
+          <PhotoManager componentId={component.id} part={component} />
+        ) : (
+          <p className="text-sm text-muted-foreground">{t("photoAfterSave")}</p>
+        )}
       </Card>
     </>
   );

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { CompareToggle } from "@/modules/builds/compare";
 import { formatPln, formatRating } from "@/modules/builds/format";
 import { DemoBadge, Stars } from "@/modules/builds/ui";
-import { CategoryIcon } from "./icons";
+import { PartThumb } from "./part-thumb";
 
 export function ComponentCard({ component: c }: { component: ComponentSummary }) {
   const t = useTranslations("catalog");
@@ -16,10 +16,10 @@ export function ComponentCard({ component: c }: { component: ComponentSummary })
   const rating = formatRating(c.rating_avg, locale);
   return (
     <Card className="flex h-full flex-col gap-3 p-4" data-testid="component-card">
+      <Link href={`/components/${c.id}`} tabIndex={-1} aria-hidden className="block">
+        <PartThumb part={c} />
+      </Link>
       <div className="flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-surface-2 text-muted-foreground">
-          <CategoryIcon name={c.category?.icon} className="size-5" />
-        </span>
         <div className="min-w-0 space-y-1">
           <h3 className="font-semibold leading-snug">
             <Link href={`/components/${c.id}`} className="hover:text-accent">
