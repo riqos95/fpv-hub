@@ -4,11 +4,11 @@
 |---|---|---|
 | 1 | Monorepo, motyw (tokeny), dashboard, nawigacja mobilna/tablet/desktop, i18n (PL, EN za flagą), manifest PWA | ✅ |
 | 2 | Supabase: Auth, profile, migracje, RLS, `user_roles`, audit log, MFA ownera, testy uprawnień | ✅ (owner z MFA ustawiony 2026-12-17) |
-| 3 | Community: posty (zdjęcia, film), komentarze z odpowiedziami, reakcje, obserwowanie, zapisane, zgłoszenia, powiadomienia, wyszukiwanie użytkowników, filtry | ✅ (obsługa zgłoszeń i ukrywanie treści w UI: Etap 7; funkcje w bazie już są) |
-| 4 | Buildy, baza komponentów, wyszukiwarka, porównywarka | ✅ (dane przykładowe oznaczone; dodawanie komponentów i kategorii w panelu admina: Etap 7; `affiliate_links` tylko fundament; osobna tabela `drones` odłożona: build pełni jej rolę) |
+| 3 | Community: posty (zdjęcia, film), komentarze z odpowiedziami, reakcje, obserwowanie, zapisane, zgłoszenia, powiadomienia, wyszukiwanie użytkowników, filtry | ✅ (obsługa zgłoszeń i moderacja w panelu admina od Etapu 7) |
+| 4 | Buildy, baza komponentów, wyszukiwarka, porównywarka | ✅ (dane przykładowe oznaczone; dodawanie komponentów i kategorii w panelu admina od Etapu 7; `affiliate_links` tylko fundament; osobna tabela `drones` odłożona: build pełni jej rolę) |
 | 5 | Tech Lab: kalkulatory w `packages/core` + testy | ✅ (kalkulatory w `packages/core` z testami; liczą w przeglądarce, bez kosztów bazy) |
-| 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | ✅ (14 kategorii, szkielety artykułów oznaczone jako przykłady, edytor Markdown z podglądem i obrazami tylko dla redakcji z MFA; mapa Leaflet + OSM bez klucza, dokładna lokalizacja widoczna tylko dla autora; moderacja miejscówek w UI: Etap 7) |
-| 7 | Panel admina i moderacja | |
+| 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | ✅ (14 kategorii, szkielety artykułów oznaczone jako przykłady, edytor Markdown z podglądem i obrazami tylko dla redakcji z MFA; mapa Leaflet + OSM bez klucza, dokładna lokalizacja widoczna tylko dla autora; moderacja miejscówek w panelu admina od Etapu 7) |
+| 7 | Panel admina i moderacja | ✅ (`/admin` dla owner/moderator z MFA: przegląd z limitami planu Free, zgłoszenia, ukrywanie i usuwanie treści z plikami, blokady kont, czyszczenie profili, role moderatorów, artykuły, aktualności na dashboard; dla ownera: komponenty, kategorie, audit log tylko do odczytu) |
 | 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | podgląd działa na `fpv-hub-woad.vercel.app` |
 
 ## Co będzie wymagało Twoich danych

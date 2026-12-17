@@ -803,6 +803,48 @@ export type Database = {
           },
         ]
       }
+      news_items: {
+        Row: {
+          author_id: string | null
+          body: string
+          created_at: string
+          id: string
+          link_url: string | null
+          published_at: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          link_url?: string | null
+          published_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          link_url?: string | null
+          published_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "news_items_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           actor_id: string | null
@@ -810,6 +852,7 @@ export type Database = {
           build_id: string | null
           comment_id: string | null
           created_at: string
+          detail: string | null
           id: number
           post_id: string | null
           read_at: string | null
@@ -824,6 +867,7 @@ export type Database = {
           build_id?: string | null
           comment_id?: string | null
           created_at?: string
+          detail?: string | null
           id?: never
           post_id?: string | null
           read_at?: string | null
@@ -837,6 +881,7 @@ export type Database = {
           build_id?: string | null
           comment_id?: string | null
           created_at?: string
+          detail?: string | null
           id?: never
           post_id?: string | null
           read_at?: string | null
@@ -1405,6 +1450,7 @@ export type Database = {
         Args: { p_expires_at?: string; p_reason: string; p_target: string }
         Returns: undefined
       }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_set_role: {
         Args: {
           p_role: Database["public"]["Enums"]["app_role"]
@@ -1415,6 +1461,14 @@ export type Database = {
       admin_unban_user: { Args: { p_target: string }; Returns: undefined }
       bootstrap_owner: { Args: { p_user: string }; Returns: undefined }
       copy_build: { Args: { p_build: string }; Returns: string }
+      mod_delete_content: {
+        Args: { p_id: string; p_reason: string; p_type: string }
+        Returns: Json
+      }
+      mod_reset_profile: {
+        Args: { p_reason: string; p_user: string }
+        Returns: Json
+      }
       mod_resolve_report: {
         Args: { p_report: string; p_resolution?: string; p_status: string }
         Returns: undefined

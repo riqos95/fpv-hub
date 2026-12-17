@@ -93,7 +93,9 @@
       "members": "Piloci"
     },
     "goToBuilds": "Zobacz buildy",
-    "goToComponents": "Przeglądaj bazę"
+    "goToComponents": "Przeglądaj bazę",
+    "goToKnowledge": "Przejdź do bazy wiedzy",
+    "newsLink": "Więcej"
   },
   "techlab": {
     "title": "Tech Lab",
@@ -469,6 +471,39 @@
       "location": "Zaznacz miejsce na mapie.",
       "lat": "Nieprawidłowa szerokość geograficzna.",
       "lng": "Nieprawidłowa długość geograficzna."
+    },
+    "admin": {
+      "reasonShort": "Podaj powód (min. 3 znaki).",
+      "reasonLong": "Powód może mieć maks. 500 znaków.",
+      "news": {
+        "titleShort": "Tytuł: min. 3 znaki.",
+        "titleLong": "Tytuł: maks. 120 znaków.",
+        "bodyRequired": "Wpisz treść.",
+        "bodyLong": "Treść: maks. 1000 znaków.",
+        "linkInvalid": "Podaj adres zaczynający się od https://."
+      },
+      "category": {
+        "slugInvalid": "Slug: 2–40 znaków, małe litery, cyfry i myślniki.",
+        "nameRequired": "Wpisz nazwę.",
+        "nameLong": "Nazwa: maks. 60 znaków.",
+        "position": "Kolejność: liczba 0–9999.",
+        "specJson": "Niepoprawny JSON.",
+        "specInvalid": "Pola specyfikacji mają zły format (key, type, label.pl, label.en).",
+        "specDuplicate": "Klucze pól muszą być unikalne.",
+        "iconInvalid": "Ikona: małe litery, cyfry i myślniki.",
+        "slugTaken": "Taki slug już istnieje."
+      },
+      "component": {
+        "category": "Wybierz kategorię.",
+        "nameRequired": "Wpisz nazwę.",
+        "nameLong": "Nazwa: maks. 120 znaków.",
+        "manufacturerRequired": "Wpisz producenta.",
+        "manufacturerLong": "Producent: maks. 80 znaków.",
+        "price": "Cena: liczba od 0 do 999 999.",
+        "descriptionLong": "Opis: maks. 5000 znaków.",
+        "compatibilityLong": "Kompatybilność: maks. 2000 znaków.",
+        "specValue": "Niepoprawna wartość dla tego pola."
+      }
     }
   },
   "settings": {
@@ -802,7 +837,13 @@
         "commentArticle": "{actor} skomentował(a) Twój artykuł",
         "moderationArticle": "Twój artykuł został ukryty przez moderację",
         "commentSpot": "{actor} skomentował(a) Twoją miejscówkę",
-        "moderationSpot": "Twoja miejscówka została ukryta przez moderację"
+        "moderationSpot": "Twoja miejscówka została ukryta przez moderację",
+        "removed_post": "Moderacja usunęła Twój post",
+        "removed_comment": "Moderacja usunęła Twój komentarz",
+        "removed_build": "Moderacja usunęła Twój build",
+        "removed_review": "Moderacja usunęła Twoją opinię",
+        "removed_spot": "Moderacja usunęła Twoją miejscówkę",
+        "removed_profile": "Moderacja wyczyściła opis i awatar Twojego profilu"
       },
       "someone": "Ktoś"
     },
@@ -1231,6 +1272,254 @@
       "cancel": "Anuluj",
       "delete": "Usuń miejscówkę",
       "deleteConfirm": "Usunąć miejscówkę razem ze zdjęciami i komentarzami? Tej operacji nie można cofnąć."
+    }
+  },
+  "admin": {
+    "title": "Panel admina",
+    "prev": "Poprzednia",
+    "next": "Następna",
+    "page": "Strona {page}",
+    "search": "Szukaj",
+    "mfa": {
+      "title": "Potwierdź MFA, aby otworzyć panel",
+      "body": "Panel admina i wszystkie operacje moderacji wymagają sesji potwierdzonej drugim składnikiem (kod z aplikacji uwierzytelniającej). Bez tego baza odrzuci każdą operację.",
+      "confirm": "Potwierdź kodem MFA",
+      "setup": "Ustawienia MFA"
+    },
+    "roles": {
+      "owner": "Owner",
+      "moderator": "Moderator"
+    },
+    "nav": {
+      "label": "Sekcje panelu",
+      "overview": "Przegląd",
+      "reports": "Zgłoszenia",
+      "content": "Treści",
+      "users": "Użytkownicy",
+      "articles": "Artykuły",
+      "news": "Aktualności",
+      "components": "Komponenty",
+      "categories": "Kategorie",
+      "audit": "Audit log"
+    },
+    "overview": {
+      "title": "Przegląd",
+      "description": "Najważniejsze liczby i zużycie limitów darmowego planu Supabase.",
+      "stats": {
+        "openReports": "Otwarte zgłoszenia",
+        "users": "Użytkownicy",
+        "users7d": "Nowi (7 dni)",
+        "activeBans": "Aktywne blokady",
+        "hidden": "Ukryte treści",
+        "posts": "Posty",
+        "builds": "Buildy",
+        "spots": "Miejscówki",
+        "articles": "Artykuły",
+        "components": "Komponenty"
+      },
+      "limitsTitle": "Limity planu Free",
+      "limitsBody": "Baza: 500 MB, pliki: 1 GB. Przy 80% zużycia warto posprzątać (np. stare filmy) zanim projekt przejdzie w tryb tylko do odczytu.",
+      "db": "Baza danych",
+      "storage": "Pliki (Storage)",
+      "nearLimit": "Zużycie zbliża się do limitu darmowego planu. Nie przechodź na płatny plan bez decyzji: najpierw usuń zbędne pliki."
+    },
+    "reports": {
+      "title": "Zgłoszenia",
+      "description": "Zgłoszenia od użytkowników. Ukryj lub usuń treść, zablokuj autora, a potem zamknij zgłoszenie. Każde działanie trafia do audit logu.",
+      "statusLabel": "Status zgłoszeń",
+      "status": {
+        "open": "Otwarte",
+        "resolved": "Rozpatrzone",
+        "dismissed": "Odrzucone"
+      },
+      "empty": {
+        "open": "Brak otwartych zgłoszeń.",
+        "resolved": "Brak rozpatrzonych zgłoszeń.",
+        "dismissed": "Brak odrzuconych zgłoszeń."
+      },
+      "targetHidden": "Treść ukryta",
+      "reportedBy": "Zgłosił(a) @{user}, {date}",
+      "details": "Szczegóły: {text}",
+      "open": "Otwórz",
+      "targetGone": "Zgłoszona treść została już usunięta.",
+      "authorActions": "Działania wobec autora (@{user})",
+      "handled": "Zamknięte {date}",
+      "note": "Notatka (opcjonalnie)",
+      "notePlaceholder": "np. ukryto post, autor ostrzeżony",
+      "resolve": "Rozpatrzone",
+      "dismiss": "Odrzuć",
+      "reopen": "Otwórz ponownie"
+    },
+    "types": {
+      "post": "Post",
+      "comment": "Komentarz",
+      "profile": "Profil",
+      "build": "Build",
+      "review": "Opinia",
+      "spot": "Miejscówka"
+    },
+    "typesPlural": {
+      "post": "Posty",
+      "comment": "Komentarze",
+      "build": "Buildy",
+      "review": "Opinie",
+      "spot": "Miejscówki"
+    },
+    "content": {
+      "title": "Treści",
+      "description": "Najnowsze treści do moderacji. Ukrycie można cofnąć; usunięcie jest trwałe (kopia trafia do audit logu, pliki są kasowane).",
+      "typeLabel": "Rodzaj treści",
+      "visibilityLabel": "Widoczność",
+      "all": "Wszystkie",
+      "hiddenOnly": "Tylko ukryte",
+      "search": "Szukaj w treści",
+      "empty": "Brak treści dla tych filtrów.",
+      "hidden": "Ukryte",
+      "noAuthor": "Konto usunięte",
+      "open": "Otwórz",
+      "reason": "Powód ukrycia: {reason}"
+    },
+    "actions": {
+      "cancel": "Anuluj",
+      "hide": "Ukryj",
+      "unhide": "Przywróć",
+      "delete": "Usuń",
+      "hideReason": "Powód ukrycia (zobaczy go moderacja, autor dostanie powiadomienie)",
+      "hideConfirm": "Ukryj treść",
+      "deleteReason": "Powód usunięcia (zapisany w audit logu)",
+      "deleteConfirm": "Usuń trwale",
+      "confirm": "Potwierdź",
+      "saved": "Zapisano.",
+      "save": "Zapisz",
+      "deleteAsk": "Na pewno usunąć? Tej operacji nie można cofnąć."
+    },
+    "users": {
+      "title": "Użytkownicy",
+      "descriptionOwner": "Blokady kont, czyszczenie profili i role moderatorów. Konta ownera nie można zablokować ani zmienić (chroni to baza).",
+      "descriptionModerator": "Blokady kont i czyszczenie profili zwykłych użytkowników. Role i konta staff zarządza owner.",
+      "filterLabel": "Filtr użytkowników",
+      "filters": {
+        "all": "Wszyscy",
+        "staff": "Moderacja",
+        "banned": "Zablokowani"
+      },
+      "search": "Szukaj po nazwie",
+      "empty": "Brak użytkowników.",
+      "bannedUntil": "Zablokowany do {date}",
+      "bannedForever": "Zablokowany na stałe",
+      "joined": "Dołączył(a) {date}",
+      "banReasonShown": "Powód blokady: {reason}",
+      "self": "To Twoje konto.",
+      "protected": "Konto chronione: tę rolę zarządza owner.",
+      "unban": "Odblokuj",
+      "ban": "Zablokuj",
+      "reset": "Wyczyść profil",
+      "demote": "Odbierz rolę moderatora",
+      "promote": "Nadaj rolę moderatora",
+      "banReason": "Powód blokady (zobaczy go użytkownik)",
+      "banConfirm": "Zablokuj konto",
+      "duration": "Czas",
+      "permanent": "Na stałe",
+      "days": "{count, plural, one {# dzień} other {# dni}}",
+      "resetReason": "Powód (usunie nazwę wyświetlaną, opis, lokalizację i awatar)"
+    },
+    "articles": {
+      "title": "Artykuły",
+      "descriptionOwner": "Wszystkie artykuły bazy wiedzy, także szkice. Owner edytuje każdy artykuł.",
+      "descriptionModerator": "Wszystkie artykuły bazy wiedzy, także szkice. Moderator edytuje tylko własne.",
+      "new": "Nowy artykuł",
+      "statusLabel": "Status artykułów",
+      "status": {
+        "all": "Wszystkie",
+        "draft": "Szkice",
+        "published": "Opublikowane"
+      },
+      "search": "Szukaj po tytule",
+      "empty": "Brak artykułów.",
+      "demo": "Szkielet (przykład)",
+      "editorial": "Redakcja FPV HUB",
+      "updated": "Zmieniono {date}",
+      "edit": "Edytuj"
+    },
+    "news": {
+      "title": "Aktualności",
+      "description": "Krótkie wpisy wyświetlane na dashboardzie w sekcji „Aktualności FPV”. Bez zewnętrznych źródeł: treść dodajesz tutaj.",
+      "new": "Nowy wpis",
+      "empty": "Brak wpisów.",
+      "statusPublished": "Opublikowany",
+      "statusDraft": "Szkic",
+      "fieldTitle": "Tytuł",
+      "fieldBody": "Treść",
+      "bodyHint": "Zwykły tekst, maks. 1000 znaków.",
+      "fieldLink": "Link (opcjonalnie)",
+      "linkHint": "Tylko adresy https://, np. do oficjalnego komunikatu.",
+      "published": "Opublikuj na dashboardzie"
+    },
+    "components": {
+      "title": "Komponenty",
+      "description": "Katalog komponentów. Dane bez źródła oznaczaj jako przykładowe; „zweryfikowany” tylko po sprawdzeniu w oficjalnej specyfikacji producenta.",
+      "new": "Nowy komponent",
+      "search": "Szukaj po nazwie lub producencie",
+      "total": "{count, plural, one {# komponent} few {# komponenty} other {# komponentów}}",
+      "empty": "Brak komponentów.",
+      "demo": "Przykładowe",
+      "verifiedBadge": "Zweryfikowany",
+      "edit": "Edytuj",
+      "back": "Wszystkie komponenty",
+      "editTitle": "Edycja: {name}",
+      "newTitle": "Nowy komponent",
+      "formDescription": "Pola specyfikacji zależą od kategorii (konfigurujesz je w sekcji Kategorie).",
+      "category": "Kategoria",
+      "chooseCategory": "Wybierz kategorię",
+      "price": "Cena orientacyjna (PLN)",
+      "priceHint": "Opcjonalnie. Ceny się zmieniają: to tylko orientacja.",
+      "name": "Nazwa",
+      "manufacturer": "Producent",
+      "specs": "Specyfikacja",
+      "specUnknown": "Brak danych",
+      "yes": "Tak",
+      "no": "Nie",
+      "fieldDescription": "Opis",
+      "compatibility": "Kompatybilność",
+      "isDemo": "Dane przykładowe",
+      "verified": "Zweryfikowany",
+      "verifiedHint": "Nie wpisuj specyfikacji z pamięci: przepisz z oficjalnej strony producenta albo zaznacz „Dane przykładowe”."
+    },
+    "categories": {
+      "title": "Kategorie",
+      "description": "Kategorie komponentów (z polami specyfikacji) i artykułów. Kategorii w użyciu nie można usunąć: ukryj ją, odznaczając „Aktywna”.",
+      "components": "Kategorie komponentów",
+      "articles": "Kategorie artykułów",
+      "inactive": "nieaktywna",
+      "newComponent": "Nowa kategoria komponentów",
+      "newArticle": "Nowa kategoria artykułów",
+      "slug": "Slug (adres)",
+      "namePl": "Nazwa (PL)",
+      "nameEn": "Nazwa (EN)",
+      "position": "Kolejność",
+      "icon": "Ikona (opcjonalnie)",
+      "iconHint": "Nazwa ikony, np. motor, frame, camera.",
+      "specFields": "Pola specyfikacji (JSON)",
+      "specHint": "Tablica obiektów: {\"key\":\"kv\",\"type\":\"number\",\"unit\":\"KV\",\"label\":{\"pl\":\"KV\",\"en\":\"KV\"}}. Typy: number, text, boolean.",
+      "active": "Aktywna"
+    },
+    "audit": {
+      "title": "Audit log",
+      "description": "Historia operacji administracyjnych i moderacji: kto, co, kiedy, wartości przed i po. Tylko do odczytu: baza blokuje zmiany i usuwanie wpisów.",
+      "search": "Filtruj po akcji, np. post. albo user_roles",
+      "empty": "Brak wpisów.",
+      "when": "Kiedy",
+      "who": "Kto",
+      "action": "Akcja",
+      "target": "Obiekt",
+      "system": "system",
+      "before": "Przed",
+      "after": "Po",
+      "older": "Starsze wpisy"
+    },
+    "errors": {
+      "fix": "Popraw zaznaczone pola.",
+      "categoryInUse": "Kategoria jest używana przez komponenty lub artykuły. Odznacz „Aktywna”, aby ją ukryć."
     }
   }
 }

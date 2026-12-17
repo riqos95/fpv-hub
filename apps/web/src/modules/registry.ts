@@ -24,7 +24,7 @@ export const MODULES: readonly ModuleDefinition[] = [
   { id: "knowledge", href: "/knowledge", icon: BookOpen, stage: 6, ready: true, audience: "everyone" },
   { id: "spots", href: "/spots", icon: MapPin, stage: 6, ready: true, audience: "everyone" },
   { id: "profile", href: "/profile", icon: User, stage: 2, ready: true, audience: "authenticated" },
-  { id: "admin", href: "/admin", icon: Shield, stage: 7, ready: false, audience: "staff" },
+  { id: "admin", href: "/admin", icon: Shield, stage: 7, ready: true, audience: "staff" },
 ] as const;
 
 export function getModule(id: ModuleId): ModuleDefinition {

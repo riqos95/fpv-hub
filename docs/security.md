@@ -20,6 +20,10 @@
 | Blokada zwykłego użytkownika (`admin_ban_user`) | ❌ | ✅ z MFA | ✅ z MFA |
 | Blokada moderatora | ❌ | ❌ | ✅ z MFA |
 | Nadanie / odebranie roli moderatora (`admin_set_role`) | ❌ | ❌ | ✅ z MFA |
+| Ukrycie / usunięcie cudzej treści (`mod_set_*_hidden`, `mod_delete_content`) | ❌ | ✅ z MFA (bez treści ownera) | ✅ z MFA |
+| Wyczyszczenie profilu (`mod_reset_profile`) | ❌ | ✅ z MFA (tylko zwykli użytkownicy) | ✅ z MFA (poza własnym) |
+| Obsługa zgłoszeń (`mod_resolve_report`), aktualności (`news_items`) | ❌ | ✅ z MFA (aktualności: własne) | ✅ z MFA |
+| Katalog komponentów, kategorie komponentów i artykułów | ❌ | ❌ | ✅ z MFA |
 | Odczyt `admin_audit_log` | ❌ | ❌ | ✅ z MFA |
 | Nadanie / odebranie roli owner, usunięcie lub blokada konta ownera | ❌ | ❌ | ❌ (tylko procedura bootstrap/recovery) |
 
@@ -163,6 +167,25 @@ komentarze, zapisane i zgłoszenia obejmują artykuły i miejscówki (zgłoszeni
 Storage `spot-media`: jak `build-media`. Storage `article-media`: wysyłka tylko staff z MFA do własnego folderu, 50 / dobę;
 usuwanie własnych plików zawsze dozwolone. Usunięcie artykułu usuwa jego nieużywane gdzie indziej obrazy.
 
+### Panel admina (`supabase/migrations/20261220100000_admin_moderation.sql`, `/admin`)
+
+Panel to tylko interfejs: każdy odczyt danych wrażliwych i każda operacja przechodzi przez RLS albo funkcję RPC
+z `private.require_staff_mfa`. Strony panelu: osoba bez roli dostaje 404, anonim trafia do logowania, staff bez MFA widzi
+prośbę o potwierdzenie kodu (strona nie pobiera żadnych danych). Sekcje ownera (komponenty, kategorie, audit log) zwracają
+moderatorowi 404, a zapis i tak blokuje RLS (`private.is_owner_mfa()`).
+
+| Funkcja / tabela | Zasady |
+|---|---|
+| `mod_delete_content(type, id, reason)` | post, komentarz, build, opinia, miejscówka; staff + aal2; moderator nie usuwa treści ownera; powód 3–500 znaków; pełna kopia wiersza (bez publicznej pozycji miejscówki) w audit logu; autor dostaje powiadomienie `removed`; zwraca ścieżki plików, które aplikacja usuwa przez Storage API |
+| `mod_reset_profile(user, reason)` | czyści nazwę wyświetlaną, opis, lokalizację i awatar; nie dotyczy ownera ani własnego konta; moderator tylko wobec zwykłych użytkowników; audyt ze starymi wartościami |
+| `admin_overview()` | liczniki panelu i rozmiar bazy/plików (limity planu Free); tylko staff + aal2 |
+| `news_items` | aktualności na dashboardzie: odczyt opublikowanych dla wszystkich, szkice tylko staff; zapis staff + aal2 (moderator edytuje i usuwa własne, owner wszystkie); link tylko `https://`; audyt każdej zmiany |
+| `notifications.type = 'removed'` | tworzone wyłącznie przez funkcje moderacji (użytkownicy nie mają INSERT na powiadomieniach) |
+| Storage | polityki `content media: staff with MFA reads/deletes` w bucketach `post-media`, `build-media`, `spot-media`, `avatars`: staff z MFA może usunąć pliki usuniętych treści; wysyłanie bez zmian (tylko do własnych folderów) |
+
+Blokady kont (`admin_ban_user`: 1, 7, 30, 365 dni albo na stałe) i role moderatorów (`admin_set_role`) działają jak w Etapie 2.
+Panel nie pobiera adresów e-mail użytkowników.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):
@@ -192,10 +215,10 @@ Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produ
 
 | Polecenie | Co sprawdza | Gdzie |
 |---|---|---|
-| `pnpm test:db` | 312 asercji pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja), buildy i katalog (zapis tylko owner+MFA, koszt, zdjęcia, oceny, opinie, kopiowanie, limity), baza wiedzy (pisanie tylko staff+MFA, szkice, `is_demo`) i miejscówki (dokładna lokalizacja tylko dla autora, zaokrąglenie, oceny, zdjęcia, moderacja, limity) | lokalny PostgreSQL + warstwa zgodności Supabase |
+| `pnpm test:db` | 362 asercje pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja), buildy i katalog (zapis tylko owner+MFA, koszt, zdjęcia, oceny, opinie, kopiowanie, limity), baza wiedzy (pisanie tylko staff+MFA, szkice, `is_demo`) i miejscówki (dokładna lokalizacja tylko dla autora, zaokrąglenie, oceny, zdjęcia, moderacja, limity), panel admina (usuwanie treści i czyszczenie profilu tylko staff+MFA, ochrona ownera i staff, audyt z kopią, powiadomienia, aktualności, pliki dla staff z MFA) | lokalny PostgreSQL + warstwa zgodności Supabase |
 | `pnpm test:db:remote` | te same testy pgTAP na prawdziwym projekcie; każdy plik w transakcji zakończonej wycofaniem | projekt Supabase (Management API) |
-| `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI); konta testowe tworzone i usuwane przez Management API | projekt Supabase |
-| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG; buildy: katalog i filtry, build z częścią z bazy i własną + zdjęcie, filtry, ocena, komentarz, zapis, kopia, porównanie, opinia o komponencie, usunięcie z plikami; Tech Lab: wyniki kalkulatorów, walidacja danych, widoczne założenia, wczytanie buildów; baza wiedzy: szkielety, filtry, wyszukiwarka, ostrzeżenie przy przepisach, edytor tylko dla redakcji po włączeniu MFA, Markdown bez wykonywania HTML/JS, obraz, komentarz, zapis, usunięcie z obrazem; miejscówki: zastrzeżenie o legalności, dodanie z ukrytą lokalizacją i zdjęciem, brak dokładnych współrzędnych w HTML dla innych, ocena, komentarz, zapis, zgłoszenie, filtry, usunięcie z plikami | aplikacja + projekt Supabase |
+| `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI), m.in. funkcje moderacji i dane panelu niedostępne dla anonima, użytkownika i staff bez MFA, brak usuwania cudzych plików; konta testowe tworzone i usuwane przez Management API | projekt Supabase |
+| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG; buildy: katalog i filtry, build z częścią z bazy i własną + zdjęcie, filtry, ocena, komentarz, zapis, kopia, porównanie, opinia o komponencie, usunięcie z plikami; Tech Lab: wyniki kalkulatorów, walidacja danych, widoczne założenia, wczytanie buildów; baza wiedzy: szkielety, filtry, wyszukiwarka, ostrzeżenie przy przepisach, edytor tylko dla redakcji po włączeniu MFA, Markdown bez wykonywania HTML/JS, obraz, komentarz, zapis, usunięcie z obrazem; miejscówki: zastrzeżenie o legalności, dodanie z ukrytą lokalizacją i zdjęciem, brak dokładnych współrzędnych w HTML dla innych, ocena, komentarz, zapis, zgłoszenie, filtry, usunięcie z plikami; panel admina: anonim → logowanie, użytkownik → 404, moderator bez MFA → prośba o kod, sekcje ownera → 404, ukrycie zgłoszonej treści i zamknięcie zgłoszenia (audit log, post znika publicznie), usunięcie komentarza i posta ze zdjęciem (plik znika, autor dostaje powiadomienie), blokada 7 dni i odblokowanie, wyczyszczenie profilu, brak przycisków wobec staff, aktualność z walidacją linku widoczna na dashboardzie | aplikacja + projekt Supabase |
 
 Uruchamianie testów na projekcie: `SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm test:api`
 (skrypt czyta URL i klucz publishable z `apps/web/.env.local`). Konta testowe mają adresy `fpvtest-…@example.com`

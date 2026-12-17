@@ -93,7 +93,9 @@
       "members": "Pilots"
     },
     "goToBuilds": "See builds",
-    "goToComponents": "Browse database"
+    "goToComponents": "Browse database",
+    "goToKnowledge": "Go to the knowledge base",
+    "newsLink": "Read more"
   },
   "techlab": {
     "title": "Tech Lab",
@@ -469,6 +471,39 @@
       "location": "Mark the place on the map.",
       "lat": "Invalid latitude.",
       "lng": "Invalid longitude."
+    },
+    "admin": {
+      "reasonShort": "Give a reason (min. 3 characters).",
+      "reasonLong": "The reason can be at most 500 characters.",
+      "news": {
+        "titleShort": "Title: min. 3 characters.",
+        "titleLong": "Title: max. 120 characters.",
+        "bodyRequired": "Enter the text.",
+        "bodyLong": "Text: max. 1000 characters.",
+        "linkInvalid": "Enter an address starting with https://."
+      },
+      "category": {
+        "slugInvalid": "Slug: 2–40 characters, lowercase letters, digits and hyphens.",
+        "nameRequired": "Enter a name.",
+        "nameLong": "Name: max. 60 characters.",
+        "position": "Order: a number 0–9999.",
+        "specJson": "Invalid JSON.",
+        "specInvalid": "Specification fields have a wrong format (key, type, label.pl, label.en).",
+        "specDuplicate": "Field keys must be unique.",
+        "iconInvalid": "Icon: lowercase letters, digits and hyphens.",
+        "slugTaken": "This slug already exists."
+      },
+      "component": {
+        "category": "Choose a category.",
+        "nameRequired": "Enter a name.",
+        "nameLong": "Name: max. 120 characters.",
+        "manufacturerRequired": "Enter the manufacturer.",
+        "manufacturerLong": "Manufacturer: max. 80 characters.",
+        "price": "Price: a number from 0 to 999,999.",
+        "descriptionLong": "Description: max. 5000 characters.",
+        "compatibilityLong": "Compatibility: max. 2000 characters.",
+        "specValue": "Invalid value for this field."
+      }
     }
   },
   "settings": {
@@ -802,7 +837,13 @@
         "commentArticle": "{actor} commented on your article",
         "moderationArticle": "Your article was hidden by moderators",
         "commentSpot": "{actor} commented on your spot",
-        "moderationSpot": "Your spot was hidden by moderators"
+        "moderationSpot": "Your spot was hidden by moderators",
+        "removed_post": "Moderators removed your post",
+        "removed_comment": "Moderators removed your comment",
+        "removed_build": "Moderators removed your build",
+        "removed_review": "Moderators removed your review",
+        "removed_spot": "Moderators removed your spot",
+        "removed_profile": "Moderators cleared your profile description and avatar"
       },
       "someone": "Someone"
     },
@@ -1231,6 +1272,254 @@
       "cancel": "Cancel",
       "delete": "Delete spot",
       "deleteConfirm": "Delete the spot with its photos and comments? This cannot be undone."
+    }
+  },
+  "admin": {
+    "title": "Admin panel",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page}",
+    "search": "Search",
+    "mfa": {
+      "title": "Confirm MFA to open the panel",
+      "body": "The admin panel and all moderation actions require a session confirmed with a second factor (authenticator app code). Without it the database rejects every operation.",
+      "confirm": "Confirm with MFA code",
+      "setup": "MFA settings"
+    },
+    "roles": {
+      "owner": "Owner",
+      "moderator": "Moderator"
+    },
+    "nav": {
+      "label": "Panel sections",
+      "overview": "Overview",
+      "reports": "Reports",
+      "content": "Content",
+      "users": "Users",
+      "articles": "Articles",
+      "news": "News",
+      "components": "Components",
+      "categories": "Categories",
+      "audit": "Audit log"
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "Key numbers and usage of the Supabase free plan limits.",
+      "stats": {
+        "openReports": "Open reports",
+        "users": "Users",
+        "users7d": "New (7 days)",
+        "activeBans": "Active bans",
+        "hidden": "Hidden content",
+        "posts": "Posts",
+        "builds": "Builds",
+        "spots": "Spots",
+        "articles": "Articles",
+        "components": "Components"
+      },
+      "limitsTitle": "Free plan limits",
+      "limitsBody": "Database: 500 MB, files: 1 GB. At 80% usage clean up (e.g. old videos) before the project becomes read-only.",
+      "db": "Database",
+      "storage": "Files (Storage)",
+      "nearLimit": "Usage is approaching the free plan limit. Do not switch to a paid plan without a decision: remove unneeded files first."
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "User reports. Hide or delete the content, ban the author, then close the report. Every action is written to the audit log.",
+      "statusLabel": "Report status",
+      "status": {
+        "open": "Open",
+        "resolved": "Resolved",
+        "dismissed": "Dismissed"
+      },
+      "empty": {
+        "open": "No open reports.",
+        "resolved": "No resolved reports.",
+        "dismissed": "No dismissed reports."
+      },
+      "targetHidden": "Content hidden",
+      "reportedBy": "Reported by @{user}, {date}",
+      "details": "Details: {text}",
+      "open": "Open",
+      "targetGone": "The reported content has already been deleted.",
+      "authorActions": "Actions for the author (@{user})",
+      "handled": "Closed {date}",
+      "note": "Note (optional)",
+      "notePlaceholder": "e.g. post hidden, author warned",
+      "resolve": "Resolved",
+      "dismiss": "Dismiss",
+      "reopen": "Reopen"
+    },
+    "types": {
+      "post": "Post",
+      "comment": "Comment",
+      "profile": "Profile",
+      "build": "Build",
+      "review": "Review",
+      "spot": "Spot"
+    },
+    "typesPlural": {
+      "post": "Posts",
+      "comment": "Comments",
+      "build": "Builds",
+      "review": "Reviews",
+      "spot": "Spots"
+    },
+    "content": {
+      "title": "Content",
+      "description": "Latest content to moderate. Hiding can be undone; deleting is permanent (a copy goes to the audit log, files are removed).",
+      "typeLabel": "Content type",
+      "visibilityLabel": "Visibility",
+      "all": "All",
+      "hiddenOnly": "Hidden only",
+      "search": "Search content",
+      "empty": "No content for these filters.",
+      "hidden": "Hidden",
+      "noAuthor": "Deleted account",
+      "open": "Open",
+      "reason": "Hidden because: {reason}"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "hide": "Hide",
+      "unhide": "Restore",
+      "delete": "Delete",
+      "hideReason": "Reason for hiding (visible to moderators, the author is notified)",
+      "hideConfirm": "Hide content",
+      "deleteReason": "Reason for deletion (stored in the audit log)",
+      "deleteConfirm": "Delete permanently",
+      "confirm": "Confirm",
+      "saved": "Saved.",
+      "save": "Save",
+      "deleteAsk": "Delete for sure? This cannot be undone."
+    },
+    "users": {
+      "title": "Users",
+      "descriptionOwner": "Account bans, profile cleanup and moderator roles. The owner account cannot be banned or changed (enforced by the database).",
+      "descriptionModerator": "Bans and profile cleanup for regular users. Roles and staff accounts are managed by the owner.",
+      "filterLabel": "User filter",
+      "filters": {
+        "all": "All",
+        "staff": "Staff",
+        "banned": "Banned"
+      },
+      "search": "Search by name",
+      "empty": "No users.",
+      "bannedUntil": "Banned until {date}",
+      "bannedForever": "Banned permanently",
+      "joined": "Joined {date}",
+      "banReasonShown": "Ban reason: {reason}",
+      "self": "This is your account.",
+      "protected": "Protected account: managed by the owner.",
+      "unban": "Unban",
+      "ban": "Ban",
+      "reset": "Clear profile",
+      "demote": "Remove moderator role",
+      "promote": "Make moderator",
+      "banReason": "Ban reason (shown to the user)",
+      "banConfirm": "Ban account",
+      "duration": "Duration",
+      "permanent": "Permanent",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "resetReason": "Reason (clears display name, bio, location and avatar)"
+    },
+    "articles": {
+      "title": "Articles",
+      "descriptionOwner": "All knowledge base articles, including drafts. The owner can edit every article.",
+      "descriptionModerator": "All knowledge base articles, including drafts. Moderators edit only their own.",
+      "new": "New article",
+      "statusLabel": "Article status",
+      "status": {
+        "all": "All",
+        "draft": "Drafts",
+        "published": "Published"
+      },
+      "search": "Search by title",
+      "empty": "No articles.",
+      "demo": "Skeleton (example)",
+      "editorial": "FPV HUB editorial",
+      "updated": "Updated {date}",
+      "edit": "Edit"
+    },
+    "news": {
+      "title": "News",
+      "description": "Short posts shown on the dashboard in the “FPV news” section. No external sources: you add the content here.",
+      "new": "New post",
+      "empty": "No posts.",
+      "statusPublished": "Published",
+      "statusDraft": "Draft",
+      "fieldTitle": "Title",
+      "fieldBody": "Text",
+      "bodyHint": "Plain text, up to 1000 characters.",
+      "fieldLink": "Link (optional)",
+      "linkHint": "Only https:// addresses, e.g. an official announcement.",
+      "published": "Publish on the dashboard"
+    },
+    "components": {
+      "title": "Components",
+      "description": "Component catalog. Mark unsourced data as examples; “verified” only after checking the manufacturer's official specification.",
+      "new": "New component",
+      "search": "Search by name or manufacturer",
+      "total": "{count, plural, one {# component} other {# components}}",
+      "empty": "No components.",
+      "demo": "Example",
+      "verifiedBadge": "Verified",
+      "edit": "Edit",
+      "back": "All components",
+      "editTitle": "Edit: {name}",
+      "newTitle": "New component",
+      "formDescription": "Specification fields depend on the category (configured in Categories).",
+      "category": "Category",
+      "chooseCategory": "Choose a category",
+      "price": "Approximate price (PLN)",
+      "priceHint": "Optional. Prices change: for orientation only.",
+      "name": "Name",
+      "manufacturer": "Manufacturer",
+      "specs": "Specification",
+      "specUnknown": "No data",
+      "yes": "Yes",
+      "no": "No",
+      "fieldDescription": "Description",
+      "compatibility": "Compatibility",
+      "isDemo": "Example data",
+      "verified": "Verified",
+      "verifiedHint": "Do not type specifications from memory: copy them from the manufacturer's official page or tick “Example data”."
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Component categories (with specification fields) and article categories. Categories in use cannot be deleted: hide them by unticking “Active”.",
+      "components": "Component categories",
+      "articles": "Article categories",
+      "inactive": "inactive",
+      "newComponent": "New component category",
+      "newArticle": "New article category",
+      "slug": "Slug (URL)",
+      "namePl": "Name (PL)",
+      "nameEn": "Name (EN)",
+      "position": "Order",
+      "icon": "Icon (optional)",
+      "iconHint": "Icon name, e.g. motor, frame, camera.",
+      "specFields": "Specification fields (JSON)",
+      "specHint": "Array of objects: {\"key\":\"kv\",\"type\":\"number\",\"unit\":\"KV\",\"label\":{\"pl\":\"KV\",\"en\":\"KV\"}}. Types: number, text, boolean.",
+      "active": "Active"
+    },
+    "audit": {
+      "title": "Audit log",
+      "description": "History of admin and moderation operations: who, what, when, values before and after. Read-only: the database blocks editing and deleting entries.",
+      "search": "Filter by action, e.g. post. or user_roles",
+      "empty": "No entries.",
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "target": "Object",
+      "system": "system",
+      "before": "Before",
+      "after": "After",
+      "older": "Older entries"
+    },
+    "errors": {
+      "fix": "Fix the highlighted fields.",
+      "categoryInUse": "The category is used by components or articles. Untick “Active” to hide it."
     }
   }
 }
