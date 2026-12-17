@@ -28,6 +28,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { useMessage } from "@/modules/auth/form-parts";
+import { PartThumb } from "@/modules/catalog/part-thumb";
 import { compressPostImage, uploadImageWithThumb } from "@/modules/community/media";
 import { type PickerItem, attachBuildMediaAction, removeBuildMediaAction, saveBuildAction, searchComponentsAction } from "./actions";
 import { DemoBadge } from "./ui";
@@ -544,9 +545,12 @@ function PartRow({
                             }}
                             data-testid="picker-option"
                           >
-                            <span className="min-w-0 truncate">
-                              {r.name}
-                              <span className="ml-2 text-xs text-muted-foreground">{r.manufacturer}</span>
+                            <span className="flex min-w-0 items-center gap-2">
+                              <PartThumb part={r} size="sm" className="size-8 rounded-md" />
+                              <span className="min-w-0 truncate">
+                                {r.name}
+                                <span className="ml-2 text-xs text-muted-foreground">{r.manufacturer}</span>
+                              </span>
                             </span>
                             {r.pricePln !== null && <span className="text-xs tabular-nums">{formatPln(r.pricePln, locale)}</span>}
                           </button>

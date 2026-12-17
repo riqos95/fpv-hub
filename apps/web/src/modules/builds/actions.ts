@@ -181,7 +181,17 @@ export async function removeBuildMediaAction(buildId: string, mediaIds: string[]
   return { ok: true };
 }
 
-export type PickerItem = { id: string; name: string; manufacturer: string; pricePln: number | null; isDemo: boolean };
+export type PickerItem = {
+  id: string;
+  name: string;
+  manufacturer: string;
+  pricePln: number | null;
+  isDemo: boolean;
+  /** Miniatura w podpowiedziach (opcjonalne: części zapisane w buildzie mogą jej nie mieć). */
+  image_thumb_path?: string | null;
+  image_path?: string | null;
+  category?: { slug: string } | null;
+};
 
 /** Podpowiedzi części z bazy dla edytora buildu. */
 export async function searchComponentsAction(query: string, categorySlug: string | null): Promise<PickerItem[]> {
@@ -197,6 +207,9 @@ export async function searchComponentsAction(query: string, categorySlug: string
     manufacturer: c.manufacturer,
     pricePln: c.price_pln === null ? null : Number(c.price_pln),
     isDemo: c.is_demo,
+    image_path: c.image_path,
+    image_thumb_path: c.image_thumb_path,
+    category: c.category ? { slug: c.category.slug } : null,
   }));
 }
 

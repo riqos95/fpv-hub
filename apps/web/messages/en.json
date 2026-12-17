@@ -1106,7 +1106,7 @@
       "rules": [
         "Give an https link to the manufacturer's page or official product sheet — submissions without it are rejected.",
         "Copy specs from the source, not from memory. Leave fields that the source doesn't list empty.",
-        "No prices or photos (prices change quickly, manufacturer photos are copyrighted).",
+        "No prices. Photos only if they are your own (taken by you) — not from manufacturer or shop pages.",
         "Limit: 10 submissions per day and 20 pending at a time."
       ],
       "source": "Spec source (link)",
@@ -1124,7 +1124,25 @@
         "pending": "Awaiting moderation",
         "rejected": "Rejected"
       },
-      "rejectedReason": "Rejection reason: {reason}"
+      "rejectedReason": "Rejection reason: {reason}",
+      "photoOwnRequired": "Confirm this is your own photo, or remove it from the form.",
+      "photoFailed": "Submission sent, but the photo could not be saved."
+    },
+    "thumb": {
+      "compass": "compass",
+      "analog": "Analog",
+      "photoAlt": "Photo: {name}"
+    },
+    "photo": {
+      "label": "Photo (optional)",
+      "hint": "Only your own photo of the part — taken by you. Don't upload photos from manufacturer or shop pages (copyright). The photo is resized on your device and its location data is removed.",
+      "choose": "Choose photo",
+      "change": "Change photo",
+      "remove": "Remove",
+      "own": "I confirm this is my own photo and I may share it.",
+      "badFile": "Choose a JPEG, PNG or WebP photo (max 25 MB).",
+      "save": "Save photo",
+      "delete": "Delete photo"
     }
   },
   "knowledge": {
@@ -1850,7 +1868,9 @@
       "verified": "Verified",
       "verifiedHint": "Do not type specifications from memory: copy them from the manufacturer's official page or tick “Example data”.",
       "sourceUrl": "Spec source (link)",
-      "sourceUrlHint": "https address of the manufacturer page or official product sheet."
+      "sourceUrlHint": "https address of the manufacturer page or official product sheet.",
+      "photoTitle": "Photo",
+      "photoAfterSave": "Save the part first, then add a photo. Without a photo the card shows an illustration of the part type."
     },
     "categories": {
       "title": "Categories",
@@ -1898,7 +1918,8 @@
       "reject": "Reject",
       "rejectReason": "Rejection reason (shown to the author)",
       "rejectConfirm": "Reject submission",
-      "alreadyReviewed": "This submission was already reviewed or no longer exists."
+      "alreadyReviewed": "This submission was already reviewed or no longer exists.",
+      "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page)."
     }
   }
 }

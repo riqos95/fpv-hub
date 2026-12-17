@@ -751,6 +751,7 @@ export type Database = {
           description: string | null
           id: string
           image_path: string | null
+          image_thumb_path: string | null
           is_demo: boolean
           manufacturer: string
           name: string
@@ -775,6 +776,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_path?: string | null
+          image_thumb_path?: string | null
           is_demo?: boolean
           manufacturer: string
           name: string
@@ -798,6 +800,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_path?: string | null
+          image_thumb_path?: string | null
           is_demo?: boolean
           manufacturer?: string
           name?: string
@@ -1568,6 +1571,10 @@ export type Database = {
         Returns: undefined
       }
       recover_owner: { Args: { p_new_owner: string }; Returns: undefined }
+      set_component_image: {
+        Args: { p_id: string; p_path: string; p_thumb?: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "owner" | "moderator"

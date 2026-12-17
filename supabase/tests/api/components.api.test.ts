@@ -117,6 +117,28 @@ describe.skipIf(!enabled)("Supabase API: component submissions", () => {
     expect(part.error?.code).toBe("42501");
   });
 
+  it("photos: only into own pending submission; catalog images cannot be changed", async () => {
+    const webp = Uint8Array.from(atob("UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA"), (c) => c.charCodeAt(0));
+    const [catalog] = await sql<{ id: string }>(`select id from public.components where status = 'approved' and verified limit 1`);
+    const intoCatalog = await alice.client.storage.from("component-media").upload(`${alice.id}/${catalog!.id}/x.webp`, webp, { contentType: "image/webp" });
+    expect(intoCatalog.error).not.toBeNull();
+    const setCatalog = await alice.client.rpc("set_component_image", { p_id: catalog!.id, p_path: null as unknown as string });
+    expect(setCatalog.error?.code).toBe("42501");
+
+    const path = `${alice.id}/${submissionId}/1.webp`;
+    const own = await alice.client.storage.from("component-media").upload(path, webp, { contentType: "image/webp" });
+    expect(own.error).toBeNull();
+    const byBob = await bob.client.rpc("set_component_image", { p_id: submissionId, p_path: path });
+    expect(byBob.error?.code).toBe("42501");
+    const external = await alice.client.rpc("set_component_image", { p_id: submissionId, p_path: "https://example.com/x.webp" });
+    expect(external.error?.code).toBe("22023");
+    const set = await alice.client.rpc("set_component_image", { p_id: submissionId, p_path: path });
+    expect(set.error).toBeNull();
+    const direct = await alice.client.from("components").update({ image_path: "x" } as never).eq("id", submissionId);
+    expect(direct.error?.code).toBe("42501");
+    await alice.client.storage.from("component-media").remove([path]);
+  });
+
   it("others cannot delete a submission; the author can", async () => {
     const byBob = await bob.client.from("components").delete().eq("id", submissionId).select("id");
     expect(byBob.data ?? []).toHaveLength(0);

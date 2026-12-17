@@ -32,8 +32,8 @@ set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000c8","
 select throws_ok($$ insert into public.components (category_id, name, manufacturer) values ((select id from public.component_categories where slug = 'motors'), 'Bez źródła', 'X') $$, '42501', null, 'submission requires a source link');
 select throws_ok($$ insert into public.components (category_id, name, manufacturer, source_url) values ((select id from public.component_categories where slug = 'motors'), 'Zły link', 'X', 'http://example.com') $$, '23514', null, 'source link must be https');
 select throws_ok($$ insert into public.components (category_id, name, manufacturer, source_url) values ((select id from public.component_categories where slug = 'motors'), 'Zły link', 'X', 'javascript:alert(1)') $$, '23514', null, 'javascript: link rejected');
-select lives_ok($$ insert into public.components (id, category_id, name, manufacturer, specs, source_url, verified, is_demo, price_pln, image_path)
-  values ('28000000-0000-0000-0000-000000000001', (select id from public.component_categories where slug = 'motors'), '  Testowy silnik  ', 'Test', '{"kv":1950}', 'https://example.com/silnik', true, true, 99, 'x/y.webp') $$,
+select lives_ok($$ insert into public.components (id, category_id, name, manufacturer, specs, source_url, verified, is_demo, price_pln)
+  values ('28000000-0000-0000-0000-000000000001', (select id from public.component_categories where slug = 'motors'), '  Testowy silnik  ', 'Test', '{"kv":1950}', 'https://example.com/silnik', true, true, 99) $$,
   'alice submits a part');
 reset role;
 select is((select status from public.components where id = '28000000-0000-0000-0000-000000000001'), 'pending', 'submission is pending');

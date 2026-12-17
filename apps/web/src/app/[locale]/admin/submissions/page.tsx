@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { SubmissionControls } from "@/modules/admin/controls";
 import { requireAdmin } from "@/modules/admin/server";
 import { AdminHeader, Empty, formatDateTime } from "@/modules/admin/ui";
+import { PartThumb } from "@/modules/catalog/part-thumb";
 import { specLines } from "@/modules/catalog/spec-lines";
 
 /** Kolejka zgłoszonych części (moderator i owner z MFA). Odczyt i decyzję sprawdza baza. */
@@ -42,9 +43,15 @@ export default async function Page({ params }: PageProps<"/[locale]/admin/submis
                     )}
                     <span>{formatDateTime(c.created_at, locale)}</span>
                   </div>
-                  <div>
-                    <p className="font-semibold">{c.name}</p>
-                    <p className="text-sm text-muted-foreground">{c.manufacturer}</p>
+                  <div className="flex items-start gap-3">
+                    <div className="w-32 shrink-0">
+                      <PartThumb part={c} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-semibold">{c.name}</p>
+                      <p className="text-sm text-muted-foreground">{c.manufacturer}</p>
+                      {c.image_path && <p className="mt-1 text-xs text-muted-foreground">{t("photoHint")}</p>}
+                    </div>
                   </div>
                   {c.source_url && (
                     <a

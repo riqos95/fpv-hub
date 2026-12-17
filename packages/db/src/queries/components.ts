@@ -21,6 +21,7 @@ export type ComponentSummary = Pick<
   | "rating_avg"
   | "review_count"
   | "image_path"
+  | "image_thumb_path"
   | "specs"
   | "created_at"
 > & { category: ComponentCategory | null };
@@ -33,7 +34,19 @@ export type ComponentStatus = "pending" | "approved" | "rejected";
 /** Zgłoszenie części (lista „moje zgłoszenia” i kolejka moderacji). */
 export type ComponentSubmission = Pick<
   Component,
-  "id" | "name" | "manufacturer" | "source_url" | "status" | "rejection_reason" | "description" | "specs" | "created_at" | "reviewed_at" | "created_by"
+  | "id"
+  | "name"
+  | "manufacturer"
+  | "source_url"
+  | "status"
+  | "rejection_reason"
+  | "description"
+  | "specs"
+  | "created_at"
+  | "reviewed_at"
+  | "created_by"
+  | "image_path"
+  | "image_thumb_path"
 > & { category: ComponentCategory | null; author?: AuthorSummary | null };
 
 export type ReviewWithAuthor = Pick<Review, "id" | "author_id" | "rating" | "body" | "edited_at" | "hidden_at" | "created_at"> & {
@@ -43,8 +56,8 @@ export type ReviewWithAuthor = Pick<Review, "id" | "author_id" | "rating" | "bod
 const AUTHOR = "id, username, display_name, avatar_path";
 const CATEGORY = "id, slug, name_pl, name_en, icon, spec_fields, position";
 const DETAIL_EXTRA = "description, compatibility, updated_at, source_url, status, rejection_reason, created_by";
-const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, category:component_categories(${CATEGORY})`;
-const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, specs, created_at`;
+const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, image_path, image_thumb_path, category:component_categories(${CATEGORY})`;
+const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, image_thumb_path, specs, created_at`;
 
 export async function listCategories(db: DbClient): Promise<ComponentCategory[]> {
   const { data, error } = await db.from("component_categories").select(CATEGORY).order("position").order("slug");

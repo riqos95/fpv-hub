@@ -16,6 +16,38 @@ const SESSION_EXPIRED = "auth.errors.sessionExpired";
 const GENERIC = "community.errors.generic";
 const NOT_ALLOWED = "community.errors.notAllowed";
 
+const BUCKET = "component-media";
+
+/**
+ * Ustawia (albo usuwa, gdy path = null) zdjęcie części. Uprawnienia (owner z MFA albo autor
+ * oczekującego zgłoszenia), folder i istnienie pliku sprawdza RPC set_component_image.
+ * Poprzednie pliki zwrócone przez bazę są usuwane ze Storage.
+ */
+export async function setComponentImageAction(componentId: string, path: string | null, thumbPath: string | null): Promise<ActionResult> {
+  const { supabase, user } = await getCurrentUser();
+  if (!supabase || !user) return { ok: false, error: SESSION_EXPIRED };
+  const id = z.uuid().safeParse(componentId);
+  if (!id.success) return { ok: false, error: GENERIC };
+  const prefix = `${user.id}/${id.data}/`;
+  if ((path && !path.startsWith(prefix)) || (thumbPath && (!path || !thumbPath.startsWith(prefix)))) return { ok: false, error: NOT_ALLOWED };
+  const { data, error } = await supabase.rpc("set_component_image", {
+    p_id: id.data,
+    // null czyści zdjęcie (typy generatora nie oznaczają argumentów jako nullable).
+    p_path: path as unknown as string,
+    p_thumb: thumbPath as unknown as string,
+  });
+  if (error) return { ok: false, error: communityErrorKey(error) };
+  await removeFiles(supabase, data);
+  revalidatePath("/[locale]/components", "layout");
+  revalidatePath("/[locale]/admin", "layout");
+  return { ok: true };
+}
+
+async function removeFiles(db: NonNullable<Awaited<ReturnType<typeof getCurrentUser>>["supabase"]>, result: unknown) {
+  const parsed = z.object({ paths: z.array(z.string()) }).safeParse(result);
+  if (parsed.success && parsed.data.paths.length) await db.storage.from(BUCKET).remove(parsed.data.paths);
+}
+
 export type SubmitResult = { ok: true; id: string } | { ok: false; error?: string; fieldErrors?: Record<string, string> };
 
 export async function submitComponentAction(input: unknown): Promise<SubmitResult> {
@@ -52,6 +84,10 @@ export async function deleteSubmissionAction(componentId: string): Promise<Actio
   if (!supabase || !user) return { ok: false, error: SESSION_EXPIRED };
   const id = z.uuid().safeParse(componentId);
   if (!id.success) return { ok: false, error: GENERIC };
+  // Pliki zdjęcia (własny folder) usuwamy przed wierszem; błąd plików nie blokuje usunięcia.
+  const { data: row } = await supabase.from("components").select("image_path, image_thumb_path").eq("id", id.data).eq("created_by", user.id).maybeSingle();
+  const files = [row?.image_path, row?.image_thumb_path].filter((p): p is string => !!p && p.startsWith(`${user.id}/`));
+  if (files.length) await supabase.storage.from(BUCKET).remove(files);
   const { data, error } = await supabase
     .from("components")
     .delete()

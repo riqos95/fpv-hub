@@ -1106,7 +1106,7 @@
       "rules": [
         "Podaj link https do strony producenta albo oficjalnej karty produktu — bez niego zgłoszenie nie przejdzie.",
         "Przepisuj specyfikację ze źródła, nie z pamięci. Pola, których nie ma w źródle, zostaw puste.",
-        "Bez cen i zdjęć (ceny szybko się zmieniają, zdjęcia producentów są chronione prawem autorskim).",
+        "Bez cen. Zdjęcie tylko własne (zrobione samodzielnie) — nie ze strony producenta ani sklepu.",
         "Limit: 10 zgłoszeń na dobę i 20 oczekujących naraz."
       ],
       "source": "Źródło specyfikacji (link)",
@@ -1124,7 +1124,25 @@
         "pending": "Czeka na moderację",
         "rejected": "Odrzucone"
       },
-      "rejectedReason": "Powód odrzucenia: {reason}"
+      "rejectedReason": "Powód odrzucenia: {reason}",
+      "photoOwnRequired": "Potwierdź, że to Twoje zdjęcie, albo usuń je z formularza.",
+      "photoFailed": "Zgłoszenie wysłane, ale zdjęcia nie udało się zapisać."
+    },
+    "thumb": {
+      "compass": "kompas",
+      "analog": "Analog",
+      "photoAlt": "Zdjęcie: {name}"
+    },
+    "photo": {
+      "label": "Zdjęcie (opcjonalnie)",
+      "hint": "Tylko własne zdjęcie części — zrobione przez Ciebie. Nie wgrywaj zdjęć ze stron producentów ani sklepów (prawa autorskie). Zdjęcie zmniejszamy na urządzeniu i usuwamy z niego dane o lokalizacji.",
+      "choose": "Wybierz zdjęcie",
+      "change": "Zmień zdjęcie",
+      "remove": "Usuń wybór",
+      "own": "Oświadczam, że to moje zdjęcie i mogę je udostępnić.",
+      "badFile": "Wybierz zdjęcie JPEG, PNG lub WebP (maks. 25 MB).",
+      "save": "Zapisz zdjęcie",
+      "delete": "Usuń zdjęcie"
     }
   },
   "knowledge": {
@@ -1850,7 +1868,9 @@
       "verified": "Zweryfikowany",
       "verifiedHint": "Nie wpisuj specyfikacji z pamięci: przepisz z oficjalnej strony producenta albo zaznacz „Dane przykładowe”.",
       "sourceUrl": "Źródło specyfikacji (link)",
-      "sourceUrlHint": "Adres https strony producenta lub oficjalnej karty produktu."
+      "sourceUrlHint": "Adres https strony producenta lub oficjalnej karty produktu.",
+      "photoTitle": "Zdjęcie",
+      "photoAfterSave": "Zapisz część, a potem dodasz zdjęcie. Bez zdjęcia karta pokazuje ilustrację typu części."
     },
     "categories": {
       "title": "Kategorie",
@@ -1898,7 +1918,8 @@
       "reject": "Odrzuć",
       "rejectReason": "Powód odrzucenia (zobaczy go autor)",
       "rejectConfirm": "Odrzuć zgłoszenie",
-      "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje."
+      "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje.",
+      "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta)."
     }
   }
 }

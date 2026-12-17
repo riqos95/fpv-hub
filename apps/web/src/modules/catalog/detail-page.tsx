@@ -20,7 +20,7 @@ import { CompareToggle, CompareTray } from "@/modules/builds/compare";
 import { formatPln, formatRating } from "@/modules/builds/format";
 import { DemoBadge, SpecRow, Stars } from "@/modules/builds/ui";
 import { BookmarkButton, TimeAgo, UserText } from "@/modules/community/post-parts";
-import { CategoryIcon } from "./icons";
+import { PartThumb } from "./part-thumb";
 import { ReportReviewButton, ReviewForm } from "./reviews";
 
 type Ctx = Awaited<ReturnType<typeof getCurrentUser>>;
@@ -57,9 +57,9 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
       </Link>
 
       <header className="flex flex-wrap items-start gap-4">
-        <span className="grid size-16 shrink-0 place-items-center rounded-xl bg-surface-2 text-muted-foreground">
-          <CategoryIcon name={c.category?.icon} className="size-8" />
-        </span>
+        <div className="w-full sm:w-72">
+          <PartThumb part={c} size="hero" />
+        </div>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap gap-1.5">
             {c.category && (
