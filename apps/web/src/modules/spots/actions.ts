@@ -94,6 +94,7 @@ const mediaSchema = z
   .array(
     z.object({
       path: z.string().min(1).max(200),
+      thumb_path: z.string().min(1).max(200).nullable().optional(),
       position: z.number().int().min(0).max(SPOT_LIMITS.imagesMax - 1),
       width: z.number().int().min(1).max(10000).nullable(),
       height: z.number().int().min(1).max(10000).nullable(),
@@ -109,7 +110,9 @@ export async function attachSpotMediaAction(spotId: string, media: unknown): Pro
   const items = mediaSchema.safeParse(media);
   if (!id.success || !items.success) return { ok: false, error: GENERIC };
   const prefix = `${ctx.user.id}/${id.data}/`;
-  if (items.data.some((m) => !m.path.startsWith(prefix))) return { ok: false, error: "community.errors.notAllowed" };
+  if (items.data.some((m) => !m.path.startsWith(prefix) || (m.thumb_path && !m.thumb_path.startsWith(prefix)))) {
+    return { ok: false, error: "community.errors.notAllowed" };
+  }
   if (!items.data.length) return { ok: true };
   const { error } = await ctx.supabase.from("spot_media").insert(items.data.map((m) => ({ spot_id: id.data, ...m })));
   if (error) return { ok: false, error: communityErrorKey(error) };
@@ -128,9 +131,9 @@ export async function removeSpotMediaAction(spotId: string, mediaIds: string[]):
     .delete()
     .eq("spot_id", parsed.data.spotId)
     .in("id", parsed.data.ids)
-    .select("path");
+    .select("path, thumb_path");
   if (error) return { ok: false, error: communityErrorKey(error) };
-  const paths = (data ?? []).map((m) => m.path).filter((p) => p.startsWith(`${ctx.user.id}/`));
+  const paths = (data ?? []).flatMap((m) => [m.path, m.thumb_path ?? ""]).filter((p) => p.startsWith(`${ctx.user.id}/`));
   if (paths.length) await ctx.supabase.storage.from(SPOT_MEDIA_BUCKET).remove(paths);
   return { ok: true };
 }

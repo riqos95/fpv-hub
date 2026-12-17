@@ -29,7 +29,7 @@ export type BuildSummary = Pick<
   | "created_at"
 > & { author: AuthorSummary | null; media: BuildMediaItem[] };
 
-export type BuildMediaItem = { id: string; path: string; position: number; width: number | null; height: number | null };
+export type BuildMediaItem = { id: string; path: string; thumb_path: string | null; position: number; width: number | null; height: number | null };
 
 export type PartComponent = Pick<Component, "id" | "name" | "manufacturer" | "price_pln" | "is_demo" | "verified" | "specs"> & {
   category: { slug: string; name_pl: string; name_en: string } | null;
@@ -45,7 +45,7 @@ export type BuildDetail = BuildSummary &
 const AUTHOR = "id, username, display_name, avatar_path";
 const SUMMARY =
   "id, author_id, name, category, purpose, video_system, control_system, weight_g, est_cost_pln, rating_avg, rating_count, comment_count, copy_count, published_at, is_demo, hidden_at, created_at";
-const BUILD_SELECT = `${SUMMARY}, author:profiles!builds_author_id_fkey(${AUTHOR}), media:build_media(id, path, position, width, height)`;
+const BUILD_SELECT = `${SUMMARY}, author:profiles!builds_author_id_fkey(${AUTHOR}), media:build_media(id, path, thumb_path, position, width, height)`;
 const PART_SELECT =
   "id, slot, quantity, price_pln, custom_name, notes, position, component:components(id, name, manufacturer, price_pln, is_demo, verified, specs, category:component_categories(slug, name_pl, name_en))";
 const DETAIL_SELECT = `${BUILD_SELECT}, description, copied_from, hidden_reason, edited_at, updated_at, parts:build_components(${PART_SELECT})`;

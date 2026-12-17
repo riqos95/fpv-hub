@@ -6,7 +6,7 @@ export const SPOT_MEDIA_BUCKET = "spot-media";
 
 type Spot = Tables<"spots">;
 
-export type SpotMediaItem = { id: string; path: string; position: number; width: number | null; height: number | null };
+export type SpotMediaItem = { id: string; path: string; thumb_path: string | null; position: number; width: number | null; height: number | null };
 
 /** Miejscówka do mapy i list: tylko pozycja publiczna (dokładna jest w `spot_locations`, widoczna wyłącznie dla autora). */
 export type SpotSummary = Pick<
@@ -29,7 +29,7 @@ export type SpotSummary = Pick<
 export type SpotDetail = SpotSummary & Pick<Spot, "description" | "obstacles" | "hidden_reason" | "edited_at" | "updated_at">;
 
 const AUTHOR = "id, username, display_name, avatar_path";
-const SUMMARY = `id, author_id, name, terrain, access, hide_exact, public_lat, public_lng, rating_avg, rating_count, comment_count, hidden_at, created_at, author:profiles!spots_author_id_fkey(${AUTHOR}), media:spot_media(id, path, position, width, height)`;
+const SUMMARY = `id, author_id, name, terrain, access, hide_exact, public_lat, public_lng, rating_avg, rating_count, comment_count, hidden_at, created_at, author:profiles!spots_author_id_fkey(${AUTHOR}), media:spot_media(id, path, thumb_path, position, width, height)`;
 const DETAIL = `${SUMMARY}, description, obstacles, hidden_reason, edited_at, updated_at`;
 
 function normalize<T extends SpotSummary>(s: T): T {

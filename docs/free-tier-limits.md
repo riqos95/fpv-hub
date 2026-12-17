@@ -84,7 +84,8 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
   limitów 500 MB / 1 GB, z ostrzeżeniem od 80%. To szacunek z bazy; oficjalne zużycie (także transfer) jest w panelu Supabase: **Usage**.
 - Service worker (Etap 8) trzyma w cache przeglądarki tylko pliki statyczne aplikacji — powtórne wizyty pobierają mniej z Vercel; nie zapisuje zdjęć ze Storage ani HTML.
 - GitHub Actions: repozytorium publiczne → minuty bezpłatne. Gdyby repo stało się prywatne, GitHub Free daje 2000 min/mies.; bez podpiętej karty płatniczej po wyczerpaniu workflow po prostu się zatrzymuje (bez opłat).
-- Zdjęcia na listach są pobierane w pełnym rozmiarze (do 1600 px, ok. 100–500 KB), bo miniatury generowane na serwerze wymagają płatnej funkcji (Supabase Image Transformations) lub zużywają limit optymalizacji obrazów Vercel Hobby. To kosztuje transfer (egress): przy dużym ruchu zaproponuję bezpłatne zapisywanie miniatur przy wysyłce.
+- **Miniatury zdjęć** (posty, buildy, miejscówki): przy wysyłce przeglądarka zapisuje obok oryginału drugi plik — 640 px, zwykle 20–60 KB (`<plik>-t.webp|jpg`, kolumna `thumb_path`). Karty buildów i miejscówek, miniatury na stronie głównej i siatki zdjęć w postach pobierają miniaturę (posty przez `srcset`, przeglądarka wybiera rozmiar). Oszczędza to transfer (egress 5 GB/mies.) kosztem ok. 10–20% więcej miejsca w Storage. Bez płatnych transformacji obrazów Supabase i bez optymalizacji obrazów Vercel. Zdjęcia sprzed tej zmiany nie mają miniatur i są pokazywane w pełnym rozmiarze (wystarczy dodać zdjęcie ponownie).
+- Limity plików z miniaturami: post 9 plików (4 zdjęcia + 4 miniatury + film), build i miejscówka 12, maks. 60 plików na dobę na użytkownika w każdym buckecie.
 - Usuwanie treści przez moderację kasuje też ich pliki (posty, buildy, miejscówki, awatar przy czyszczeniu profilu), więc nie zostają osierocone pliki.
 
 ## Kiedy ostrzegę

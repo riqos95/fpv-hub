@@ -28,7 +28,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { useMessage } from "@/modules/auth/form-parts";
-import { compressPostImage } from "@/modules/community/media";
+import { compressPostImage, uploadImageWithThumb } from "@/modules/community/media";
 import { type PickerItem, attachBuildMediaAction, removeBuildMediaAction, saveBuildAction, searchComponentsAction } from "./actions";
 import { DemoBadge } from "./ui";
 import { type EditorInitial, type EditorPart, emptyPart } from "./editor-model";
@@ -156,7 +156,7 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
       // 1. Kompresja zdjęć na urządzeniu (przed zapisem, żeby błąd pliku nie zostawił połowicznych zmian).
       const prepared = [];
       for (const img of images) {
-        const out = await compressPostImage(img.file).catch(() => null);
+        const out = await compressPostImage(img.file, { thumbnail: true }).catch(() => null);
         if (!out) throw new Error("community.errors.imageDecode");
         prepared.push(out);
       }
@@ -186,11 +186,8 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
           const position = free[i];
           if (position === undefined) break;
           const path = `${auth.user.id}/${buildId}/${Date.now()}-${i}.${imageExtension(p.type) ?? "webp"}`;
-          const { error } = await supabase.storage
-            .from(BUILD_MEDIA_BUCKET)
-            .upload(path, p.blob, { contentType: p.type, upsert: false, cacheControl: "31536000" });
-          if (error) throw new Error("community.errors.upload");
-          items.push({ path, position, width: p.width, height: p.height });
+          const uploaded = await uploadImageWithThumb(supabase, BUILD_MEDIA_BUCKET, path, p);
+          items.push({ ...uploaded, position, width: p.width, height: p.height });
           setBusy({ done: i + 1, total: prepared.length });
         }
         const attached = await attachBuildMediaAction(buildId, items);

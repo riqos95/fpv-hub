@@ -22,7 +22,8 @@ async function one<T>(query: string): Promise<T> {
   return row;
 }
 
-const pngPromise = sharp({ create: { width: 80, height: 60, channels: 3, background: { r: 255, g: 120, b: 30 } } })
+// Duże zdjęcie (większe niż miniatura 640 px), żeby przy wysyłce powstała też miniatura.
+const pngPromise = sharp({ create: { width: 1600, height: 1000, channels: 3, background: { r: 255, g: 120, b: 30 } } })
   .png()
   .toBuffer();
 
@@ -127,15 +128,30 @@ test.describe("builds & components (Supabase)", () => {
       .toBe(1);
     await page.goto(`/pl/builds/${buildId}`);
 
-    const row = await one<{ est_cost_pln: string; parts: number; media: number; path: string }>(
+    const row = await one<{ est_cost_pln: string; parts: number; media: number; path: string; thumb_path: string | null }>(
       `select b.est_cost_pln::text, (select count(*)::int from build_components where build_id = b.id) as parts,
               (select count(*)::int from build_media where build_id = b.id) as media,
-              (select path from build_media where build_id = b.id limit 1) as path
+              (select path from build_media where build_id = b.id limit 1) as path,
+              (select thumb_path from build_media where build_id = b.id limit 1) as thumb_path
          from builds b where b.id = '${buildId}'`,
     );
     expect(row.parts).toBe(2);
     expect(row.media).toBe(1);
     expect(row.path).toMatch(new RegExp(`^${alice.id}/${buildId}/.+\\.(webp|jpg)$`));
+    // Miniatura 640 px zapisana obok oryginału; karta na liście buildów pobiera miniaturę.
+    expect(row.thumb_path).toMatch(new RegExp(`^${alice.id}/${buildId}/.+-t\\.(webp|jpg)$`));
+    const files = await sql<{ name: string; size: number }>(
+      `select name, (metadata->>'size')::int as size from storage.objects where bucket_id = 'build-media' and name like '${alice.id}/${buildId}/%'`,
+    );
+    expect(files).toHaveLength(2);
+    const thumbFile = files.find((f) => f.name === row.thumb_path);
+    const fullFile = files.find((f) => f.name === row.path);
+    expect(thumbFile!.size).toBeLessThan(fullFile!.size);
+    await page.goto(`/pl/builds?sort=new`);
+    const cardImg = page.getByTestId("build-card").filter({ hasText: name }).locator("img");
+    await expect(cardImg).toHaveAttribute("src", new RegExp(`${row.thumb_path}$`));
+    await expect.poll(() => cardImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(640);
+    await page.goto(`/pl/builds/${buildId}`);
     // Rama z bazy (cena katalogowa) + 150 zł za własny FC.
     const frame = await one<{ price_pln: string }>(`select price_pln::text from components where name like 'Przykładowa rama freestyle 5%'`);
     expect(Number(row.est_cost_pln)).toBeCloseTo(Number(frame.price_pln) + 150, 2);

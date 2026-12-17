@@ -63,7 +63,7 @@ async function loadCatalog(db: NonNullable<ReturnType<typeof createPublicClient>
         ratingAvg: b.rating_avg === null ? null : Number(b.rating_avg),
         ratingCount: b.rating_count,
         isDemo: b.is_demo,
-        thumbnail: b.media[0] ? publicStorageUrl(baseUrl, BUILD_MEDIA_BUCKET, b.media[0].path) : null,
+        thumbnail: b.media[0] ? publicStorageUrl(baseUrl, BUILD_MEDIA_BUCKET, b.media[0].thumb_path ?? b.media[0].path) : null,
       })),
       newComponents: components.components.map((c) => ({
         id: c.id,
@@ -91,7 +91,7 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
       db
         .from("posts")
         .select(
-          "id, body, category, comment_count, reaction_count, author:profiles!posts_author_id_fkey(username, display_name), media:post_media(kind, path, position)",
+          "id, body, category, comment_count, reaction_count, author:profiles!posts_author_id_fkey(username, display_name), media:post_media(kind, path, thumb_path, position)",
         )
         .not("published_at", "is", null)
         .is("hidden_at", null)
@@ -117,7 +117,7 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
         username: p.author?.username ?? null,
         comments: p.comment_count,
         reactions: p.reaction_count,
-        thumbnail: image ? postMediaUrl(baseUrl, image.path) : null,
+        thumbnail: image ? postMediaUrl(baseUrl, image.thumb_path ?? image.path) : null,
         hasVideo: media.some((m) => m.kind === "video"),
         };
       }),

@@ -14,7 +14,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { useMessage } from "@/modules/auth/form-parts";
-import { compressPostImage } from "@/modules/community/media";
+import { compressPostImage, uploadImageWithThumb } from "@/modules/community/media";
 import { attachSpotMediaAction, deleteSpotAction, removeSpotMediaAction, saveSpotAction } from "./actions";
 
 const LocationPicker = dynamic(() => import("./maps").then((m) => m.LocationPicker), {
@@ -85,7 +85,7 @@ export function SpotEditor({ initial }: { initial: SpotEditorInitial }) {
       // Kompresja na urządzeniu: mniejsze pliki i usunięte metadane EXIF (także GPS, który zdradziłby dokładne miejsce).
       const prepared = [];
       for (const img of images) {
-        const out = await compressPostImage(img.file).catch(() => null);
+        const out = await compressPostImage(img.file, { thumbnail: true }).catch(() => null);
         if (!out) throw new Error("community.errors.imageDecode");
         prepared.push(out);
       }
@@ -111,11 +111,8 @@ export function SpotEditor({ initial }: { initial: SpotEditorInitial }) {
           const position = free[i];
           if (position === undefined) break;
           const path = spotImagePath(auth.user.id, spotId, imageExtension(p.type) ?? "webp", crypto.randomUUID());
-          const { error } = await supabase.storage
-            .from(SPOT_MEDIA_BUCKET)
-            .upload(path, p.blob, { contentType: p.type, upsert: false, cacheControl: "31536000" });
-          if (error) throw new Error("community.errors.upload");
-          items.push({ path, position, width: p.width, height: p.height });
+          const uploaded = await uploadImageWithThumb(supabase, SPOT_MEDIA_BUCKET, path, p);
+          items.push({ ...uploaded, position, width: p.width, height: p.height });
           setBusy({ done: i + 1, total: prepared.length });
         }
         const attached = await attachSpotMediaAction(spotId, items);

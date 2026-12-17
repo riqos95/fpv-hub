@@ -1,6 +1,6 @@
 "use client";
 
-import { REACTION_KINDS, type ReactionKind, tokenizeText } from "@fpv/core";
+import { imageSrcSet, REACTION_KINDS, type ReactionKind, tokenizeText } from "@fpv/core";
 import { type MediaItem, postMediaUrl } from "@fpv/db";
 import { Bookmark, BookmarkCheck, ChevronDown } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -61,11 +61,20 @@ export function MediaGallery({ media, supabaseUrl, priority = false }: { media: 
         <div className={cn("grid gap-2", images.length === 1 ? "grid-cols-1" : "grid-cols-2")}>
           {images.map((m, i) => {
             const url = postMediaUrl(supabaseUrl, m.path);
+            // Miniatura (640 px) w srcset: przeglądarka pobierze ją, gdy wystarczy do wyświetlanego rozmiaru.
+            const srcSet = imageSrcSet({
+              fullUrl: url,
+              thumbUrl: m.thumb_path ? postMediaUrl(supabaseUrl, m.thumb_path) : null,
+              width: m.width,
+              height: m.height,
+            });
             return (
               <a key={m.id} href={url} target="_blank" rel="noopener noreferrer" aria-label={t("openImage")} className="block overflow-hidden rounded-md border border-border bg-surface-2">
                 {/* eslint-disable-next-line @next/next/no-img-element -- pliki już zmniejszone na urządzeniu; bez optymalizacji Vercel (limity Hobby) */}
                 <img
                   src={url}
+                  srcSet={srcSet}
+                  sizes={images.length === 1 ? "(min-width: 768px) 860px, 100vw" : "(min-width: 768px) 430px, 50vw"}
                   alt=""
                   loading={priority && i === 0 ? "eager" : "lazy"}
                   fetchPriority={priority && i === 0 ? "high" : undefined}

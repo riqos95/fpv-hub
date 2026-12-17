@@ -34,7 +34,7 @@ export function BuildCard({
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage, zmniejszone na urządzeniu autora
             <img
-              src={publicStorageUrl(supabaseUrl, BUILD_MEDIA_BUCKET, cover.path)}
+              src={publicStorageUrl(supabaseUrl, BUILD_MEDIA_BUCKET, cover.thumb_path ?? cover.path)}
               alt=""
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : undefined}
