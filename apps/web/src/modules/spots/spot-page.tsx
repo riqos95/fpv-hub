@@ -30,6 +30,7 @@ type Ctx = Awaited<ReturnType<typeof getCurrentUser>>;
 
 export async function SpotDetailPage({ spot, ctx, supabaseUrl }: { spot: SpotDetail; ctx: Ctx; supabaseUrl: string }) {
   const t = await getTranslations("spots");
+  const tRate = await getTranslations("builds.rate");
   const locale = await getLocale();
   const { supabase, user } = ctx;
   if (!supabase) return null;
@@ -186,6 +187,12 @@ export async function SpotDetailPage({ spot, ctx, supabaseUrl }: { spot: SpotDet
           {user && !isAuthor && visible && (
             <Card className="p-4">
               <RatingWidget buildId={spot.id} initial={state.rating} kind="spot" />
+            </Card>
+          )}
+          {isAuthor && visible && (
+            <Card className="space-y-1.5 p-4 text-sm" data-testid="rating-own-note">
+              <p className="font-medium">{tRate("title")}</p>
+              <p className="text-muted-foreground">{tRate("ownSpot")}</p>
             </Card>
           )}
         </aside>

@@ -967,11 +967,13 @@
       "title": "Your rating",
       "hint": "Rate this build from 1 to 5.",
       "remove": "Remove rating",
-      "own": "You cannot rate your own build.",
+      "own": "This is your build, so you can't rate it. Other signed-in pilots give the stars, and the average appears on the build.",
       "login": "Sign in to rate.",
       "star": "{n} of 5",
       "saved": "Rating saved.",
-      "hintSpot": "Rate the spot from 1 to 5."
+      "hintSpot": "Rate the spot from 1 to 5.",
+      "ownDraft": "This build is a draft. Publish it so others can rate it.",
+      "ownSpot": "This is your spot, so you can't rate it. Other signed-in pilots give the stars."
     },
     "editor": {
       "titleNew": "New build",

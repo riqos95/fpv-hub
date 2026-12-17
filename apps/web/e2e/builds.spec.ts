@@ -218,6 +218,11 @@ test.describe("builds & components (Supabase)", () => {
 
   test("author gets rating and comment notifications", async ({ browser }) => {
     const { page, close } = await as(browser, alice);
+    // Autor nie ocenia własnego buildu, ale widzi wyjaśnienie i średnią od innych.
+    await page.goto(`/pl/builds/${buildId}`);
+    await expect(page.getByTestId("rating-widget")).toHaveCount(0);
+    await expect(page.getByTestId("rating-own-note")).toContainText("nie możesz go ocenić");
+    await expect(page.getByText("4,0 / 5 (1)").first()).toBeVisible();
     await page.goto("/pl/community/notifications");
     await expect(page.getByText(name).first()).toBeVisible();
     await close();
