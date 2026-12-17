@@ -142,10 +142,10 @@ Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produ
 
 | Polecenie | Co sprawdza | Gdzie |
 |---|---|---|
-| `pnpm test:db` | 124 asercje pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja) | lokalny PostgreSQL + warstwa zgodności Supabase |
+| `pnpm test:db` | 126 asercji pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja) | lokalny PostgreSQL + warstwa zgodności Supabase |
 | `pnpm test:db:remote` | te same testy pgTAP na prawdziwym projekcie; każdy plik w transakcji zakończonej wycofaniem | projekt Supabase (Management API) |
 | `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI); konta testowe tworzone i usuwane przez Management API | projekt Supabase |
-| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami | aplikacja + projekt Supabase |
+| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami; zdjęcia bez kodowania WebP (symulacja Safari na iPhonie) zapisywane jako JPEG | aplikacja + projekt Supabase |
 
 Uruchamianie testów na projekcie: `SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm test:api`
 (skrypt czyta URL i klucz publishable z `apps/web/.env.local`). Konta testowe mają adresy `fpvtest-…@example.com`

@@ -12,7 +12,7 @@ Strona supabase.com nie była osiągalna z sieci sesji deweloperskiej, dlatego u
 | Zasób | Limit Free | Wpływ na FPV HUB |
 |---|---|---|
 | Rozmiar bazy | **500 MB na projekt** (stały dysk 2 GB, bez autoskalowania) | tekst i metadane: wystarczy na długo; po przekroczeniu baza może przejść w tryb **tylko do odczytu** |
-| Storage (pliki) | **1 GB** łącznie | najciaśniejszy limit: zdjęcia kompresowane po stronie klienta (WebP, max ~1600 px), wideo bardzo ograniczone |
+| Storage (pliki) | **1 GB** łącznie | najciaśniejszy limit: zdjęcia kompresowane po stronie klienta (WebP lub JPEG na iPhonie, max ~1600 px), wideo bardzo ograniczone |
 | Maks. rozmiar pliku | **50 MB** (limit globalny, nie da się podnieść na Free) | wideo: limit w aplikacji niższy (np. 20 MB) + per-bucket |
 | Transfer (egress) | **5 GB** + **5 GB** cached egress / miesiąc | paginacja, miniatury, cache; filmy to główne ryzyko |
 | Aktywni użytkownicy (MAU) | **50 000** | bez problemu na start |
@@ -60,7 +60,7 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 
 ## Zasady oszczędnego projektu (wdrażane od Etapu 2)
 
-- Zdjęcia postów: skalowanie w przeglądarce do 1600 px, WebP (zwykle 100–400 KB), maks. 4 na post; awatary 512 px.
+- Zdjęcia postów: skalowanie w przeglądarce do 1600 px, WebP (zwykle 100–400 KB; Safari na iPhonie nie koduje WebP, więc tam JPEG, zwykle 200–500 KB), maks. 4 na post; awatary 512 px.
 - Filmy: maks. 1 na post, **20 MB i 2 minuty**, bez transkodowania. ⚠️ To największe ryzyko dla limitów:
   1 GB storage to ok. 50 filmów po 20 MB, a każde obejrzenie filmu zużywa transfer (egress 5 GB/mies.,
   np. 250 pełnych odtworzeń 20 MB). Gdy społeczność urośnie, zaproponuję linki do YouTube zamiast hostingu filmów.
