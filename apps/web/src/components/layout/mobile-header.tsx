@@ -5,12 +5,19 @@ import { UserMenu } from "./user-menu";
 
 export function MobileHeader() {
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-background/80 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md md:hidden">
-      <Logo />
-      <div className="flex items-center gap-1">
-        <LocaleSwitcher />
-        <NotificationBell className="size-9 justify-center" />
-        <UserMenu variant="compact" />
+    // W aplikacji zainstalowanej na iPhonie strona sięga pod pasek statusu (viewport-fit=cover):
+    // odstęp env(safe-area-inset-top) dokłada się NAD rzędem przycisków, który zawsze ma 56 px.
+    <header
+      className="sticky top-0 z-20 border-b border-border bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-md md:hidden"
+      data-testid="mobile-header"
+    >
+      <div className="flex h-14 items-center justify-between gap-2 px-4" data-testid="mobile-header-row">
+        <Logo />
+        <div className="flex items-center gap-1">
+          <LocaleSwitcher />
+          <NotificationBell className="size-9 justify-center" />
+          <UserMenu variant="compact" />
+        </div>
       </div>
     </header>
   );
