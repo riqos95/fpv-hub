@@ -76,12 +76,12 @@ test.describe("knowledge base & spots (Supabase)", () => {
   }
 
   // ------------------------------------------------------------------ baza wiedzy
-  test("knowledge base lists marked skeletons, filters, search and the regulations warning", async ({ page }) => {
+  test("knowledge base lists editorial guides, filters, search and the regulations warning", async ({ page }) => {
     await page.goto("/pl/knowledge");
     await expect(page.getByRole("heading", { level: 1, name: "Baza wiedzy" })).toBeVisible();
     const cards = page.getByTestId("article-card");
     expect(await cards.count()).toBeGreaterThanOrEqual(14);
-    await expect(cards.first().getByTestId("demo-badge")).toHaveText("Szkielet (przykład)");
+    await expect(cards.first().getByTestId("demo-badge")).toHaveText("Poradnik redakcji");
     await expect(page.getByTestId("article-new")).toHaveCount(0);
 
     await page.getByTestId("knowledge-categories").getByRole("link", { name: /^Przepisy/ }).click();
@@ -90,7 +90,7 @@ test.describe("knowledge base & spots (Supabase)", () => {
     await cards.first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Przepisy: od czego zacząć/);
     await expect(page.getByTestId("regulations-warning")).toContainText("obowiązuje aktualne prawo");
-    await expect(page.getByTestId("markdown").getByRole("heading", { name: "Plan artykułu" })).toBeVisible();
+    await expect(page.getByTestId("markdown").getByRole("heading", { name: "Oficjalne źródła" })).toBeVisible();
 
     await page.goto("/pl/knowledge");
     await page.getByLabel("Szukaj").fill("failsafe");
