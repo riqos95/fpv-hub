@@ -4,7 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Link } from "@/i18n/navigation";
-import { BuildEditor, type EditorInitial, emptyPart } from "./build-editor";
+import { BuildEditor } from "./build-editor";
+import { type EditorInitial, emptyPart } from "./editor-model";
 import { toNumber } from "./format";
 
 /** Strona edytora (nowy build albo edycja własnego). */

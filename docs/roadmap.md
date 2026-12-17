@@ -5,7 +5,7 @@
 | 1 | Monorepo, motyw (tokeny), dashboard, nawigacja mobilna/tablet/desktop, i18n (PL, EN za flagą), manifest PWA | ✅ |
 | 2 | Supabase: Auth, profile, migracje, RLS, `user_roles`, audit log, MFA ownera, testy uprawnień | ✅ (owner z MFA ustawiony 2026-12-17) |
 | 3 | Community: posty (zdjęcia, film), komentarze z odpowiedziami, reakcje, obserwowanie, zapisane, zgłoszenia, powiadomienia, wyszukiwanie użytkowników, filtry | ✅ (obsługa zgłoszeń i ukrywanie treści w UI: Etap 7; funkcje w bazie już są) |
-| 4 | Buildy, baza komponentów, wyszukiwarka, porównywarka | |
+| 4 | Buildy, baza komponentów, wyszukiwarka, porównywarka | ✅ (dane przykładowe oznaczone; dodawanie komponentów i kategorii w panelu admina: Etap 7; `affiliate_links` tylko fundament; osobna tabela `drones` odłożona: build pełni jej rolę) |
 | 5 | Tech Lab: kalkulatory w `packages/core` + testy | |
 | 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | |
 | 7 | Panel admina i moderacja | |

@@ -10,7 +10,7 @@ import {
   publicStorageUrl,
   threadComments,
 } from "@fpv/db";
-import { ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
@@ -109,10 +109,7 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
       )}
       {build.is_demo && (
         <Alert variant="info">
-          <span className="inline-flex items-start gap-2">
-            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-            {t("builds.demoNote")}
-          </span>
+          {t("builds.demoNote")}
         </Alert>
       )}
       {build.copied_from && (

@@ -138,6 +138,7 @@ delete from public.builds where id = '30000000-0000-0000-0000-0000000000c2';
 select is((select name from public.builds where id = '30000000-0000-0000-0000-0000000000c2'), 'Mój 5 cali', 'cannot edit or delete someone else''s build');
 select lives_ok($$ insert into public.build_ratings (build_id, rating) values ('30000000-0000-0000-0000-0000000000c2', 4) $$, 'user rates a published build');
 select throws_ok($$ insert into public.build_ratings (build_id, rating) values ('30000000-0000-0000-0000-0000000000c3', 4) $$, '42501', null, 'cannot rate a draft');
+select is((select count(*)::int from public.build_ratings), 1, 'user sees only own ratings');
 select lives_ok($$ insert into public.comments (id, build_id, body) values ('50000000-0000-0000-0000-0000000000e2', '30000000-0000-0000-0000-0000000000c2', 'Fajny build') $$, 'user comments on a build');
 select throws_ok($$ insert into public.comments (build_id, post_id, body) values ('30000000-0000-0000-0000-0000000000c2', '20000000-0000-0000-0000-0000000000f1', 'Dwa cele') $$, '23514', null, 'comment has exactly one target');
 select throws_ok($$ insert into public.comments (build_id, body) values ('30000000-0000-0000-0000-0000000000c3', 'Szkic') $$, '42501', null, 'cannot comment on a draft build');

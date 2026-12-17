@@ -65,6 +65,8 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
   1 GB storage to ok. 50 filmów po 20 MB, a każde obejrzenie filmu zużywa transfer (egress 5 GB/mies.,
   np. 250 pełnych odtworzeń 20 MB). Gdy społeczność urośnie, zaproponuję linki do YouTube zamiast hostingu filmów.
 - Limity wysyłki w bazie: 5 plików na post i 30 plików na dobę na użytkownika.
+- Zdjęcia buildów: te same zasady kompresji, bucket `build-media` z limitem 2 MB na plik, maks. 4 zdjęcia na build (8 plików w folderze), 30 plików na dobę.
+- Listy buildów i komponentów: paginacja po 24, koszt i oceny trzymane w tabelach (bez liczenia przy każdym wejściu).
 - Obrazy serwowane bezpośrednio z Supabase Storage (bez optymalizacji obrazów Vercel, która ma osobny limit w Hobby).
 - Paginacja kursorowa (20 postów), indeksy pod filtry, brak `select *` w listach, liczniki komentarzy i reakcji w tabeli postów.
 - Dashboard generowany statycznie i odświeżany co 60 s (ISR) zamiast przy każdym wejściu.

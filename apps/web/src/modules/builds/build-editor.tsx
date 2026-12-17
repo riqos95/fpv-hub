@@ -9,7 +9,6 @@ import {
   DRONE_CATEGORIES,
   POST_MEDIA_LIMITS,
   SLOT_CATEGORY,
-  SLOT_DEFAULT_QTY,
   VIDEO_SYSTEMS,
   buildSchema,
   estimateBuildCost,
@@ -32,38 +31,8 @@ import { useMessage } from "@/modules/auth/form-parts";
 import { compressPostImage } from "@/modules/community/media";
 import { type PickerItem, attachBuildMediaAction, removeBuildMediaAction, saveBuildAction, searchComponentsAction } from "./actions";
 import { DemoBadge } from "./ui";
+import { type EditorInitial, type EditorPart, emptyPart } from "./editor-model";
 import { formatPln } from "./format";
-
-export type EditorPart = {
-  key: string;
-  slot: BuildSlot;
-  component: PickerItem | null;
-  customName: string;
-  quantity: string;
-  price: string;
-  notes: string;
-};
-
-export type EditorInitial = {
-  id: string | null;
-  name: string;
-  category: string;
-  purpose: string;
-  videoSystem: string;
-  controlSystem: string;
-  weightG: string;
-  description: string;
-  published: boolean;
-  parts: EditorPart[];
-  media: { id: string; url: string }[];
-};
-
-let keySeq = 0;
-const newKey = () => `p${Date.now().toString(36)}${(keySeq++).toString(36)}`;
-
-export function emptyPart(slot: BuildSlot): EditorPart {
-  return { key: newKey(), slot, component: null, customName: "", quantity: String(SLOT_DEFAULT_QTY[slot] ?? 1), price: "", notes: "" };
-}
 
 type NewImage = { file: File; preview: string };
 
@@ -153,6 +122,7 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
+    const filled = parts.filter((p) => p.component || p.customName.trim() || p.price.trim() || p.notes.trim());
     const input = {
       name,
       category,
@@ -162,7 +132,8 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
       weightG,
       description,
       publish,
-      parts: parts.map((p) => ({
+      // Puste wiersze (bez części z bazy i bez nazwy) są pomijane: edytor podsuwa typowe miejsca.
+      parts: filled.map((p) => ({
         slot: p.slot,
         componentId: p.component?.id ?? null,
         customName: p.component ? null : p.customName,
@@ -239,6 +210,9 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
 
   const err = (key: string) => (errors[key] ? msg(`validation.${errors[key]}`) : null);
   const id = (k: string) => `${uid}-${k}`;
+  // Błędy walidacji części odnoszą się do indeksów wśród wypełnionych wierszy.
+  const filledKeys = parts.filter((p) => p.component || p.customName.trim() || p.price.trim() || p.notes.trim()).map((p) => p.key);
+  const filledIndex = (key: string) => filledKeys.indexOf(key);
 
   return (
     <form onSubmit={submit} className="space-y-5" data-testid="build-editor" noValidate>
@@ -332,11 +306,11 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
         <CardContent className="space-y-3">
           {err("parts") && <p className="text-xs text-danger">{err("parts")}</p>}
           <ul className="space-y-3" data-testid="editor-parts">
-            {parts.map((p, i) => (
+            {parts.map((p) => (
               <PartRow
                 key={p.key}
                 part={p}
-                index={i}
+                index={filledIndex(p.key)}
                 errors={errors}
                 onChange={(patch) => updatePart(p.key, patch)}
                 onRemove={() => setParts((prev) => prev.filter((x) => x.key !== p.key))}

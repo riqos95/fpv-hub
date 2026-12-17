@@ -1,6 +1,6 @@
 import { COMPONENT_LIMITS, COMPONENT_SORTS, type ComponentFilters, normalizeUserSearch } from "@fpv/core";
 import { categoryName, listCategories, listComponents } from "@fpv/db";
-import { Info, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -55,12 +55,9 @@ export async function ComponentsListPage({ filters }: { filters: ComponentFilter
         <p className="text-muted-foreground">{t("subtitle")}</p>
       </header>
       <Alert variant="info" data-testid="catalog-disclaimer">
-        <span className="inline-flex items-start gap-2">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>
+        <span>
             {t("disclaimer")} {t("addedByAdmin")}
           </span>
-        </span>
       </Alert>
 
       <nav aria-label={t("category")} className="flex flex-wrap gap-2" data-testid="category-pills">

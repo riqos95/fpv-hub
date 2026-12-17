@@ -2,7 +2,7 @@
 
 Platforma społeczności FPV (First Person View) w języku polskim, z architekturą gotową na kolejne języki.
 
-> Status: Etapy 1–3 ukończone (fundament, konta i bezpieczeństwo, społeczność). Plan etapów: [docs/roadmap.md](docs/roadmap.md).
+> Status: Etapy 1–4 ukończone (fundament, konta i bezpieczeństwo, społeczność, buildy i baza komponentów). Plan etapów: [docs/roadmap.md](docs/roadmap.md).
 
 ## Szybki start
 
@@ -27,6 +27,7 @@ pnpm dev                # http://localhost:3000 → przekierowanie na /pl
 | `pnpm test:db:remote` | testy SQL/RLS na prawdziwym projekcie (zmiany wycofywane) |
 | `pnpm test:api` | testy bezpośrednich zapytań do API Supabase |
 | `pnpm db:migrate` | wgranie nowych migracji do projektu Supabase |
+| `pnpm db:seed` | wgranie danych przykładowych (oznaczone „Przykładowe”; usuwanie: `delete from builds where is_demo; delete from components where is_demo`) |
 | `pnpm check` | typecheck + lint + testy + build |
 
 ## Struktura
