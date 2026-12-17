@@ -10,7 +10,7 @@
  *  - Metody inne niż GET: SW ich nie dotyka.
  * Zmiana VERSION usuwa stare cache przy aktywacji.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `fpv-static-${VERSION}`;
 const OFFLINE_CACHE = `fpv-offline-${VERSION}`;
 const OFFLINE_URL = "/offline.html";

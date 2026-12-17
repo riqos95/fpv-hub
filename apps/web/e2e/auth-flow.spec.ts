@@ -146,12 +146,15 @@ test.describe("account flow (Supabase)", () => {
   test("sidebar: labeled settings link and logout clear the session", async ({ page }) => {
     await login(page, true);
     await page.goto("/pl");
+    // Zalogowana osoba widzi osobiste powitanie; po wylogowaniu wraca ogólne.
+    await expect(page.getByTestId("dashboard-greeting")).toHaveText(/^Cześć, .+! 👋$/);
     await page.getByTestId("user-menu").getByRole("link", { name: "Ustawienia" }).click();
     await expect(page).toHaveURL(/\/pl\/settings\/profile/, { timeout: 15_000 });
     await page.goto("/pl");
     await page.getByRole("button", { name: "Wyloguj" }).click();
     // Już jesteśmy na /pl: czekamy na koniec wylogowania (menu pokazuje „Zaloguj”).
     await expect(page.getByTestId("anon-menu")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId("dashboard-greeting")).toHaveText("Witaj w FPV HUB");
     await page.goto("/pl/settings/profile");
     await expect(page).toHaveURL(/\/pl\/auth\/login/);
   });

@@ -28,6 +28,7 @@ import { formatPln, formatRating } from "@/modules/builds/format";
 import { DemoBadge, Stars } from "@/modules/builds/ui";
 import { CategoryIcon } from "@/modules/catalog/icons";
 import { getModule } from "@/modules/registry";
+import { Greeting } from "./greeting";
 import type { ModuleId } from "@/modules/types";
 
 const CALCULATOR_ICONS: Record<TechlabCalculator, LucideIcon> = {
@@ -436,11 +437,14 @@ export function DashboardPage({
       <section className="animate-fade-up relative overflow-hidden rounded-xl border border-border bg-surface p-6 md:p-8">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-accent/20 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-accent/25 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-28 left-1/3 size-64 rounded-full bg-danger/10 blur-3xl"
         />
         <div className="relative max-w-2xl space-y-3">
-          <h1 className="text-2xl font-semibold tracking-tight md:text-4xl">{t("dashboard.welcomeTitle")}</h1>
-          <p className="text-muted-foreground md:text-lg">{t("dashboard.welcomeText")}</p>
+          <Greeting />
           <div className="flex flex-wrap gap-3 pt-2">
             <Button asChild>
               <Link href="/techlab">

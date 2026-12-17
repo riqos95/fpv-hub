@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,7 +8,8 @@ import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register"
 import { routing } from "@/i18n/routing";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+// Figtree: zaokrąglony, przyjazny krój z polskimi znakami; pliki serwowane z własnej domeny (next/font).
+const bodyFont = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0d0e11",
+  themeColor: "#150f0c",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -48,7 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const supabaseOrigin = supabase ? new URL(supabase.url).origin : null;
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={bodyFont.variable}>
       <head>{supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} />}</head>
       <body>
         <NextIntlClientProvider>
