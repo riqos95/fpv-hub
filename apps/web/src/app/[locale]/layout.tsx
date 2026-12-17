@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/app-shell";
+import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { routing } from "@/i18n/routing";
+import { getSupabaseEnv } from "@/lib/supabase/env";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 
@@ -41,12 +43,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Zdjęcia i API są na domenie Supabase: wcześniejsze połączenie (DNS+TLS) skraca LCP.
+  const supabase = getSupabaseEnv();
+  const supabaseOrigin = supabase ? new URL(supabase.url).origin : null;
 
   return (
     <html lang={locale} className={inter.variable}>
+      <head>{supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} />}</head>
       <body>
         <NextIntlClientProvider>
           <AppShell>{children}</AppShell>
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>

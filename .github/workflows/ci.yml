@@ -1,0 +1,53 @@
+# Testy uruchamiane automatycznie przy każdym pushu i pull requeście.
+# Koszt: 0 zł — repozytorium jest publiczne, a dla publicznych repozytoriów minuty GitHub Actions
+# na standardowych runnerach są bezpłatne. Workflow nie używa żadnych sekretów: testy wymagające
+# prawdziwego projektu Supabase (test:api, test:db:remote, e2e z logowaniem) uruchamia się lokalnie.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: typecheck, lint, unit, build, e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Install Playwright Chromium
+        run: pnpm --filter @fpv/web exec playwright install --with-deps chromium
+      - name: e2e (bez Supabase — testy wymagające bazy są pomijane)
+        run: pnpm test:e2e
+        env:
+          CI: "1"
+
+  database:
+    name: pgTAP (RLS, uprawnienia, migracje, seed)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pgTAP
+        run: sudo apt-get update && sudo apt-get install -y postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
+      - run: bash scripts/test-db.sh

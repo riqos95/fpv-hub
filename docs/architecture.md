@@ -48,10 +48,33 @@ Uwaga: komponenty shadcn/ui są dodawane ręcznie (kopiowane do repo, jak zakła
 ## Bezpieczeństwo (warstwa web)
 
 Nagłówki w `next.config.ts`: CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS,
-brak `X-Powered-By`. CSP będzie rozszerzana o Supabase (Etap 2) i kafelki OpenStreetMap (Etap 6).
+brak `X-Powered-By`. CSP obejmuje domenę Supabase (z env) i kafelki OpenStreetMap.
 Szczegóły modelu uprawnień: `docs/security.md` (Etap 2).
+
+## PWA i service worker
+
+- Manifest: `apps/web/src/app/manifest.ts` (ikony 192/512/maskable, `start_url` `/pl`, skróty do Społeczności, Buildów, Tech Lab i Miejscówek).
+- Service worker: `apps/web/public/sw.js`, ręcznie napisany (bez bibliotek), rejestrowany tylko w buildzie produkcyjnym
+  (`src/components/pwa/service-worker-register.tsx`).
+  - Cache-first: `/_next/static/*` (pliki z hashem) i `/icons/*`, maks. 300 wpisów.
+  - Nawigacje: zawsze sieć (z navigation preload); bez sieci `/offline.html` (statyczna strona, PL + EN).
+  - **HTML nie jest zapisywany w cache** (może zawierać dane zalogowanego użytkownika). Żądania do Supabase i innych domen
+    oraz metody inne niż GET omijają service worker.
+  - `VERSION` w `sw.js` — podbicie usuwa stare cache przy aktywacji.
+- `/sw.js` ma `Cache-Control: no-cache`; CSP zawiera `worker-src 'self'` i `manifest-src 'self'`.
+
+## Wydajność
+
+- Pierwsze zdjęcie na listach (posty, buildy, miejscówki) ładowane od razu z `fetchpriority="high"`, pozostałe leniwie.
+- `<link rel="preconnect">` do domeny Supabase (zdjęcia ze Storage).
+- Animacja wejścia nie startuje od pełnej przezroczystości (nie opóźnia LCP).
+- Lighthouse (telefon, symulowane 4G, lokalny build produkcyjny, 2026-12-17): dostępność 100, SEO 100, best practices 96–100
+  na `/pl`, `/community`, `/builds`, `/techlab`, `/knowledge`, `/spots`; wydajność 72–90 — główne ograniczenie to zdjęcia
+  w pełnym rozmiarze na listach (patrz `docs/roadmap.md`, optymalizacja obrazów).
 
 ## Testy
 
 - `packages/*`: Vitest (logika, i18n).
-- `apps/web`: Vitest (rejestr modułów, spójność tłumaczeń), Playwright e2e na buildzie produkcyjnym w 3 profilach: desktop 1440 px, tablet 820 px, telefon (Pixel 7).
+- `apps/web`: Vitest (rejestr modułów, spójność tłumaczeń), Playwright e2e na buildzie produkcyjnym w 3 profilach: desktop 1440 px, tablet 820 px, telefon (Pixel 7), w tym PWA (manifest, rejestracja service workera, strona offline).
+- `supabase/tests`: pgTAP (RLS, uprawnienia, funkcje) lokalnie i na prawdziwym projekcie (z wycofaniem zmian) oraz testy bezpośrednich zapytań do API.
+- CI: `.github/workflows/ci.yml` (GitHub Actions, bez sekretów).

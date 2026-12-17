@@ -30,7 +30,7 @@ export function AccessBadge({ access }: { access: string }) {
   );
 }
 
-export function SpotCard({ spot, supabaseUrl }: { spot: SpotSummary; supabaseUrl: string }) {
+export function SpotCard({ spot, supabaseUrl, priority = false }: { spot: SpotSummary; supabaseUrl: string; priority?: boolean }) {
   const t = useTranslations("spots");
   const cover = spot.media[0];
   return (
@@ -38,7 +38,7 @@ export function SpotCard({ spot, supabaseUrl }: { spot: SpotSummary; supabaseUrl
       <Link href={`/spots/${spot.id}`} className="flex h-full flex-col" data-testid="spot-card">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage
-          <img src={publicStorageUrl(supabaseUrl, SPOT_MEDIA_BUCKET, cover.path)} alt="" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+          <img src={publicStorageUrl(supabaseUrl, SPOT_MEDIA_BUCKET, cover.path)} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="aspect-[16/9] w-full object-cover" />
         ) : (
           <span className="grid aspect-[16/9] w-full place-items-center bg-surface-2 text-muted-foreground">
             <MapPin className="size-8" aria-hidden />

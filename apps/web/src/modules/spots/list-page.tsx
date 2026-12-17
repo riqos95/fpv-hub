@@ -80,9 +80,9 @@ export async function SpotsListPage({ filters }: { filters: SpotFilters }) {
           <Card className="p-6 text-center text-sm text-muted-foreground">{filtered ? t("emptyFiltered") : t("empty")}</Card>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="spot-list">
-            {spots.map((s) => (
+            {spots.map((s, i) => (
               <li key={s.id}>
-                <SpotCard spot={s} supabaseUrl={env.url} />
+                <SpotCard spot={s} supabaseUrl={env.url} priority={i === 0} />
               </li>
             ))}
           </ul>

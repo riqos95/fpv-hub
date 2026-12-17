@@ -858,7 +858,8 @@
     },
     "time": {
       "justNow": "just now"
-    }
+    },
+    "openImage": "Open full-size image"
   },
   "builds": {
     "title": "Builds",

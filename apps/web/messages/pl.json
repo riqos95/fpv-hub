@@ -858,7 +858,8 @@
     },
     "time": {
       "justNow": "przed chwilą"
-    }
+    },
+    "openImage": "Otwórz zdjęcie w pełnym rozmiarze"
   },
   "builds": {
     "title": "Buildy",
