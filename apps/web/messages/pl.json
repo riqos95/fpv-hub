@@ -78,14 +78,20 @@
     },
     "seeAll": "Zobacz wszystko",
     "empty": {
-      "latestPosts": "Nie ma jeszcze postów. Pojawią się tutaj po uruchomieniu modułu Społeczność.",
+      "latestPosts": "Nie ma jeszcze postów. Bądź pierwszy i podziel się lotem!",
       "popularBuilds": "Nie ma jeszcze buildów. Najwyżej oceniane konfiguracje pojawią się tutaj.",
       "newComponents": "Baza komponentów jest pusta. Nowe pozycje pojawią się tutaj.",
       "featuredGuides": "Brak opublikowanych poradników.",
       "activity": "Brak aktywności do wyświetlenia.",
       "news": "Aktualności są dodawane przez administratora w panelu admina. Na razie brak wpisów."
     },
-    "availableFrom": "Dostępne od etapu {stage}"
+    "availableFrom": "Dostępne od etapu {stage}",
+    "goToCommunity": "Przejdź do społeczności",
+    "activityStats": {
+      "posts7d": "Posty (7 dni)",
+      "comments7d": "Komentarze (7 dni)",
+      "members": "Piloci"
+    }
   },
   "techlab": {
     "calculators": {
@@ -200,6 +206,30 @@
     },
     "option": {
       "invalid": "Wybierz wartość z listy."
+    },
+    "post": {
+      "body": {
+        "required": "Wpisz treść posta.",
+        "tooLong": "Post jest za długi (maks. 5000 znaków)."
+      },
+      "category": "Wybierz kategorię."
+    },
+    "comment": {
+      "body": {
+        "required": "Wpisz treść komentarza.",
+        "tooLong": "Komentarz jest za długi (maks. 2000 znaków)."
+      }
+    },
+    "report": {
+      "reason": "Wybierz powód zgłoszenia.",
+      "detailsTooLong": "Opis jest za długi (maks. 1000 znaków)."
+    },
+    "media": {
+      "type": "Nieobsługiwany format pliku.",
+      "tooManyImages": "Maksymalnie 4 zdjęcia.",
+      "tooManyVideos": "Maksymalnie 1 film.",
+      "imageTooLarge": "Zdjęcie jest za duże (maks. 15 MB przed zmniejszeniem).",
+      "videoTooLarge": "Film jest za duży (maks. 20 MB)."
     }
   },
   "settings": {
@@ -247,7 +277,9 @@
       "avatarTooLarge": "Plik jest za duży (maks. 10 MB).",
       "avatarUpload": "Nie udało się przesłać zdjęcia. Spróbuj ponownie.",
       "avatarInvalid": "Nieprawidłowy plik."
-    }
+    },
+    "noPosts": "Brak opublikowanych postów.",
+    "postsCount": "{count, plural, one {# post} few {# posty} other {# postów}}"
   },
   "security": {
     "passwordChanged": "Hasło zostało zmienione.",
@@ -317,6 +349,162 @@
       "long_range": "Long range",
       "micro": "Mikro / whoop",
       "other": "Inne"
+    }
+  },
+  "community": {
+    "title": "Społeczność",
+    "subtitle": "Posty, filmy z lotów i pytania pilotów FPV.",
+    "tabs": {
+      "all": "Wszystkie",
+      "following": "Obserwowani"
+    },
+    "sort": {
+      "label": "Sortowanie",
+      "new": "Najnowsze",
+      "top": "Popularne (30 dni)"
+    },
+    "filter": {
+      "label": "Kategoria",
+      "all": "Wszystkie kategorie"
+    },
+    "categories": {
+      "discussion": "Dyskusja",
+      "question": "Pytanie",
+      "flight": "Lot / film",
+      "build": "Budowa",
+      "tips": "Porada",
+      "news": "Aktualności"
+    },
+    "empty": "Nie ma jeszcze postów w tym widoku.",
+    "emptyFollowing": "Nie obserwujesz jeszcze nikogo albo obserwowani nic nie opublikowali.",
+    "loadMore": "Starsze posty",
+    "nextPage": "Następna strona",
+    "loginToPost": "Zaloguj się, aby dodawać posty, komentować i reagować.",
+    "searchUsers": "Szukaj pilotów",
+    "saved": "Zapisane",
+    "notifications": "Powiadomienia",
+    "edited": "edytowano",
+    "hiddenByModeration": "Ukryte przez moderację",
+    "hiddenReason": "Powód: {reason}",
+    "comments": "{count, plural, =0 {Brak komentarzy} one {# komentarz} few {# komentarze} other {# komentarzy}}",
+    "reactions": "{count, plural, =0 {Brak reakcji} one {# reakcja} few {# reakcje} other {# reakcji}}",
+    "openPost": "Otwórz post",
+    "backToFeed": "Wróć do społeczności",
+    "postNotFound": "Post nie istnieje albo został usunięty.",
+    "composer": {
+      "title": "Nowy post",
+      "placeholder": "Co słychać w powietrzu? Podziel się lotem, buildem albo pytaniem…",
+      "category": "Kategoria",
+      "body": "Treść posta",
+      "addMedia": "Zdjęcia / film",
+      "mediaHint": "Do 4 zdjęć (JPG, PNG, WebP; zmniejszane na Twoim urządzeniu, bez metadanych GPS) i 1 film (MP4, WebM, MOV, do 20 MB i 2 minut).",
+      "removeFile": "Usuń plik",
+      "submit": "Opublikuj",
+      "submitting": "Publikuję…",
+      "uploading": "Wysyłam pliki ({done}/{total})…",
+      "published": "Opublikowano post.",
+      "counter": "{count}/{max}"
+    },
+    "edit": {
+      "title": "Edytuj post",
+      "save": "Zapisz zmiany",
+      "cancel": "Anuluj",
+      "saved": "Zapisano zmiany."
+    },
+    "actions": {
+      "menu": "Więcej opcji",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "deleteConfirm": "Na pewno usunąć? Tej operacji nie można cofnąć.",
+      "report": "Zgłoś",
+      "save": "Zapisz",
+      "unsave": "Usuń z zapisanych",
+      "reply": "Odpowiedz",
+      "share": "Kopiuj link",
+      "copied": "Skopiowano link."
+    },
+    "reaction": {
+      "label": "Reakcja",
+      "remove": "Usuń reakcję",
+      "like": "Lubię",
+      "fire": "Ogień",
+      "wow": "Wow",
+      "helpful": "Pomocne"
+    },
+    "comment": {
+      "title": "Komentarze",
+      "placeholder": "Napisz komentarz…",
+      "replyPlaceholder": "Odpowiedz @{username}…",
+      "submit": "Wyślij",
+      "cancel": "Anuluj",
+      "empty": "Brak komentarzy. Bądź pierwszy!",
+      "loginToComment": "Zaloguj się, aby komentować.",
+      "hidden": "Komentarz ukryty przez moderację.",
+      "deleted": "Usunięto komentarz."
+    },
+    "report": {
+      "title": "Zgłoś treść",
+      "description": "Zgłoszenie trafi do moderatorów. Nadużywanie zgłoszeń może skończyć się blokadą konta.",
+      "reason": "Powód",
+      "details": "Szczegóły (opcjonalnie)",
+      "submit": "Wyślij zgłoszenie",
+      "cancel": "Anuluj",
+      "sent": "Dziękujemy, zgłoszenie zostało wysłane.",
+      "reasons": {
+        "spam": "Spam lub reklama",
+        "abuse": "Obraźliwe lub nękanie",
+        "nsfw": "Treści nieodpowiednie",
+        "dangerous": "Niebezpieczne zachowania",
+        "illegal": "Możliwe naruszenie prawa",
+        "misinformation": "Wprowadza w błąd",
+        "other": "Inny powód"
+      }
+    },
+    "follow": {
+      "follow": "Obserwuj",
+      "unfollow": "Przestań obserwować",
+      "followers": "Obserwujący",
+      "following": "Obserwowani",
+      "count": "{followers, plural, one {# obserwujący} few {# obserwujących} other {# obserwujących}} · {following} obserwowanych",
+      "emptyFollowers": "Nikt jeszcze nie obserwuje tego profilu.",
+      "emptyFollowing": "Ten użytkownik nikogo nie obserwuje."
+    },
+    "users": {
+      "title": "Szukaj pilotów",
+      "placeholder": "Nazwa użytkownika lub wyświetlana nazwa",
+      "submit": "Szukaj",
+      "hint": "Wpisz co najmniej 2 znaki.",
+      "empty": "Nie znaleziono użytkowników."
+    },
+    "savedPage": {
+      "title": "Zapisane posty",
+      "empty": "Nie masz zapisanych postów. Użyj ikony zakładki przy poście."
+    },
+    "notificationsPage": {
+      "title": "Powiadomienia",
+      "empty": "Brak powiadomień.",
+      "markAllRead": "Oznacz wszystkie jako przeczytane",
+      "unread": "{count, plural, =0 {Brak nowych} one {# nowe} few {# nowe} other {# nowych}}",
+      "types": {
+        "follow": "{actor} zaczyna Cię obserwować",
+        "comment": "{actor} skomentował(a) Twój post",
+        "reply": "{actor} odpowiedział(a) na Twój komentarz",
+        "reaction": "{actor} zareagował(a) na Twoją treść",
+        "moderation": "Twoja treść została ukryta przez moderację"
+      },
+      "someone": "Ktoś"
+    },
+    "errors": {
+      "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+      "rateLimited": "Za dużo działań w krótkim czasie. Odczekaj chwilę i spróbuj ponownie.",
+      "notAllowed": "Nie masz uprawnień do tej operacji (np. konto jest zablokowane).",
+      "upload": "Nie udało się wysłać pliku. Post nie został opublikowany.",
+      "duplicateReport": "Ta treść została już przez Ciebie zgłoszona.",
+      "imageDecode": "Nie udało się odczytać zdjęcia.",
+      "videoTooLong": "Film jest za długi (maks. 2 minuty)."
+    },
+    "time": {
+      "justNow": "przed chwilą"
     }
   }
 }

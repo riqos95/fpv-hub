@@ -28,13 +28,13 @@ describe.skipIf(!enabled)("Supabase API: RLS and admin operations", () => {
   const anon = enabled ? mk() : (null as unknown as Client);
 
   beforeAll(async () => {
-    alice = await signUp("a");
-    bob = await signUp("b");
+    alice = await signUp("rls");
+    bob = await signUp("rls");
   });
   afterAll(async () => {
     await alice?.client.auth.signOut();
     await bob?.client.auth.signOut();
-    await deleteTestUsers();
+    await deleteTestUsers("rls");
   });
 
   it("profiles are public and created on sign-up", async () => {

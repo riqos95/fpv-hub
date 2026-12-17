@@ -39,6 +39,25 @@ MFA jest wymagane od całego zespołu (owner i moderatorzy): bez niego operacje 
   brak INSERT/DELETE dla użytkowników (profil tworzy trigger przy rejestracji).
 - Storage `avatars`: publiczny odczyt, zapis/usuwanie tylko w folderze `<uid>/`, limit 2 MB, tylko `image/webp|jpeg|png`.
 
+### Społeczność (`supabase/migrations/20261217100000_community.sql`)
+
+| Tabela | Odczyt | Zapis |
+|---|---|---|
+| `posts` | opublikowane i nieukryte: wszyscy; szkice i ukryte: autor; wszystko: staff | autor (bez zablokowanych); liczniki, ukrycie, daty ustawia baza (uprawnienia kolumnowe + trigger) |
+| `post_media` | jak post | tylko do własnego **szkicu**; trigger sprawdza ścieżkę `<autor>/<post>/…`, typ (WebP / MP4, WebM, MOV), limit 4 zdjęć + 1 filmu i istnienie pliku autora w storage |
+| `comments` | na widocznych postach; ukryte: autor i staff | autor, tylko pod opublikowanymi i nieukrytymi postami; odpowiedź na odpowiedź trafia pod komentarz główny |
+| `reactions` | publiczne (na widocznych treściach) | jedna reakcja na treść na użytkownika, tylko własna |
+| `follows` | publiczne | tylko jako siebie, nie siebie samego |
+| `bookmarks` | tylko właściciel | tylko właściciel |
+| `reports` | zgłaszający i staff | zgłoszenie: zalogowany (nie na siebie, bez duplikatu otwartego); status zmienia tylko RPC moderacji |
+| `notifications` | tylko odbiorca | tworzą wyłącznie triggery; odbiorca może tylko oznaczyć jako przeczytane albo usunąć |
+
+Moderacja przez RPC `mod_set_post_hidden`, `mod_set_comment_hidden`, `mod_resolve_report`: rola staff + sesja **aal2**,
+wpis w audit logu, powiadomienie autora; moderator nie moderuje treści ownera. Interfejs moderacji: Etap 7.
+
+Storage `post-media`: publiczny odczyt; wysyłka tylko do folderu własnego szkicu, maks. 5 plików na post i 30 na dobę,
+20 MB na plik, typy z listy. Usunięcie posta w aplikacji usuwa też jego pliki.
+
 ## Audit log
 
 `admin_audit_log` zapisuje: kto (`actor_id`, `actor_role`), co (`action`), na czym (`target_table`, `target_id`),
@@ -88,6 +107,7 @@ Supabase Auth nie oferuje kodów zapasowych TOTP. Zamiast nich:
 
 - Walidacja zod w `packages/core` (te same reguły co ograniczenia `CHECK` w bazie); komunikaty to klucze tłumaczeń.
 - React escapuje tekst; aplikacja nie używa `dangerouslySetInnerHTML` dla treści użytkowników (test e2e sprawdza próbę XSS w bio).
+  Posty i komentarze to zwykły tekst; linkowane są tylko adresy http(s) (`rel="nofollow ugc noopener"`).
   Markdown (Etap 6) będzie renderowany z sanitizacją.
 - Przekierowania po logowaniu tylko na ścieżki względne (`safeRedirectPath`, testy jednostkowe dla `//evil.com` itd.).
 - Komunikaty logowania, rejestracji i resetu hasła nie ujawniają, czy konto istnieje.
@@ -103,7 +123,18 @@ użytkownik widzi komunikat o zmianie sieci zamiast mylącego „zły kod”. Z�
 
 ## Rate limiting
 
-Bez płatnych usług: wbudowane limity Supabase Auth (logowanie, rejestracja, e-maile, weryfikacja MFA) konfigurowane w panelu:
+Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):
+
+| Działanie | Limit |
+|---|---|
+| posty | 10 / godzinę |
+| komentarze | 60 / godzinę |
+| reakcje | 300 / godzinę |
+| obserwowanie | 100 / godzinę |
+| zgłoszenia | 20 / dobę |
+| pliki postów | 5 na post, 30 / dobę |
+
+Logowanie i konta, bez płatnych usług: wbudowane limity Supabase Auth (logowanie, rejestracja, e-maile, weryfikacja MFA) konfigurowane w panelu:
 **Authentication → Rate Limits**. Aplikacja pokazuje użytkownikowi komunikat „Zbyt wiele prób”.
 Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produkcji warto podpiąć darmowe SMTP (decyzja właściciela).
 
@@ -111,14 +142,14 @@ Uwaga: wbudowany serwer e-mail Supabase ma bardzo niski limit wysyłki; do produ
 
 | Polecenie | Co sprawdza | Gdzie |
 |---|---|---|
-| `pnpm test:db` | 42 asercje pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera | lokalny PostgreSQL + warstwa zgodności Supabase |
+| `pnpm test:db` | 124 asercje pgTAP: RLS wszędzie, user/moderator/owner, MFA, audit log, ochrona ownera, społeczność (posty, media, komentarze, reakcje, zgłoszenia, powiadomienia, limity, moderacja) | lokalny PostgreSQL + warstwa zgodności Supabase |
 | `pnpm test:db:remote` | te same testy pgTAP na prawdziwym projekcie; każdy plik w transakcji zakończonej wycofaniem | projekt Supabase (Management API) |
 | `pnpm test:api` | bezpośrednie zapytania REST/RPC/Storage z kluczem publishable (bez UI); konta testowe tworzone i usuwane przez Management API | projekt Supabase |
-| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie | aplikacja + projekt Supabase |
+| `pnpm test:e2e` | walidacja rejestracji, logowanie, profil, XSS w bio i w postach, awatar (WebP w folderze użytkownika), MFA z prawdziwym TOTP, logowanie z kodem, wylogowanie; społeczność dwóch użytkowników: post ze zdjęciem, reakcja, komentarz i odpowiedź, obserwowanie, zapisane, zgłoszenie, powiadomienia, edycja, filtry, wyszukiwanie, usunięcie z plikami | aplikacja + projekt Supabase |
 
 Uruchamianie testów na projekcie: `SUPABASE_ACCESS_TOKEN=<token> ./scripts/with-supabase-env.sh pnpm test:api`
 (skrypt czyta URL i klucz publishable z `apps/web/.env.local`). Konta testowe mają adresy `fpvtest-…@example.com`
-i są usuwane po każdym uruchomieniu.
+i są usuwane po każdym uruchomieniu (razem z ich plikami w storage i zgłoszeniami).
 
 ## Migracje
 

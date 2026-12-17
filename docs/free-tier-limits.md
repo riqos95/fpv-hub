@@ -60,9 +60,14 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 
 ## Zasady oszczędnego projektu (wdrażane od Etapu 2)
 
-- Obrazy: kompresja i skalowanie w przeglądarce przed uploadem (WebP), limit np. 5 MB na zdjęcie.
-- Wideo: limit np. 20 MB / 60 s, max kilka na użytkownika; docelowo linki do YouTube zamiast hostingu (zero transferu).
-- Paginacja kursorowa (np. 20 elementów), indeksy pod filtry, brak `select *` w listach.
+- Zdjęcia postów: skalowanie w przeglądarce do 1600 px, WebP (zwykle 100–400 KB), maks. 4 na post; awatary 512 px.
+- Filmy: maks. 1 na post, **20 MB i 2 minuty**, bez transkodowania. ⚠️ To największe ryzyko dla limitów:
+  1 GB storage to ok. 50 filmów po 20 MB, a każde obejrzenie filmu zużywa transfer (egress 5 GB/mies.,
+  np. 250 pełnych odtworzeń 20 MB). Gdy społeczność urośnie, zaproponuję linki do YouTube zamiast hostingu filmów.
+- Limity wysyłki w bazie: 5 plików na post i 30 plików na dobę na użytkownika.
+- Obrazy serwowane bezpośrednio z Supabase Storage (bez optymalizacji obrazów Vercel, która ma osobny limit w Hobby).
+- Paginacja kursorowa (20 postów), indeksy pod filtry, brak `select *` w listach, liczniki komentarzy i reakcji w tabeli postów.
+- Dashboard generowany statycznie i odświeżany co 60 s (ISR) zamiast przy każdym wejściu.
 - Statyczne strony tam, gdzie się da (mniej wywołań funkcji), cache odpowiedzi publicznych.
 - Kafelki mapy z OSM (Etap 6) nie obciążają Supabase ani Vercel, ale podlegają polityce użycia OSM.
 

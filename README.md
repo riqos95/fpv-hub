@@ -2,7 +2,7 @@
 
 Platforma społeczności FPV (First Person View) w języku polskim, z architekturą gotową na kolejne języki.
 
-> Status: **Etap 2** w toku (Supabase: konta, profile, role, audit log, MFA). Etap 1 ukończony. Plan etapów: [docs/roadmap.md](docs/roadmap.md).
+> Status: Etapy 1–3 ukończone (fundament, konta i bezpieczeństwo, społeczność). Plan etapów: [docs/roadmap.md](docs/roadmap.md).
 
 ## Szybki start
 

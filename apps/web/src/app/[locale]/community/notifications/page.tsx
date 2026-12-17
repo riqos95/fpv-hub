@@ -1,0 +1,76 @@
+import { avatarUrl, listNotifications } from "@fpv/db";
+import type { Locale } from "@fpv/i18n";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Avatar } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
+import { Link, redirect } from "@/i18n/navigation";
+import { getSupabaseEnv } from "@/lib/supabase/env";
+import { getCurrentUser } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
+import { MarkAllRead } from "@/modules/community/mark-all-read";
+import { TimeAgo } from "@/modules/community/post-parts";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("community.notificationsPage");
+  return { title: t("title"), robots: { index: false } };
+}
+
+export default async function NotificationsPage({ params }: PageProps<"/[locale]/community/notifications">) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const { supabase, user } = await getCurrentUser();
+  const env = getSupabaseEnv();
+  if (!supabase || !user || !env) {
+    return redirect({ href: { pathname: "/auth/login", query: { next: "/community/notifications" } }, locale: locale as Locale });
+  }
+  const t = await getTranslations("community.notificationsPage");
+  const items = await listNotifications(supabase, user.id);
+  const unread = items.filter((n) => !n.read_at).length;
+  const now = new Date().toISOString();
+
+  return (
+    <div className="animate-fade-up mx-auto max-w-2xl space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("unread", { count: unread })}</p>
+        </div>
+        {unread > 0 && <MarkAllRead />}
+      </div>
+      {items.length === 0 ? (
+        <Card className="p-6 text-center text-sm text-muted-foreground">{t("empty")}</Card>
+      ) : (
+        <ul className="space-y-2" data-testid="notification-list">
+          {items.map((n) => {
+            const actorName = n.actor?.display_name ?? n.actor?.username ?? t("someone");
+            const href = n.type === "follow" && n.actor ? `/u/${n.actor.username}` : n.post_id ? `/community/post/${n.post_id}` : "/community";
+            return (
+              <li key={n.id}>
+                <Link
+                  href={href}
+                  className={cn(
+                    "flex items-start gap-3 rounded-lg border p-3 hover:bg-surface-2",
+                    n.read_at ? "border-border bg-surface" : "border-accent/40 bg-accent-soft/40",
+                  )}
+                  data-unread={!n.read_at || undefined}
+                >
+                  <Avatar src={avatarUrl(env.url, n.actor?.avatar_path ?? null)} name={actorName} className="size-9" />
+                  <span className="min-w-0 flex-1 space-y-0.5">
+                    <span className="block text-sm">{t(`types.${n.type as "follow"}`, { actor: actorName })}</span>
+                    {n.post && <span className="block truncate text-xs text-muted-foreground">{n.post.body}</span>}
+                    <span className="block text-xs text-muted-foreground">
+                      <TimeAgo date={n.created_at} now={now} />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

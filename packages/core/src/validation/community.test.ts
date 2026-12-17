@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+import {
+  POST_MEDIA_LIMITS,
+  commentSchema,
+  decodeFeedCursor,
+  encodeFeedCursor,
+  normalizeUserSearch,
+  postCreateSchema,
+  postMediaPath,
+  reportSchema,
+  scaleToFit,
+  tokenizeText,
+  validatePostFiles,
+  videoExtension,
+} from "./community";
+
+const UUID = "3f2b8c1e-1234-4abc-9def-0123456789ab";
+
+describe("postCreateSchema", () => {
+  it("trims body and accepts user categories", () => {
+    const r = postCreateSchema.parse({ category: "flight", body: "  Lot o świcie \r\n " });
+    expect(r.body).toBe("Lot o świcie");
+  });
+  it("rejects empty, too long and reserved category", () => {
+    expect(postCreateSchema.safeParse({ category: "flight", body: "   " }).success).toBe(false);
+    expect(postCreateSchema.safeParse({ category: "flight", body: "x".repeat(5001) }).success).toBe(false);
+    expect(postCreateSchema.safeParse({ category: "news", body: "ok" }).success).toBe(false);
+  });
+  it("returns i18n error keys", () => {
+    const r = postCreateSchema.safeParse({ category: "flight", body: "" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues[0]?.message).toBe("post.body.required");
+  });
+});
+
+describe("commentSchema / reportSchema", () => {
+  it("validates comment ids and length", () => {
+    expect(commentSchema.safeParse({ postId: UUID, body: "Dzięki" }).success).toBe(true);
+    expect(commentSchema.safeParse({ postId: "nope", body: "Dzięki" }).success).toBe(false);
+    expect(commentSchema.safeParse({ postId: UUID, body: "x".repeat(2001) }).success).toBe(false);
+  });
+  it("normalizes empty report details to null", () => {
+    const r = reportSchema.parse({ targetType: "post", targetId: UUID, reason: "spam", details: "  " });
+    expect(r.details).toBeNull();
+    expect(reportSchema.safeParse({ targetType: "user", targetId: UUID, reason: "spam" }).success).toBe(false);
+  });
+});
+
+describe("media helpers", () => {
+  it("scales the longer side down, never up", () => {
+    expect(scaleToFit(4000, 3000, 1600)).toEqual({ width: 1600, height: 1200 });
+    expect(scaleToFit(1080, 1920, 1600)).toEqual({ width: 900, height: 1600 });
+    expect(scaleToFit(800, 600, 1600)).toEqual({ width: 800, height: 600 });
+  });
+  it("validates file sets against limits", () => {
+    const img = { type: "image/jpeg", size: 1000 };
+    const vid = { type: "video/mp4", size: 1000 };
+    expect(validatePostFiles([img, img, vid])).toBeNull();
+    expect(validatePostFiles([img, img, img, img, img])).toBe("media.tooManyImages");
+    expect(validatePostFiles([vid, vid])).toBe("media.tooManyVideos");
+    expect(validatePostFiles([{ type: "application/pdf", size: 1 }])).toBe("media.type");
+    expect(validatePostFiles([{ type: "video/mp4", size: POST_MEDIA_LIMITS.videoMaxBytes + 1 }])).toBe("media.videoTooLarge");
+    expect(validatePostFiles([{ type: "image/png", size: POST_MEDIA_LIMITS.imageMaxInputBytes + 1 }])).toBe("media.imageTooLarge");
+  });
+  it("builds paths inside the author/post folder", () => {
+    expect(postMediaPath("u1", "p1", 2, "webp")).toMatch(/^u1\/p1\/2-\d+\.webp$/);
+    expect(videoExtension("video/quicktime")).toBe("mov");
+    expect(videoExtension("video/x-msvideo")).toBeNull();
+  });
+});
+
+describe("search and cursors", () => {
+  it("normalizes search queries and escapes LIKE wildcards", () => {
+    expect(normalizeUserSearch(" A ")).toBeNull();
+    expect(normalizeUserSearch("Pilot_01")).toBe("pilot\\_01");
+    expect(normalizeUserSearch("50%")).toBe("50\\%");
+    expect(normalizeUserSearch("a,b)")).toBe("a b");
+  });
+  it("round-trips feed cursors and rejects garbage", () => {
+    const c = encodeFeedCursor("2026-12-17T08:00:00.000Z", UUID);
+    expect(decodeFeedCursor(c)).toEqual({ publishedAt: "2026-12-17T08:00:00.000Z", id: UUID });
+    expect(decodeFeedCursor("x|y")).toBeNull();
+    expect(decodeFeedCursor("2026-12-17|'; drop table")).toBeNull();
+    expect(decodeFeedCursor(null)).toBeNull();
+  });
+});
+
+describe("tokenizeText", () => {
+  it("links only http(s) URLs and strips trailing punctuation", () => {
+    expect(tokenizeText("Zobacz https://example.com/a?b=1. Super")).toEqual([
+      { type: "text", value: "Zobacz " },
+      { type: "link", value: "https://example.com/a?b=1", href: "https://example.com/a?b=1" },
+      { type: "text", value: ". Super" },
+    ]);
+  });
+  it("does not link javascript: or HTML", () => {
+    const tokens = tokenizeText('javascript:alert(1) <img src=x onerror="x">');
+    expect(tokens).toEqual([{ type: "text", value: 'javascript:alert(1) <img src=x onerror="x">' }]);
+  });
+});

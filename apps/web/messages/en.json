@@ -78,14 +78,20 @@
     },
     "seeAll": "See all",
     "empty": {
-      "latestPosts": "No posts yet. They will appear here once the Community module launches.",
+      "latestPosts": "No posts yet. Be the first to share a flight!",
       "popularBuilds": "No builds yet. Top-rated configurations will appear here.",
       "newComponents": "The component database is empty. New entries will appear here.",
       "featuredGuides": "No published guides yet.",
       "activity": "No activity to show.",
       "news": "News is added by the administrator in the admin panel. No entries yet."
     },
-    "availableFrom": "Available from stage {stage}"
+    "availableFrom": "Available from stage {stage}",
+    "goToCommunity": "Go to community",
+    "activityStats": {
+      "posts7d": "Posts (7 days)",
+      "comments7d": "Comments (7 days)",
+      "members": "Pilots"
+    }
   },
   "techlab": {
     "calculators": {
@@ -200,6 +206,30 @@
     },
     "option": {
       "invalid": "Choose a value from the list."
+    },
+    "post": {
+      "body": {
+        "required": "Enter the post text.",
+        "tooLong": "The post is too long (max 5000 characters)."
+      },
+      "category": "Choose a category."
+    },
+    "comment": {
+      "body": {
+        "required": "Enter a comment.",
+        "tooLong": "The comment is too long (max 2000 characters)."
+      }
+    },
+    "report": {
+      "reason": "Choose a reason.",
+      "detailsTooLong": "Details are too long (max 1000 characters)."
+    },
+    "media": {
+      "type": "Unsupported file format.",
+      "tooManyImages": "Up to 4 photos.",
+      "tooManyVideos": "Up to 1 video.",
+      "imageTooLarge": "The photo is too large (max 15 MB before resizing).",
+      "videoTooLarge": "The video is too large (max 20 MB)."
     }
   },
   "settings": {
@@ -247,7 +277,9 @@
       "avatarTooLarge": "The file is too large (max 10 MB).",
       "avatarUpload": "Could not upload the photo. Try again.",
       "avatarInvalid": "Invalid file."
-    }
+    },
+    "noPosts": "No published posts.",
+    "postsCount": "{count, plural, one {# post} other {# posts}}"
   },
   "security": {
     "passwordChanged": "Your password has been changed.",
@@ -317,6 +349,162 @@
       "long_range": "Long range",
       "micro": "Micro / whoop",
       "other": "Other"
+    }
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Posts, flight videos and questions from FPV pilots.",
+    "tabs": {
+      "all": "All",
+      "following": "Following"
+    },
+    "sort": {
+      "label": "Sort",
+      "new": "Newest",
+      "top": "Popular (30 days)"
+    },
+    "filter": {
+      "label": "Category",
+      "all": "All categories"
+    },
+    "categories": {
+      "discussion": "Discussion",
+      "question": "Question",
+      "flight": "Flight / video",
+      "build": "Build",
+      "tips": "Tip",
+      "news": "News"
+    },
+    "empty": "No posts in this view yet.",
+    "emptyFollowing": "You don't follow anyone yet, or they haven't posted.",
+    "loadMore": "Older posts",
+    "nextPage": "Next page",
+    "loginToPost": "Sign in to post, comment and react.",
+    "searchUsers": "Find pilots",
+    "saved": "Saved",
+    "notifications": "Notifications",
+    "edited": "edited",
+    "hiddenByModeration": "Hidden by moderators",
+    "hiddenReason": "Reason: {reason}",
+    "comments": "{count, plural, =0 {No comments} one {# comment} other {# comments}}",
+    "reactions": "{count, plural, =0 {No reactions} one {# reaction} other {# reactions}}",
+    "openPost": "Open post",
+    "backToFeed": "Back to community",
+    "postNotFound": "This post does not exist or was deleted.",
+    "composer": {
+      "title": "New post",
+      "placeholder": "What's up in the air? Share a flight, a build or a question…",
+      "category": "Category",
+      "body": "Post text",
+      "addMedia": "Photos / video",
+      "mediaHint": "Up to 4 photos (JPG, PNG, WebP; resized on your device, GPS metadata removed) and 1 video (MP4, WebM, MOV, up to 20 MB and 2 minutes).",
+      "removeFile": "Remove file",
+      "submit": "Publish",
+      "submitting": "Publishing…",
+      "uploading": "Uploading files ({done}/{total})…",
+      "published": "Post published.",
+      "counter": "{count}/{max}"
+    },
+    "edit": {
+      "title": "Edit post",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "saved": "Changes saved."
+    },
+    "actions": {
+      "menu": "More options",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this? It cannot be undone.",
+      "report": "Report",
+      "save": "Save",
+      "unsave": "Remove from saved",
+      "reply": "Reply",
+      "share": "Copy link",
+      "copied": "Link copied."
+    },
+    "reaction": {
+      "label": "Reaction",
+      "remove": "Remove reaction",
+      "like": "Like",
+      "fire": "Fire",
+      "wow": "Wow",
+      "helpful": "Helpful"
+    },
+    "comment": {
+      "title": "Comments",
+      "placeholder": "Write a comment…",
+      "replyPlaceholder": "Reply to @{username}…",
+      "submit": "Send",
+      "cancel": "Cancel",
+      "empty": "No comments yet. Be the first!",
+      "loginToComment": "Sign in to comment.",
+      "hidden": "Comment hidden by moderators.",
+      "deleted": "Comment deleted."
+    },
+    "report": {
+      "title": "Report content",
+      "description": "Reports go to moderators. Abusing reports may get your account blocked.",
+      "reason": "Reason",
+      "details": "Details (optional)",
+      "submit": "Send report",
+      "cancel": "Cancel",
+      "sent": "Thanks, your report has been sent.",
+      "reasons": {
+        "spam": "Spam or advertising",
+        "abuse": "Abusive or harassment",
+        "nsfw": "Inappropriate content",
+        "dangerous": "Dangerous behaviour",
+        "illegal": "Possibly illegal",
+        "misinformation": "Misleading",
+        "other": "Other"
+      }
+    },
+    "follow": {
+      "follow": "Follow",
+      "unfollow": "Unfollow",
+      "followers": "Followers",
+      "following": "Following",
+      "count": "{followers, plural, one {# follower} other {# followers}} · {following} following",
+      "emptyFollowers": "Nobody follows this profile yet.",
+      "emptyFollowing": "This user doesn't follow anyone."
+    },
+    "users": {
+      "title": "Find pilots",
+      "placeholder": "Username or display name",
+      "submit": "Search",
+      "hint": "Type at least 2 characters.",
+      "empty": "No users found."
+    },
+    "savedPage": {
+      "title": "Saved posts",
+      "empty": "No saved posts. Use the bookmark icon on a post."
+    },
+    "notificationsPage": {
+      "title": "Notifications",
+      "empty": "No notifications.",
+      "markAllRead": "Mark all as read",
+      "unread": "{count, plural, =0 {No new} other {# new}}",
+      "types": {
+        "follow": "{actor} started following you",
+        "comment": "{actor} commented on your post",
+        "reply": "{actor} replied to your comment",
+        "reaction": "{actor} reacted to your content",
+        "moderation": "Your content was hidden by moderators"
+      },
+      "someone": "Someone"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "rateLimited": "Too many actions in a short time. Wait a moment and try again.",
+      "notAllowed": "You are not allowed to do this (e.g. your account is blocked).",
+      "upload": "File upload failed. The post was not published.",
+      "duplicateReport": "You have already reported this content.",
+      "imageDecode": "Could not read the image.",
+      "videoTooLong": "The video is too long (max 2 minutes)."
+    },
+    "time": {
+      "justNow": "just now"
     }
   }
 }

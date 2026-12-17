@@ -1,5 +1,5 @@
 import { USERNAME_PATTERN } from "@fpv/core";
-import { avatarUrl, getProfileByUsername } from "@fpv/db";
+import { avatarUrl, countPosts, getFollowCounts, getProfileByUsername, isFollowing, listPosts } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
 import { CalendarDays, Gauge, MapPin, Wind } from "lucide-react";
 import type { Metadata } from "next";
@@ -13,6 +13,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { FollowButton } from "@/modules/community/follow-button";
+import { PostCard } from "@/modules/community/post-card";
+import { ProfileReportButton } from "@/modules/community/profile-report-button";
+import { loadViewer } from "@/modules/community/server";
 
 // Zależy od sesji użytkownika (cookies): zawsze renderowane na żądanie.
 export const dynamic = "force-dynamic";
@@ -38,19 +42,22 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
   if (!profile) notFound();
   const t = await getTranslations();
   const format = await getFormatter();
-  const { user } = await getCurrentUser();
+  const { supabase, user } = await getCurrentUser();
+  if (!supabase) notFound();
   const isSelf = user?.id === profile.id;
   const name = profile.display_name ?? profile.username;
   const env = getSupabaseEnv()!;
 
-  // Treści (buildy, posty, obserwujący) pojawią się wraz z kolejnymi modułami.
-  const upcoming = [
-    { key: "builds", stage: 4 },
-    { key: "posts", stage: 3 },
-    { key: "followers", stage: 3 },
-    { key: "saved", stage: 3 },
-  ] as const;
+  const [counts, postCount, following, feed] = await Promise.all([
+    getFollowCounts(supabase, profile.id),
+    countPosts(supabase, profile.id),
+    user && !isSelf ? isFollowing(supabase, user.id, profile.id) : Promise.resolve(false),
+    listPosts(supabase, { authorId: profile.id, limit: 10 }),
+  ]);
+  const viewer = await loadViewer(supabase, user?.id ?? null, feed.posts.map((p) => p.id));
+  const now = new Date().toISOString();
 
+  // Buildy pojawią się wraz z modułem Drone Builds (etap 4).
   return (
     <div className="animate-fade-up space-y-6">
       <section className="flex flex-col gap-5 rounded-xl border border-border bg-surface p-6 md:flex-row md:items-center md:p-8">
@@ -85,24 +92,60 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
               {t("profile.joined", { date: format.dateTime(new Date(profile.created_at), { month: "long", year: "numeric" }) })}
             </li>
           </ul>
+          <p className="flex flex-wrap gap-x-4 text-sm">
+            <span data-testid="post-count">{t("profile.postsCount", { count: postCount })}</span>
+            <Link href={`/u/${profile.username}/followers`} className="hover:underline" data-testid="followers-link">
+              <strong className="tabular-nums">{counts.followers}</strong> {t("community.follow.followers")}
+            </Link>
+            <Link href={`/u/${profile.username}/following`} className="hover:underline">
+              <strong className="tabular-nums">{counts.following}</strong> {t("community.follow.following")}
+            </Link>
+          </p>
         </div>
-        {isSelf && (
-          <Button asChild variant="secondary">
-            <Link href="/settings/profile">{t("profile.edit")}</Link>
-          </Button>
-        )}
+        <div className="flex flex-wrap items-start gap-2">
+          {isSelf && (
+            <Button asChild variant="secondary">
+              <Link href="/settings/profile">{t("profile.edit")}</Link>
+            </Button>
+          )}
+          {user && !isSelf && <FollowButton userId={profile.id} initial={following} />}
+          {user && !isSelf && <ProfileReportButton profileId={profile.id} />}
+        </div>
       </section>
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-        {upcoming.map((s) => (
-          <Card key={s.key}>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <section aria-labelledby="posts-title" className="min-w-0 space-y-4">
+          <h2 id="posts-title" className="text-lg font-semibold">
+            {t("profile.sections.posts")}
+          </h2>
+          {feed.posts.length === 0 ? (
+            <Card className="p-6 text-center text-sm text-muted-foreground">{t("profile.noPosts")}</Card>
+          ) : (
+            <ul className="space-y-4">
+              {feed.posts.map((p) => (
+                <li key={p.id}>
+                  <PostCard post={p} viewer={viewer} supabaseUrl={env.url} now={now} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <aside className="space-y-4">
+          <Card>
             <CardHeader>
-              <CardTitle>{t(`profile.sections.${s.key}`)}</CardTitle>
+              <CardTitle>{t("profile.sections.builds")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Badge variant="muted">{t("dashboard.availableFrom", { stage: s.stage })}</Badge>
+              <Badge variant="muted">{t("dashboard.availableFrom", { stage: 4 })}</Badge>
             </CardContent>
           </Card>
-        ))}
+          {isSelf && (
+            <Card className="p-2">
+              <Link href="/community/saved" className="block rounded-md px-3 py-2 text-sm hover:bg-surface-2">
+                {t("profile.sections.saved")}
+              </Link>
+            </Card>
+          )}
+        </aside>
       </div>
     </div>
   );

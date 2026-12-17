@@ -83,7 +83,90 @@ function EmptyState({ children, badge }: { children: ReactNode; badge: string })
   );
 }
 
-export function DashboardPage() {
+export type DashboardPost = {
+  id: string;
+  body: string;
+  category: string;
+  author: string;
+  username: string | null;
+  comments: number;
+  reactions: number;
+};
+export type DashboardActivity = { posts7d: number; comments7d: number; members: number };
+
+function LatestPosts({ posts }: { posts: DashboardPost[] }) {
+  const t = useTranslations();
+  return (
+    <Card className="xl:col-span-2" data-testid="section-latestPosts">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <MessageSquare className="size-4 text-accent" aria-hidden />
+          {t("dashboard.sections.latestPosts")}
+        </CardTitle>
+        <Link href="/community" className="text-xs font-medium text-accent hover:underline">
+          {t("dashboard.seeAll")}
+        </Link>
+      </CardHeader>
+      <CardContent>
+        {posts.length === 0 ? (
+          <div className="flex flex-col items-start gap-3 rounded-md border border-dashed border-border bg-background/40 p-4">
+            <p className="text-sm text-muted-foreground">{t("dashboard.empty.latestPosts")}</p>
+            <Button asChild size="sm" variant="secondary">
+              <Link href="/community">{t("dashboard.goToCommunity")}</Link>
+            </Button>
+          </div>
+        ) : (
+          <ul className="divide-y divide-border">
+            {posts.map((p) => (
+              <li key={p.id}>
+                <Link href={`/community/post/${p.id}`} className="block space-y-1 py-3 first:pt-0 hover:text-accent">
+                  <span className="line-clamp-2 text-sm">{p.body}</span>
+                  <span className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+                    <span>{p.author}</span>
+                    <span>{t(`community.categories.${p.category as "discussion"}`)}</span>
+                    <span>{t("community.comments", { count: p.comments })}</span>
+                    <span>{t("community.reactions", { count: p.reactions })}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function ActivityCard({ activity }: { activity: DashboardActivity }) {
+  const t = useTranslations("dashboard");
+  const items = [
+    { key: "posts7d", value: activity.posts7d },
+    { key: "comments7d", value: activity.comments7d },
+    { key: "members", value: activity.members },
+  ] as const;
+  return (
+    <Card data-testid="section-activity">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Activity className="size-4 text-accent" aria-hidden />
+          {t("sections.activity")}
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <dl className="grid grid-cols-3 gap-2 text-center">
+          {items.map((i) => (
+            <div key={i.key} className="rounded-md border border-border bg-background/40 p-3">
+              <dt className="text-xs text-muted-foreground">{t(`activityStats.${i.key}`)}</dt>
+              <dd className="text-xl font-semibold tabular-nums">{i.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function DashboardPage({ latestPosts, activity }: { latestPosts: DashboardPost[] | null; activity: DashboardActivity | null }) {
   const t = useTranslations();
 
   return (
@@ -115,7 +198,11 @@ export function DashboardPage() {
 
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="grid gap-5 lg:col-span-2 xl:grid-cols-2">
-          <FeedSection section="latestPosts" icon={MessageSquare} moduleId="community" stage={3} className="xl:col-span-2" />
+          {latestPosts ? (
+            <LatestPosts posts={latestPosts} />
+          ) : (
+            <FeedSection section="latestPosts" icon={MessageSquare} moduleId="community" stage={3} className="xl:col-span-2" />
+          )}
           <FeedSection section="popularBuilds" icon={Wrench} moduleId="builds" stage={4} />
           <FeedSection section="featuredGuides" icon={BookOpen} moduleId="knowledge" stage={6} />
           <FeedSection section="newComponents" icon={Cpu} moduleId="components" stage={4} className="xl:col-span-2" />
@@ -149,7 +236,7 @@ export function DashboardPage() {
             </CardContent>
           </Card>
           <FeedSection section="news" icon={Megaphone} stage={7} />
-          <FeedSection section="activity" icon={Activity} moduleId="community" stage={3} />
+          {activity ? <ActivityCard activity={activity} /> : <FeedSection section="activity" icon={Activity} moduleId="community" stage={3} />}
         </div>
       </div>
     </div>

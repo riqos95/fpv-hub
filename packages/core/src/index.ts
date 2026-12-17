@@ -5,3 +5,4 @@ export * from "./constants/techlab";
 export * from "./utils/number";
 export * from "./validation/auth";
 export * from "./validation/media";
+export * from "./validation/community";

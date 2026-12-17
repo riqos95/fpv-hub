@@ -49,10 +49,48 @@ export async function createTestUser(tag: string): Promise<TestUser> {
   return { id, email, password, username };
 }
 
-/** Usuwa wszystkie konta testowe (kaskada: profile, role, blokady, czynniki MFA, sesje). */
-export async function deleteTestUsers(): Promise<number> {
-  const rows = await sql<{ n: number }>(
-    `with d as (delete from auth.users where email like '${TEST_EMAIL_PREFIX}%@example.com' returning 1) select count(*)::int as n from d`,
-  );
+/**
+ * Usuwa konta testowe (kaskada: profile, role, blokady, czynniki MFA, sesje, treści).
+ * Z `tag` usuwa tylko konta danego pliku testów (pliki mogą działać równolegle).
+ */
+export async function deleteTestUsers(tag?: string): Promise<number> {
+  if (tag !== undefined && !/^[a-z0-9]+$/.test(tag)) throw new Error("invalid tag");
+  const pattern = tag ? `${TEST_EMAIL_PREFIX}${tag}-%@example.com` : `${TEST_EMAIL_PREFIX}%@example.com`;
+  const rows = await sql<{ n: number }>(`
+    with u as (select id from auth.users where email like '${pattern}'),
+    -- Zgłoszenia zostają po usunięciu konta (historia moderacji), więc testowe kasujemy jawnie.
+    r as (delete from public.reports where reporter_id in (select id from u) returning 1),
+    d as (delete from auth.users where id in (select id from u) returning 1)
+    select count(*)::int as n from d`);
   return rows[0]?.n ?? 0;
+}
+
+/**
+ * Ścieżki plików kont testowych w buckecie. Pliki nie znikają razem z kontem, więc testy
+ * usuwają je przez Storage API (removeUserFiles) przed usunięciem kont.
+ */
+export async function testUserStoragePaths(bucket: string, tag: string): Promise<string[]> {
+  if (!/^[a-z0-9-]+$/.test(bucket) || !/^[a-z0-9]+$/.test(tag)) throw new Error("invalid args");
+  const rows = await sql<{ name: string }>(`
+    select o.name from storage.objects o
+    where o.bucket_id = '${bucket}'
+      and split_part(o.name, '/', 1) in (select id::text from auth.users where email like '${TEST_EMAIL_PREFIX}${tag}-%@example.com')`);
+  return rows.map((r) => r.name);
+}
+
+/** Usuwa wszystkie pliki użytkownika w buckecie przez Storage API (zalogowany jako ten użytkownik). */
+export async function removeUserFiles(user: TestUser, bucket: string): Promise<number> {
+  const url = process.env.SUPABASE_TEST_URL;
+  const anonKey = process.env.SUPABASE_TEST_ANON_KEY;
+  if (!url || !anonKey) return 0;
+  const { createClient } = await import("@supabase/supabase-js");
+  const client = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { error } = await client.auth.signInWithPassword({ email: user.email, password: user.password });
+  if (error) return 0;
+  const rows = await sql<{ name: string }>(
+    `select name from storage.objects where bucket_id = ${lit(bucket)} and split_part(name, '/', 1) = ${lit(user.id)}`,
+  );
+  if (rows.length) await client.storage.from(bucket).remove(rows.map((r) => r.name));
+  await client.auth.signOut();
+  return rows.length;
 }

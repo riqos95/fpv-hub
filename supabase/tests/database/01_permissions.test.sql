@@ -10,6 +10,14 @@ insert into auth.users (id, email, raw_user_meta_data, aud, role) values
   ('00000000-0000-0000-0000-00000000000c', 'alice@test.local', '{"username":"alice"}', 'authenticated', 'authenticated'),
   ('00000000-0000-0000-0000-00000000000d', 'bob@test.local', '{"username":"Bad Name!"}', 'authenticated', 'authenticated');
 
+-- Na prawdziwym projekcie owner już istnieje: w tej (wycofywanej) transakcji usuwamy go,
+-- żeby przetestować bootstrap od zera.
+do $$ begin
+  perform set_config('fpv.allow_owner_change', 'on', true);
+  delete from public.user_roles where role = 'owner';
+  perform set_config('fpv.allow_owner_change', '', true);
+end $$;
+
 -- Bootstrap ownera jako service_role.
 set local role service_role;
 select lives_ok($$ select public.bootstrap_owner('00000000-0000-0000-0000-00000000000a') $$, 'service_role bootstraps the first owner');

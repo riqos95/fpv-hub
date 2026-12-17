@@ -23,7 +23,7 @@ test.describe("account flow (Supabase)", () => {
     if (info.project.name === "desktop") user = await createTestUser("e2e");
   });
   test.afterAll(async ({}, info) => {
-    if (info.project.name === "desktop") await deleteTestUsers();
+    if (info.project.name === "desktop") await deleteTestUsers("e2e");
   });
 
   /** Wpisuje kod MFA; przy komunikacie o zmianie sieci (proxy z wieloma IP) ponawia jak użytkownik. */
@@ -150,7 +150,8 @@ test.describe("account flow (Supabase)", () => {
     await expect(page).toHaveURL(/\/pl\/settings\/profile/, { timeout: 15_000 });
     await page.goto("/pl");
     await page.getByRole("button", { name: "Wyloguj" }).click();
-    await expect(page).toHaveURL(/\/pl$/, { timeout: 15_000 });
+    // Już jesteśmy na /pl: czekamy na koniec wylogowania (menu pokazuje „Zaloguj”).
+    await expect(page.getByTestId("anon-menu")).toBeVisible({ timeout: 15_000 });
     await page.goto("/pl/settings/profile");
     await expect(page).toHaveURL(/\/pl\/auth\/login/);
   });
@@ -193,6 +194,6 @@ test.describe("sign-up via form (test project only)", () => {
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Załóż konto" }).click();
     await expect(page).toHaveURL(/\/pl\/settings\/profile$/);
-    await deleteTestUsers();
+    await deleteTestUsers("signup");
   });
 });

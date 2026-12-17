@@ -3,13 +3,13 @@
 | Etap | Zakres | Status |
 |---|---|---|
 | 1 | Monorepo, motyw (tokeny), dashboard, nawigacja mobilna/tablet/desktop, i18n (PL, EN za flagą), manifest PWA | ✅ |
-| 2 | Supabase: Auth, profile, migracje, RLS, `user_roles`, audit log, MFA ownera, testy uprawnień | ⏳ wymaga Twojego projektu Supabase |
-| 3 | Community: posty, komentarze, reakcje, obserwowanie, zgłoszenia, powiadomienia | |
+| 2 | Supabase: Auth, profile, migracje, RLS, `user_roles`, audit log, MFA ownera, testy uprawnień | ✅ (owner z MFA ustawiony 2026-12-17) |
+| 3 | Community: posty (zdjęcia, film), komentarze z odpowiedziami, reakcje, obserwowanie, zapisane, zgłoszenia, powiadomienia, wyszukiwanie użytkowników, filtry | ✅ (obsługa zgłoszeń i ukrywanie treści w UI: Etap 7; funkcje w bazie już są) |
 | 4 | Buildy, baza komponentów, wyszukiwarka, porównywarka | |
 | 5 | Tech Lab: kalkulatory w `packages/core` + testy | |
 | 6 | Knowledge Base z CMS, Flight Spots (Leaflet + OSM) | |
 | 7 | Panel admina i moderacja | |
-| 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | ⏳ wymaga Twojego konta Vercel |
+| 8 | E2E, optymalizacja, service worker, wdrożenie Vercel, dokumentacja | podgląd działa na `fpv-hub-woad.vercel.app` |
 
 ## Co będzie wymagało Twoich danych
 
