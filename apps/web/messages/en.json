@@ -96,14 +96,210 @@
     "goToComponents": "Browse database"
   },
   "techlab": {
+    "title": "Tech Lab",
+    "subtitle": "Calculators for FPV pilots. Results are estimates: each calculator lists its assumptions and limitations.",
+    "disclaimer": "Calculators show estimates, not guarantees. Real values depend on hardware, flying style, temperature and battery condition. Check manufacturer data before flying.",
+    "nav": "Calculators",
+    "assumptions": "Assumptions and limitations",
+    "result": "Result",
+    "fillToCalculate": "Fill in the fields to see the result.",
+    "fromBuild": "Load from a build",
+    "fromBuildHint": "Type a build name (published or your own).",
+    "fromBuildSearch": "Search builds…",
+    "fromBuildLoaded": "Loaded: {name}",
+    "fromBuildNoResults": "No builds with this name.",
+    "reset": "Clear",
+    "errors": {
+      "required": "Fill in this field.",
+      "number": "Enter a number.",
+      "range": "Allowed range: {min}–{max}.",
+      "integer": "Enter a whole number."
+    },
     "calculators": {
       "flight_time": "Flight time",
       "battery": "Batteries",
-      "weight": "Weight breakdown",
+      "weight": "Weight and shares",
       "cost": "Build cost",
-      "kv_propulsion": "KV & propulsion",
+      "kv_propulsion": "KV and propulsion",
       "vtx_power": "VTX power (mW / dBm)",
       "video_systems": "Video systems"
+    },
+    "descriptions": {
+      "flight_time": "Estimated flight time from battery capacity and average current.",
+      "battery": "Pack voltages, energy (Wh), current from the C rating and energy density.",
+      "weight": "All-up weight, part shares and thrust-to-weight ratio.",
+      "cost": "Compare build costs part by part.",
+      "kv_propulsion": "Motor RPM, prop tip speed and theoretical speed.",
+      "vtx_power": "Convert mW ↔ dBm and compare power levels.",
+      "video_systems": "General comparison of FPV video systems."
+    },
+    "flight": {
+      "capacity": "Battery capacity (mAh)",
+      "usable": "Planned usage (%)",
+      "usableHint": "E.g. 80%: leaves a reserve for landing and cell life.",
+      "current": "Average current (A)",
+      "currentHint": "Average current from OSD or logs. Don't know it? Calculate it from a previous flight below.",
+      "fromLog": "Average current from a previous flight",
+      "consumed": "Consumed mAh",
+      "seconds": "Flight time (s)",
+      "useCurrent": "Use {value} A",
+      "minutes": "Estimated flight time",
+      "usableMah": "Usable capacity",
+      "minutesValue": "{value} min",
+      "a1": "Average current is constant for the whole flight; in practice it changes with every manoeuvre (freestyle and racing cause big current spikes).",
+      "a2": "Capacity is the nominal value; older or cold batteries deliver less.",
+      "a3": "Ignores voltage sag and low-voltage warnings: land by voltage, not by the clock."
+    },
+    "battery": {
+      "chemistry": "Cell type",
+      "chemistries": {
+        "lipo": "LiPo",
+        "lihv": "LiHV",
+        "liion": "Li-ion"
+      },
+      "cells": "Cell count (S)",
+      "capacity": "Capacity (mAh)",
+      "cRating": "C rating (optional)",
+      "mass": "Pack weight in g (optional)",
+      "nominal": "Nominal voltage",
+      "full": "Fully charged",
+      "storage": "Storage voltage",
+      "minLoaded": "Approximate minimum under load",
+      "energy": "Energy",
+      "maxCurrent": "Continuous current per C rating",
+      "density": "Energy density",
+      "a1": "Cell voltages are typical for each chemistry (LiPo 3.7 / 4.2 V, LiHV 3.8 / 4.35 V, Li-ion 3.6 / 4.2 V); the manufacturer's datasheet applies.",
+      "a2": "Declared C ratings are often inflated; the real safe current is usually lower.",
+      "a3": "Energy uses nominal voltage; part of it is not available under high load."
+    },
+    "weight": {
+      "items": "Parts",
+      "name": "Name",
+      "grams": "Weight (g)",
+      "quantity": "Qty",
+      "isBattery": "Battery",
+      "add": "Add item",
+      "remove": "Remove item",
+      "thrust": "Thrust per motor (g, optional)",
+      "motors": "Motor count",
+      "total": "All-up weight",
+      "battery": "Battery",
+      "dry": "Without battery",
+      "ratio": "Thrust-to-weight (T/W)",
+      "share": "Share",
+      "fromBuildNote": "Part weights from the component database (where available). Fill in the missing ones.",
+      "a1": "The result is the sum of entered weights; it excludes wires, screws, straps and solder unless you add them.",
+      "a2": "Thrust from manufacturer data or static tests; in flight and at lower voltage it is lower.",
+      "a3": "T/W is an indicator only; it says nothing about efficiency or flight time.",
+      "missing": "{count, plural, one {# part without weight: not included in the result.} other {# parts without weight: not included in the result.}}"
+    },
+    "cost": {
+      "builds": "Builds to compare",
+      "add": "Add build",
+      "remove": "Remove",
+      "empty": "Choose 1–3 builds to compare costs.",
+      "slot": "Part",
+      "total": "Total",
+      "delta": "Difference to cheapest",
+      "unpriced": "{count, plural, one {# part without price} other {# parts without price}}",
+      "a1": "Prices are indicative: from the component database or entered by the build author.",
+      "a2": "Excludes shipping, wires, screws, tools, goggles and radio (unless included in the build).",
+      "a3": "Parts without a price are skipped, so the cost may be understated."
+    },
+    "propulsion": {
+      "kv": "Motor KV",
+      "cells": "Cell count (S)",
+      "cellVoltage": "Cell voltage under load (V)",
+      "cellVoltageHint": "For LiPo usually about 3.5–3.8 V in flight.",
+      "load": "RPM under load (% of no-load RPM)",
+      "loadHint": "Assumption: depends on prop and motor; check with tests or RPM logs.",
+      "diameter": "Prop diameter (in)",
+      "pitch": "Prop pitch (in)",
+      "voltage": "Voltage",
+      "noLoad": "No-load RPM",
+      "loaded": "Estimated RPM under load",
+      "tip": "Blade tip speed",
+      "mach": "Fraction of speed of sound",
+      "pitchSpeed": "Theoretical pitch speed",
+      "machWarning": "Blade tips approach the speed of sound: efficiency drops and noise rises.",
+      "rpmValue": "{value} RPM",
+      "msValue": "{value} m/s",
+      "kmhValue": "{value} km/h",
+      "vValue": "{value} V",
+      "a1": "RPM = KV × voltage; the load factor is an assumption, not a measurement.",
+      "a2": "Pitch speed ignores prop slip and drag; the real drone speed is clearly lower.",
+      "a3": "Does not compute current or thrust: that requires motor tests with the prop."
+    },
+    "vtx": {
+      "mw": "Power (mW)",
+      "dbm": "Power (dBm)",
+      "table": "Common power levels",
+      "compare": "Compare two power levels",
+      "from": "From (mW)",
+      "to": "To (mW)",
+      "delta": "Change",
+      "range": "Theoretical range factor",
+      "dbValue": "{value} dB",
+      "mwValue": "{value} mW",
+      "dbmValue": "{value} dBm",
+      "factor": "× {value}",
+      "legal": "Allowed transmitter power and frequencies depend on the regulations in your country and your licence. Check current regulations and official sources.",
+      "a1": "In free space range grows with the square root of power: 4 × power ≈ 2 × range.",
+      "a2": "In practice range depends more on antennas, polarisation, obstacles, interference and the receiver than on power alone.",
+      "a3": "Declared VTX power may differ from the real output."
+    },
+    "video": {
+      "intro": "General comparison of systems. Indicative data, to be verified: parameters depend on hardware generation and firmware.",
+      "aspect": "Aspect",
+      "levels": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      },
+      "aspects": {
+        "signal": "Signal",
+        "latency": "Latency",
+        "image": "Image quality",
+        "cost": "Kit cost",
+        "weight": "Air unit weight",
+        "degradation": "Weak signal behaviour",
+        "recording": "Recording",
+        "ecosystem": "Compatibility"
+      },
+      "signal": {
+        "analog": "analog",
+        "digital": "digital"
+      },
+      "notes": {
+        "analog": {
+          "degradation": "image gets gradually noisier",
+          "recording": "usually in goggles (DVR) or a separate camera",
+          "ecosystem": "broad cross-brand compatibility"
+        },
+        "dji_o3": {
+          "degradation": "image may freeze or drop",
+          "recording": "recorded on the air unit",
+          "ecosystem": "DJI goggles and air units"
+        },
+        "dji_o4": {
+          "degradation": "image may freeze or drop",
+          "recording": "recorded on the air unit",
+          "ecosystem": "DJI goggles and air units (check model compatibility)"
+        },
+        "walksnail": {
+          "degradation": "image may freeze or drop",
+          "recording": "recorded on the air unit",
+          "ecosystem": "Walksnail and compatible goggles"
+        },
+        "hdzero": {
+          "degradation": "image degrades rather than freezes",
+          "recording": "usually in goggles (DVR)",
+          "ecosystem": "HDZero goggles"
+        }
+      },
+      "a1": "Qualitative ratings (low / medium / high) are generalisations, not measurements.",
+      "a2": "Latency, range and quality depend on mode, settings, antennas and firmware version.",
+      "a3": "Prices and availability change; check current offers and manufacturer specs."
     }
   },
   "notFound": {

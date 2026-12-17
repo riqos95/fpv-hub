@@ -19,7 +19,7 @@ export const MODULES: readonly ModuleDefinition[] = [
   { id: "dashboard", href: "/", icon: LayoutDashboard, stage: 1, ready: true, mobilePrimary: true, audience: "everyone" },
   { id: "community", href: "/community", icon: Users, stage: 3, ready: true, mobilePrimary: true, audience: "everyone" },
   { id: "builds", href: "/builds", icon: Wrench, stage: 4, ready: true, mobilePrimary: true, audience: "everyone" },
-  { id: "techlab", href: "/techlab", icon: FlaskConical, stage: 5, ready: false, mobilePrimary: true, audience: "everyone" },
+  { id: "techlab", href: "/techlab", icon: FlaskConical, stage: 5, ready: true, mobilePrimary: true, audience: "everyone" },
   { id: "components", href: "/components", icon: Cpu, stage: 4, ready: true, audience: "everyone" },
   { id: "knowledge", href: "/knowledge", icon: BookOpen, stage: 6, ready: false, audience: "everyone" },
   { id: "spots", href: "/spots", icon: MapPin, stage: 6, ready: false, audience: "everyone" },

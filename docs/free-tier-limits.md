@@ -69,6 +69,7 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 - Listy buildów i komponentów: paginacja po 24, koszt i oceny trzymane w tabelach (bez liczenia przy każdym wejściu).
 - Obrazy serwowane bezpośrednio z Supabase Storage (bez optymalizacji obrazów Vercel, która ma osobny limit w Hobby).
 - Paginacja kursorowa (20 postów), indeksy pod filtry, brak `select *` w listach, liczniki komentarzy i reakcji w tabeli postów.
+- Tech Lab: strona statyczna, obliczenia w przeglądarce; baza tylko przy wczytaniu buildu do kalkulatora masy lub kosztu.
 - Dashboard generowany statycznie i odświeżany co 60 s (ISR) zamiast przy każdym wejściu.
 - Statyczne strony tam, gdzie się da (mniej wywołań funkcji), cache odpowiedzi publicznych.
 - Kafelki mapy z OSM (Etap 6) nie obciążają Supabase ani Vercel, ale podlegają polityce użycia OSM.

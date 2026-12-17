@@ -299,7 +299,7 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
       </Card>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex-col items-start gap-1">
           <CardTitle>{t("parts")}</CardTitle>
           <p className="text-sm text-muted-foreground">{t("partsHint")}</p>
         </CardHeader>
@@ -328,7 +328,7 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
       </Card>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex-col items-start gap-1">
           <CardTitle>{t("images")}</CardTitle>
           <p className="text-sm text-muted-foreground">{t("imagesHint")}</p>
         </CardHeader>

@@ -1,7 +1,16 @@
-import { ModulePlaceholderPage, placeholderMetadata } from "@/modules/shared/module-placeholder";
+import type { Locale } from "@fpv/i18n";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { TechlabPage } from "@/modules/techlab/techlab-page";
 
-export const generateMetadata = placeholderMetadata("techlab");
+// Kalkulatory liczą w przeglądarce: strona statyczna (bez zapytań do bazy przy wejściu).
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("techlab");
+  return { title: t("title"), description: t("subtitle") };
+}
 
-export default function Page({ params }: PageProps<"/[locale]/techlab">) {
-  return <ModulePlaceholderPage id="techlab" params={params} />;
+export default async function Page({ params }: PageProps<"/[locale]/techlab">) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  return <TechlabPage />;
 }
