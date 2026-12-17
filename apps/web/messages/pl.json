@@ -521,6 +521,11 @@
         "sourceUrlRequired": "Podaj link do źródła specyfikacji.",
         "submissionDescriptionLong": "Uwagi: maks. 1000 znaków."
       }
+    },
+    "feedback": {
+      "kind": "Wybierz, czego dotyczy uwaga.",
+      "bodyShort": "Napisz co najmniej 5 znaków.",
+      "bodyLong": "Uwaga może mieć najwyżej 2000 znaków."
     }
   },
   "settings": {
@@ -1689,7 +1694,8 @@
       "components": "Komponenty",
       "categories": "Kategorie",
       "audit": "Audit log",
-      "submissions": "Zgłoszone części"
+      "submissions": "Zgłoszone części",
+      "feedback": "Uwagi"
     },
     "overview": {
       "title": "Przegląd",
@@ -1926,6 +1932,21 @@
       "rejectConfirm": "Odrzuć zgłoszenie",
       "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje.",
       "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta)."
+    },
+    "feedback": {
+      "title": "Uwagi użytkowników",
+      "description": "Pomysły, błędy i opinie wysłane przyciskiem „Zgłoś uwagę”. Autor jest widoczny tylko przy uwagach od zalogowanych.",
+      "tabNew": "Nowe",
+      "tabDone": "Załatwione",
+      "emptyNew": "Brak nowych uwag.",
+      "emptyDone": "Brak załatwionych uwag.",
+      "guest": "Gość (bez konta)",
+      "handledAt": "Załatwiono: {date}",
+      "markDone": "Załatwione",
+      "reopen": "Przywróć jako nową",
+      "delete": "Usuń",
+      "deleteConfirm": "Usuń na pewno",
+      "cancel": "Anuluj"
     }
   },
   "quiz": {
@@ -2542,5 +2563,32 @@
     "quizSubtitle": "{count} pytań treningowych z wyjaśnieniami. Za darmo, bez zakładania konta.",
     "cheatsheetTitle": "Przepisy dla pilotów dronów w jednym miejscu",
     "cheatsheetSubtitle": "Limity, podkategorie A1/A2/A3, strefy i obowiązki. Do wydruku i w telefonie."
+  },
+  "feedback": {
+    "cta": "Zgłoś uwagę",
+    "title": "Zgłoś uwagę",
+    "subtitle": "Coś nie działa, czegoś brakuje albo masz pomysł? Napisz, każda uwaga trafia bezpośrednio do autora FPV HUB.",
+    "kindLabel": "Czego dotyczy uwaga?",
+    "kinds": {
+      "idea": "Pomysł",
+      "bug": "Błąd",
+      "other": "Inne"
+    },
+    "bodyLabel": "Twoja uwaga",
+    "placeholders": {
+      "idea": "Np. przydałby się dziennik lotów z podsumowaniem…",
+      "bug": "Co robiłeś, co się stało i czego się spodziewałeś? Np. telefon, przeglądarka.",
+      "other": "Napisz, co myślisz o FPV HUB."
+    },
+    "counter": "{count} / {max} znaków",
+    "privacy": "Nie podawaj haseł ani danych osobowych. Strona, z której piszesz, zostanie dołączona do uwagi.",
+    "submit": "Wyślij uwagę",
+    "sentTitle": "Dziękujemy!",
+    "sentBody": "Uwaga dotarła. Pomoże ulepszyć FPV HUB.",
+    "back": "Wróć do strony",
+    "another": "Wyślij kolejną",
+    "errors": {
+      "rateLimited": "Wysłano już dużo uwag. Spróbuj ponownie za jakiś czas."
+    }
   }
 }

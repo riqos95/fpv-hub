@@ -13,9 +13,11 @@ import type { ActionResult } from "@/modules/community/errors";
 import {
   banUserAction,
   deleteContentAction,
+  deleteFeedbackAction,
   resetProfileAction,
   resolveReportAction,
   reviewComponentAction,
+  setFeedbackStatusAction,
   setHiddenAction,
   setModeratorAction,
   unbanUserAction,
@@ -307,6 +309,45 @@ export function UserControls({
           onSubmit={(r) => run(() => resetProfileAction(userId, r), () => setMode(null))}
           testId="user-reset-form"
         />
+      )}
+      {error && <Alert variant="danger" className="w-full">{error}</Alert>}
+    </div>
+  );
+}
+
+/** Uwaga użytkownika: oznacz jako załatwioną / przywróć oraz usuń (np. spam) z potwierdzeniem. */
+export function FeedbackControls({ feedbackId, status }: { feedbackId: string; status: string }) {
+  const t = useTranslations("admin.feedback");
+  const { pending, error, run } = useRunAction();
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {status === "new" ? (
+        <Button size="sm" disabled={pending} onClick={() => run(() => setFeedbackStatusAction(feedbackId, true))} data-testid="feedback-done">
+          {pending ? <Loader2 className="animate-spin" aria-hidden /> : <Check aria-hidden />}
+          {t("markDone")}
+        </Button>
+      ) : (
+        <Button size="sm" variant="ghost" disabled={pending} onClick={() => run(() => setFeedbackStatusAction(feedbackId, false))} data-testid="feedback-reopen">
+          <RotateCcw aria-hidden />
+          {t("reopen")}
+        </Button>
+      )}
+      {confirming ? (
+        <>
+          <Button size="sm" variant="ghost" className="text-danger hover:text-danger" disabled={pending} onClick={() => run(() => deleteFeedbackAction(feedbackId))} data-testid="feedback-delete-confirm">
+            <Trash2 aria-hidden />
+            {t("deleteConfirm")}
+          </Button>
+          <Button size="sm" variant="ghost" disabled={pending} onClick={() => setConfirming(false)}>
+            {t("cancel")}
+          </Button>
+        </>
+      ) : (
+        <Button size="sm" variant="ghost" className="text-danger hover:text-danger" disabled={pending} onClick={() => setConfirming(true)} data-testid="feedback-delete">
+          <Trash2 aria-hidden />
+          {t("delete")}
+        </Button>
       )}
       {error && <Alert variant="danger" className="w-full">{error}</Alert>}
     </div>

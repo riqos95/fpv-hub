@@ -521,6 +521,11 @@
         "sourceUrlRequired": "Enter a link to the spec source.",
         "submissionDescriptionLong": "Notes: max 1000 characters."
       }
+    },
+    "feedback": {
+      "kind": "Choose what the feedback is about.",
+      "bodyShort": "Write at least 5 characters.",
+      "bodyLong": "Feedback can be at most 2000 characters."
     }
   },
   "settings": {
@@ -1689,7 +1694,8 @@
       "components": "Components",
       "categories": "Categories",
       "audit": "Audit log",
-      "submissions": "Submitted parts"
+      "submissions": "Submitted parts",
+      "feedback": "Feedback"
     },
     "overview": {
       "title": "Overview",
@@ -1926,6 +1932,21 @@
       "rejectConfirm": "Reject submission",
       "alreadyReviewed": "This submission was already reviewed or no longer exists.",
       "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page)."
+    },
+    "feedback": {
+      "title": "User feedback",
+      "description": "Ideas, bugs and opinions sent with the “Send feedback” button. The author is shown only for signed-in users.",
+      "tabNew": "New",
+      "tabDone": "Handled",
+      "emptyNew": "No new feedback.",
+      "emptyDone": "No handled feedback.",
+      "guest": "Guest (no account)",
+      "handledAt": "Handled: {date}",
+      "markDone": "Mark handled",
+      "reopen": "Reopen",
+      "delete": "Delete",
+      "deleteConfirm": "Really delete",
+      "cancel": "Cancel"
     }
   },
   "quiz": {
@@ -2542,5 +2563,32 @@
     "quizSubtitle": "{count} practice questions with explanations. Free, no account needed.",
     "cheatsheetTitle": "Drone pilot rules in one place",
     "cheatsheetSubtitle": "Limits, A1/A2/A3 subcategories, zones and duties. Printable and on your phone."
+  },
+  "feedback": {
+    "cta": "Send feedback",
+    "title": "Send feedback",
+    "subtitle": "Something broken, something missing, or got an idea? Write to us, every message goes straight to the FPV HUB author.",
+    "kindLabel": "What is it about?",
+    "kinds": {
+      "idea": "Idea",
+      "bug": "Bug",
+      "other": "Other"
+    },
+    "bodyLabel": "Your feedback",
+    "placeholders": {
+      "idea": "E.g. a flight log with a summary would be handy…",
+      "bug": "What did you do, what happened and what did you expect? E.g. phone, browser.",
+      "other": "Tell us what you think about FPV HUB."
+    },
+    "counter": "{count} / {max} characters",
+    "privacy": "Don't include passwords or personal data. The page you're writing from is attached to the message.",
+    "submit": "Send feedback",
+    "sentTitle": "Thank you!",
+    "sentBody": "Your feedback has arrived. It will help improve FPV HUB.",
+    "back": "Back to the page",
+    "another": "Send another",
+    "errors": {
+      "rateLimited": "A lot of feedback has been sent already. Please try again later."
+    }
   }
 }

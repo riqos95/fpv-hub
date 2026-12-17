@@ -357,3 +357,27 @@ export async function deleteCategoryAction(kind: string, categoryId: string): Pr
   done();
   return { ok: true };
 }
+
+// ---------------------------------------------------------------- uwagi użytkowników
+
+export async function setFeedbackStatusAction(feedbackId: string, doneFlag: boolean): Promise<ActionResult> {
+  const ctx = await session();
+  if (!ctx) return { ok: false, error: SESSION_EXPIRED };
+  const id = z.uuid().safeParse(feedbackId);
+  if (!id.success || typeof doneFlag !== "boolean") return { ok: false, error: GENERIC };
+  const { error } = await ctx.supabase.rpc("mod_set_feedback_status", { p_id: id.data, p_done: doneFlag });
+  if (error) return { ok: false, error: communityErrorKey(error) };
+  done();
+  return { ok: true };
+}
+
+export async function deleteFeedbackAction(feedbackId: string): Promise<ActionResult> {
+  const ctx = await session();
+  if (!ctx) return { ok: false, error: SESSION_EXPIRED };
+  const id = z.uuid().safeParse(feedbackId);
+  if (!id.success) return { ok: false, error: GENERIC };
+  const { error } = await ctx.supabase.rpc("mod_delete_feedback", { p_id: id.data });
+  if (error) return { ok: false, error: communityErrorKey(error) };
+  done();
+  return { ok: true };
+}

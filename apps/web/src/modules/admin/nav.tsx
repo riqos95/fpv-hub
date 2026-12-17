@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Cpu, Flag, FolderTree, Gauge, Inbox, Layers, Megaphone, ScrollText, Users } from "lucide-react";
+import { BookOpen, Cpu, Flag, FolderTree, Gauge, Inbox, Layers, Megaphone, MessageSquarePlus, ScrollText, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/admin/reports", key: "reports", icon: Flag, ownerOnly: false },
   { href: "/admin/content", key: "content", icon: Layers, ownerOnly: false },
   { href: "/admin/submissions", key: "submissions", icon: Inbox, ownerOnly: false },
+  { href: "/admin/feedback", key: "feedback", icon: MessageSquarePlus, ownerOnly: false },
   { href: "/admin/users", key: "users", icon: Users, ownerOnly: false },
   { href: "/admin/articles", key: "articles", icon: BookOpen, ownerOnly: false },
   { href: "/admin/news", key: "news", icon: Megaphone, ownerOnly: false },
@@ -23,10 +24,12 @@ export function AdminNav({
   isOwner,
   openReports,
   pendingSubmissions = null,
+  newFeedback = null,
 }: {
   isOwner: boolean;
   openReports: number | null;
   pendingSubmissions?: number | null;
+  newFeedback?: number | null;
 }) {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
@@ -49,6 +52,11 @@ export function AdminNav({
             {key === "reports" && !!openReports && (
               <span className="ml-auto rounded-full bg-warning/15 px-2 text-xs text-warning" data-testid="nav-open-reports">
                 {openReports}
+              </span>
+            )}
+            {key === "feedback" && !!newFeedback && (
+              <span className="ml-auto rounded-full bg-warning/15 px-2 text-xs text-warning" data-testid="nav-new-feedback">
+                {newFeedback}
               </span>
             )}
             {key === "submissions" && !!pendingSubmissions && (
