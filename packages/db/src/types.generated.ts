@@ -826,6 +826,43 @@ export type Database = {
           },
         ]
       }
+      feedback: {
+        Row: {
+          body: string
+          created_at: string
+          handled_at: string | null
+          handled_by: string | null
+          id: string
+          kind: string
+          page_path: string | null
+          status: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          handled_at?: string | null
+          handled_by?: string | null
+          id?: string
+          kind: string
+          page_path?: string | null
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          handled_at?: string | null
+          handled_by?: string | null
+          id?: string
+          kind?: string
+          page_path?: string | null
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       follows: {
         Row: {
           created_at: string
@@ -1538,6 +1575,7 @@ export type Database = {
         Args: { p_id: string; p_reason: string; p_type: string }
         Returns: Json
       }
+      mod_delete_feedback: { Args: { p_id: string }; Returns: undefined }
       mod_reset_profile: {
         Args: { p_reason: string; p_user: string }
         Returns: Json
@@ -1556,6 +1594,10 @@ export type Database = {
       }
       mod_set_comment_hidden: {
         Args: { p_comment: string; p_hidden: boolean; p_reason?: string }
+        Returns: undefined
+      }
+      mod_set_feedback_status: {
+        Args: { p_done: boolean; p_id: string }
         Returns: undefined
       }
       mod_set_post_hidden: {

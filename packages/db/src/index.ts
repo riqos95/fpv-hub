@@ -10,3 +10,4 @@ export * from "./queries/knowledge";
 export * from "./queries/spots";
 export * from "./queries/admin";
 export * from "./queries/checklist";
+export * from "./queries/feedback";
