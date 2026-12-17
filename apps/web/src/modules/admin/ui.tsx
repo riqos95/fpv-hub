@@ -105,6 +105,7 @@ export async function SearchForm({ query, hidden, placeholder }: { query: string
       <input
         id="admin-q"
         name="q"
+        autoComplete="off"
         defaultValue={query}
         maxLength={60}
         placeholder={placeholder}

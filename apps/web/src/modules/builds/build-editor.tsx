@@ -219,9 +219,9 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
           <CardTitle>{t("basics")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Field id={id("name")} label={t("name")} error={err("name")}>
+          <Field id={id("title")} label={t("name")} error={err("name")}>
             <Input
-              {...fieldAria(id("name"), err("name"))}
+              {...fieldAria(id("title"), err("name"))}
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={BUILD_LIMITS.nameMax}
@@ -488,7 +488,7 @@ function PartRow({
           </Select>
         </div>
         <div className="relative space-y-1.5">
-          <label htmlFor={`${uid}-name`} className="text-xs font-medium text-muted-foreground">
+          <label htmlFor={`${uid}-part`} className="text-xs font-medium text-muted-foreground">
             {t("component")}
           </label>
           {part.component ? (
@@ -511,7 +511,7 @@ function PartRow({
           ) : (
             <>
               <Input
-                id={`${uid}-name`}
+                id={`${uid}-part`}
                 value={part.customName}
                 onChange={(e) => {
                   setOpen(true);

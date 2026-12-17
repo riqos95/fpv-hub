@@ -153,8 +153,8 @@ export function SpotEditor({ initial }: { initial: SpotEditorInitial }) {
           <CardTitle>{t("basics")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Field id={id("name")} label={t("name")} error={err("name")}>
-            <Input {...fieldAria(id("name"), err("name"))} value={name} onChange={(e) => setName(e.target.value)} maxLength={SPOT_LIMITS.nameMax} placeholder={t("namePlaceholder")} required />
+          <Field id={id("title")} label={t("name")} error={err("name")}>
+            <Input {...fieldAria(id("title"), err("name"))} value={name} onChange={(e) => setName(e.target.value)} maxLength={SPOT_LIMITS.nameMax} placeholder={t("namePlaceholder")} required />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id={id("terrain")} label={t("terrain")} error={err("terrain")}>
