@@ -24,6 +24,7 @@ export type ComponentSummary = Pick<
   | "image_thumb_path"
   | "specs"
   | "created_at"
+  | "from_build"
 > & { category: ComponentCategory | null };
 
 export type ComponentDetail = ComponentSummary &
@@ -57,7 +58,7 @@ const AUTHOR = "id, username, display_name, avatar_path";
 const CATEGORY = "id, slug, name_pl, name_en, icon, spec_fields, position";
 const DETAIL_EXTRA = "description, compatibility, updated_at, source_url, status, rejection_reason, created_by";
 const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, image_path, image_thumb_path, category:component_categories(${CATEGORY})`;
-const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, image_thumb_path, specs, created_at`;
+const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, image_thumb_path, specs, created_at, from_build`;
 
 export async function listCategories(db: DbClient): Promise<ComponentCategory[]> {
   const { data, error } = await db.from("component_categories").select(CATEGORY).order("position").order("slug");
@@ -87,7 +88,10 @@ export async function listComponents(
   // Publiczna lista: tylko zatwierdzone (RLS pokazuje autorowi i staff także zgłoszenia).
   let q = db.from("components").select(`${SUMMARY}, ${categoryJoin}`, { count: "exact" }).eq("status", "approved");
   if (o.categorySlug) q = q.eq("category.slug", o.categorySlug);
-  if (o.query) q = q.or(`name.ilike.%${o.query}%,manufacturer.ilike.%${o.query}%`);
+  // Każde słowo w nazwie albo producencie: „Caddx Ratel” znajdzie „Ratel 2” producenta Caddx.
+  for (const word of (o.query ?? "").split(/\s+/).filter(Boolean).slice(0, 5)) {
+    q = q.or(`name.ilike.%${word}%,manufacturer.ilike.%${word}%`);
+  }
   if (o.priceMin !== undefined) q = q.gte("price_pln", o.priceMin);
   if (o.priceMax !== undefined) q = q.lte("price_pln", o.priceMax);
   if (o.verifiedOnly) q = q.eq("verified", true);
@@ -225,4 +229,41 @@ export async function countPendingComponents(db: DbClient): Promise<number> {
 export function categoryName(c: Pick<ComponentCategory, "name_pl" | "name_en"> | null | undefined, locale: string): string {
   if (!c) return "";
   return locale === "en" ? c.name_en || c.name_pl : c.name_pl;
+}
+
+/** Części dodane z buildów i jeszcze niezweryfikowane (panel moderacji), z liczbą użyć. */
+export type BuildPartComponent = ComponentSummary & { created_by: string | null; author: AuthorSummary | null; uses: number };
+
+export async function listUnverifiedBuildParts(db: DbClient, limit = 100): Promise<BuildPartComponent[]> {
+  const { data, error } = await db
+    .from("components")
+    .select(`${SUMMARY}, created_by, category:component_categories(${CATEGORY}), build_components(count)`)
+    .eq("from_build", true)
+    .eq("verified", false)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  const rows = (data ?? []) as unknown as (ComponentSummary & { created_by: string | null; build_components: { count: number }[] })[];
+  const ids = [...new Set(rows.map((r) => r.created_by).filter((v): v is string => !!v))];
+  const authors = new Map<string, AuthorSummary>();
+  if (ids.length) {
+    const { data: profiles, error: pErr } = await db.from("profiles").select(AUTHOR).in("id", ids);
+    if (pErr) throw pErr;
+    for (const p of profiles ?? []) authors.set(p.id, p as AuthorSummary);
+  }
+  return rows.map(({ build_components, ...r }) => ({
+    ...r,
+    author: r.created_by ? (authors.get(r.created_by) ?? null) : null,
+    uses: build_components?.[0]?.count ?? 0,
+  }));
+}
+
+export async function countUnverifiedBuildParts(db: DbClient): Promise<number> {
+  const { count, error } = await db
+    .from("components")
+    .select("id", { count: "exact", head: true })
+    .eq("from_build", true)
+    .eq("verified", false);
+  if (error) throw error;
+  return count ?? 0;
 }

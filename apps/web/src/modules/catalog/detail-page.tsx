@@ -75,6 +75,11 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
                 {t("verified")}
               </Badge>
             )}
+            {c.from_build && !c.verified && (
+              <Badge variant="muted" data-testid="from-build-badge">
+                {t("fromBuild")}
+              </Badge>
+            )}
           </div>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{c.name}</h1>
           <p className="text-sm text-muted-foreground">{c.manufacturer}</p>
@@ -94,6 +99,9 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
         <Alert variant="warning" data-testid="component-demo-note">
           {t("demoNote")}
         </Alert>
+      )}
+      {c.from_build && !c.verified && (
+        <Alert data-testid="component-from-build-note">{t("fromBuildNote")}</Alert>
       )}
       {c.status === "pending" && (
         <Alert variant="warning" data-testid="component-pending-note">
@@ -205,7 +213,7 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
               <SpecRow label={t("manufacturer")}>{c.manufacturer}</SpecRow>
               <SpecRow label={t("category")}>{categoryName(c.category, locale) || "–"}</SpecRow>
               <SpecRow label={t("dataSource")}>
-                {c.verified ? t("sourceEditorial") : c.created_by && !c.is_demo ? t("sourceCommunity") : "–"}
+                {c.verified ? t("sourceEditorial") : c.from_build ? t("sourceBuild") : c.created_by && !c.is_demo ? t("sourceCommunity") : "–"}
               </SpecRow>
             </dl>
             {c.source_url && (

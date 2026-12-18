@@ -48,6 +48,7 @@ export const BUILD_LIMITS = {
   descriptionMax: 5000,
   partsMax: 30,
   partNameMax: 120,
+  partManufacturerMax: 80,
   partNotesMax: 300,
   quantityMax: 16,
   weightMaxG: 20000,
@@ -93,11 +94,18 @@ export const buildPartSchema = z
     slot: z.enum(BUILD_SLOTS),
     componentId: z.uuid().nullable().optional().transform((v) => v ?? null),
     customName: optionalText(BUILD_LIMITS.partNameMax, "build.partNameTooLong"),
+    /** Producent części spoza bazy: razem z nazwą trafia do bazy części. */
+    manufacturer: optionalText(BUILD_LIMITS.partManufacturerMax, "build.manufacturerTooLong"),
     quantity: z.coerce.number().int().min(1, "build.quantity").max(BUILD_LIMITS.quantityMax, "build.quantity"),
     pricePln: optionalNumber(0, BUILD_LIMITS.priceMax, "build.price"),
     notes: optionalText(BUILD_LIMITS.partNotesMax, "build.notesTooLong"),
   })
-  .refine((p) => p.componentId !== null || p.customName !== null, { message: "build.partRequired", path: ["customName"] });
+  .refine((p) => p.componentId !== null || p.customName !== null, { message: "build.partRequired", path: ["customName"] })
+  .refine((p) => p.componentId !== null || p.customName === null || p.manufacturer !== null, {
+    message: "build.manufacturerRequired",
+    path: ["manufacturer"],
+  })
+  .transform((p) => (p.componentId ? { ...p, customName: null, manufacturer: null } : p));
 export type BuildPartInput = z.input<typeof buildPartSchema>;
 export type BuildPart = z.output<typeof buildPartSchema>;
 

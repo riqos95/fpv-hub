@@ -381,3 +381,19 @@ export async function deleteFeedbackAction(feedbackId: string): Promise<ActionRe
   done();
   return { ok: true };
 }
+
+// ---------------------------------------------------------------- części dodane z buildów
+
+/** Usunięcie niezweryfikowanej części dodanej z buildu (moderator) albo dowolnej (owner). Buildy zachowują nazwę. */
+export async function deleteBuildPartAction(componentId: string): Promise<ActionResult> {
+  const ctx = await session();
+  if (!ctx) return { ok: false, error: SESSION_EXPIRED };
+  const id = z.uuid().safeParse(componentId);
+  if (!id.success) return { ok: false, error: GENERIC };
+  const { error } = await ctx.supabase.rpc("mod_delete_build_component", { p_id: id.data });
+  if (error) return { ok: false, error: communityErrorKey(error) };
+  done();
+  revalidatePath("/[locale]/components", "layout");
+  revalidatePath("/[locale]/builds", "layout");
+  return { ok: true };
+}

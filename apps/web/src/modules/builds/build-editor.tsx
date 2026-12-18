@@ -138,6 +138,7 @@ export function BuildEditor({ initial }: { initial: EditorInitial }) {
         slot: p.slot,
         componentId: p.component?.id ?? null,
         customName: p.component ? null : p.customName,
+        manufacturer: p.component ? null : p.manufacturer,
         quantity: p.quantity,
         pricePln: p.price,
         notes: p.notes,
@@ -541,7 +542,7 @@ function PartRow({
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => {
                               setOpen(false);
-                              onChange({ component: r, customName: "" });
+                              onChange({ component: r, customName: "", manufacturer: "" });
                             }}
                             data-testid="picker-option"
                           >
@@ -561,6 +562,28 @@ function PartRow({
                 </div>
               )}
               {err("customName") && <p className="text-xs text-danger">{err("customName")}</p>}
+              {part.customName.trim() && (
+                <div className="space-y-1.5 pt-1">
+                  <label htmlFor={`${uid}-maker`} className="text-xs font-medium text-muted-foreground">
+                    {t("manufacturer")}
+                  </label>
+                  <Input
+                    id={`${uid}-maker`}
+                    value={part.manufacturer}
+                    onChange={(e) => onChange({ manufacturer: e.target.value })}
+                    placeholder={t("manufacturerPlaceholder")}
+                    maxLength={BUILD_LIMITS.partManufacturerMax}
+                    autoComplete="off"
+                    aria-invalid={err("manufacturer") ? true : undefined}
+                    data-testid="part-manufacturer"
+                  />
+                  {err("manufacturer") ? (
+                    <p className="text-xs text-danger">{err("manufacturer")}</p>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">{t("newPartHint")}</p>
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>

@@ -12,6 +12,7 @@ import { useMessage } from "@/modules/auth/form-parts";
 import type { ActionResult } from "@/modules/community/errors";
 import {
   banUserAction,
+  deleteBuildPartAction,
   deleteContentAction,
   deleteFeedbackAction,
   resetProfileAction,
@@ -345,6 +346,33 @@ export function FeedbackControls({ feedbackId, status }: { feedbackId: string; s
         </>
       ) : (
         <Button size="sm" variant="ghost" className="text-danger hover:text-danger" disabled={pending} onClick={() => setConfirming(true)} data-testid="feedback-delete">
+          <Trash2 aria-hidden />
+          {t("delete")}
+        </Button>
+      )}
+      {error && <Alert variant="danger" className="w-full">{error}</Alert>}
+    </div>
+  );
+}
+
+export function BuildPartControls({ componentId }: { componentId: string }) {
+  const t = useTranslations("admin.buildParts");
+  const { pending, error, run } = useRunAction();
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {confirming ? (
+        <>
+          <Button size="sm" variant="ghost" className="text-danger hover:text-danger" disabled={pending} onClick={() => run(() => deleteBuildPartAction(componentId))} data-testid="build-part-delete-confirm">
+            <Trash2 aria-hidden />
+            {t("deleteConfirm")}
+          </Button>
+          <Button size="sm" variant="ghost" disabled={pending} onClick={() => setConfirming(false)}>
+            {t("cancel")}
+          </Button>
+        </>
+      ) : (
+        <Button size="sm" variant="ghost" className="text-danger hover:text-danger" disabled={pending} onClick={() => setConfirming(true)} data-testid="build-part-delete">
           <Trash2 aria-hidden />
           {t("delete")}
         </Button>
