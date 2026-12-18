@@ -7,6 +7,8 @@ export type EditorPart = {
   slot: BuildSlot;
   component: PickerItem | null;
   customName: string;
+  /** Producent części spoza bazy (razem z nazwą trafia do bazy części). */
+  manufacturer: string;
   quantity: string;
   price: string;
   notes: string;
@@ -30,6 +32,6 @@ let keySeq = 0;
 const newKey = () => `p${Date.now().toString(36)}${(keySeq++).toString(36)}`;
 
 export function emptyPart(slot: BuildSlot): EditorPart {
-  return { key: newKey(), slot, component: null, customName: "", quantity: String(SLOT_DEFAULT_QTY[slot] ?? 1), price: "", notes: "" };
+  return { key: newKey(), slot, component: null, customName: "", manufacturer: "", quantity: String(SLOT_DEFAULT_QTY[slot] ?? 1), price: "", notes: "" };
 }
 

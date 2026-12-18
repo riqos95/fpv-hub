@@ -43,6 +43,26 @@ export async function saveBuildAction(input: unknown, buildId?: string | null): 
     published_at: d.publish ? new Date().toISOString() : null,
   };
 
+  // Części spoza bazy trafiają do bazy części (albo są podpinane pod istniejące) przed zapisem buildu,
+  // żeby błąd (np. limit) nie zostawił buildu bez części.
+  const parts = [];
+  for (const [i, p] of d.parts.entries()) {
+    if (p.componentId || !p.customName || !p.manufacturer) {
+      parts.push(p);
+      continue;
+    }
+    const { data: componentId, error } = await ctx.supabase.rpc("add_build_component", {
+      p_slot: p.slot,
+      p_manufacturer: p.manufacturer,
+      p_name: p.customName,
+    });
+    if (error || !componentId) {
+      if (error?.code === "22023") return { ok: false, fieldErrors: { [`parts.${i}.customName`]: "build.partNameTooLong" } };
+      return { ok: false, error: error?.code === "P0429" ? "builds.editor.partsRateLimited" : communityErrorKey(error) };
+    }
+    parts.push({ ...p, componentId, customName: null });
+  }
+
   let id: string;
   if (buildId) {
     const parsedId = z.uuid().safeParse(buildId);
@@ -59,9 +79,9 @@ export async function saveBuildAction(input: unknown, buildId?: string | null): 
     id = data.id;
   }
 
-  if (d.parts.length) {
+  if (parts.length) {
     const { error } = await ctx.supabase.from("build_components").insert(
-      d.parts.map((p, i) => ({
+      parts.map((p, i) => ({
         build_id: id,
         slot: p.slot,
         component_id: p.componentId,

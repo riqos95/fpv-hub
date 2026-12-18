@@ -110,9 +110,13 @@ test.describe("builds & components (Supabase)", () => {
     await rows.nth(0).getByTestId("part-search").fill(frame.name);
     await rows.nth(0).getByTestId("picker-option").first().click();
     await expect(rows.nth(0).getByTestId("part-selected")).toContainText(frame.name);
-    // Wiersz 2 (FC): część spoza bazy z ceną.
+    // Wiersz 2 (FC): część spoza bazy z ceną — wymaga producenta i trafia do bazy części.
     await rows.nth(1).getByTestId("part-search").fill("Mój FC testowy");
+    await expect(rows.nth(1).getByText("Brak w bazie: po zapisaniu buildu ta część zostanie dodana do bazy części.")).toBeVisible();
     await rows.nth(1).getByTestId("part-price").fill("150");
+    await page.getByTestId("build-save").click();
+    await expect(rows.nth(1).getByText("Podaj producenta części.")).toBeVisible();
+    await rows.nth(1).getByTestId("part-manufacturer").fill("Testmaker");
     await expect(page.getByTestId("editor-estimate")).toContainText("zł");
 
     await page.getByTestId("build-images-input").setInputFiles({ name: "dron.png", mimeType: "image/png", buffer: await pngPromise });
@@ -125,7 +129,14 @@ test.describe("builds & components (Supabase)", () => {
     const parts = page.getByTestId("build-parts");
     await expect(parts).toContainText(frame.name);
     await expect(parts).toContainText("Mój FC testowy");
-    await expect(parts).toContainText("spoza bazy");
+    await expect(parts).not.toContainText("spoza bazy");
+    // Część z buildu jest teraz w bazie części: publiczna, niezweryfikowana, autor = alice.
+    const added = await one<{ id: string; manufacturer: string; status: string; from_build: boolean; verified: boolean; created_by: string; slug: string }>(
+      `select c.id, c.manufacturer, c.status, c.from_build, c.verified, c.created_by, cc.slug
+         from build_components bc join components c on c.id = bc.component_id join component_categories cc on cc.id = c.category_id
+        where bc.build_id = '${buildId}' and c.name = 'Mój FC testowy'`,
+    );
+    expect(added).toMatchObject({ manufacturer: "Testmaker", status: "approved", from_build: true, verified: false, created_by: alice.id, slug: "flight-controllers" });
     await expect(page.getByText("Build testowy <b>bez HTML</b>.")).toBeVisible();
     await expect(page.getByTestId("build-cost")).toContainText("zł");
     const img = page.getByTestId("build-gallery").locator("img");

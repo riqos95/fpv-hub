@@ -39,6 +39,11 @@ export function ComponentCard({ component: c }: { component: ComponentSummary })
             {t("verified")}
           </Badge>
         )}
+        {c.from_build && !c.verified && (
+          <Badge variant="muted" data-testid="from-build-badge">
+            {t("fromBuild")}
+          </Badge>
+        )}
       </div>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="font-medium text-foreground">{price ? t("priceValue", { value: price }) : t("noPrice")}</span>

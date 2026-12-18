@@ -35,8 +35,19 @@ describe("buildSchema", () => {
     expect(r.parts[0]).toMatchObject({ slot: "motors", quantity: 4, pricePln: null, customName: null });
   });
   it("accepts decimal comma prices", () => {
-    const r = buildSchema.parse({ ...base, parts: [{ slot: "frame", customName: "Rama", quantity: 1, pricePln: "149,90" }] });
+    const r = buildSchema.parse({ ...base, parts: [{ slot: "frame", customName: "Rama", manufacturer: "X", quantity: 1, pricePln: "149,90" }] });
     expect(r.parts[0]?.pricePln).toBe(149.9);
+  });
+  it("requires a manufacturer for parts outside the catalog", () => {
+    const r = buildSchema.safeParse({ ...base, parts: [{ slot: "frame", customName: "Tern-LR40", manufacturer: "  ", quantity: 1 }] });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(fieldErrors(r.error)["parts.0.manufacturer"]).toBe("build.manufacturerRequired");
+    const ok = buildSchema.parse({ ...base, parts: [{ slot: "frame", customName: " Tern-LR40 ", manufacturer: " GEPRC ", quantity: 1 }] });
+    expect(ok.parts[0]).toMatchObject({ customName: "Tern-LR40", manufacturer: "GEPRC", componentId: null });
+  });
+  it("drops the typed name when a catalog part is chosen", () => {
+    const r = buildSchema.parse({ ...base, parts: [{ ...base.parts[0], customName: "x", manufacturer: "y" }] });
+    expect(r.parts[0]).toMatchObject({ customName: null, manufacturer: null });
   });
   it("requires name, valid enums and a named part", () => {
     const r = buildSchema.safeParse({ ...base, name: " ", category: "12inch", parts: [{ slot: "vtx", quantity: 1 }] });
@@ -49,7 +60,7 @@ describe("buildSchema", () => {
     }
   });
   it("rejects bad numbers", () => {
-    const r = buildSchema.safeParse({ ...base, weightG: "12.5", parts: [{ slot: "frame", customName: "x", quantity: 99 }] });
+    const r = buildSchema.safeParse({ ...base, weightG: "12.5", parts: [{ slot: "frame", customName: "x", manufacturer: "y", quantity: 99 }] });
     expect(r.success).toBe(false);
     if (!r.success) {
       const e = fieldErrors(r.error);

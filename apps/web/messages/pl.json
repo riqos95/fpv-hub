@@ -460,7 +460,9 @@
       "quantity": "Ilość od 1 do 16.",
       "price": "Podaj cenę od 0 do 99 999,99 zł.",
       "notesTooLong": "Uwagi są za długie (maks. 300 znaków).",
-      "partRequired": "Wybierz część z bazy albo wpisz nazwę."
+      "partRequired": "Wybierz część z bazy albo wpisz nazwę.",
+      "manufacturerRequired": "Podaj producenta części.",
+      "manufacturerTooLong": "Nazwa producenta może mieć najwyżej 80 znaków."
     },
     "review": {
       "rating": "Wybierz ocenę od 1 do 5.",
@@ -995,14 +997,14 @@
       "description": "Opis i przeznaczenie",
       "descriptionHint": "Maks. {max} znaków.",
       "parts": "Części",
-      "partsHint": "Wybierz część z bazy albo wpisz własną nazwę. Puste pole ceny = cena z bazy (jeśli jest).",
+      "partsHint": "Wybierz część z bazy albo wpisz nową (nazwa i producent) — trafi do bazy części. Puste pole ceny = cena z bazy (jeśli jest).",
       "addPart": "Dodaj część",
       "removePart": "Usuń część",
       "slot": "Rodzaj",
       "component": "Część",
       "searchPlaceholder": "Szukaj w bazie lub wpisz nazwę…",
       "searching": "Szukam…",
-      "noResults": "Brak wyników w bazie: zostanie zapisana wpisana nazwa.",
+      "noResults": "Brak w bazie: po zapisaniu buildu ta część zostanie dodana do bazy części.",
       "fromCatalog": "Z bazy",
       "clearComponent": "Zmień",
       "quantity": "Ilość",
@@ -1021,7 +1023,11 @@
       "cancel": "Anuluj",
       "estimate": "Szacowany koszt: {value}",
       "estimateNone": "Szacowany koszt: brak cen",
-      "tooManyImages": "Maksymalnie {max} zdjęcia."
+      "tooManyImages": "Maksymalnie {max} zdjęcia.",
+      "manufacturer": "Producent",
+      "manufacturerPlaceholder": "np. GEPRC, Caddx, T-Motor",
+      "newPartHint": "Jeśli tej części nie ma w bazie, zostanie do niej dodana (jako niezweryfikowana) i inni też będą mogli ją wybrać.",
+      "partsRateLimited": "Dodano dziś dużo nowych części do bazy. Wybierz części z bazy albo spróbuj jutro."
     },
     "compare": {
       "title": "Porównanie buildów",
@@ -1154,7 +1160,10 @@
       "badFile": "Wybierz zdjęcie JPEG, PNG lub WebP (maks. 25 MB).",
       "save": "Zapisz zdjęcie",
       "delete": "Usuń zdjęcie"
-    }
+    },
+    "fromBuild": "Z buildu",
+    "fromBuildNote": "Tę część dodał użytkownik, wpisując ją w swoim buildzie. Nie ma jeszcze sprawdzonej specyfikacji ani ceny — dane uzupełni redakcja.",
+    "sourceBuild": "dodane z buildu użytkownika (niezweryfikowane)"
   },
   "knowledge": {
     "title": "Baza wiedzy",
@@ -1946,6 +1955,17 @@
       "reopen": "Przywróć jako nową",
       "delete": "Usuń",
       "deleteConfirm": "Usuń na pewno",
+      "cancel": "Anuluj"
+    },
+    "buildParts": {
+      "title": "Nowe części z buildów",
+      "description": "Części wpisane przez użytkowników w buildach. Są już widoczne w bazie jako niezweryfikowane. Usuń spam lub błędne wpisy — buildy zachowają nazwę części.",
+      "descriptionOwner": "Części wpisane przez użytkowników w buildach. Są już widoczne w bazie jako niezweryfikowane. Uzupełnij dane i zaznacz „zweryfikowane” w edycji albo usuń błędny wpis — buildy zachowają nazwę części.",
+      "empty": "Brak nowych części z buildów.",
+      "uses": "{count, plural, =0 {nieużywana} one {w # buildzie} other {w # buildach}}",
+      "edit": "Uzupełnij i zweryfikuj",
+      "delete": "Usuń z bazy",
+      "deleteConfirm": "Potwierdź usunięcie",
       "cancel": "Anuluj"
     }
   },

@@ -31,6 +31,7 @@ export async function BuildEditorPage({ build, supabaseUrl, copied }: { build: B
               ? { id: p.component.id, name: p.component.name, manufacturer: p.component.manufacturer, pricePln: price, isDemo: p.component.is_demo }
               : null,
             customName: p.component ? "" : (p.custom_name ?? ""),
+            manufacturer: "",
             quantity: String(p.quantity),
             price: p.price_pln === null ? "" : String(p.price_pln),
             notes: p.notes ?? "",

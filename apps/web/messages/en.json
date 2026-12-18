@@ -460,7 +460,9 @@
       "quantity": "Quantity from 1 to 16.",
       "price": "Enter a price from 0 to 99,999.99 PLN.",
       "notesTooLong": "Notes are too long (max 300 characters).",
-      "partRequired": "Pick a database part or type a name."
+      "partRequired": "Pick a database part or type a name.",
+      "manufacturerRequired": "Enter the part's manufacturer.",
+      "manufacturerTooLong": "The manufacturer name can be at most 80 characters."
     },
     "review": {
       "rating": "Pick a rating from 1 to 5.",
@@ -995,14 +997,14 @@
       "description": "Description and purpose",
       "descriptionHint": "Max {max} characters.",
       "parts": "Parts",
-      "partsHint": "Pick a part from the database or type your own name. Empty price = database price (if any).",
+      "partsHint": "Pick a part from the database or type a new one (name and manufacturer) — it will be added to the parts database. Empty price = database price (if any).",
       "addPart": "Add part",
       "removePart": "Remove part",
       "slot": "Type",
       "component": "Part",
       "searchPlaceholder": "Search the database or type a name…",
       "searching": "Searching…",
-      "noResults": "No database results: the typed name will be saved.",
+      "noResults": "Not in the database: this part will be added to the parts database when you save the build.",
       "fromCatalog": "From database",
       "clearComponent": "Change",
       "quantity": "Qty",
@@ -1021,7 +1023,11 @@
       "cancel": "Cancel",
       "estimate": "Estimated cost: {value}",
       "estimateNone": "Estimated cost: no prices",
-      "tooManyImages": "Up to {max} photos."
+      "tooManyImages": "Up to {max} photos.",
+      "manufacturer": "Manufacturer",
+      "manufacturerPlaceholder": "e.g. GEPRC, Caddx, T-Motor",
+      "newPartHint": "If this part isn't in the database yet, it will be added (as unverified) so others can pick it too.",
+      "partsRateLimited": "You've added many new parts to the database today. Pick parts from the database or try again tomorrow."
     },
     "compare": {
       "title": "Compare builds",
@@ -1154,7 +1160,10 @@
       "badFile": "Choose a JPEG, PNG or WebP photo (max 25 MB).",
       "save": "Save photo",
       "delete": "Delete photo"
-    }
+    },
+    "fromBuild": "From a build",
+    "fromBuildNote": "A user added this part by typing it into their build. Its specs and price haven't been checked yet — the editors will fill them in.",
+    "sourceBuild": "added from a user's build (unverified)"
   },
   "knowledge": {
     "title": "Knowledge base",
@@ -1946,6 +1955,17 @@
       "reopen": "Reopen",
       "delete": "Delete",
       "deleteConfirm": "Really delete",
+      "cancel": "Cancel"
+    },
+    "buildParts": {
+      "title": "New parts from builds",
+      "description": "Parts typed in by users in their builds. They are already visible in the database as unverified. Delete spam or wrong entries — builds keep the part name.",
+      "descriptionOwner": "Parts typed in by users in their builds. They are already visible in the database as unverified. Fill in the data and tick “verified” in the editor, or delete a wrong entry — builds keep the part name.",
+      "empty": "No new parts from builds.",
+      "uses": "{count, plural, =0 {unused} one {in # build} other {in # builds}}",
+      "edit": "Complete and verify",
+      "delete": "Delete from database",
+      "deleteConfirm": "Confirm deletion",
       "cancel": "Cancel"
     }
   },

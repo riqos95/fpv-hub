@@ -749,6 +749,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          from_build: boolean
           id: string
           image_path: string | null
           image_thumb_path: string | null
@@ -774,6 +775,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          from_build?: boolean
           id?: string
           image_path?: string | null
           image_thumb_path?: string | null
@@ -798,6 +800,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          from_build?: boolean
           id?: string
           image_path?: string | null
           image_thumb_path?: string | null
@@ -1556,6 +1559,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_build_component: {
+        Args: { p_manufacturer: string; p_name: string; p_slot: string }
+        Returns: string
+      }
       admin_ban_user: {
         Args: { p_expires_at?: string; p_reason: string; p_target: string }
         Returns: undefined
@@ -1571,6 +1578,7 @@ export type Database = {
       admin_unban_user: { Args: { p_target: string }; Returns: undefined }
       bootstrap_owner: { Args: { p_user: string }; Returns: undefined }
       copy_build: { Args: { p_build: string }; Returns: string }
+      mod_delete_build_component: { Args: { p_id: string }; Returns: undefined }
       mod_delete_content: {
         Args: { p_id: string; p_reason: string; p_type: string }
         Returns: Json
