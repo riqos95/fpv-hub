@@ -206,6 +206,8 @@ export type PickerItem = {
   name: string;
   manufacturer: string;
   pricePln: number | null;
+  /** Mediana cen z opublikowanych buildów (gdy brak ceny katalogowej). */
+  buildPricePln?: number | null;
   isDemo: boolean;
   /** Miniatura w podpowiedziach (opcjonalne: części zapisane w buildzie mogą jej nie mieć). */
   image_thumb_path?: string | null;
@@ -226,6 +228,7 @@ export async function searchComponentsAction(query: string, categorySlug: string
     name: c.name,
     manufacturer: c.manufacturer,
     pricePln: c.price_pln === null ? null : Number(c.price_pln),
+    buildPricePln: c.build_price?.median ?? null,
     isDemo: c.is_demo,
     image_path: c.image_path,
     image_thumb_path: c.image_thumb_path,

@@ -70,6 +70,7 @@ test.describe("parts typed in builds grow the parts database (Supabase)", () => 
     // Producent wpisany też w nazwie: w bazie zostaje sama nazwa (jak w katalogu).
     await row.getByTestId("part-search").fill(`${maker} ${partName}`);
     await row.getByTestId("part-manufacturer").fill(maker);
+    await row.getByTestId("part-price").fill("150");
     await page.getByTestId("build-save").click();
     await expect(page).toHaveURL(/\/pl\/builds\/[0-9a-f-]{36}$/, { timeout: 30_000 });
     firstBuildId = page.url().split("/").pop()!;
@@ -85,6 +86,9 @@ test.describe("parts typed in builds grow the parts database (Supabase)", () => 
     await expect(page).toHaveURL(new RegExp(`/pl/components/${componentId}$`));
     await expect(page.getByTestId("from-build-badge")).toHaveText("Z buildu");
     await expect(page.getByTestId("component-from-build-note")).toBeVisible();
+    // Brak ceny katalogowej → cena z buildów (mediana), z wyjaśnieniem.
+    await expect(page.getByTestId("component-price")).toContainText(/150.*z buildów/);
+    await expect(page.getByTestId("component-build-price-note")).toContainText("1 opublikowanym buildzie");
     await context.close();
 
     // Gość widzi ją w publicznej bazie części.
@@ -94,6 +98,7 @@ test.describe("parts typed in builds grow the parts database (Supabase)", () => 
     const card = anonPage.getByTestId("component-card").filter({ hasText: partName });
     await expect(card).toBeVisible();
     await expect(card.getByTestId("from-build-badge")).toBeVisible();
+    await expect(card.getByTestId("component-card-price")).toContainText(/150.*z buildów/);
     await anon.close();
   });
 
@@ -105,14 +110,23 @@ test.describe("parts typed in builds grow the parts database (Supabase)", () => 
     const row = rows.nth(0);
     await row.getByLabel("Rodzaj").selectOption("camera");
     await row.getByTestId("part-search").fill(`${maker} ${partName.split(" ").slice(0, 2).join(" ")}`);
-    await row.getByTestId("picker-option").filter({ hasText: partName }).click();
+    const option = row.getByTestId("picker-option").filter({ hasText: partName });
+    await expect(option).toContainText("(z buildów)");
+    await option.click();
     await expect(row.getByTestId("part-selected")).toContainText(partName);
+    // Cena podpowiedziana z innych buildów; autor ją zmienia.
+    await expect(row.getByTestId("part-price")).toHaveValue("150");
+    await row.getByTestId("part-price").fill("250");
     await page.getByTestId("build-save").click();
     await expect(page).toHaveURL(/\/pl\/builds\/[0-9a-f-]{36}$/, { timeout: 30_000 });
     const n = await one<{ n: number }>(`select count(*)::int as n from public.components where name = '${partName}'`);
     expect(n.n).toBe(1);
     const uses = await one<{ n: number }>(`select count(*)::int as n from public.build_components where component_id = '${componentId}'`);
     expect(uses.n).toBe(2);
+    // Mediana z dwóch buildów: (150 + 250) / 2.
+    await page.goto(`/pl/components/${componentId}`);
+    await expect(page.getByTestId("component-price")).toContainText(/200.*z buildów/);
+    await expect(page.getByTestId("component-build-price-note")).toContainText("2 opublikowanych buildach");
     await context.close();
   });
 
@@ -123,8 +137,13 @@ test.describe("parts typed in builds grow the parts database (Supabase)", () => 
     await page.goto("/pl/settings/security");
     await page.getByRole("button", { name: "Włącz MFA" }).click();
     totpSecret = (await page.getByTestId("totp-secret").textContent())?.trim() ?? "";
-    await page.getByLabel("Kod z aplikacji").fill(code());
-    await page.getByRole("button", { name: "Potwierdź i włącz" }).click();
+    // Supabase odrzuca weryfikację, gdy adres IP zmieni się w trakcie (proxy w CI/sandboxie): ponawiamy, jak radzi komunikat.
+    for (let i = 0; i < 3; i++) {
+      await page.getByLabel("Kod z aplikacji").fill(code());
+      await page.getByRole("button", { name: "Potwierdź i włącz" }).click();
+      const ok = await page.getByText("MFA zostało włączone.").waitFor({ timeout: 8_000 }).then(() => true).catch(() => false);
+      if (ok) break;
+    }
     await expect(page.getByText("MFA zostało włączone.")).toBeVisible();
     return { page, close: () => context.close() };
   }

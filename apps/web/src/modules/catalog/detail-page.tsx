@@ -47,6 +47,7 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
     .map((f) => ({ f, value: formatSpecValue(f, specs[f.key], locale, labels) }))
     .filter((r): r is { f: (typeof fields)[number]; value: string } => r.value !== null);
   const price = formatPln(c.price_pln, locale);
+  const buildPrice = c.build_price ? formatPln(c.build_price.median, locale) : null;
   const rating = formatRating(c.rating_avg, locale);
   const now = new Date().toISOString();
 
@@ -208,7 +209,14 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
           <Card>
             <dl className="divide-y divide-border">
               <SpecRow label={t("price")}>
-                <span data-testid="component-price">{price ? t("priceValue", { value: price }) : t("noPrice")}</span>
+                <span data-testid="component-price">
+                  {price ? t("priceValue", { value: price }) : buildPrice ? t("priceFromBuilds", { value: buildPrice }) : t("noPrice")}
+                </span>
+                {!price && buildPrice && c.build_price && (
+                  <span className="mt-1 block text-xs font-normal text-muted-foreground" data-testid="component-build-price-note">
+                    {t("priceFromBuildsNote", { count: c.build_price.count })}
+                  </span>
+                )}
               </SpecRow>
               <SpecRow label={t("manufacturer")}>{c.manufacturer}</SpecRow>
               <SpecRow label={t("category")}>{categoryName(c.category, locale) || "–"}</SpecRow>

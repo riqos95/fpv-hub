@@ -25,7 +25,13 @@ export type ComponentSummary = Pick<
   | "specs"
   | "created_at"
   | "from_build"
-> & { category: ComponentCategory | null };
+> & {
+  category: ComponentCategory | null;
+  /** Mediana cen z opublikowanych buildów (gdy część jest w nich wyceniona). */
+  build_price?: BuildPrice | null;
+};
+
+export type BuildPrice = { median: number; count: number };
 
 export type ComponentDetail = ComponentSummary &
   Pick<Component, "description" | "compatibility" | "updated_at" | "source_url" | "status" | "rejection_reason" | "created_by">;
@@ -59,6 +65,17 @@ const CATEGORY = "id, slug, name_pl, name_en, icon, spec_fields, position";
 const DETAIL_EXTRA = "description, compatibility, updated_at, source_url, status, rejection_reason, created_by";
 const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, image_path, image_thumb_path, category:component_categories(${CATEGORY})`;
 const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, image_thumb_path, specs, created_at, from_build`;
+
+/**
+ * Dołącza ceny z buildów (mediana cen podanych przez autorów opublikowanych buildów).
+ * Błąd zapytania nie psuje listy: części zostają bez ceny z buildów.
+ */
+export async function attachBuildPrices<T extends { id: string }>(db: DbClient, rows: T[]): Promise<(T & { build_price: BuildPrice | null })[]> {
+  if (!rows.length) return [];
+  const { data } = await db.rpc("component_build_prices", { p_ids: rows.map((r) => r.id) });
+  const prices = new Map((data ?? []).map((p) => [p.component_id, { median: Number(p.price_median), count: p.build_count }]));
+  return rows.map((r) => ({ ...r, build_price: prices.get(r.id) ?? null }));
+}
 
 export async function listCategories(db: DbClient): Promise<ComponentCategory[]> {
   const { data, error } = await db.from("component_categories").select(CATEGORY).order("position").order("slug");
@@ -113,7 +130,7 @@ export async function listComponents(
   }
   const { data, error, count } = await q.order("id").range(from, from + limit - 1);
   if (error) throw error;
-  return { components: (data ?? []) as unknown as ComponentSummary[], total: count ?? 0 };
+  return { components: await attachBuildPrices(db, (data ?? []) as unknown as ComponentSummary[]), total: count ?? 0 };
 }
 
 export async function getComponent(db: DbClient, id: string): Promise<ComponentDetail | null> {
@@ -123,7 +140,9 @@ export async function getComponent(db: DbClient, id: string): Promise<ComponentD
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
-  return (data as unknown as ComponentDetail) ?? null;
+  if (!data) return null;
+  const [withPrice] = await attachBuildPrices(db, [data as unknown as ComponentDetail]);
+  return withPrice ?? null;
 }
 
 export async function getComponentsForCompare(db: DbClient, ids: string[]): Promise<ComponentDetail[]> {
@@ -134,7 +153,7 @@ export async function getComponentsForCompare(db: DbClient, ids: string[]): Prom
     .in("id", ids)
     .eq("status", "approved");
   if (error) throw error;
-  const rows = (data ?? []) as unknown as ComponentDetail[];
+  const rows = await attachBuildPrices(db, (data ?? []) as unknown as ComponentDetail[]);
   return ids.flatMap((id) => rows.filter((r) => r.id === id));
 }
 
@@ -182,9 +201,10 @@ export async function listBookmarkedComponents(db: DbClient, userId: string, lim
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return ((data ?? []) as unknown as { component: ComponentSummary | null }[])
-    .map((r) => r.component)
-    .filter((c): c is ComponentSummary => !!c);
+  return attachBuildPrices(
+    db,
+    ((data ?? []) as unknown as { component: ComponentSummary | null }[]).map((r) => r.component).filter((c): c is ComponentSummary => !!c),
+  );
 }
 
 /** Zgłoszenia części danej osoby (wszystkie statusy), od najnowszych. */

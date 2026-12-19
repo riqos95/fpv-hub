@@ -143,7 +143,9 @@ export async function ComponentsComparePage({ components }: { components: Compon
       label: t("catalog.price"),
       values: components.map((c) => {
         const v = formatPln(c.price_pln, locale);
-        return v ? t("catalog.priceValue", { value: v }) : null;
+        if (v) return t("catalog.priceValue", { value: v });
+        const b = c.build_price ? formatPln(c.build_price.median, locale) : null;
+        return b ? t("catalog.priceFromBuilds", { value: b }) : null;
       }),
     },
     {
