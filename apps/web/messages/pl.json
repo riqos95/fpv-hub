@@ -2613,5 +2613,41 @@
     "errors": {
       "rateLimited": "Wysłano już dużo uwag. Spróbuj ponownie za jakiś czas."
     }
+  },
+  "install": {
+    "cta": "Zainstaluj aplikację",
+    "title": "Zainstaluj aplikację",
+    "subtitle": "FPV HUB działa jak aplikacja na telefonie: własna ikona, pełny ekran, bez paska przeglądarki. Bez Google Play i App Store, za darmo.",
+    "installed": "FPV HUB jest już zainstalowany na tym urządzeniu — działa jako aplikacja.",
+    "promptBody": "Ta przeglądarka może zainstalować FPV HUB jednym kliknięciem.",
+    "installNow": "Zainstaluj teraz",
+    "hintIos": "Masz iPhone'a lub iPada — wykonaj kroki z sekcji „iPhone / iPad” poniżej (w Safari).",
+    "hintManual": "Ta przeglądarka nie oferuje instalacji jednym kliknięciem. Otwórz stronę w Chrome (Android) lub Safari (iPhone) i wykonaj kroki poniżej.",
+    "android": {
+      "title": "Android",
+      "browser": "Chrome",
+      "steps": [
+        "Otwórz fpv-hub-woad.vercel.app w Chrome.",
+        "Stuknij menu ⋮ w prawym górnym rogu.",
+        "Wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.",
+        "Potwierdź „Zainstaluj”. Ikona FPV HUB pojawi się wśród aplikacji."
+      ]
+    },
+    "ios": {
+      "title": "iPhone / iPad",
+      "browser": "Safari",
+      "steps": [
+        "Otwórz fpv-hub-woad.vercel.app w Safari.",
+        "Stuknij „Udostępnij” (kwadrat ze strzałką w górę). Nie widać go? Najpierw stuknij „•••”.",
+        "Przewiń listę i wybierz „Do ekranu początkowego”.",
+        "Stuknij „Dodaj”. Gotowe: FPV HUB działa jak aplikacja."
+      ],
+      "note": "Link otwarty w Messengerze lub na Facebooku? Najpierw wybierz „Otwórz w przeglądarce”."
+    },
+    "benefits": [
+      "0 zł, bez sklepu",
+      "Aktualizuje się sama",
+      "Pełny ekran, bez paska przeglądarki"
+    ]
   }
 }

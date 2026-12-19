@@ -2613,5 +2613,41 @@
     "errors": {
       "rateLimited": "A lot of feedback has been sent already. Please try again later."
     }
+  },
+  "install": {
+    "cta": "Install app",
+    "title": "Install the app",
+    "subtitle": "FPV HUB works like an app on your phone: its own icon, full screen, no browser bar. No Google Play or App Store, free.",
+    "installed": "FPV HUB is already installed on this device — it runs as an app.",
+    "promptBody": "This browser can install FPV HUB in one click.",
+    "installNow": "Install now",
+    "hintIos": "You're on an iPhone or iPad — follow the “iPhone / iPad” steps below (in Safari).",
+    "hintManual": "This browser doesn't offer one-click install. Open the site in Chrome (Android) or Safari (iPhone) and follow the steps below.",
+    "android": {
+      "title": "Android",
+      "browser": "Chrome",
+      "steps": [
+        "Open fpv-hub-woad.vercel.app in Chrome.",
+        "Tap the ⋮ menu in the top right corner.",
+        "Choose “Install app” or “Add to Home screen”.",
+        "Confirm “Install”. The FPV HUB icon appears among your apps."
+      ]
+    },
+    "ios": {
+      "title": "iPhone / iPad",
+      "browser": "Safari",
+      "steps": [
+        "Open fpv-hub-woad.vercel.app in Safari.",
+        "Tap “Share” (square with an up arrow). Can't see it? Tap “•••” first.",
+        "Scroll the list and choose “Add to Home Screen”.",
+        "Tap “Add”. Done: FPV HUB works like an app."
+      ],
+      "note": "Opened the link in Messenger or Facebook? Choose “Open in browser” first."
+    },
+    "benefits": [
+      "Free, no app store",
+      "Updates itself",
+      "Full screen, no browser bar"
+    ]
   }
 }
