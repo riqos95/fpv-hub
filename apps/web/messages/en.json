@@ -298,7 +298,7 @@
           "ecosystem": "DJI goggles and air units"
         },
         "dji_o4": {
-          "degradation": "image may freeze or drop",
+          "degradation": "as the signal weakens, the image blurs around the edges and only the centre stays sharp; then it may freeze or drop",
           "recording": "recorded on the air unit",
           "ecosystem": "DJI goggles and air units (check model compatibility)"
         },
@@ -1300,7 +1300,7 @@
         "vlos": {
           "value": "VLOS",
           "label": "drone always within sight",
-          "note": "Flying with goggles? An observer who sees the drone must stand next to you."
+          "note": "Flying with goggles? EU rule: an observer stands next to you. In Poland, until 31.12.2027, a ULC exemption allows FPV without an observer (up to 50 m height)."
         },
         "insurance": {
           "value": "250 g – 20 kg",
@@ -1444,8 +1444,8 @@
           "body": "Mandatory since 13.11.2025 for drones of 250 g – 20 kg, also for recreational flying."
         },
         "observer": {
-          "title": "Observer when flying with goggles",
-          "body": "Stands next to you, sees the drone and warns you about hazards. You must be able to hear each other."
+          "title": "Observer or the ULC exemption",
+          "body": "EU rule: when flying with goggles, an observer stands next to you. In Poland, a temporary exemption by the ULC President (13.10.2026 – 31.12.2027) allows FPV in the open category without an observer: up to 50 m above ground, up to 200 m from the pilot in A1 and A2, up to 500 m in A3. Zones requiring VLOS or an observer still apply. Current terms: ulc.gov.pl."
         },
         "checkin": {
           "title": "DroneTower check-in",
@@ -1463,7 +1463,7 @@
         "Don't fly over assemblies of people (concerts, beaches, fairs, matches).",
         "Don't fly in a DRA-P zone, or in DRA-R without approval.",
         "Don't climb higher than 120 m above the ground.",
-        "Don't fly with goggles without an observer.",
+        "Without an observer, don't climb above 50 m or fly further than the ULC exemption allows (200 m in A1/A2, 500 m in A3).",
         "Don't carry dangerous goods and don't drop anything from the drone.",
         "Don't fly near emergency operations (fire, accident) without the services' permission.",
         "Don't record or publish images of people without their consent. Respect privacy and property."
@@ -1473,7 +1473,7 @@
       "title": "Before flight in 60 seconds",
       "items": [
         "Zones checked, DroneTower check-in done",
-        "Observer next to me, no uninvolved people in the flight area",
+        "Observer next to me or flight within the ULC exemption; no uninvolved people in the flight area",
         "Weather and wind OK, good visibility",
         "Props intact and tight, battery charged and not swollen",
         "Failsafe tested, link (LQ/RSSI) fine",
@@ -1520,13 +1520,13 @@
         "firstAid": "First aid kit",
         "phone": "Phone charged, DroneTower app",
         "documents": "Pilot certificate, operator number, proof of insurance",
-        "observer": "Observer arranged"
+        "observer": "Observer arranged or flight within the ULC exemption (up to 50 m)"
       },
       "preflight": {
         "zones": "Zones checked, DroneTower check-in done",
         "weather": "Wind, rain and visibility OK",
         "area": "No uninvolved people in the flight area, obstacles known",
-        "observerReady": "Observer next to me, calls agreed",
+        "observerReady": "Observer next to me (calls agreed) or flight within the ULC exemption",
         "channel": "Video channel agreed with other pilots",
         "props": "Props intact, tight, correct direction",
         "frame": "Frame, antennas and camera without play or damage",
@@ -1534,7 +1534,7 @@
         "armSwitch": "ARM switch disarmed before plugging in the pack",
         "link": "Link fine (LQ/RSSI), clear video",
         "failsafe": "Failsafe checked",
-        "announce": "I tell the observer: “taking off”"
+        "announce": "I call “taking off” (to the observer, if there is one)"
       },
       "postflight": {
         "disarm": "Disarmed, pack unplugged",
@@ -2146,7 +2146,7 @@
           "Authority approval for every flight",
           "Flying only below 30 m"
         ],
-        "why": "In goggles you cannot see the drone, so an observer must keep it in sight and warn you about hazards."
+        "why": "That's the EU rule: in goggles you can't see the drone, so an observer next to you keeps it in sight. In Poland, a temporary ULC exemption (until 31.12.2027) allows FPV in the open category without an observer, but only up to 50 m height and within a set distance from the pilot."
       },
       "observer_where": {
         "q": "Where should the observer stand during an FPV flight?",
