@@ -1027,7 +1027,8 @@
       "manufacturer": "Producent",
       "manufacturerPlaceholder": "np. GEPRC, Caddx, T-Motor",
       "newPartHint": "Jeśli tej części nie ma w bazie, zostanie do niej dodana (jako niezweryfikowana) i inni też będą mogli ją wybrać.",
-      "partsRateLimited": "Dodano dziś dużo nowych części do bazy. Wybierz części z bazy albo spróbuj jutro."
+      "partsRateLimited": "Dodano dziś dużo nowych części do bazy. Wybierz części z bazy albo spróbuj jutro.",
+      "pickerBuildPrice": "ok. {value} (z buildów)"
     },
     "compare": {
       "title": "Porównanie buildów",
@@ -1163,7 +1164,9 @@
     },
     "fromBuild": "Z buildu",
     "fromBuildNote": "Tę część dodał użytkownik, wpisując ją w swoim buildzie. Nie ma jeszcze sprawdzonej specyfikacji ani ceny — dane uzupełni redakcja.",
-    "sourceBuild": "dodane z buildu użytkownika (niezweryfikowane)"
+    "sourceBuild": "dodane z buildu użytkownika (niezweryfikowane)",
+    "priceFromBuilds": "ok. {value} · z buildów",
+    "priceFromBuildsNote": "Mediana cen podanych przez autorów w {count, plural, one {# opublikowanym buildzie} other {# opublikowanych buildach}}. To szacunek, nie cena sklepowa."
   },
   "knowledge": {
     "title": "Baza wiedzy",

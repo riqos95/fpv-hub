@@ -120,6 +120,8 @@ export type DashboardComponent = {
   category: string;
   icon: string | null;
   price: number | null;
+  /** Cena to mediana z buildów (brak ceny katalogowej). */
+  priceFromBuilds?: boolean;
   isDemo: boolean;
 };
 
@@ -239,7 +241,7 @@ function NewComponents({ components }: { components: DashboardComponent[] }) {
                   <span className="line-clamp-1 text-sm font-medium">{c.name}</span>
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                     <span>{c.category}</span>
-                    <span>{price ? t("catalog.priceValue", { value: price }) : t("catalog.noPrice")}</span>
+                    <span>{price ? t(c.priceFromBuilds ? "catalog.priceFromBuilds" : "catalog.priceValue", { value: price }) : t("catalog.noPrice")}</span>
                     {c.isDemo && <DemoBadge label={t("catalog.demo")} />}
                   </span>
                 </span>

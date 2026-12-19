@@ -71,7 +71,8 @@ async function loadCatalog(db: NonNullable<ReturnType<typeof createPublicClient>
         manufacturer: c.manufacturer,
         category: categoryName(c.category, locale),
         icon: c.category?.icon ?? null,
-        price: c.price_pln === null ? null : Number(c.price_pln),
+        price: c.price_pln !== null ? Number(c.price_pln) : (c.build_price?.median ?? null),
+        priceFromBuilds: c.price_pln === null && !!c.build_price,
         isDemo: c.is_demo,
       })),
     };

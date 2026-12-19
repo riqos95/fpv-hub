@@ -1027,7 +1027,8 @@
       "manufacturer": "Manufacturer",
       "manufacturerPlaceholder": "e.g. GEPRC, Caddx, T-Motor",
       "newPartHint": "If this part isn't in the database yet, it will be added (as unverified) so others can pick it too.",
-      "partsRateLimited": "You've added many new parts to the database today. Pick parts from the database or try again tomorrow."
+      "partsRateLimited": "You've added many new parts to the database today. Pick parts from the database or try again tomorrow.",
+      "pickerBuildPrice": "approx. {value} (from builds)"
     },
     "compare": {
       "title": "Compare builds",
@@ -1163,7 +1164,9 @@
     },
     "fromBuild": "From a build",
     "fromBuildNote": "A user added this part by typing it into their build. Its specs and price haven't been checked yet — the editors will fill them in.",
-    "sourceBuild": "added from a user's build (unverified)"
+    "sourceBuild": "added from a user's build (unverified)",
+    "priceFromBuilds": "approx. {value} · from builds",
+    "priceFromBuildsNote": "Median of prices entered by authors in {count, plural, one {# published build} other {# published builds}}. An estimate, not a shop price."
   },
   "knowledge": {
     "title": "Knowledge base",

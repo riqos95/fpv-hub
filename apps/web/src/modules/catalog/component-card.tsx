@@ -13,6 +13,7 @@ export function ComponentCard({ component: c }: { component: ComponentSummary })
   const t = useTranslations("catalog");
   const locale = useLocale();
   const price = formatPln(c.price_pln, locale);
+  const buildPrice = c.build_price ? formatPln(c.build_price.median, locale) : null;
   const rating = formatRating(c.rating_avg, locale);
   return (
     <Card className="flex h-full flex-col gap-3 p-4" data-testid="component-card">
@@ -46,7 +47,9 @@ export function ComponentCard({ component: c }: { component: ComponentSummary })
         )}
       </div>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">{price ? t("priceValue", { value: price }) : t("noPrice")}</span>
+        <span className="font-medium text-foreground" data-testid="component-card-price">
+          {price ? t("priceValue", { value: price }) : buildPrice ? t("priceFromBuilds", { value: buildPrice }) : t("noPrice")}
+        </span>
         <span className="inline-flex items-center gap-1.5">
           <Stars value={rating ? Number(c.rating_avg) : null} />
           {rating ? t("rating", { avg: rating, count: c.review_count }) : t("noRating")}

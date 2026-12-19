@@ -542,7 +542,9 @@ function PartRow({
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => {
                               setOpen(false);
-                              onChange({ component: r, customName: "", manufacturer: "" });
+                              // Bez ceny katalogowej podpowiadamy cenę z innych buildów (można ją zmienić).
+                              const suggested = r.pricePln === null && r.buildPricePln != null && !part.price.trim() ? String(r.buildPricePln) : null;
+                              onChange({ component: r, customName: "", manufacturer: "", ...(suggested ? { price: suggested } : {}) });
                             }}
                             data-testid="picker-option"
                           >
@@ -553,7 +555,11 @@ function PartRow({
                                 <span className="ml-2 text-xs text-muted-foreground">{r.manufacturer}</span>
                               </span>
                             </span>
-                            {r.pricePln !== null && <span className="text-xs tabular-nums">{formatPln(r.pricePln, locale)}</span>}
+                            {r.pricePln !== null ? (
+                              <span className="text-xs tabular-nums">{formatPln(r.pricePln, locale)}</span>
+                            ) : r.buildPricePln != null ? (
+                              <span className="text-xs tabular-nums text-muted-foreground">{t("pickerBuildPrice", { value: formatPln(r.buildPricePln, locale) ?? "" })}</span>
+                            ) : null}
                           </button>
                         </li>
                       ))}

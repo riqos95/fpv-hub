@@ -1577,6 +1577,14 @@ export type Database = {
       }
       admin_unban_user: { Args: { p_target: string }; Returns: undefined }
       bootstrap_owner: { Args: { p_user: string }; Returns: undefined }
+      component_build_prices: {
+        Args: { p_ids: string[] }
+        Returns: {
+          build_count: number
+          component_id: string
+          price_median: number
+        }[]
+      }
       copy_build: { Args: { p_build: string }; Returns: string }
       mod_delete_build_component: { Args: { p_id: string }; Returns: undefined }
       mod_delete_content: {
