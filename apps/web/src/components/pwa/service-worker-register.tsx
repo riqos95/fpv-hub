@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+// Przechwycenie beforeinstallprompt od pierwszego załadowania (przycisk „Zainstaluj aplikację”).
+import "./install";
 
 /**
  * Rejestruje /sw.js (tylko build produkcyjny — w trybie dev SW przeszkadzałby w HMR).

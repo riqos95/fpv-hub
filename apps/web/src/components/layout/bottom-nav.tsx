@@ -8,6 +8,7 @@ import { getNavModules, isActivePath } from "@/modules/registry";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { SignOutButton } from "@/modules/auth/sign-out-button";
+import { InstallAppLink } from "@/components/pwa/install-button";
 import { FeedbackLink } from "./feedback-link";
 
 /** Dolna nawigacja na telefonie: 4 główne moduły + „Więcej” (szuflada z pozostałymi). */
@@ -116,7 +117,8 @@ export function BottomNav() {
             );
           })}
         </ul>
-        <div className="px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="grid gap-2 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          <InstallAppLink onClick={() => setOpen(false)} className="w-full justify-center border border-border p-3 text-foreground" />
           <FeedbackLink onClick={() => setOpen(false)} className="w-full justify-center border border-accent/40 bg-accent-soft p-3 text-accent" />
         </div>
         {session.isAuthenticated && (
