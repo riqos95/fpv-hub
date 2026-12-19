@@ -298,7 +298,7 @@
           "ecosystem": "gogle i jednostki DJI"
         },
         "dji_o4": {
-          "degradation": "obraz może się zatrzymać lub zerwać",
+          "degradation": "przy słabnącym sygnale obraz rozmywa się wokół, ostry zostaje tylko środek ekranu; potem może się zatrzymać lub zerwać",
           "recording": "nagrywanie w jednostce na dronie",
           "ecosystem": "gogle i jednostki DJI (sprawdź zgodność modeli)"
         },
@@ -1300,7 +1300,7 @@
         "vlos": {
           "value": "VLOS",
           "label": "dron zawsze w zasięgu wzroku",
-          "note": "Latasz w goglach? Obok ciebie musi stać obserwator, który widzi drona."
+          "note": "Latasz w goglach? Zasada UE: obok ciebie stoi obserwator. W Polsce do 31.12.2027 zwolnienie Prezesa ULC pozwala latać FPV bez obserwatora (do 50 m wysokości)."
         },
         "insurance": {
           "value": "250 g – 20 kg",
@@ -1444,8 +1444,8 @@
           "body": "Obowiązkowe od 13.11.2025 dla dronów 250 g – 20 kg, także przy lotach rekreacyjnych."
         },
         "observer": {
-          "title": "Obserwator przy lotach w goglach",
-          "body": "Stoi obok ciebie, widzi drona i ostrzega przed zagrożeniami. Musicie się słyszeć."
+          "title": "Obserwator albo zwolnienie ULC",
+          "body": "Zasada UE: przy lotach w goglach obok ciebie stoi obserwator. W Polsce czasowe zwolnienie Prezesa ULC (13.10.2026 – 31.12.2027) pozwala latać FPV w kategorii otwartej bez obserwatora: do 50 m nad terenem, do 200 m od pilota w A1 i A2, do 500 m w A3. Strefy z wymogiem VLOS lub obserwatora nadal obowiązują. Aktualne warunki: ulc.gov.pl."
         },
         "checkin": {
           "title": "Check-in w DroneTower",
@@ -1463,7 +1463,7 @@
         "Nie lataj nad zgromadzeniami ludzi (koncerty, plaże, festyny, mecze).",
         "Nie lataj w strefie DRA-P ani w DRA-R bez zgody.",
         "Nie wznoś się wyżej niż 120 m nad terenem.",
-        "Nie lataj w goglach bez obserwatora.",
+        "Bez obserwatora w goglach nie wznoś się powyżej 50 m i nie oddalaj się dalej, niż pozwala zwolnienie ULC (200 m w A1/A2, 500 m w A3).",
         "Nie przewoź materiałów niebezpiecznych i niczego nie zrzucaj z drona.",
         "Nie lataj w pobliżu akcji ratunkowych (pożar, wypadek) bez zgody służb.",
         "Nie nagrywaj i nie publikuj wizerunku ludzi bez ich zgody. Szanuj prywatność i cudzą własność."
@@ -1473,7 +1473,7 @@
       "title": "Przed lotem w 60 sekund",
       "items": [
         "Strefy sprawdzone, check-in w DroneTower zrobiony",
-        "Obserwator obok mnie, nikogo postronnego w obszarze lotu",
+        "Obserwator obok mnie albo lot w granicach zwolnienia ULC; nikogo postronnego w obszarze lotu",
         "Pogoda i wiatr w normie, dobra widoczność",
         "Śmigła całe i dokręcone, bateria naładowana i nienapuchnięta",
         "Failsafe przetestowany, łącze (LQ/RSSI) w porządku",
@@ -1520,13 +1520,13 @@
         "firstAid": "Apteczka",
         "phone": "Telefon naładowany, aplikacja DroneTower",
         "documents": "Świadectwo kompetencji, numer operatora, potwierdzenie OC",
-        "observer": "Obserwator umówiony"
+        "observer": "Obserwator umówiony albo lot w granicach zwolnienia ULC (do 50 m)"
       },
       "preflight": {
         "zones": "Strefy sprawdzone, check-in w DroneTower zrobiony",
         "weather": "Wiatr, opady i widoczność w normie",
         "area": "Nikogo postronnego w obszarze lotu, przeszkody rozpoznane",
-        "observerReady": "Obserwator obok mnie, komendy ustalone",
+        "observerReady": "Obserwator obok mnie (komendy ustalone) albo lot w granicach zwolnienia ULC",
         "channel": "Kanał wideo uzgodniony z innymi pilotami",
         "props": "Śmigła całe, dokręcone, właściwy kierunek",
         "frame": "Rama, anteny i kamera bez luzów i uszkodzeń",
@@ -1534,7 +1534,7 @@
         "armSwitch": "Przełącznik ARM rozbrojony przed podłączeniem pakietu",
         "link": "Łącze w porządku (LQ/RSSI), obraz czysty",
         "failsafe": "Failsafe sprawdzony",
-        "announce": "Mówię obserwatorowi: „startuję”"
+        "announce": "Mówię „startuję” (obserwatorowi, jeśli jest)"
       },
       "postflight": {
         "disarm": "Rozbrojony, pakiet odłączony",
@@ -2146,7 +2146,7 @@
           "Zgoda ULC na każdy lot",
           "Lot wyłącznie poniżej 30 m"
         ],
-        "why": "W goglach nie widzisz drona, więc obok musi być obserwator, który utrzymuje z nim kontakt wzrokowy i ostrzega przed zagrożeniami."
+        "why": "Tak stanowią przepisy UE: w goglach nie widzisz drona, więc obserwator obok ciebie utrzymuje z nim kontakt wzrokowy. W Polsce czasowe zwolnienie Prezesa ULC (do 31.12.2027) pozwala latać FPV w kategorii otwartej bez obserwatora, ale tylko do 50 m wysokości i w określonej odległości od pilota."
       },
       "observer_where": {
         "q": "Gdzie powinien stać obserwator przy locie FPV?",

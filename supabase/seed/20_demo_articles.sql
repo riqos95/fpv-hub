@@ -49,7 +49,7 @@ Wiele osób zaczyna od małego gotowego drona i symulatora, a do budowy przechod
 
 ## Bezpieczeństwo i przepisy
 
-FPV to lotnictwo — nawet mały dron może zrobić krzywdę. Przed pierwszym lotem na zewnątrz przeczytaj artykuły *Bezpieczeństwo: lista kontrolna przed lotem* i *Przepisy: od czego zacząć*. W goglach nie widzisz otoczenia drona, dlatego w kategorii otwartej potrzebny jest **obserwator**.
+FPV to lotnictwo — nawet mały dron może zrobić krzywdę. Przed pierwszym lotem na zewnątrz przeczytaj artykuły *Bezpieczeństwo: lista kontrolna przed lotem* i *Przepisy: od czego zacząć*. W goglach nie widzisz otoczenia drona, dlatego przepisy UE wymagają **obserwatora** obok pilota. W Polsce do 31.12.2027 obowiązuje zwolnienie Prezesa ULC, które pozwala latać FPV bez obserwatora w określonych granicach (m.in. do 50 m wysokości) — szczegóły w artykule *Przepisy: od czego zacząć*.
 
 ## Słowniczek na start
 
@@ -357,13 +357,13 @@ Zużytych akumulatorów nie wyrzucaj do śmieci. Rozładuj pakiet zgodnie z inst
 Nie gaś wodą płonącego pakietu podłączonego do zasilania. Odsuń się, odetnij zasilanie ładowarki, jeśli to bezpieczne, i wezwij pomoc. Właśnie dlatego ładuje się w miejscu, gdzie ogień nie ma się czym rozprzestrzenić.
 $md$),
   ('a6000000-0000-4000-8000-000000000009', 'long-range-planowanie', 'long-range', 'Long range: planowanie lotu', 'Granice zgodne z przepisami, łącze sterowania i wideo, zapas baterii, failsafe i GPS Rescue oraz lista do planowania lotu.', 'advanced', $md$
-> **Ważne:** w kategorii otwartej (UE, w tym Polska) dron musi pozostawać w zasięgu wzroku — w FPV pilnuje go obserwator stojący obok pilota. Loty poza zasięgiem wzroku (BVLOS) wymagają innej kategorii i zezwoleń. Zobacz *Przepisy: od czego zacząć*.
+> **Ważne:** w kategorii otwartej (UE) dron musi pozostawać w zasięgu wzroku — w FPV pilnuje go obserwator stojący obok pilota. W Polsce do 31.12.2027 zwolnienie Prezesa ULC pozwala latać FPV bez obserwatora, ale tylko do 50 m wysokości i do 200 m (A1/A2) lub 500 m (A3) od pilota. Loty dalej, poza zasięgiem wzroku (BVLOS), wymagają innej kategorii i zezwoleń. Zobacz *Przepisy: od czego zacząć*.
 
 „Long range” w FPV to loty na większe odległości i dłuższe przeloty — nad polami, wzdłuż wybrzeża, w górach. Taki lot wymaga planu: łącze, bateria i zachowanie drona po utracie sygnału muszą być przemyślane, zanim wystartujesz.
 
 ## 1. Granice zgodne z przepisami
 
-Planuj trasę tak, by **obserwator przez cały czas widział drona**. W praktyce oznacza to loty w otwartym terenie, z dobrą widocznością, bez znikania drona za przeszkodami. Sprawdź też strefy przestrzeni powietrznej i zgłoś lot zgodnie z obowiązującymi zasadami.
+Planuj trasę tak, by **obserwator przez cały czas widział drona** — a jeśli latasz bez obserwatora na podstawie zwolnienia ULC, tak, by dron nie wznosił się wyżej niż 50 m i nie oddalał dalej niż 200 m (A1/A2) lub 500 m (A3) od ciebie. W praktyce oznacza to loty w otwartym terenie, z dobrą widocznością, bez znikania drona za przeszkodami. Sprawdź też strefy przestrzeni powietrznej i zgłoś lot zgodnie z obowiązującymi zasadami.
 
 ## 2. Łącze sterowania i wideo
 
@@ -388,7 +388,7 @@ Planuj trasę tak, by **obserwator przez cały czas widział drona**. W praktyce
 
 1. Sprawdź pogodę: wiatr na wysokości bywa dużo silniejszy niż przy ziemi.
 2. Sprawdź strefy i zgłoś lot.
-3. Ustal z obserwatorem trasę i sygnały (np. „wracaj”, „ląduj”).
+3. Jeśli latasz z obserwatorem, ustal z nim trasę i sygnały (np. „wracaj”, „ląduj”).
 4. Naładuj baterie, sprawdź anteny i mocowanie GPS.
 5. Przed startem poczekaj na wystarczającą liczbę satelitów (jeśli używasz GPS Rescue).
 6. Wróć z zapasem — nigdy „na styk”.
@@ -398,7 +398,7 @@ Planuj trasę tak, by **obserwator przez cały czas widział drona**. W praktyce
 Brzęczyk (beeper) uruchamiany po utracie sygnału, ostatnia pozycja GPS w OSD lub nagraniu z gogli oraz osobny lokalizator bardzo ułatwiają szukanie drona po awarii.
 $md$),
   ('a6000000-0000-4000-8000-000000000010', 'freestyle-pierwsze-triki', 'freestyle', 'Freestyle: pierwsze triki', 'Ścieżka nauki od płynnych zakrętów i ósemek po flip, roll, power loop, split-S i nurkowanie, z zasadami bezpieczeństwa.', 'intermediate', $md$
-> Ucz się nowych trików najpierw w symulatorze, a w terenie — z dala od ludzi, z obserwatorem i na wysokości dającej zapas na błąd.
+> Ucz się nowych trików najpierw w symulatorze, a w terenie — z dala od ludzi, z obserwatorem (albo w granicach zwolnienia ULC) i na wysokości dającej zapas na błąd.
 
 Freestyle to swobodne latanie akrobacyjne: płynne przeloty, pętle i obroty wokół przeszkód. Najważniejsza zasada: **najpierw płynność, potem triki**.
 
@@ -427,7 +427,7 @@ Freestyle to swobodne latanie akrobacyjne: płynne przeloty, pętle i obroty wok
 ## Bezpieczeństwo
 
 - Freestyle tylko z dala od ludzi, zwierząt i cudzej własności.
-- Obserwator obok Ciebie — w kategorii otwartej to wymóg przy lotach w goglach.
+- Obserwator obok Ciebie — w kategorii otwartej to zasada UE przy lotach w goglach (w Polsce do 31.12.2027 zwolnienie Prezesa ULC pozwala latać bez niego w określonych granicach).
 - Ustaw **failsafe** i sprawdź go na ziemi.
 - Po kraksie obejrzyj śmigła, ramę i mocowanie baterii, zanim znów wystartujesz.
 $md$),
@@ -516,7 +516,7 @@ Kilka minut kontroli przed lotem zapobiega większości wypadków. Wydrukuj tę 
 - [ ] Zapasowe śmigła, narzędzia, opaski, taśma.
 - [ ] Sprawdzona pogoda: wiatr, opady, temperatura.
 - [ ] Miejsce lotu: strefy przestrzeni powietrznej, zgoda właściciela terenu, odległość od ludzi i zabudowy.
-- [ ] Obserwator, który pojedzie z Tobą (w goglach nie widzisz otoczenia drona).
+- [ ] Obserwator, który pojedzie z Tobą — albo plan lotu w granicach zwolnienia ULC (do 50 m wysokości, 200 m/500 m od pilota).
 
 ## Na miejscu, przed startem
 
@@ -532,7 +532,7 @@ Kilka minut kontroli przed lotem zapobiega większości wypadków. Wydrukuj tę 
 
 ## Podczas lotu
 
-- [ ] Obserwator obok Ciebie, ma drona w zasięgu wzroku i może Cię ostrzec.
+- [ ] Obserwator obok Ciebie, ma drona w zasięgu wzroku i może Cię ostrzec — albo lot bez obserwatora w granicach zwolnienia ULC.
 - [ ] Nie lataj nad ludźmi ani w ich pobliżu.
 - [ ] Obserwuj napięcie i wracaj z zapasem.
 - [ ] Przy słabnącym obrazie lub łączu — zawróć od razu.
@@ -550,7 +550,7 @@ Kilka minut kontroli przed lotem zapobiega większości wypadków. Wydrukuj tę 
 - Jeśli dron spadł w miejscu publicznym lub w pobliżu ludzi — najpierw sprawdź, czy nikomu nic się nie stało.
 - Bateria uszkodzona w kraksie: odłącz, odłóż na niepalne podłoże i obserwuj, czy się nie nagrzewa.
 $md$),
-  ('a6000000-0000-4000-8000-000000000014', 'przepisy-od-czego-zaczac', 'regulations', 'Przepisy: od czego zacząć', 'Oficjalne źródła, rejestracja operatora, szkolenie, obserwator przy lotach w goglach, strefy i DroneTower, obowiązkowe OC. Stan na grudzień 2026.', 'beginner', $md$
+  ('a6000000-0000-4000-8000-000000000014', 'przepisy-od-czego-zaczac', 'regulations', 'Przepisy: od czego zacząć', 'Oficjalne źródła, rejestracja operatora, szkolenie, obserwator i zwolnienie ULC dla FPV, strefy i DroneTower, obowiązkowe OC. Stan na grudzień 2026.', 'beginner', $md$
 > **Stan na grudzień 2026.** Przepisy dotyczące dronów często się zmieniają. Ten artykuł to przewodnik po tematach i źródłach, a nie porada prawna. Przed lotem zawsze sprawdź aktualne informacje na stronach ULC, PAŻP i EASA.
 
 ## Oficjalne źródła
@@ -576,9 +576,18 @@ Dla kategorii otwartej ULC udostępnia **bezpłatne szkolenie online i test** (A
 
 Według informacji urzędowych minimalny wiek samodzielnego pilota drona w Polsce to **14 lat**; młodsze osoby mogą latać pod nadzorem uprawnionej osoby dorosłej. Sprawdź aktualne zasady przed lotem.
 
-## 5. Lot w goglach wymaga obserwatora
+## 5. Lot w goglach: obserwator albo zwolnienie ULC
 
-EASA wyjaśnia, że gogle FPV nie zapewniają widoczności drona (VLOS), dlatego **każdy lot FPV w kategorii otwartej wymaga obserwatora**. Obserwator stoi obok pilota, patrzy na drona i natychmiast ostrzega o zagrożeniach.
+EASA wyjaśnia, że gogle FPV nie zapewniają widoczności drona (VLOS), dlatego według przepisów UE **lot FPV w kategorii otwartej wymaga obserwatora**. Obserwator stoi obok pilota, patrzy na drona i natychmiast ostrzega o zagrożeniach.
+
+**W Polsce obowiązuje czasowe zwolnienie Prezesa ULC** z obowiązku VLOS dla lotów FPV w kategorii otwartej (decyzja z 12.10.2026, ważna od 13.10.2026 do 31.12.2027; wcześniej podobne zwolnienie obowiązywało od 12.02 do 12.10.2026). Pozwala latać w goglach **bez obserwatora**, jeśli:
+
+- dron leci najwyżej **50 m nad ziemią**;
+- w **A1** i **A2** jest nie dalej niż **200 m** w poziomie od pilota;
+- w **A3** jest nie dalej niż **500 m** od pilota, waży poniżej 4 kg, a lot odbywa się co najmniej 150 m od terenów mieszkalnych, handlowych, przemysłowych i rekreacyjnych;
+- spełniasz pozostałe wymagania swojej podkategorii (klasa i masa drona, szkolenie, odległość od ludzi).
+
+Zwolnienie nie znosi warunków stref: jeśli strefa geograficzna wymaga VLOS albo obserwatora, nadal trzeba to spełnić. Warunki mogą się zmienić — przed lotem sprawdź aktualną decyzję na [ulc.gov.pl](https://ulc.gov.pl/drony/odstepstwa-altmoc/fpv). Obserwator wciąż bardzo pomaga, zwłaszcza na początku.
 
 ## 6. Strefy i zgłaszanie lotu
 
@@ -603,7 +612,7 @@ Nagrywasz obraz — szanuj prywatność innych osób. Przed startem uzyskaj zgod
 1. Rejestracja operatora i numer na dronie.
 2. Szkolenie i test dla swojej podkategorii.
 3. Ubezpieczenie OC (dla dronów od 250 g).
-4. Obserwator na każdy lot w goglach.
+4. Obserwator obok ciebie albo lot w granicach zwolnienia ULC dla FPV.
 5. Strefy i zgłoszenie lotu w DroneTower.
 $md$)
 ) as v(id, slug, cat, title, excerpt, level, body)
