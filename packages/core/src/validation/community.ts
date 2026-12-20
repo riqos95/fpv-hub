@@ -30,8 +30,10 @@ export const COMMUNITY_LIMITS = {
 
 /**
  * Limity mediów (plan Free: 1 GB storage i 5 GB transferu miesięcznie).
- * Zdjęcia kompresowane w przeglądarce do WebP (Safari na iPhonie: JPEG); filmy bez transkodowania, więc twardy limit rozmiaru.
- * Te same limity wymusza baza (liczba plików, typy) i bucket (20 MB na plik).
+ * Zdjęcia kompresowane w przeglądarce do WebP (Safari na iPhonie: JPEG).
+ * Filmy do 1 GB są zmniejszane na urządzeniu (WebCodecs: maks. 1280 px, 30 kl./s, bitrate dobrany do długości),
+ * więc w storage zostaje plik do ~18 MB. Bucket nadal przyjmuje najwyżej 20 MB na plik.
+ * Te same limity wymusza baza (liczba plików, typy) i bucket.
  */
 export const POST_MEDIA_LIMITS = {
   maxImages: 4,
@@ -41,7 +43,19 @@ export const POST_MEDIA_LIMITS = {
   imageMaxSide: 1600,
   imageQuality: 0.82,
   imageAcceptedTypes: ["image/jpeg", "image/png", "image/webp"] as const,
+  /** Największy plik wysyłany do storage (limit bucketu). */
   videoMaxBytes: 20 * 1024 * 1024,
+  /** Największy film, jaki można wybrać — przed wysyłką jest zmniejszany. */
+  videoMaxInputBytes: 1024 * 1024 * 1024,
+  /** Docelowy rozmiar po zmniejszeniu (zapas pod limitem bucketu). */
+  videoTargetBytes: 18 * 1024 * 1024,
+  /** Mniejsze filmy w rozdzielczości do `videoMaxSide` są wysyłane bez zmian. */
+  videoKeepOriginalBytes: 8 * 1024 * 1024,
+  videoMaxSide: 1280,
+  videoMaxFps: 30,
+  videoMaxBitrate: 2_500_000,
+  videoMinBitrate: 250_000,
+  videoAudioBitrate: 96_000,
   videoMaxSeconds: 120,
   videoAcceptedTypes: ["video/mp4", "video/webm", "video/quicktime"] as const,
 } as const;
@@ -85,8 +99,30 @@ export function validatePostFiles(files: readonly { type: string; size: number }
   if (images.length > POST_MEDIA_LIMITS.maxImages) return "media.tooManyImages";
   if (videos.length > POST_MEDIA_LIMITS.maxVideos) return "media.tooManyVideos";
   if (images.some((f) => f.size > POST_MEDIA_LIMITS.imageMaxInputBytes)) return "media.imageTooLarge";
-  if (videos.some((f) => f.size > POST_MEDIA_LIMITS.videoMaxBytes)) return "media.videoTooLarge";
+  if (videos.some((f) => f.size > POST_MEDIA_LIMITS.videoMaxInputBytes)) return "media.videoTooLarge";
   return null;
+}
+
+/**
+ * Bitrate obrazu (bit/s) dla zmniejszanego filmu, tak by obraz i dźwięk zmieściły się w `targetBytes`.
+ * Ograniczony z góry (wyżej nie widać różnicy przy 720p) i z dołu (null: film za długi na ten rozmiar).
+ */
+export function videoTargetBitrate(
+  durationSeconds: number,
+  targetBytes: number = POST_MEDIA_LIMITS.videoTargetBytes,
+  withAudio = true,
+): number | null {
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return null;
+  const total = (targetBytes * 8 * 0.95) / durationSeconds; // 5% na kontener
+  const video = Math.floor(total - (withAudio ? POST_MEDIA_LIMITS.videoAudioBitrate : 0));
+  if (video < POST_MEDIA_LIMITS.videoMinBitrate) return null;
+  return Math.min(video, POST_MEDIA_LIMITS.videoMaxBitrate);
+}
+
+/** Czy film trzeba zmniejszyć przed wysyłką (za duży plik albo rozdzielczość). */
+export function videoNeedsCompression(size: number, width: number, height: number): boolean {
+  if (size > POST_MEDIA_LIMITS.videoKeepOriginalBytes) return true;
+  return Math.max(width, height) > POST_MEDIA_LIMITS.videoMaxSide;
 }
 
 const trimmed = (max: number, key: string) =>

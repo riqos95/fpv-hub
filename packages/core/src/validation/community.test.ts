@@ -16,6 +16,8 @@ import {
   tokenizeText,
   validatePostFiles,
   videoExtension,
+  videoNeedsCompression,
+  videoTargetBitrate,
 } from "./community";
 
 const UUID = "3f2b8c1e-1234-4abc-9def-0123456789ab";
@@ -63,13 +65,37 @@ describe("media helpers", () => {
     expect(validatePostFiles([img, img, img, img, img])).toBe("media.tooManyImages");
     expect(validatePostFiles([vid, vid])).toBe("media.tooManyVideos");
     expect(validatePostFiles([{ type: "application/pdf", size: 1 }])).toBe("media.type");
-    expect(validatePostFiles([{ type: "video/mp4", size: POST_MEDIA_LIMITS.videoMaxBytes + 1 }])).toBe("media.videoTooLarge");
+    expect(validatePostFiles([{ type: "video/mp4", size: POST_MEDIA_LIMITS.videoMaxInputBytes + 1 }])).toBe("media.videoTooLarge");
+    // Duże filmy (np. 300 MB) są przyjmowane — zmniejsza je przeglądarka przed wysyłką.
+    expect(validatePostFiles([{ type: "video/mp4", size: 300 * 1024 * 1024 }])).toBeNull();
     expect(validatePostFiles([{ type: "image/png", size: POST_MEDIA_LIMITS.imageMaxInputBytes + 1 }])).toBe("media.imageTooLarge");
   });
   it("builds paths inside the author/post folder", () => {
     expect(postMediaPath("u1", "p1", 2, "webp")).toMatch(/^u1\/p1\/2-\d+\.webp$/);
     expect(videoExtension("video/quicktime")).toBe("mov");
     expect(videoExtension("video/x-msvideo")).toBeNull();
+  });
+});
+
+describe("video compression", () => {
+  it("fits video and audio into the target size", () => {
+    // 2 min: (18 MiB * 8 * 0.95) / 120 s − 96 kb/s audio ≈ 1.1 Mb/s
+    const b = videoTargetBitrate(120)!;
+    expect(b).toBeGreaterThan(1_000_000);
+    expect(b).toBeLessThan(1_300_000);
+    expect(((b + POST_MEDIA_LIMITS.videoAudioBitrate) * 120) / 8).toBeLessThan(POST_MEDIA_LIMITS.videoTargetBytes);
+  });
+  it("caps short clips and rejects impossible targets", () => {
+    expect(videoTargetBitrate(10)).toBe(POST_MEDIA_LIMITS.videoMaxBitrate);
+    expect(videoTargetBitrate(0)).toBeNull();
+    expect(videoTargetBitrate(Number.NaN)).toBeNull();
+    expect(videoTargetBitrate(3600)).toBeNull();
+    expect(videoTargetBitrate(120, POST_MEDIA_LIMITS.videoTargetBytes, false)!).toBeGreaterThan(videoTargetBitrate(120)!);
+  });
+  it("keeps small low-resolution clips as they are", () => {
+    expect(videoNeedsCompression(5 * 1024 * 1024, 1280, 720)).toBe(false);
+    expect(videoNeedsCompression(5 * 1024 * 1024, 1920, 1080)).toBe(true);
+    expect(videoNeedsCompression(50 * 1024 * 1024, 640, 360)).toBe(true);
   });
 });
 

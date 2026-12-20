@@ -61,9 +61,13 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 ## Zasady oszczędnego projektu (wdrażane od Etapu 2)
 
 - Zdjęcia postów: skalowanie w przeglądarce do 1600 px, WebP (zwykle 100–400 KB; Safari na iPhonie nie koduje WebP, więc tam JPEG, zwykle 200–500 KB), maks. 4 na post; awatary 512 px.
-- Filmy: maks. 1 na post, **20 MB i 2 minuty**, bez transkodowania. ⚠️ To największe ryzyko dla limitów:
-  1 GB storage to ok. 50 filmów po 20 MB, a każde obejrzenie filmu zużywa transfer (egress 5 GB/mies.,
-  np. 250 pełnych odtworzeń 20 MB). Gdy społeczność urośnie, zaproponuję linki do YouTube zamiast hostingu filmów.
+- Filmy: maks. 1 na post, wybór pliku **do 1 GB i 2 minut**. Duży film (ponad 8 MB albo powyżej 1280 px) jest
+  zmniejszany w przeglądarce przed wysyłką (biblioteka `mediabunny`, WebCodecs — sprzętowy koder urządzenia, 0 zł):
+  MP4 maks. 1280 px, 30 kl./s, bitrate dobrany do długości tak, by plik miał do ~18 MB (2 min ≈ 1,1 Mb/s).
+  Do storage trafia tylko mała wersja; bucket nadal przyjmuje maks. 20 MB na plik. Gdy przeglądarka nie umie
+  zmniejszyć filmu, przyjmowany jest tylko oryginał do 20 MB. ⚠️ To nadal największe ryzyko dla limitów:
+  1 GB storage to ok. 55–100 filmów, a każde obejrzenie zużywa transfer (egress 5 GB/mies.,
+  np. ok. 280 pełnych odtworzeń 18 MB). Gdy społeczność urośnie, zaproponuję linki do YouTube zamiast hostingu filmów.
 - Limity wysyłki w bazie: 5 plików na post i 30 plików na dobę na użytkownika.
 - Zdjęcia buildów: te same zasady kompresji, bucket `build-media` z limitem 2 MB na plik, maks. 4 zdjęcia na build (8 plików w folderze), 30 plików na dobę.
 - Listy buildów i komponentów: paginacja po 24, koszt i oceny trzymane w tabelach (bez liczenia przy każdym wejściu).

@@ -444,7 +444,7 @@
       "tooManyImages": "Up to 4 photos.",
       "tooManyVideos": "Up to 1 video.",
       "imageTooLarge": "The photo is too large (max 15 MB before resizing).",
-      "videoTooLarge": "The video is too large (max 20 MB)."
+      "videoTooLarge": "The video is too large (max 1 GB)."
     },
     "build": {
       "nameRequired": "Enter a build name.",
@@ -749,11 +749,12 @@
       "category": "Category",
       "body": "Post text",
       "addMedia": "Photos / video",
-      "mediaHint": "Up to 4 photos (JPG, PNG, WebP; resized on your device, GPS metadata removed) and 1 video (MP4, WebM, MOV, up to 20 MB and 2 minutes).",
+      "mediaHint": "Up to 4 photos (JPG, PNG, WebP; resized on your device, GPS metadata removed) and 1 video (MP4, WebM, MOV, up to 1 GB and 2 minutes; large videos are shrunk on your device to about 720p and 18 MB, so only the small version is uploaded).",
       "removeFile": "Remove file",
       "submit": "Publish",
       "submitting": "Publishing…",
       "uploading": "Uploading files ({done}/{total})…",
+      "compressing": "Shrinking video… {percent}%",
       "published": "Post published.",
       "counter": "{count}/{max}"
     },
@@ -880,7 +881,8 @@
       "upload": "File upload failed. The post was not published.",
       "duplicateReport": "You have already reported this content.",
       "imageDecode": "Could not read the image.",
-      "videoTooLong": "The video is too long (max 2 minutes)."
+      "videoTooLong": "The video is too long (max 2 minutes).",
+      "videoCompress": "This browser can’t shrink this video. Try an up-to-date Chrome or Safari, or pick a file up to 20 MB."
     },
     "time": {
       "justNow": "just now"
