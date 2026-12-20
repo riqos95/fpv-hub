@@ -99,6 +99,7 @@ export type DashboardPost = {
   /** Adres pierwszego zdjęcia posta albo null. */
   thumbnail: string | null;
   hasVideo: boolean;
+  videoPreview?: string | null;
 };
 export type DashboardActivity = { posts7d: number; comments7d: number; members: number };
 export type DashboardBuild = {
@@ -268,6 +269,17 @@ function PostThumb({ post }: { post: DashboardPost }) {
           decoding="async"
           className="size-full object-cover"
           data-testid="latest-post-thumb"
+        />
+      ) : post.videoPreview ? (
+        <video
+          src={`${post.videoPreview}#t=0.1`}
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+          aria-hidden
+          className="pointer-events-none size-full object-cover"
+          data-testid="latest-post-video-thumb"
         />
       ) : null}
       {post.hasVideo ? (

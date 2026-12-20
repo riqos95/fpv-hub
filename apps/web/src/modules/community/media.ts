@@ -24,7 +24,7 @@ function drawScaled(bitmap: ImageBitmap, maxSide: number): HTMLCanvasElement {
 }
 
 /** Koduje canvas; jeśli wynik przekracza limit, obniża jakość w tym samym formacie. */
-async function encodeWithin(canvas: HTMLCanvasElement, quality: number, maxBytes: number): Promise<EncodedImage> {
+export async function encodeWithin(canvas: HTMLCanvasElement, quality: number, maxBytes: number): Promise<EncodedImage> {
   let q = quality;
   let out = await encodeCanvas(canvas, q);
   for (let i = 0; i < 3 && out.blob.size > maxBytes; i++) {

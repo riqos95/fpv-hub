@@ -110,6 +110,7 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
         // Miniaturka: pierwsze zdjęcie posta (ten sam plik co w feedzie, więc zwykle jest już w cache przeglądarki).
         const media = [...(p.media ?? [])].sort((a, b) => a.position - b.position);
         const image = media.find((m) => m.kind === "image");
+        const video = media.find((m) => m.kind === "video");
         return {
         id: p.id,
         body: p.body,
@@ -118,8 +119,14 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
         username: p.author?.username ?? null,
         comments: p.comment_count,
         reactions: p.reaction_count,
-        thumbnail: image ? postMediaUrl(baseUrl, image.thumb_path ?? image.path) : null,
-        hasVideo: media.some((m) => m.kind === "video"),
+        thumbnail: image
+          ? postMediaUrl(baseUrl, image.thumb_path ?? image.path)
+          : video?.thumb_path
+            ? postMediaUrl(baseUrl, video.thumb_path)
+            : null,
+        hasVideo: !!video,
+        // Starszy film bez zapisanej klatki: miniaturka z samego pliku (pierwsza klatka).
+        videoPreview: !image && video && !video.thumb_path ? postMediaUrl(baseUrl, video.path) : null,
         };
       }),
       activity: { posts7d: p7.count ?? 0, comments7d: c7.count ?? 0, members: members.count ?? 0 },

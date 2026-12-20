@@ -80,8 +80,9 @@ test.describe("video upload (Supabase)", () => {
   }
 
   const stored = (postText: string) =>
-    sql<{ name: string; size: string; mimetype: string; width: number; height: number }>(
-      `select o.name, o.metadata->>'size' as size, o.metadata->>'mimetype' as mimetype, m.width, m.height
+    sql<{ name: string; size: string; mimetype: string; width: number; height: number; thumb_path: string | null; thumb_size: string | null }>(
+      `select o.name, o.metadata->>'size' as size, o.metadata->>'mimetype' as mimetype, m.width, m.height, m.thumb_path,
+              (select t.metadata->>'size' from storage.objects t where t.bucket_id = 'post-media' and t.name = m.thumb_path) as thumb_size
          from public.posts p
          join public.post_media m on m.post_id = p.id and m.kind = 'video'
          join storage.objects o on o.bucket_id = 'post-media' and o.name = m.path
@@ -105,14 +106,32 @@ test.describe("video upload (Supabase)", () => {
     expect(Number(row!.size)).toBeLessThanOrEqual(20 * 1024 * 1024);
     expect(Number(row!.size)).toBeLessThan(inputSize / 2);
     expect([row!.width, row!.height]).toEqual([1280, 720]);
+    // Klatka filmu zapisana jako miniaturka (plakat) obok filmu.
+    expect(row!.thumb_path).toMatch(/-t\.(webp|jpg)$/);
+    expect(Number(row!.thumb_size)).toBeGreaterThan(0);
+    expect(Number(row!.thumb_size)).toBeLessThanOrEqual(300 * 1024);
 
     // Film w poście da się odtworzyć (przeglądarka odczytuje metadane wysłanego pliku).
     const video = page.getByTestId("post-card").filter({ hasText: text }).first().locator("video");
     await expect(video).toHaveAttribute("src", /\/post-media\/.+\.mp4$/);
+    await expect(video).toHaveAttribute("poster", /\/post-media\/.+-t\.(webp|jpg)$/);
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState >= 1 && v.videoWidth), { timeout: 20_000 }).toBe(1280);
+
+    // Strona główna: najnowsze posty pokazują klatkę filmu jako miniaturkę.
+    await expect
+      .poll(
+        async () => {
+          await page.goto("/pl");
+          const thumb = page.getByTestId("latest-post").filter({ hasText: text }).first().getByTestId("latest-post-thumb");
+          return (await thumb.count()) ? thumb.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth) : 0;
+        },
+        { timeout: 60_000, intervals: [2_000] },
+      )
+      .toBe(640);
   });
 
   test("a small low-resolution video is uploaded unchanged", async ({ page }) => {
+    test.setTimeout(180_000); // strona główna odświeża się co 60 s (ISR)
     await login(page);
     const text = `E2E mały film ${Date.now()}`;
     await publishWithVideo(page, small, text);
@@ -120,5 +139,31 @@ test.describe("video upload (Supabase)", () => {
     const [row] = await stored(text);
     expect(Number(row!.size)).toBe(statSync(small).size);
     expect([row!.width, row!.height]).toEqual([640, 360]);
+    expect(row!.thumb_path).toMatch(/-t\.(webp|jpg)$/);
+
+    // Starszy film bez zapisanej klatki (sprzed tej zmiany): podgląd pierwszej klatki z samego pliku.
+    await sql(`update public.post_media set thumb_path = null where path = '${row!.name}'`);
+    await expect
+      .poll(
+        async () => {
+          await page.goto("/pl");
+          const thumb = page.getByTestId("latest-post").filter({ hasText: text }).first().getByTestId("latest-post-video-thumb");
+          if (!(await thumb.count())) return 0;
+          return thumb.evaluate(
+            (v: HTMLVideoElement) =>
+              new Promise<number>((done) => {
+                if (v.readyState >= 1) return done(v.videoWidth);
+                v.addEventListener("loadedmetadata", () => done(v.videoWidth), { once: true });
+                setTimeout(() => done(0), 10_000);
+              }),
+          );
+        },
+        { timeout: 120_000, intervals: [3_000] },
+      )
+      .toBe(640);
+    await page.goto("/pl/community");
+    const video = page.getByTestId("post-card").filter({ hasText: text }).first().locator("video");
+    await expect(video).toHaveAttribute("src", /\.mp4#t=0\.1$/);
+    await expect(video).not.toHaveAttribute("poster", /.+/);
   });
 });
