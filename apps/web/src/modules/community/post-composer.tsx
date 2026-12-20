@@ -9,6 +9,7 @@ import {
   isAcceptedPostImage,
   postCreateSchema,
   postMediaPath,
+  thumbnailPath,
   validatePostFiles,
 } from "@fpv/core";
 import { POST_MEDIA_BUCKET } from "@fpv/db";
@@ -24,7 +25,7 @@ import { useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { useMessage } from "@/modules/auth/form-parts";
 import { createPostAction, deletePostAction, publishPostAction } from "./actions";
-import { compressPostImage, uploadImageWithThumb } from "./media";
+import { compressPostImage, type EncodedImage, uploadImageWithThumb } from "./media";
 
 type Picked = { file: File; preview: string; kind: "image" | "video" };
 
@@ -110,6 +111,7 @@ export function PostComposer() {
         width: number | null;
         height: number | null;
         image?: Awaited<ReturnType<typeof compressPostImage>>;
+        poster?: EncodedImage | null;
       }[] = [];
       for (const f of files) {
         if (f.kind === "image") {
@@ -130,6 +132,7 @@ export function PostComposer() {
             type: video.type,
             width: video.width || null,
             height: video.height || null,
+            poster: video.poster,
           });
         }
       }
@@ -157,6 +160,14 @@ export function PostComposer() {
               .from(POST_MEDIA_BUCKET)
               .upload(path, p.blob, { contentType: p.type, upsert: false, cacheControl: "31536000" });
             if (error) throw new Error("community.errors.upload");
+            // Miniaturka filmu (klatka): opcjonalna — błąd wysyłki nie blokuje posta.
+            if (p.poster) {
+              const posterPath = thumbnailPath(path, imageExtension(p.poster.type) ?? "webp");
+              const res = await supabase.storage
+                .from(POST_MEDIA_BUCKET)
+                .upload(posterPath, p.poster.blob, { contentType: p.poster.type, upsert: false, cacheControl: "31536000" });
+              if (!res.error) thumbPath = posterPath;
+            }
           }
           items.push({ kind: p.kind, path, thumb_path: thumbPath, position: i, width: p.width, height: p.height });
           setBusy({ done: i + 1, total: prepared.length });

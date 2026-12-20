@@ -2,10 +2,12 @@ import {
   isAcceptedPostVideo,
   POST_MEDIA_LIMITS,
   scaleToFit,
+  THUMBNAIL_LIMITS,
   videoExtension,
   videoNeedsCompression,
   videoTargetBitrate,
 } from "@fpv/core";
+import { encodeWithin, type EncodedImage } from "./media";
 
 export type PreparedVideo = {
   blob: Blob;
@@ -15,17 +17,48 @@ export type PreparedVideo = {
   height: number | null;
   /** true: plik został zmniejszony na urządzeniu. */
   compressed: boolean;
+  /** Klatka z filmu jako miniaturka (WebP/JPEG, maks. 640 px); null, gdy nie udało się jej odczytać. */
+  poster: EncodedImage | null;
 };
+
+type Mediabunny = typeof import("mediabunny");
+type VideoTrack = NonNullable<Awaited<ReturnType<InstanceType<Mediabunny["Input"]>["getPrimaryVideoTrack"]>>>;
+
+/** Klatka z ok. 1 s filmu (FPV: pierwsze klatki bywają czarne albo z OSD startu) zapisana jak miniatura zdjęcia. */
+async function grabPoster(mb: Mediabunny, track: VideoTrack, duration: number): Promise<EncodedImage | null> {
+  try {
+    const size = scaleToFit(track.displayWidth, track.displayHeight, THUMBNAIL_LIMITS.maxSide);
+    const sink = new mb.CanvasSink(track, { width: even(size.width), height: even(size.height), fit: "contain", poolSize: 1 });
+    const start = await track.getFirstTimestamp();
+    const offset = Number.isFinite(duration) && duration > 0 ? Math.min(1, duration / 3) : 0;
+    const frame = (await sink.getCanvas(start + offset)) ?? (await sink.getCanvas(start));
+    if (!frame) return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = frame.canvas.width;
+    canvas.height = frame.canvas.height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.drawImage(frame.canvas, 0, 0);
+    return await encodeWithin(canvas, THUMBNAIL_LIMITS.quality, THUMBNAIL_LIMITS.maxUploadBytes);
+  } catch {
+    return null;
+  }
+}
 
 /** Błąd z kluczem i18n, który formularz pokazuje użytkownikowi. */
 class VideoError extends Error {}
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
-function originalIfAllowed(file: File, width: number | null, height: number | null): PreparedVideo | null {
+function originalIfAllowed(
+  file: File,
+  width: number | null,
+  height: number | null,
+  poster: EncodedImage | null,
+): PreparedVideo | null {
   const ext = videoExtension(file.type);
   if (!ext || !isAcceptedPostVideo(file.type) || file.size > POST_MEDIA_LIMITS.videoMaxBytes) return null;
-  return { blob: file, type: file.type, ext, width, height, compressed: false };
+  return { blob: file, type: file.type, ext, width, height, compressed: false, poster };
 }
 
 /**
@@ -39,6 +72,7 @@ export async function prepareVideo(file: File, onProgress: (fraction: number) =>
   const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
   let width: number | null = null;
   let height: number | null = null;
+  let poster: EncodedImage | null = null;
   try {
     const duration = await input.computeDuration();
     if (duration > POST_MEDIA_LIMITS.videoMaxSeconds) throw new VideoError("community.errors.videoTooLong");
@@ -46,9 +80,10 @@ export async function prepareVideo(file: File, onProgress: (fraction: number) =>
     if (!videoTrack) throw new Error("no video track");
     width = videoTrack.displayWidth;
     height = videoTrack.displayHeight;
+    poster = await grabPoster(mb, videoTrack, duration);
 
     if (!videoNeedsCompression(file.size, width, height)) {
-      const original = originalIfAllowed(file, width, height);
+      const original = originalIfAllowed(file, width, height, poster);
       if (original) return original;
     }
 
@@ -118,16 +153,16 @@ export async function prepareVideo(file: File, onProgress: (fraction: number) =>
       if (blob.size <= POST_MEDIA_LIMITS.videoMaxBytes) {
         // Mały film, który po kompresji urósł: zostaje oryginał.
         if (file.size <= blob.size) {
-          const original = originalIfAllowed(file, width, height);
+          const original = originalIfAllowed(file, width, height, poster);
           if (original) return original;
         }
-        return { blob, type: "video/mp4", ext: "mp4", width: outW, height: outH, compressed: true };
+        return { blob, type: "video/mp4", ext: "mp4", width: outW, height: outH, compressed: true, poster };
       }
     }
     throw new Error("output too large");
   } catch (err) {
     if (err instanceof VideoError) throw new Error(err.message);
-    const original = originalIfAllowed(file, width, height);
+    const original = originalIfAllowed(file, width, height, poster);
     if (original) return original;
     throw new Error("community.errors.videoCompress");
   } finally {
