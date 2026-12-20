@@ -444,7 +444,7 @@
       "tooManyImages": "Maksymalnie 4 zdjęcia.",
       "tooManyVideos": "Maksymalnie 1 film.",
       "imageTooLarge": "Zdjęcie jest za duże (maks. 15 MB przed zmniejszeniem).",
-      "videoTooLarge": "Film jest za duży (maks. 20 MB)."
+      "videoTooLarge": "Film jest za duży (maks. 1 GB)."
     },
     "build": {
       "nameRequired": "Podaj nazwę buildu.",
@@ -749,11 +749,12 @@
       "category": "Kategoria",
       "body": "Treść posta",
       "addMedia": "Zdjęcia / film",
-      "mediaHint": "Do 4 zdjęć (JPG, PNG, WebP; zmniejszane na Twoim urządzeniu, bez metadanych GPS) i 1 film (MP4, WebM, MOV, do 20 MB i 2 minut).",
+      "mediaHint": "Do 4 zdjęć (JPG, PNG, WebP; zmniejszane na Twoim urządzeniu, bez metadanych GPS) i 1 film (MP4, WebM, MOV, do 1 GB i 2 minut; duży film zmniejszamy na Twoim urządzeniu do ok. 720p i 18 MB, więc na serwer trafia tylko mała wersja).",
       "removeFile": "Usuń plik",
       "submit": "Opublikuj",
       "submitting": "Publikuję…",
       "uploading": "Wysyłam pliki ({done}/{total})…",
+      "compressing": "Zmniejszam film… {percent}%",
       "published": "Opublikowano post.",
       "counter": "{count}/{max}"
     },
@@ -880,7 +881,8 @@
       "upload": "Nie udało się wysłać pliku. Post nie został opublikowany.",
       "duplicateReport": "Ta treść została już przez Ciebie zgłoszona.",
       "imageDecode": "Nie udało się odczytać zdjęcia.",
-      "videoTooLong": "Film jest za długi (maks. 2 minuty)."
+      "videoTooLong": "Film jest za długi (maks. 2 minuty).",
+      "videoCompress": "Ta przeglądarka nie potrafi zmniejszyć tego filmu. Spróbuj w aktualnym Chrome albo Safari lub wybierz plik do 20 MB."
     },
     "time": {
       "justNow": "przed chwilą"

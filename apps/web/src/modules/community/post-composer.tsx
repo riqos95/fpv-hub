@@ -10,7 +10,6 @@ import {
   postCreateSchema,
   postMediaPath,
   validatePostFiles,
-  videoExtension,
 } from "@fpv/core";
 import { POST_MEDIA_BUCKET } from "@fpv/db";
 import { Film, ImagePlus, Loader2, Send, X } from "lucide-react";
@@ -25,7 +24,7 @@ import { useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { useMessage } from "@/modules/auth/form-parts";
 import { createPostAction, deletePostAction, publishPostAction } from "./actions";
-import { compressPostImage, readVideoInfo, uploadImageWithThumb } from "./media";
+import { compressPostImage, uploadImageWithThumb } from "./media";
 
 type Picked = { file: File; preview: string; kind: "image" | "video" };
 
@@ -41,7 +40,7 @@ export function PostComposer() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  const [busy, setBusy] = useState<null | { done: number; total: number }>(null);
+  const [busy, setBusy] = useState<null | { done: number; total: number; compress?: number }>(null);
 
   // Zwolnienie podglądów (object URL) przy odmontowaniu.
   const filesRef = useRef(files);
@@ -102,7 +101,7 @@ export function PostComposer() {
     setBusy({ done: 0, total: files.length });
     let postId: string | null = null;
     try {
-      // 1. Przygotowanie plików na urządzeniu (kompresja zdjęć, sprawdzenie długości filmu).
+      // 1. Przygotowanie plików na urządzeniu (kompresja zdjęć; film: sprawdzenie długości i zmniejszenie).
       const prepared: {
         blob: Blob;
         kind: "image" | "video";
@@ -118,15 +117,19 @@ export function PostComposer() {
           if (!img) throw new Error("community.errors.imageDecode");
           prepared.push({ blob: img.blob, kind: "image", ext: imageExtension(img.type) ?? "webp", type: img.type, width: img.width, height: img.height, image: img });
         } else {
-          const info = await readVideoInfo(f.file);
-          if (info.duration > POST_MEDIA_LIMITS.videoMaxSeconds) throw new Error("community.errors.videoTooLong");
+          setBusy({ done: 0, total: files.length, compress: 0 });
+          const { prepareVideo } = await import("./video-compress");
+          const video = await prepareVideo(f.file, (p) =>
+            setBusy({ done: 0, total: files.length, compress: Math.round(p * 100) }),
+          );
+          setBusy({ done: 0, total: files.length });
           prepared.push({
-            blob: f.file,
+            blob: video.blob,
             kind: "video",
-            ext: videoExtension(f.file.type) ?? "mp4",
-            type: f.file.type,
-            width: info.width || null,
-            height: info.height || null,
+            ext: video.ext,
+            type: video.type,
+            width: video.width || null,
+            height: video.height || null,
           });
         }
       }
@@ -256,11 +259,13 @@ export function PostComposer() {
             </span>
             <Button type="submit" disabled={!!busy}>
               {busy ? <Loader2 className="animate-spin" aria-hidden /> : <Send aria-hidden />}
-              {busy && busy.total > 0
-                ? t("composer.uploading", { done: busy.done, total: busy.total })
-                : busy
-                  ? t("composer.submitting")
-                  : t("composer.submit")}
+              {busy && busy.compress !== undefined
+                ? t("composer.compressing", { percent: busy.compress })
+                : busy && busy.total > 0
+                  ? t("composer.uploading", { done: busy.done, total: busy.total })
+                  : busy
+                    ? t("composer.submitting")
+                    : t("composer.submit")}
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">{t("composer.mediaHint")}</p>
