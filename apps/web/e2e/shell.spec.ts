@@ -26,9 +26,11 @@ test.describe("i18n routing", () => {
 test.describe("dashboard", () => {
   test("renders all sections and calculator shortcuts", async ({ page }) => {
     await page.goto("/pl");
-    for (const s of ["latestPosts", "popularBuilds", "newComponents", "featuredGuides", "calculators", "activity", "news"]) {
+    for (const s of ["latestPosts", "popularBuilds", "newComponents", "featuredGuides", "calculators", "news"]) {
       await expect(page.getByTestId(`section-${s}`)).toBeVisible();
     }
+    // Aktywność społeczności jest na razie ukryta (SHOW_COMMUNITY_ACTIVITY).
+    await expect(page.getByTestId("section-activity")).toHaveCount(0);
     await expect(page.getByTestId("section-calculators").getByRole("link")).toHaveCount(7);
   });
 

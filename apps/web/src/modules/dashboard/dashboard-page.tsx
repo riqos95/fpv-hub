@@ -102,6 +102,13 @@ export type DashboardPost = {
   videoPreview?: string | null;
 };
 export type DashboardActivity = { posts7d: number; comments7d: number; members: number };
+
+/**
+ * Karta „Aktywność społeczności” (posty i komentarze z 7 dni, liczba członków).
+ * Ukryta na start: przy małej liczbie użytkowników zera mogą zniechęcać do rejestracji.
+ * Zmień na true, gdy społeczność urośnie.
+ */
+export const SHOW_COMMUNITY_ACTIVITY = false;
 export type DashboardBuild = {
   id: string;
   name: string;
@@ -524,7 +531,8 @@ export function DashboardPage({
             </CardContent>
           </Card>
           {news ? <NewsCard news={news} /> : <FeedSection section="news" icon={Megaphone} stage={7} />}
-          {activity ? <ActivityCard activity={activity} /> : <FeedSection section="activity" icon={Activity} moduleId="community" stage={3} />}
+          {SHOW_COMMUNITY_ACTIVITY &&
+            (activity ? <ActivityCard activity={activity} /> : <FeedSection section="activity" icon={Activity} moduleId="community" stage={3} />)}
         </div>
       </div>
     </div>
