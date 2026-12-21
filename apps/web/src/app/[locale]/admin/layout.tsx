@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SectionMessages } from "@/i18n/section-messages";
 import { Link } from "@/i18n/navigation";
 import { AdminNav } from "@/modules/admin/nav";
 import { getAdminContext, requireAdmin } from "@/modules/admin/server";
@@ -57,17 +58,19 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
     ready.supabase.from("feedback").select("id", { count: "exact", head: true }).eq("status", "new"),
   ]);
   return (
-    <div className="animate-fade-up grid gap-6 lg:grid-cols-[14rem_1fr]">
-      <div className="min-w-0 space-y-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-          <Badge variant={ctx.role === "owner" ? "default" : "muted"} data-testid="admin-role">
-            {t(`roles.${ready.role}`)}
-          </Badge>
+    <SectionMessages namespace="admin">
+      <div className="animate-fade-up grid gap-6 lg:grid-cols-[14rem_1fr]">
+        <div className="min-w-0 space-y-4">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+            <Badge variant={ctx.role === "owner" ? "default" : "muted"} data-testid="admin-role">
+              {t(`roles.${ready.role}`)}
+            </Badge>
+          </div>
+          <AdminNav isOwner={ready.role === "owner"} openReports={count ?? null} pendingSubmissions={pending.count ?? null} newFeedback={feedback.count ?? null} />
         </div>
-        <AdminNav isOwner={ready.role === "owner"} openReports={count ?? null} pendingSubmissions={pending.count ?? null} newFeedback={feedback.count ?? null} />
+        <div className="min-w-0 space-y-6">{children}</div>
       </div>
-      <div className="min-w-0 space-y-6">{children}</div>
-    </div>
+    </SectionMessages>
   );
 }

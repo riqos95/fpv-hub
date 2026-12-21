@@ -92,7 +92,7 @@ export function PostCard({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               {author ? (
-                <Link href={`/u/${author.username}`} className="truncate font-medium hover:underline">
+                <Link prefetch={false} href={`/u/${author.username}`} className="truncate font-medium hover:underline">
                   {name}
                 </Link>
               ) : (

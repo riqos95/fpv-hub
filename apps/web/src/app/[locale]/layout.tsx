@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/app-shell";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
+import { sharedMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { ogLocale } from "@/lib/og/meta";
 import { getSiteUrl, getSupabaseEnv } from "@/lib/supabase/env";
@@ -63,7 +64,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className={bodyFont.variable}>
       <head>{supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} />}</head>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={sharedMessages(await getMessages())}>
           <AppShell>{children}</AppShell>
           <ServiceWorkerRegister />
         </NextIntlClientProvider>

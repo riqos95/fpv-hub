@@ -1,7 +1,7 @@
 "use client";
 
 import { VAPID_PUBLIC_KEY } from "@fpv/core";
-import { getBrowserClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/lazy";
 import { isIos, isStandalone } from "./install";
 
 /**
@@ -39,7 +39,7 @@ function keyBytes(): Uint8Array<ArrayBuffer> {
 /** Zapisuje subskrypcję tego urządzenia na zalogowanym koncie (przejmuje ją, jeśli należała do innego). */
 async function save(sub: PushSubscription, locale: string): Promise<void> {
   const json = sub.toJSON();
-  const supabase = getBrowserClient();
+  const supabase = await loadBrowserClient();
   if (!supabase || !json.endpoint || !json.keys?.p256dh || !json.keys.auth) throw new Error("push");
   const { error } = await supabase.rpc("save_push_subscription", {
     p_endpoint: json.endpoint,
@@ -82,7 +82,8 @@ export async function disablePush(): Promise<void> {
   const sub = await currentSubscription();
   if (!sub) return;
   const { endpoint } = sub;
-  await Promise.all([sub.unsubscribe(), getBrowserClient()?.from("push_subscriptions").delete().eq("endpoint", endpoint)]);
+  const supabase = await loadBrowserClient();
+  await Promise.all([sub.unsubscribe(), supabase?.from("push_subscriptions").delete().eq("endpoint", endpoint)]);
 }
 
 /** Po zalogowaniu: subskrypcja urządzenia ma należeć do aktualnego konta. */

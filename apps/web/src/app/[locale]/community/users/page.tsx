@@ -54,7 +54,7 @@ export default async function UsersSearchPage({ params, searchParams }: PageProp
         <ul className="space-y-2" data-testid="user-results">
           {results.map((p) => (
             <li key={p.id}>
-              <Link href={`/u/${p.username}`} className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 hover:bg-surface-2">
+              <Link prefetch={false} href={`/u/${p.username}`} className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 hover:bg-surface-2">
                 <Avatar src={avatarUrl(env.url, p.avatar_path)} name={p.display_name ?? p.username} />
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{p.display_name ?? p.username}</span>

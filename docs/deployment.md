@@ -31,6 +31,10 @@ Twoich kont robisz Ty, w panelach Vercel / Supabase. Żaden klucz nie trafia do 
 4. Nie włączaj płatnych dodatków (Speed Insights Pro, Web Analytics Plus, dodatkowe regiony funkcji itp.).
    Plan Hobby nie ma automatycznych opłat — po przekroczeniu limitu projekt jest wstrzymywany, a nie obciążany.
 
+**Region serwera:** `apps/web/vercel.json` ustawia `dub1` (Dublin), tuż obok bazy Supabase (eu-west-1). Domyślny region Vercela
+to USA (`iad1`), a wtedy każde zapytanie do bazy leci przez ocean. Jeden wybrany region jest w planie Hobby bez opłat.
+Przy przeniesieniu bazy zmień też ten region.
+
 ## 3. Codzienny przepływ
 
 - Każda gałąź (`claude/etap-N`) dostaje **podgląd** (Preview) — tam sprawdzasz zmiany.

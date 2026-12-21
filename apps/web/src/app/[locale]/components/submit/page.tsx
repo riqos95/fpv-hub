@@ -8,6 +8,7 @@ import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link, redirect } from "@/i18n/navigation";
+import { SectionMessages } from "@/i18n/section-messages";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { PartThumb } from "@/modules/catalog/part-thumb";
 import { DeleteSubmissionButton, SubmitComponentForm } from "@/modules/catalog/submit-form";
@@ -49,7 +50,10 @@ export default async function Page({ params }: PageProps<"/[locale]/components/s
       </Alert>
       <Card>
         <CardContent className="pt-5">
-          <SubmitComponentForm categories={options} />
+          {/* Formularz dzieli etykiety pól z panelem admina. */}
+          <SectionMessages namespace="admin">
+            <SubmitComponentForm categories={options} />
+          </SectionMessages>
         </CardContent>
       </Card>
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { avatarUrl, getOwnRole, getProfileById, type AppRole } from "@fpv/db";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "@/i18n/navigation";
-import { getSupabaseEnv } from "./supabase/env";
-import { getBrowserClient } from "./supabase/client";
+import { getSupabaseEnv, isSupabaseConfigured } from "./supabase/env";
+import { hasSessionCookie, loadBrowserClient } from "./supabase/lazy";
 
 /**
  * Stan sesji dla interfejsu (nawigacja, menu użytkownika). NIE służy do autoryzacji:
@@ -23,28 +23,32 @@ const LOADING: NavSession = { ...ANONYMOUS, status: "loading" };
 const SessionContext = createContext<NavSession>(ANONYMOUS);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<NavSession>(() => (getBrowserClient() ? LOADING : ANONYMOUS));
+  const [session, setSessionNow] = useState<NavSession>(() => (isSupabaseConfigured() ? LOADING : ANONYMOUS));
+  // Przejście, nie pilna zmiana: pilna przerwałaby uruchamianie treści, która dopiero dochodzi z serwera
+  // (React rysowałby ją od nowa i zostawiał w dokumencie ukrytą kopię).
+  const setSession = useCallback((s: NavSession) => startTransition(() => setSessionNow(s)), []);
   const pathname = usePathname();
   // Id użytkownika, dla którego pokazujemy stan; null = anonim, undefined = jeszcze nie wczytano.
   const loadedFor = useRef<string | null | undefined>(undefined);
-  const loadRef = useRef<(userId: string | null) => Promise<void>>(async () => {});
+  const syncRef = useRef<() => Promise<void>>(async () => {});
 
   useEffect(() => {
-    const supabase = getBrowserClient();
     const env = getSupabaseEnv();
-    if (!supabase || !env) return;
+    if (!env) return;
     let cancelled = false;
+    let connecting: ReturnType<typeof connect> | null = null;
+    let unsubscribe = () => {};
 
-    async function load(userId: string | null) {
-      if (!supabase || !env) return;
+    async function load(supabase: NonNullable<Awaited<ReturnType<typeof loadBrowserClient>>> | null, userId: string | null) {
       loadedFor.current = userId;
-      if (!userId) {
+      if (!userId || !supabase || !env) {
         if (!cancelled) setSession(ANONYMOUS);
         return;
       }
       try {
         const [profile, role] = await Promise.all([getProfileById(supabase, userId), getOwnRole(supabase, userId)]);
-        if (cancelled) return;
+        // W trakcie wczytywania ktoś mógł się wylogować albo zmienić konto.
+        if (cancelled || loadedFor.current !== userId) return;
         setSession({
           status: "authenticated",
           isAuthenticated: true,
@@ -64,28 +68,53 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    loadRef.current = load;
-    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
-      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
-        // Poza callbackiem (zalecenie Supabase: bez await w onAuthStateChange).
-        setTimeout(() => void load(s?.user.id ?? null), 0);
+    /** Pierwsze użycie klienta: subskrypcja od razu zgłasza bieżącą sesję (INITIAL_SESSION). */
+    async function connect() {
+      const supabase = await loadBrowserClient();
+      if (!supabase || cancelled) return null;
+      const { data } = supabase.auth.onAuthStateChange((event, s) => {
+        if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+          // Poza callbackiem (zalecenie Supabase: bez await w onAuthStateChange).
+          setTimeout(() => void load(supabase, s?.user.id ?? null), 0);
+        }
+      });
+      unsubscribe = () => data.subscription.unsubscribe();
+      return supabase;
+    }
+
+    /**
+     * Logowanie i wylogowanie dzieją się w akcjach serwera (ciasteczka zmienia serwer), więc klient nie
+     * dostaje zdarzenia. Po każdej nawigacji porównujemy ciasteczka ze stanem menu. Gość (bez ciasteczka
+     * sesji) w ogóle nie pobiera klienta Supabase.
+     */
+    syncRef.current = async () => {
+      if (!connecting) {
+        if (!hasSessionCookie()) {
+          if (loadedFor.current !== null) await load(null, null);
+          return;
+        }
+        connecting = connect();
+        // Brak sieci przy pobieraniu klienta: spróbujemy przy następnej nawigacji.
+        await connecting.catch(() => {
+          connecting = null;
+          if (!cancelled) setSession(ANONYMOUS);
+        });
+        return;
       }
-    });
+      const supabase = await connecting.catch(() => null);
+      if (!supabase || loadedFor.current === undefined) return;
+      const { data } = await supabase.auth.getSession();
+      const id = data.session?.user.id ?? null;
+      if (id !== loadedFor.current) await load(supabase, id);
+    };
     return () => {
       cancelled = true;
-      sub.subscription.unsubscribe();
+      unsubscribe();
     };
-  }, []);
+  }, [setSession]);
 
-  // Logowanie i wylogowanie dzieją się w akcjach serwera (ciasteczka zmienia serwer), więc
-  // klient nie dostaje zdarzenia. Po każdej nawigacji porównujemy sesję z ciasteczek ze stanem menu.
   useEffect(() => {
-    const supabase = getBrowserClient();
-    if (!supabase || loadedFor.current === undefined) return;
-    void supabase.auth.getSession().then(({ data }) => {
-      const id = data.session?.user.id ?? null;
-      if (id !== loadedFor.current) void loadRef.current(id);
-    });
+    void syncRef.current();
   }, [pathname]);
 
   return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>;

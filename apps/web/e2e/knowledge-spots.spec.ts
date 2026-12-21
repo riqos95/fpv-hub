@@ -96,9 +96,11 @@ test.describe("knowledge base & spots (Supabase)", () => {
     await page.getByLabel("Szukaj").fill("failsafe");
     await page.getByRole("button", { name: "Szukaj" }).click();
     await expect(page).toHaveURL(/q=failsafe/);
-    expect(await cards.count()).toBeGreaterThanOrEqual(2);
+    await expect(cards.nth(1)).toBeVisible();
     await page.getByLabel("Poziom").selectOption("advanced");
     await page.getByRole("button", { name: "Szukaj" }).click();
+    await expect(page).toHaveURL(/level=advanced/);
+    await expect(cards.first()).toBeVisible();
     for (const text of await cards.allInnerTexts()) expect(text).toContain("Zaawansowany");
   });
 
@@ -293,7 +295,7 @@ test.describe("knowledge base & spots (Supabase)", () => {
 
     // Filtry mapy.
     await p.goto("/pl/spots?terrain=field&access=permission");
-    await expect(p.getByTestId("spot-list")).toContainText(spotName);
+    await expect(p.locator("#main").getByTestId("spot-list")).toContainText(spotName);
     await p.goto("/pl/spots?terrain=forest");
     await expect(p.getByTestId("spot-list").getByText(spotName)).toHaveCount(0);
     await s.close();

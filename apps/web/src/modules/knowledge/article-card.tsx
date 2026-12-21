@@ -22,7 +22,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
   const locale = useLocale();
   return (
     <Card className="h-full transition-colors hover:border-accent/40">
-      <Link href={`/knowledge/${article.slug}`} className="flex h-full flex-col gap-2 p-4" data-testid="article-card">
+      <Link prefetch={false} href={`/knowledge/${article.slug}`} className="flex h-full flex-col gap-2 p-4" data-testid="article-card">
         <span className="flex flex-wrap items-center gap-1.5">
           {article.category && <Badge variant="muted">{categoryName(article.category, locale)}</Badge>}
           <LevelBadge level={article.level} />
