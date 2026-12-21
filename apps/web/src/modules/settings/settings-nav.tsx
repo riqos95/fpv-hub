@@ -1,6 +1,6 @@
 "use client";
 
-import { Shield, UserRound } from "lucide-react";
+import { Bell, Shield, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,7 @@ import { SignOutButton } from "@/modules/auth/sign-out-button";
 
 const ITEMS = [
   { href: "/settings/profile", key: "profile", icon: UserRound },
+  { href: "/settings/notifications", key: "notifications", icon: Bell },
   { href: "/settings/security", key: "security", icon: Shield },
 ] as const;
 
@@ -16,7 +17,7 @@ export function SettingsNav() {
   const pathname = usePathname();
   return (
     <div className="flex flex-wrap gap-2 lg:flex-col">
-      <nav aria-label={t("title")} className="flex gap-2 lg:flex-col">
+      <nav aria-label={t("title")} className="contents">
         {ITEMS.map(({ href, key, icon: Icon }) => {
           const active = pathname === href;
           return (

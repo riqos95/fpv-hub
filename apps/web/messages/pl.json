@@ -533,7 +533,8 @@
   "settings": {
     "title": "Ustawienia",
     "profile": "Profil",
-    "security": "Bezpieczeństwo"
+    "security": "Bezpieczeństwo",
+    "notifications": "Powiadomienia"
   },
   "profile": {
     "details": "Dane profilu",
@@ -2693,6 +2694,27 @@
         "title": "Dodaj zdjęcie profilowe",
         "text": "Łatwiej Cię rozpoznać"
       }
+    }
+  },
+  "push": {
+    "title": "Powiadomienia na telefon",
+    "description": "Damy znać, gdy ktoś skomentuje Twój post, build, artykuł lub miejscówkę, odpowie na Twój komentarz albo zacznie Cię obserwować.",
+    "enable": "Włącz na tym urządzeniu",
+    "enabling": "Włączam…",
+    "disable": "Wyłącz na tym urządzeniu",
+    "on": "Włączone na tym urządzeniu.",
+    "test": "Wyślij próbne powiadomienie",
+    "testSent": "Wysłano. Powinno pojawić się w ciągu kilkunastu sekund.",
+    "perDevice": "Ustawienie dotyczy tylko tego urządzenia. Wylogowanie wyłącza na nim powiadomienia.",
+    "ios": "Na iPhonie i iPadzie powiadomienia działają tylko w aplikacji dodanej do ekranu początkowego.",
+    "iosLink": "Zobacz, jak ją zainstalować",
+    "denied": "Powiadomienia są zablokowane dla tej strony. Odblokuj je w ustawieniach przeglądarki albo telefonu (Powiadomienia → FPV HUB) i wróć tutaj.",
+    "unsupported": "Ta przeglądarka nie obsługuje powiadomień. Spróbuj w Chrome, Edge albo Firefoksie.",
+    "offer": "Chcesz wiedzieć od razu, gdy ktoś Ci odpisze?",
+    "errors": {
+      "failed": "Nie udało się włączyć powiadomień. Sprawdź połączenie i spróbuj ponownie.",
+      "rate": "Poczekaj pół minuty przed kolejną próbą.",
+      "test": "Nie udało się wysłać próbnego powiadomienia. Wyłącz powiadomienia, włącz je ponownie i spróbuj jeszcze raz."
     }
   }
 }

@@ -8,6 +8,7 @@
  *    zalogowanego użytkownika. Gdy sieci brak — statyczna strona /offline.html.
  *  - Żądania do Supabase (API, Auth, Storage) i każde inne cross-origin: SW ich nie dotyka.
  *  - Metody inne niż GET: SW ich nie dotyka.
+ *  - Powiadomienia (Web Push): pokazujemy treść z serwera, a kliknięcie otwiera adres w naszej domenie.
  * Zmiana VERSION usuwa stare cache przy aktywacji.
  */
 const VERSION = "v2";
@@ -85,4 +86,53 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(request));
   }
   // Pozostałe (RSC, /api, manifest, sw.js): zwykła sieć.
+});
+
+// ---------------------------------------------------------------- powiadomienia na telefon
+/** Tylko ścieżki w naszej domenie; cokolwiek innego prowadzi na stronę główną. */
+function ownUrl(url) {
+  try {
+    const u = new URL(url || "/", self.location.origin);
+    return u.origin === self.location.origin ? u.href : self.location.origin;
+  } catch {
+    return self.location.origin;
+  }
+}
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    // Nieczytelna treść: i tak pokazujemy powiadomienie (wymaga tego iPhone).
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "FPV HUB", {
+      body: data.body || "",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/badge-96.png",
+      tag: data.tag,
+      data: { url: ownUrl(data.url) },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = ownUrl(event.notification.data && event.notification.data.url);
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of windows) {
+        try {
+          await client.focus();
+          await client.navigate(url);
+          return;
+        } catch {
+          // Okna nie da się przejąć: próbujemy następne albo otwieramy nowe.
+        }
+      }
+      await self.clients.openWindow(url);
+    })(),
+  );
 });

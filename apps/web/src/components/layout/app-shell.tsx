@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { PushSync } from "@/components/pwa/push-sync";
 import { SessionProvider } from "@/lib/session";
 import { BottomNav } from "./bottom-nav";
 import { MobileHeader } from "./mobile-header";
@@ -29,6 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </footer>
       </div>
       <BottomNav />
+      <PushSync />
     </SessionProvider>
   );
 }

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
+import { disablePush } from "@/components/pwa/push";
 import { cn } from "@/lib/utils";
 import { signOutAction, signOutOnServer } from "./actions";
 
@@ -19,6 +20,8 @@ export function SignOutForm({ children, onDone }: { children: (pending: boolean)
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     startTransition(async () => {
+      // To urządzenie nie może dalej dostawać powiadomień wylogowanej osoby (najwyżej 2 s czekania).
+      await Promise.race([disablePush().catch(() => undefined), new Promise((r) => setTimeout(r, 2000))]);
       await signOutOnServer();
       await getBrowserClient()?.auth.signOut({ scope: "local" });
       onDone?.();
