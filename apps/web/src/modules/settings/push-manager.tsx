@@ -8,7 +8,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
-import { getBrowserClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/lazy";
 
 type ErrorKey = "failed" | "rate" | "test";
 
@@ -65,7 +65,7 @@ export function PushManager() {
   async function sendTest() {
     setError(null);
     setSent(false);
-    const res = await getBrowserClient()?.rpc("send_test_push");
+    const res = await (await loadBrowserClient())?.rpc("send_test_push");
     if (res?.data) setSent(true);
     else setError(res?.error?.code === "P0429" ? "rate" : "test");
   }

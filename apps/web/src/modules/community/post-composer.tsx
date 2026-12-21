@@ -22,7 +22,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Field, fieldAria } from "@/components/ui/field";
 import { Select, Textarea } from "@/components/ui/input";
 import { useRouter } from "@/i18n/navigation";
-import { getBrowserClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/lazy";
 import { useMessage } from "@/modules/auth/form-parts";
 import { createPostAction, deletePostAction, publishPostAction } from "./actions";
 import { compressPostImage, type EncodedImage, uploadImageWithThumb } from "./media";
@@ -96,7 +96,7 @@ export function PostComposer() {
       return;
     }
     setErrors({});
-    const supabase = getBrowserClient();
+    const supabase = await loadBrowserClient();
     if (!supabase) return setFormError("auth.errors.notConfigured");
 
     setBusy({ done: 0, total: files.length });

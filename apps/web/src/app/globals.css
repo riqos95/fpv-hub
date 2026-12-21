@@ -114,3 +114,20 @@
     backdrop-filter: none !important;
   }
 }
+
+/* Pasek przejścia między stronami; pojawia się dopiero po 100 ms, więc szybkie przejścia nie migają. */
+.nav-progress {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+  animation: nav-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 100ms forwards;
+}
+@keyframes nav-progress {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(0.95); }
+}

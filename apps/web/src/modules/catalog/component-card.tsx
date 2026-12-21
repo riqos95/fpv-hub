@@ -17,13 +17,13 @@ export function ComponentCard({ component: c }: { component: ComponentSummary })
   const rating = formatRating(c.rating_avg, locale);
   return (
     <Card className="flex h-full flex-col gap-3 p-4" data-testid="component-card">
-      <Link href={`/components/${c.id}`} tabIndex={-1} aria-hidden className="block">
+      <Link prefetch={false} href={`/components/${c.id}`} tabIndex={-1} aria-hidden className="block">
         <PartThumb part={c} />
       </Link>
       <div className="flex items-start gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="font-semibold leading-snug">
-            <Link href={`/components/${c.id}`} className="hover:text-accent">
+            <Link prefetch={false} href={`/components/${c.id}`} className="hover:text-accent">
               {c.name}
             </Link>
           </h3>

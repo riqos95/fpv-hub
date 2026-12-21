@@ -16,7 +16,7 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { PostCard } from "./post-card";
-import { PostComposer } from "./post-composer";
+import { PostComposer } from "./post-composer-lazy";
 import { loadViewer } from "./server";
 
 type Search = { tab?: string; cat?: string; sort?: string; cursor?: string; page?: string };

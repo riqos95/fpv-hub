@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/session";
-import { getBrowserClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/lazy";
 import { cn } from "@/lib/utils";
 
 /** Znacznik „pominięte” w danych konta (Supabase Auth): działa na każdym urządzeniu i nie jest publiczny. */
@@ -26,10 +26,11 @@ export function StartCard() {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    const supabase = getBrowserClient();
-    if (!supabase || !userId) return;
+    if (!userId) return;
     let cancelled = false;
     void (async () => {
+      const supabase = await loadBrowserClient();
+      if (!supabase) return;
       const { data } = await supabase.auth.getUser();
       if (cancelled || !data.user || data.user.user_metadata?.[DISMISSED_KEY]) return;
       const [builds, posts, comments] = await Promise.all([
@@ -57,8 +58,8 @@ export function StartCard() {
 
   function dismiss() {
     setDismissed(true);
-    void getBrowserClient()
-      ?.auth.updateUser({ data: { [DISMISSED_KEY]: true } })
+    void loadBrowserClient()
+      .then((supabase) => supabase?.auth.updateUser({ data: { [DISMISSED_KEY]: true } }))
       .catch(() => undefined);
   }
 

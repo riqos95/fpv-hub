@@ -29,7 +29,7 @@ export function BuildCard({
 
   return (
     <Card className="flex h-full flex-col overflow-hidden" data-testid="build-card">
-      <Link href={`/builds/${build.id}`} className="group block" tabIndex={-1} aria-hidden>
+      <Link prefetch={false} href={`/builds/${build.id}`} className="group block" tabIndex={-1} aria-hidden>
         <div className="relative aspect-[16/10] bg-surface-2">
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage, zmniejszone na urządzeniu autora
@@ -59,7 +59,7 @@ export function BuildCard({
             {!build.published_at && <Badge variant="warning">{t("builds.draft")}</Badge>}
           </div>
           <h2 className="font-semibold leading-snug">
-            <Link href={`/builds/${build.id}`} className="hover:text-accent">
+            <Link prefetch={false} href={`/builds/${build.id}`} className="hover:text-accent">
               {build.name}
             </Link>
           </h2>

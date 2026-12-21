@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useSession } from "@/lib/session";
-import { getBrowserClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/lazy";
 import { cn } from "@/lib/utils";
 
 /** Dzwonek z liczbą nieprzeczytanych powiadomień (odświeżany przy każdej nawigacji). */
@@ -18,10 +18,10 @@ export function NotificationBell({ className, withLabel = false }: { className?:
   const userId = session.user?.id ?? null;
 
   useEffect(() => {
-    const supabase = getBrowserClient();
-    if (!supabase || !userId) return;
+    if (!userId) return;
     let cancelled = false;
-    countUnreadNotifications(supabase, userId)
+    loadBrowserClient()
+      .then((supabase) => (supabase ? countUnreadNotifications(supabase, userId) : 0))
       .then((n) => !cancelled && setUnread(n))
       .catch(() => undefined);
     return () => {

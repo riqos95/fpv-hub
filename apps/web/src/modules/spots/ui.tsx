@@ -35,7 +35,7 @@ export function SpotCard({ spot, supabaseUrl, priority = false }: { spot: SpotSu
   const cover = spot.media[0];
   return (
     <Card className="h-full overflow-hidden transition-colors hover:border-accent/40">
-      <Link href={`/spots/${spot.id}`} className="flex h-full flex-col" data-testid="spot-card">
+      <Link prefetch={false} href={`/spots/${spot.id}`} className="flex h-full flex-col" data-testid="spot-card">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage
           <img src={publicStorageUrl(supabaseUrl, SPOT_MEDIA_BUCKET, cover.thumb_path ?? cover.path)} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="aspect-[16/9] w-full object-cover" />

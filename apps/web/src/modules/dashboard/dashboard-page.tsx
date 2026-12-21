@@ -191,7 +191,7 @@ function PopularBuilds({ builds }: { builds: DashboardBuild[] }) {
           const rating = formatRating(b.ratingAvg, locale);
           return (
             <li key={b.id}>
-              <Link href={`/builds/${b.id}`} className="flex items-start gap-3 py-3 hover:text-accent" data-testid="popular-build">
+              <Link prefetch={false} href={`/builds/${b.id}`} className="flex items-start gap-3 py-3 hover:text-accent" data-testid="popular-build">
                 <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-md border border-border bg-surface-2 text-muted-foreground">
                   {b.thumbnail ? (
                     // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage
@@ -239,7 +239,7 @@ function NewComponents({ components }: { components: DashboardComponent[] }) {
           return (
             <li key={c.id}>
               <Link
-                href={`/components/${c.id}`}
+                prefetch={false} href={`/components/${c.id}`}
                 className="flex h-full items-start gap-3 rounded-md border border-border bg-background/40 p-3 transition-colors hover:border-accent/50"
                 data-testid="new-component"
               >
@@ -327,7 +327,7 @@ function LatestPosts({ posts }: { posts: DashboardPost[] }) {
             {posts.map((p) => (
               <li key={p.id}>
                 <Link
-                  href={`/community/post/${p.id}`}
+                  prefetch={false} href={`/community/post/${p.id}`}
                   className="flex items-start gap-3 py-3 hover:text-accent"
                   data-testid="latest-post"
                 >
@@ -387,7 +387,7 @@ function FeaturedGuides({ guides }: { guides: DashboardGuide[] }) {
       <ul className="divide-y divide-border [&>li:first-child>a]:pt-0">
         {guides.map((g) => (
           <li key={g.slug}>
-            <Link href={`/knowledge/${g.slug}`} className="flex flex-col gap-1 py-3 hover:text-accent" data-testid="featured-guide">
+            <Link prefetch={false} href={`/knowledge/${g.slug}`} className="flex flex-col gap-1 py-3 hover:text-accent" data-testid="featured-guide">
               <span className="line-clamp-1 text-sm font-medium">{g.title}</span>
               <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 {g.category && <span>{g.category}</span>}

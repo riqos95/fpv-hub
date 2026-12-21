@@ -12,7 +12,7 @@ import {
   parseSpecFields,
   reviewSchema,
   valuesDiffer,
-} from "./builds";
+} from "../index";
 
 const base = {
   name: "  Mój 5 cali ",

@@ -4,7 +4,7 @@ import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { getBrowserClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/lazy";
 import { disablePush } from "@/components/pwa/push";
 import { cn } from "@/lib/utils";
 import { signOutAction, signOutOnServer } from "./actions";
@@ -23,7 +23,7 @@ export function SignOutForm({ children, onDone }: { children: (pending: boolean)
       // To urządzenie nie może dalej dostawać powiadomień wylogowanej osoby (najwyżej 2 s czekania).
       await Promise.race([disablePush().catch(() => undefined), new Promise((r) => setTimeout(r, 2000))]);
       await signOutOnServer();
-      await getBrowserClient()?.auth.signOut({ scope: "local" });
+      await (await loadBrowserClient())?.auth.signOut({ scope: "local" });
       onDone?.();
       router.replace("/");
       router.refresh();

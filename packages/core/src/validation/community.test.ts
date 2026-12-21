@@ -18,7 +18,7 @@ import {
   videoExtension,
   videoNeedsCompression,
   videoTargetBitrate,
-} from "./community";
+} from "../index";
 
 const UUID = "3f2b8c1e-1234-4abc-9def-0123456789ab";
 

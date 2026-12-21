@@ -1,15 +1,19 @@
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { PushSync } from "@/components/pwa/push-sync";
 import { SessionProvider } from "@/lib/session";
 import { BottomNav } from "./bottom-nav";
 import { MobileHeader } from "./mobile-header";
+import { NavigationProgress } from "./navigation-progress";
 import { Sidebar } from "./sidebar";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const t = useTranslations();
   return (
     <SessionProvider>
+      <Suspense>
+        <NavigationProgress />
+      </Suspense>
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-accent px-3 py-2 text-accent-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
