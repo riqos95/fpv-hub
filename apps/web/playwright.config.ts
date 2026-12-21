@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 // W środowisku z proxy wyjściowym (np. chmurowa sesja) przeglądarka też musi przez nie przejść.
 const proxyServer = process.env.HTTPS_PROXY ?? process.env.https_proxy;

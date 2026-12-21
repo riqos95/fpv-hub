@@ -17,7 +17,7 @@ export default async function RegisterPage({ params }: AuthPageProps) {
   setRequestLocale(locale as Locale);
   const t = await getTranslations("auth");
   const { user } = await getCurrentUser();
-  if (user) redirect({ href: "/settings/profile", locale: locale as Locale });
+  if (user) redirect({ href: "/", locale: locale as Locale });
 
   return (
     <AuthCard title={t("register.title")} description={t("register.description")}>

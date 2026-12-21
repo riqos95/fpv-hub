@@ -109,7 +109,7 @@
     "goToKnowledge": "Go to the knowledge base",
     "newsLink": "Read more",
     "greeting": "Hi, {name}! 👋",
-    "greetingText": "Good to see you again. Ready to fly? Check out new builds, posts and spots."
+    "greetingText": "Good to see you. Ready to fly? Check out new builds, posts and spots."
   },
   "techlab": {
     "title": "Tech Lab",
@@ -959,7 +959,8 @@
       "video": "Video system",
       "control": "Control link",
       "published": "Published",
-      "gallery": "Build photos"
+      "gallery": "Build photos",
+      "otherOrUnset": "Other / not specified"
     },
     "actions": {
       "edit": "Edit",
@@ -1042,6 +1043,28 @@
       "full": "You can compare up to {max}.",
       "remove": "Remove from compare",
       "parameter": "Parameter"
+    },
+    "quick": {
+      "title": "Quickly add a drone",
+      "text": "A name and size are enough. Fill in parts and the rest whenever you like.",
+      "name": "Name",
+      "namePlaceholder": "e.g. My first whoop",
+      "size": "Size",
+      "sizePlaceholder": "Choose a size",
+      "video": "Video system (optional)",
+      "videoUnknown": "Not sure / I’ll add it later",
+      "addPhoto": "Add a photo (optional)",
+      "removePhoto": "Remove photo",
+      "submit": "Add drone",
+      "saving": "Saving…",
+      "skip": "Skip",
+      "hint": "The drone will be visible to everyone. You can change or delete it later.",
+      "fullQuestion": "Want to enter parts and prices now?",
+      "fullLink": "Open the full form",
+      "offer": "No time for a parts list right now?",
+      "offerLink": "Add a drone quickly",
+      "addPartsHint": "This build has no parts list yet.",
+      "addPartsLink": "Fill it in whenever you like"
     }
   },
   "catalog": {
@@ -2651,5 +2674,25 @@
       "Updates itself",
       "Full screen, no browser bar"
     ]
+  },
+  "onboarding": {
+    "title": "Start here 👋",
+    "text": "Three small things to get going. None of them is required.",
+    "skip": "Skip",
+    "done": "Done",
+    "steps": {
+      "drone": {
+        "title": "Show your drone",
+        "text": "Name and size are enough"
+      },
+      "hello": {
+        "title": "Say hello",
+        "text": "Write a post or a comment"
+      },
+      "avatar": {
+        "title": "Add a profile photo",
+        "text": "Easier to recognise you"
+      }
+    }
   }
 }

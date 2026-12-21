@@ -52,8 +52,9 @@ export function BuildCard({
         <div className="space-y-2">
           <div className="flex flex-wrap gap-1.5">
             <Badge>{t(`domain.droneCategory.${build.category as "5inch"}`)}</Badge>
-            <Badge variant="muted">{t(`domain.video.${build.video_system as "analog"}`)}</Badge>
-            <Badge variant="muted">{t(`domain.purpose.${build.purpose as "freestyle"}`)}</Badge>
+            {/* „other” = inne albo nie podano (szybkie dodanie): sama etykieta „Inny” nic nie mówi. */}
+            {build.video_system !== "other" && <Badge variant="muted">{t(`domain.video.${build.video_system as "analog"}`)}</Badge>}
+            {build.purpose !== "other" && <Badge variant="muted">{t(`domain.purpose.${build.purpose as "freestyle"}`)}</Badge>}
             {build.is_demo && <DemoBadge label={t("builds.demo")} />}
             {!build.published_at && <Badge variant="warning">{t("builds.draft")}</Badge>}
           </div>

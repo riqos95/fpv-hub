@@ -70,7 +70,7 @@ export async function signUpAction(_prev: FormState, form: FormData): Promise<Fo
   const { data: taken } = await supabase.from("profiles").select("id").eq("username", parsed.data.username).maybeSingle();
   if (taken) return { status: "error", fieldErrors: { username: "username.taken" }, values };
 
-  const callback = `${getSiteUrl()}/${locale}/auth/callback?next=${encodeURIComponent("/settings/profile")}`;
+  const callback = `${getSiteUrl()}/${locale}/auth/callback?next=${encodeURIComponent("/")}`;
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
@@ -79,7 +79,8 @@ export async function signUpAction(_prev: FormState, form: FormData): Promise<Fo
   if (error) return { status: "error", formError: `auth.errors.${mapAuthError(error)}`, values };
 
   // Potwierdzenia e-mail wyłączone → sesja od razu.
-  if (data.session) redirect({ href: "/settings/profile", locale });
+  // Strona główna z kartą „Zacznij tutaj” (do pominięcia), a nie formularz profilu: mniej osób rezygnuje na starcie.
+  if (data.session) redirect({ href: "/", locale });
   // Ten sam komunikat niezależnie od tego, czy e-mail istniał (ochrona przed enumeracją kont).
   return { status: "success", message: "auth.register.checkEmail" };
 }

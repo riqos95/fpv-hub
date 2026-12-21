@@ -109,7 +109,7 @@
     "goToKnowledge": "Przejdź do bazy wiedzy",
     "newsLink": "Więcej",
     "greeting": "Cześć, {name}! 👋",
-    "greetingText": "Miło Cię znowu widzieć. Co dziś latamy? Sprawdź nowe buildy, posty i miejscówki."
+    "greetingText": "Miło Cię widzieć. Co dziś latamy? Sprawdź nowe buildy, posty i miejscówki."
   },
   "techlab": {
     "title": "Tech Lab",
@@ -959,7 +959,8 @@
       "video": "System wideo",
       "control": "System sterowania",
       "published": "Opublikowano",
-      "gallery": "Zdjęcia buildu"
+      "gallery": "Zdjęcia buildu",
+      "otherOrUnset": "Inne / nie podano"
     },
     "actions": {
       "edit": "Edytuj",
@@ -1042,6 +1043,28 @@
       "full": "Możesz porównać maks. {max}.",
       "remove": "Usuń z porównania",
       "parameter": "Parametr"
+    },
+    "quick": {
+      "title": "Szybko dodaj drona",
+      "text": "Wystarczą nazwa i rozmiar. Części i resztę uzupełnisz kiedy chcesz.",
+      "name": "Nazwa",
+      "namePlaceholder": "np. Mój pierwszy whoop",
+      "size": "Rozmiar",
+      "sizePlaceholder": "Wybierz rozmiar",
+      "video": "System wideo (opcjonalnie)",
+      "videoUnknown": "Nie wiem / uzupełnię później",
+      "addPhoto": "Dodaj zdjęcie (opcjonalnie)",
+      "removePhoto": "Usuń zdjęcie",
+      "submit": "Dodaj drona",
+      "saving": "Zapisywanie…",
+      "skip": "Pomiń",
+      "hint": "Dron będzie widoczny dla wszystkich. Możesz go później zmienić albo usunąć.",
+      "fullQuestion": "Chcesz od razu wpisać części i ceny?",
+      "fullLink": "Otwórz pełny formularz",
+      "offer": "Nie masz teraz czasu na listę części?",
+      "offerLink": "Dodaj drona szybko",
+      "addPartsHint": "Ten build nie ma jeszcze listy części.",
+      "addPartsLink": "Uzupełnij, kiedy chcesz"
     }
   },
   "catalog": {
@@ -2651,5 +2674,25 @@
       "Aktualizuje się sama",
       "Pełny ekran, bez paska przeglądarki"
     ]
+  },
+  "onboarding": {
+    "title": "Zacznij tutaj 👋",
+    "text": "Trzy drobne rzeczy na start. Żadna nie jest obowiązkowa.",
+    "skip": "Pomiń",
+    "done": "Gotowe",
+    "steps": {
+      "drone": {
+        "title": "Pokaż swojego drona",
+        "text": "Nazwa i rozmiar wystarczą"
+      },
+      "hello": {
+        "title": "Przywitaj się",
+        "text": "Napisz post albo komentarz"
+      },
+      "avatar": {
+        "title": "Dodaj zdjęcie profilowe",
+        "text": "Łatwiej Cię rozpoznać"
+      }
+    }
   }
 }

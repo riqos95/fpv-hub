@@ -65,6 +65,14 @@ export async function BuildEditorPage({ build, supabaseUrl, copied }: { build: B
         {build ? build.name : t("detail.back")}
       </Link>
       <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{build ? t("editor.titleEdit") : t("editor.titleNew")}</h1>
+      {!build && (
+        <p className="text-sm text-muted-foreground">
+          {t("quick.offer")}{" "}
+          <Link href="/builds/quick" className="font-medium text-accent hover:underline">
+            {t("quick.offerLink")}
+          </Link>
+        </p>
+      )}
       {copied && <Alert variant="success">{t("actions.copied")}</Alert>}
       <BuildEditor initial={initial} />
     </div>
