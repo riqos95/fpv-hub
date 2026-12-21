@@ -147,7 +147,7 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
               )}
               {isSelf && (
                 <Button asChild size="sm" variant="secondary" className="w-full">
-                  <Link href="/builds/new">{t("builds.new")}</Link>
+                  <Link href={builds.builds.length ? "/builds/new" : "/builds/quick"}>{t("builds.new")}</Link>
                 </Button>
               )}
             </CardContent>

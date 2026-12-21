@@ -66,7 +66,7 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
       <header className="space-y-3">
         <div className="flex flex-wrap gap-1.5">
           <Badge>{t(`domain.droneCategory.${build.category as "5inch"}`)}</Badge>
-          <Badge variant="muted">{t(`domain.purpose.${build.purpose as "freestyle"}`)}</Badge>
+          {build.purpose !== "other" && <Badge variant="muted">{t(`domain.purpose.${build.purpose as "freestyle"}`)}</Badge>}
           {build.is_demo && <DemoBadge label={t("builds.demo")} />}
           {!build.published_at && <Badge variant="warning">{t("builds.draft")}</Badge>}
         </div>
@@ -107,6 +107,14 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
         <Alert variant="warning">
           {t("builds.hidden")}
           {build.hidden_reason ? ` ${t("builds.hiddenReason", { reason: build.hidden_reason })}` : ""}
+        </Alert>
+      )}
+      {isAuthor && parts.length === 0 && (
+        <Alert variant="info">
+          {t("builds.quick.addPartsHint")}{" "}
+          <Link href={`/builds/${build.id}/edit`} className="font-medium underline">
+            {t("builds.quick.addPartsLink")}
+          </Link>
         </Alert>
       )}
       {build.is_demo && (
@@ -222,9 +230,9 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
             </CardHeader>
             <dl className="divide-y divide-border border-t border-border" data-testid="build-specs">
               <SpecRow label={t("builds.detail.category")}>{t(`domain.droneCategory.${build.category as "5inch"}`)}</SpecRow>
-              <SpecRow label={t("builds.detail.purpose")}>{t(`domain.purpose.${build.purpose as "freestyle"}`)}</SpecRow>
-              <SpecRow label={t("builds.detail.video")}>{t(`domain.video.${build.video_system as "analog"}`)}</SpecRow>
-              <SpecRow label={t("builds.detail.control")}>{t(`domain.control.${build.control_system as "elrs"}`)}</SpecRow>
+              <SpecRow label={t("builds.detail.purpose")}>{build.purpose === "other" ? t("builds.detail.otherOrUnset") : t(`domain.purpose.${build.purpose as "freestyle"}`)}</SpecRow>
+              <SpecRow label={t("builds.detail.video")}>{build.video_system === "other" ? t("builds.detail.otherOrUnset") : t(`domain.video.${build.video_system as "analog"}`)}</SpecRow>
+              <SpecRow label={t("builds.detail.control")}>{build.control_system === "other" ? t("builds.detail.otherOrUnset") : t(`domain.control.${build.control_system as "elrs"}`)}</SpecRow>
               <SpecRow label={t("builds.weight")}>{build.weight_g ? t("builds.weightValue", { value: build.weight_g }) : "–"}</SpecRow>
               <SpecRow label={t("builds.cost")}>
                 <span data-testid="build-cost">{cost ? t("builds.costValue", { value: cost }) : t("builds.costNone")}</span>

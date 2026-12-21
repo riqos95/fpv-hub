@@ -186,7 +186,7 @@ test.describe("account flow (Supabase)", () => {
 
 test.describe("sign-up via form (test project only)", () => {
   test.skip(process.env.E2E_SIGNUP !== "1", "set E2E_SIGNUP=1 on a test project with email confirmation disabled");
-  test("register → lands on profile settings", async ({ page }, info) => {
+  test("register → lands on the home page with the skippable start card", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop");
     const id = Date.now().toString(36);
     await page.goto("/pl/auth/register");
@@ -196,7 +196,8 @@ test.describe("sign-up via form (test project only)", () => {
     await page.getByLabel("Powtórz hasło").fill(`Pilot${id}9x`);
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Załóż konto" }).click();
-    await expect(page).toHaveURL(/\/pl\/settings\/profile$/);
+    await expect(page).toHaveURL(/\/pl$/, { timeout: 20_000 });
+    await expect(page.getByTestId("start-card")).toBeVisible({ timeout: 20_000 });
     await deleteTestUsers("signup");
   });
 });

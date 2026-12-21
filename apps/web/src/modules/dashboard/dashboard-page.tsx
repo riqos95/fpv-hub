@@ -28,6 +28,7 @@ import { formatPln, formatRating } from "@/modules/builds/format";
 import { DemoBadge, Stars } from "@/modules/builds/ui";
 import { CategoryIcon } from "@/modules/catalog/icons";
 import { getModule } from "@/modules/registry";
+import { StartCard } from "@/modules/onboarding/start-card";
 import { Greeting } from "./greeting";
 import type { ModuleId } from "@/modules/types";
 
@@ -482,6 +483,8 @@ export function DashboardPage({
           </div>
         </div>
       </section>
+
+      <StartCard />
 
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="grid gap-5 lg:col-span-2 xl:grid-cols-2">
