@@ -533,7 +533,8 @@
   "settings": {
     "title": "Settings",
     "profile": "Profile",
-    "security": "Security"
+    "security": "Security",
+    "notifications": "Notifications"
   },
   "profile": {
     "details": "Profile details",
@@ -2693,6 +2694,27 @@
         "title": "Add a profile photo",
         "text": "Easier to recognise you"
       }
+    }
+  },
+  "push": {
+    "title": "Phone notifications",
+    "description": "We’ll let you know when someone comments on your post, build, article or spot, replies to your comment or starts following you.",
+    "enable": "Turn on for this device",
+    "enabling": "Turning on…",
+    "disable": "Turn off for this device",
+    "on": "On for this device.",
+    "test": "Send a test notification",
+    "testSent": "Sent. It should appear within several seconds.",
+    "perDevice": "This setting applies to this device only. Logging out turns notifications off here.",
+    "ios": "On iPhone and iPad, notifications only work in the app added to the Home Screen.",
+    "iosLink": "See how to install it",
+    "denied": "Notifications are blocked for this site. Unblock them in your browser or phone settings (Notifications → FPV HUB) and come back here.",
+    "unsupported": "This browser doesn’t support notifications. Try Chrome, Edge or Firefox.",
+    "offer": "Want to know right away when someone replies?",
+    "errors": {
+      "failed": "Couldn’t turn notifications on. Check your connection and try again.",
+      "rate": "Wait half a minute before trying again.",
+      "test": "Couldn’t send a test notification. Turn notifications off, turn them on again and retry."
     }
   }
 }

@@ -1187,6 +1187,48 @@ export type Database = {
         }
         Relationships: []
       }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          last_test_at: string | null
+          locale: string
+          p256dh: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          last_test_at?: string | null
+          locale?: string
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          last_test_at?: string | null
+          locale?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reactions: {
         Row: {
           comment_id: string | null
@@ -1628,7 +1670,22 @@ export type Database = {
         Args: { p_hidden: boolean; p_reason?: string; p_spot: string }
         Returns: undefined
       }
+      push_forget: { Args: { p_ids: string[] }; Returns: undefined }
+      push_payload: {
+        Args: { p_notification?: number; p_test_user?: string }
+        Returns: Json
+      }
       recover_owner: { Args: { p_new_owner: string }; Returns: undefined }
+      save_push_subscription: {
+        Args: {
+          p_auth: string
+          p_endpoint: string
+          p_locale: string
+          p_p256dh: string
+        }
+        Returns: undefined
+      }
+      send_test_push: { Args: Record<PropertyKey, never>; Returns: boolean }
       set_component_image: {
         Args: { p_id: string; p_path: string; p_thumb?: string }
         Returns: Json

@@ -16,7 +16,7 @@ Strona supabase.com nie była osiągalna z sieci sesji deweloperskiej, dlatego u
 | Maks. rozmiar pliku | **50 MB** (limit globalny, nie da się podnieść na Free) | wideo: limit w aplikacji niższy (np. 20 MB) + per-bucket |
 | Transfer (egress) | **5 GB** + **5 GB** cached egress / miesiąc | paginacja, miniatury, cache; filmy to główne ryzyko |
 | Aktywni użytkownicy (MAU) | **50 000** | bez problemu na start |
-| Edge Functions | 500 000 wywołań / mies. | nie planujemy intensywnego użycia |
+| Edge Functions | 500 000 wywołań / mies. | jedna funkcja `push`: jedno wywołanie na komentarz, odpowiedź lub obserwowanie, i tylko gdy odbiorca włączył powiadomienia. Wysyłka przez Google / Apple / Mozillę jest bezpłatna |
 | Realtime | 2 mln wiadomości, **200** jednoczesnych połączeń | powiadomienia: polling lub ostrożne użycie realtime |
 | Projekty | **2 aktywne** darmowe projekty (wstrzymane się nie liczą) | 1 projekt produkcyjny + ewentualnie 1 testowy |
 | Wstrzymywanie | projekt **wstrzymywany po 1 tygodniu bezczynności**; przywrócenie jednym kliknięciem w dashboardzie przez 1 rok | przed publicznym startem pamiętać o aktywności lub planie płatnym |

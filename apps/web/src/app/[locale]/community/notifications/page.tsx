@@ -9,6 +9,7 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { MarkAllRead } from "@/modules/community/mark-all-read";
+import { PushOffer } from "@/modules/settings/push-manager";
 import { TimeAgo } from "@/modules/community/post-parts";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,7 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
         </div>
         {unread > 0 && <MarkAllRead />}
       </div>
+      <PushOffer />
       {items.length === 0 ? (
         <Card className="p-6 text-center text-sm text-muted-foreground">{t("empty")}</Card>
       ) : (

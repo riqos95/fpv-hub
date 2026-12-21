@@ -186,6 +186,16 @@ moderatorowi 404, a zapis i tak blokuje RLS (`private.is_owner_mfa()`).
 Blokady kont (`admin_ban_user`: 1, 7, 30, 365 dni albo na stałe) i role moderatorów (`admin_set_role`) działają jak w Etapie 2.
 Panel nie pobiera adresów e-mail użytkowników.
 
+### Powiadomienia na telefon (`supabase/migrations/20261229100000_push_subscriptions.sql`, `supabase/functions/push`)
+
+- `push_subscriptions`: każdy widzi i usuwa tylko własne urządzenia; zapis wyłącznie przez RPC `save_push_subscription` (maks. 10 urządzeń).
+  Adres urządzenia musi należeć do Google, Apple, Mozilli lub Microsoftu, więc funkcja nie wyśle żądania gdzie indziej (SSRF).
+- Edge Function `push` przyjmuje tylko wywołania z sekretem `x-push-secret`, który zna baza (Vault). `service_role` jest w niej
+  dostępny jako zmienna serwerowa Supabase i służy wyłącznie do `push_payload` i `push_forget`.
+- Klucz prywatny VAPID jest tylko w sekretach funkcji; w repozytorium jest klucz publiczny (jawny z założenia).
+- Treść powiadomienia jest szyfrowana dla konkretnego urządzenia (RFC 8291); serwer Google/Apple jej nie odczyta.
+- Wylogowanie usuwa urządzenie z konta. Błąd wysyłki nigdy nie blokuje zapisu komentarza.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):

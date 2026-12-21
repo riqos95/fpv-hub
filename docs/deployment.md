@@ -47,6 +47,18 @@ Twoich kont robisz Ty, w panelach Vercel / Supabase. Żaden klucz nie trafia do 
 - Instalacja: Android/Chrome — menu → „Zainstaluj aplikację”; iPhone/Safari — Udostępnij → „Do ekranu początkowego”.
 - Bez internetu nawigacja pokazuje stronę `/offline.html`; po powrocie sieci strona sama się przeładowuje.
 
+### Powiadomienia na telefon
+
+Po zmianie plików w `supabase/functions/push` (klucze tworzą się tylko za pierwszym razem):
+
+```bash
+bash scripts/with-supabase-env.sh node scripts/push-setup.mjs
+```
+
+Z `--rotate` skrypt tworzy nowe klucze i zmienia `packages/core/src/push-key.ts` (trzeba to wdrożyć);
+wszyscy muszą wtedy włączyć powiadomienia ponownie, więc używać tylko po wycieku klucza.
+Na iPhonie powiadomienia działają wyłącznie w aplikacji dodanej do ekranu początkowego (iOS 16.4+).
+
 ## 5. Kontrola po wdrożeniu
 
 1. `https://fpv-hub-woad.vercel.app/pl` — dashboard, logowanie, dodanie posta ze zdjęciem.
