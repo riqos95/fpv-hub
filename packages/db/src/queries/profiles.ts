@@ -6,7 +6,7 @@ export type DbClient = SupabaseClient<Database>;
 export const AVATAR_BUCKET = "avatars";
 
 const PROFILE_COLUMNS =
-  "id, username, display_name, bio, avatar_path, location, experience_level, favorite_style, created_at, updated_at";
+  "id, username, display_name, bio, avatar_path, location, experience_level, favorite_style, points, created_at, updated_at";
 
 export async function getProfileById(db: DbClient, id: string): Promise<Profile | null> {
   const { data, error } = await db.from("profiles").select(PROFILE_COLUMNS).eq("id", id).maybeSingle();

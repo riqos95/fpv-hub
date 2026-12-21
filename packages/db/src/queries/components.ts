@@ -60,7 +60,7 @@ export type ReviewWithAuthor = Pick<Review, "id" | "author_id" | "rating" | "bod
   author: AuthorSummary | null;
 };
 
-const AUTHOR = "id, username, display_name, avatar_path";
+const AUTHOR = "id, username, display_name, avatar_path, points";
 const CATEGORY = "id, slug, name_pl, name_en, icon, spec_fields, position";
 const DETAIL_EXTRA = "description, compatibility, updated_at, source_url, status, rejection_reason, created_by";
 const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, image_path, image_thumb_path, category:component_categories(${CATEGORY})`;

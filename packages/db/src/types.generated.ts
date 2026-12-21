@@ -1157,6 +1157,7 @@ export type Database = {
           favorite_style: string | null
           id: string
           location: string | null
+          points: number
           updated_at: string
           username: string
         }
@@ -1170,6 +1171,7 @@ export type Database = {
           favorite_style?: string | null
           id: string
           location?: string | null
+          points?: number
           updated_at?: string
           username: string
         }
@@ -1182,6 +1184,7 @@ export type Database = {
           favorite_style?: string | null
           id?: string
           location?: string | null
+          points?: number
           updated_at?: string
           username?: string
         }

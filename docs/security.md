@@ -196,6 +196,13 @@ Panel nie pobiera adresów e-mail użytkowników.
 - Treść powiadomienia jest szyfrowana dla konkretnego urządzenia (RFC 8291); serwer Google/Apple jej nie odczyta.
 - Wylogowanie usuwa urządzenie z konta. Błąd wysyłki nigdy nie blokuje zapisu komentarza.
 
+### Rangi (`supabase/migrations/20261230100000_ranks.sql`)
+
+- `profiles.points` jest publiczne, ale użytkownik nie ma prawa zapisu tej kolumny; liczą ją wyłącznie triggery (`private.refresh_points`).
+- Ranga nie daje żadnych uprawnień; role są osobno w `user_roles`.
+- Reakcje i oceny własnych treści oraz kopie cudzych buildów nie dają punktów; dzienne limity ograniczają spam.
+- Powiadomienie o awansie tworzy tylko baza, najwyżej raz dla każdej rangi.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):

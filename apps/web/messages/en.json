@@ -871,7 +871,8 @@
         "removed_spot": "Moderators removed your spot",
         "removed_profile": "Moderators cleared your profile description and avatar",
         "component_approved": "Your submitted part was approved",
-        "component_rejected": "Your submitted part was rejected"
+        "component_rejected": "Your submitted part was rejected",
+        "rank": "Promoted! Your new rank: {rank}"
       },
       "someone": "Someone"
     },
@@ -2715,6 +2716,44 @@
       "failed": "Couldn’t turn notifications on. Check your connection and try again.",
       "rate": "Wait half a minute before trying again.",
       "test": "Couldn’t send a test notification. Turn notifications off, turn them on again and retry."
+    }
+  },
+  "ranks": {
+    "title": "Ranks",
+    "subtitle": "Be active in the community, collect points and get promoted. A rank is decoration only: it grants no permissions.",
+    "badge": "Rank: {name}",
+    "points": "{count, plural, one {# point} other {# points}}",
+    "next": "Next rank: {name}. {count, plural, one {# point} other {# points}} to go.",
+    "top": "This is the highest rank. Respect!",
+    "how": "How to earn points",
+    "from": "from {count} pts",
+    "yours": "Your rank",
+    "login": "Log in to see your rank.",
+    "rules": {
+      "build": "Published build",
+      "spot": "Added spot",
+      "post": "Post",
+      "comment": "Comment",
+      "highRating": "A rating of 4 or 5 for your build",
+      "reaction": "A reaction to your post or comment"
+    },
+    "names": {
+      "recruit": "Recruit",
+      "airman": "Airman",
+      "corporal": "Corporal",
+      "sergeant": "Sergeant",
+      "warrant": "Warrant Officer",
+      "lieutenant": "Lieutenant",
+      "captain": "Captain",
+      "major": "Major",
+      "colonel": "Colonel",
+      "general": "Sky General"
+    },
+    "notes": {
+      "limits": "Each day we count at most {own} points for your own content and {received} for appreciation from others.",
+      "removed": "Deleted and hidden content loses its points, so a rank can go down.",
+      "copies": "Copies of other people’s builds and reactions to your own content earn nothing.",
+      "flights": "Flying earns no points: a rank is no reason to take risks."
     }
   }
 }

@@ -14,7 +14,7 @@ export type ArticleSummary = Pick<
 
 export type ArticleDetail = ArticleSummary & Pick<Article, "body" | "category_id" | "updated_at">;
 
-const AUTHOR = "id, username, display_name, avatar_path";
+const AUTHOR = "id, username, display_name, avatar_path, points";
 const SUMMARY = `id, slug, title, excerpt, level, is_demo, published_at, comment_count, edited_at, created_at, author_id, author:profiles!articles_author_id_fkey(${AUTHOR})`;
 
 /** Wzorzec ILIKE z tekstu użytkownika: bez znaków specjalnych LIKE i składni filtrów PostgREST. */

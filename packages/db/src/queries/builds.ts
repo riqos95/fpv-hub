@@ -42,7 +42,7 @@ export type BuildPartRow = Pick<BuildComponent, "id" | "slot" | "quantity" | "pr
 export type BuildDetail = BuildSummary &
   Pick<Build, "description" | "copied_from" | "hidden_reason" | "edited_at" | "updated_at"> & { parts: BuildPartRow[] };
 
-const AUTHOR = "id, username, display_name, avatar_path";
+const AUTHOR = "id, username, display_name, avatar_path, points";
 const SUMMARY =
   "id, author_id, name, category, purpose, video_system, control_system, weight_g, est_cost_pln, rating_avg, rating_count, comment_count, copy_count, published_at, is_demo, hidden_at, created_at";
 const BUILD_SELECT = `${SUMMARY}, author:profiles!builds_author_id_fkey(${AUTHOR}), media:build_media(id, path, thumb_path, position, width, height)`;

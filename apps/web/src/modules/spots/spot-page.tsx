@@ -25,6 +25,7 @@ import { TimeAgo, UserText } from "@/modules/community/post-parts";
 import { SpotMapLazy } from "./explorer";
 import { SpotActions } from "./spot-actions";
 import { AccessBadge, LegalDisclaimer } from "./ui";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 type Ctx = Awaited<ReturnType<typeof getCurrentUser>>;
 
@@ -78,6 +79,7 @@ export async function SpotDetailPage({ spot, ctx, supabaseUrl }: { spot: SpotDet
             <Link href={`/u/${spot.author.username}`} className="inline-flex items-center gap-2 hover:text-foreground">
               <Avatar src={avatarUrl(supabaseUrl, spot.author.avatar_path)} name={authorName} className="size-6" />
               {authorName}
+              <RankBadge points={spot.author.points} />
             </Link>
           )}
           <span>
