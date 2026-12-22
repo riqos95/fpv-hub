@@ -872,7 +872,8 @@
         "removed_profile": "Moderators cleared your profile description and avatar",
         "component_approved": "Your submitted part was approved",
         "component_rejected": "Your submitted part was rejected",
-        "rank": "Promoted! Your new rank: {rank}"
+        "rank": "Promoted! Your new rank: {rank}",
+        "new_user": "New user: {actor}"
       },
       "someone": "Someone"
     },

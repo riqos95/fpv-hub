@@ -11,10 +11,12 @@ const TEXT_FIELDS =
 async function expectNoAutofill(page: Page, path: string) {
   await page.goto(path);
   await expect(page.locator("main")).toBeVisible();
-  const fields = await page.locator(`main ${TEXT_FIELDS.split(", ").join(", main ")}`).evaluateAll((els) =>
+  const locator = page.locator(`main ${TEXT_FIELDS.split(", ").join(", main ")}`);
+  // Listy najpierw pokazują zarys (streaming): czekamy na właściwy formularz.
+  await expect(locator.first(), `${path}: no text fields found`).toBeVisible();
+  const fields = await locator.evaluateAll((els) =>
     els.map((el) => ({ id: el.id || el.getAttribute("name") || el.outerHTML.slice(0, 60), ac: el.getAttribute("autocomplete") })),
   );
-  expect(fields.length, `${path}: no text fields found`).toBeGreaterThan(0);
   for (const f of fields) expect(f.ac, `${path} → ${f.id}`).toBe("off");
 }
 

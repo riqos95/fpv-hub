@@ -54,6 +54,12 @@ describe("push messages", () => {
   });
 });
 
+describe("new user on the owner's phone", () => {
+  it("shows the nick and opens the profile", () => {
+    expect(buildMessage({ type: "new_user", actor: "Ola", snippet: null, path: "/u/ola" }, "pl")).toEqual({ title: "Nowy użytkownik: Ola", body: "Zajrzyj na profil i przywitaj się.", url: "/pl/u/ola" });
+  });
+});
+
 describe("rank promotion on the phone", () => {
   it("uses the same rank names as the app", () => {
     for (const [l, m] of [["pl", pl], ["en", en]] as const) expect(RANK_NAMES[l]).toEqual(RANKS.map((r) => m.ranks.names[r.key]));
