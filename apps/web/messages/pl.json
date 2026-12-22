@@ -1735,7 +1735,8 @@
       "categories": "Kategorie",
       "audit": "Audit log",
       "submissions": "Zgłoszone części",
-      "feedback": "Uwagi"
+      "feedback": "Uwagi",
+      "visits": "Odwiedziny"
     },
     "overview": {
       "title": "Przegląd",
@@ -1998,6 +1999,60 @@
       "delete": "Usuń z bazy",
       "deleteConfirm": "Potwierdź usunięcie",
       "cancel": "Anuluj"
+    },
+    "visits": {
+      "title": "Odwiedziny",
+      "description": "Ile osób zagląda na stronę. Tę sekcję widzisz tylko Ty.",
+      "tiles": {
+        "today": "Dziś",
+        "yesterday": "Wczoraj",
+        "week": "Ostatnie 7 dni",
+        "month": "Ostatnie 30 dni"
+      },
+      "views": "{count, plural, one {# odsłona} few {# odsłony} many {# odsłon} other {# odsłony}}",
+      "empty": "Licznik dopiero wystartował. Pierwsze odwiedziny pojawią się tutaj.",
+      "chart": "Osoby dziennie, ostatnie 30 dni",
+      "signups": "Nowe konta w tym czasie: {signups}",
+      "chartLabel": "Wykres liczby osób dziennie. Najwięcej jednego dnia: {max}.",
+      "tooltip": "{date}: {count, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}, odsłony: {views}",
+      "table": "Pokaż dokładne liczby",
+      "columns": {
+        "day": "Dzień",
+        "visitors": "Osoby",
+        "views": "Odsłony",
+        "signups": "Nowe konta"
+      },
+      "sourcesTitle": "Skąd przychodzą (osoby)",
+      "sources": {
+        "direct": "Wpisany adres lub nieznane",
+        "app": "Zainstalowana aplikacja",
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "facebook": "Facebook / Messenger",
+        "youtube": "YouTube",
+        "discord": "Discord",
+        "search": "Wyszukiwarka",
+        "other": "Inne strony"
+      },
+      "pagesTitle": "Co oglądają (odsłony)",
+      "pages": {
+        "home": "Strona główna",
+        "register": "Rejestracja",
+        "community": "Społeczność",
+        "builds": "Buildy",
+        "components": "Komponenty",
+        "techlab": "Tech Lab",
+        "knowledge": "Baza wiedzy",
+        "spots": "Miejscówki",
+        "u": "Profile",
+        "ranks": "Rangi",
+        "quiz": "Quiz",
+        "checklist": "Lista przed lotem",
+        "cheatsheet": "Ściąga pilota",
+        "install": "Instalacja",
+        "other": "Pozostałe"
+      },
+      "note": "Liczby są przybliżone. Każda osoba liczy się raz dziennie, więc kto wróci jutro, policzy się znowu. Nie liczymy Ciebie i moderatorów po zalogowaniu ani robotów. Licznik nie używa ciasteczek i nie zapisuje adresów IP."
     }
   },
   "quiz": {

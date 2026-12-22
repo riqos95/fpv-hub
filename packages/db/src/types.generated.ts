@@ -1621,6 +1621,7 @@ export type Database = {
         Returns: undefined
       }
       admin_unban_user: { Args: { p_target: string }; Returns: undefined }
+      admin_visit_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       bootstrap_owner: { Args: { p_user: string }; Returns: undefined }
       component_build_prices: {
         Args: { p_ids: string[] }
@@ -1692,6 +1693,10 @@ export type Database = {
       set_component_image: {
         Args: { p_id: string; p_path: string; p_thumb?: string }
         Returns: Json
+      }
+      track_visit: {
+        Args: { p_path: string; p_referrer?: string; p_source?: string }
+        Returns: undefined
       }
     }
     Enums: {

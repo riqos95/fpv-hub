@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { type ReactNode, Suspense } from "react";
 import { PushSync } from "@/components/pwa/push-sync";
+import { VisitTracker } from "./visit-tracker";
 import { SessionProvider } from "@/lib/session";
 import { BottomNav } from "./bottom-nav";
 import { MobileHeader } from "./mobile-header";
@@ -35,6 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
       <BottomNav />
       <PushSync />
+      <VisitTracker />
     </SessionProvider>
   );
 }

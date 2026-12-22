@@ -28,6 +28,23 @@ export async function getAdminOverview(db: DbClient): Promise<AdminOverview> {
   return data as unknown as AdminOverview;
 }
 
+export type VisitDay = { day: string; visitors: number; views: number; signups: number };
+export type VisitStats = {
+  /** Pierwszy dzień z danymi; null, gdy licznik jeszcze nic nie zapisał. */
+  since: string | null;
+  /** Ostatnie 30 dni, dziś na końcu. */
+  days: VisitDay[];
+  sources: { key: string; total: number }[];
+  pages: { key: string; total: number }[];
+};
+
+/** Odwiedziny strony: tylko owner z MFA (sprawdza baza). */
+export async function getVisitStats(db: DbClient): Promise<VisitStats> {
+  const { data, error } = await db.rpc("admin_visit_stats");
+  if (error) throw error;
+  return data as unknown as VisitStats;
+}
+
 // ---------------------------------------------------------------- zgłoszenia
 
 export const REPORT_STATUSES = ["open", "resolved", "dismissed"] as const;

@@ -156,7 +156,8 @@ test.describe("admin panel (Supabase)", () => {
     await expect(nav.getByRole("link", { name: "Zgłoszenia" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Komponenty" })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: "Audit log" })).toHaveCount(0);
-    for (const path of ["/pl/admin/audit", "/pl/admin/components", "/pl/admin/categories"]) {
+    await expect(nav.getByRole("link", { name: "Odwiedziny" })).toHaveCount(0);
+    for (const path of ["/pl/admin/visits", "/pl/admin/audit", "/pl/admin/components", "/pl/admin/categories"]) {
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(404);
     }
