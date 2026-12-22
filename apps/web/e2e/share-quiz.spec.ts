@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "./fixtures";
 import pl from "../messages/pl.json" with { type: "json" };
 
 type QuizText = { q: string; a: string[]; why: string };

@@ -1,4 +1,4 @@
-import { type Page, expect, test } from "@playwright/test";
+import { type Page, expect, test } from "./fixtures";
 import sharp from "sharp";
 import { createTestUser, deleteTestUsers, managementAvailable, removeUserFiles, sql, type TestUser } from "../../../supabase/tests/helpers/management";
 

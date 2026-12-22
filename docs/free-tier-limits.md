@@ -68,6 +68,10 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
   zmniejszyć filmu, przyjmowany jest tylko oryginał do 20 MB. ⚠️ To nadal największe ryzyko dla limitów:
   1 GB storage to ok. 55–100 filmów, a każde obejrzenie zużywa transfer (egress 5 GB/mies.,
   np. ok. 280 pełnych odtworzeń 18 MB). Gdy społeczność urośnie, zaproponuję linki do YouTube zamiast hostingu filmów.
+- ⚠️ **Incydent 2026-12-22:** transfer z pamięci podręcznej 15,88 GB z 5,5 GB. Ok. 90% to testy e2e, które przy każdym otwarciu listy postów
+  pobierały cały film (13 MB), bo `<video preload="metadata">` w praktyce ściąga cały plik. Zmiany: filmy mają `preload="none"`
+  (pobierają się dopiero po uruchomieniu), strona główna nie ładuje filmów, a testy blokują filmy i trzymają zdjęcia na dysku (`apps/web/e2e/fixtures.ts`).
+  Nie wracać do `metadata`/`auto`. Zużycie transferu widać tylko w panelu Supabase: **Usage**.
 - Limity wysyłki w bazie: 5 plików na post i 30 plików na dobę na użytkownika.
 - Zdjęcia buildów: te same zasady kompresji, bucket `build-media` z limitem 2 MB na plik, maks. 4 zdjęcia na build (8 plików w folderze), 30 plików na dobę.
 - Listy buildów i komponentów: paginacja po 24, koszt i oceny trzymane w tabelach (bez liczenia przy każdym wejściu).

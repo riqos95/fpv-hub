@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 /** Szybkość na telefonie: mało kodu na start i natychmiastowa reakcja na dotknięcie. */
 test.describe("performance", () => {

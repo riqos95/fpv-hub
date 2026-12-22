@@ -1,4 +1,4 @@
-import { type Page, devices, expect, test } from "@playwright/test";
+import { type Page, devices, expect, test } from "./fixtures";
 
 /**
  * „Zainstaluj aplikację” (PWA): odnośnik w menu prowadzi do instrukcji; gdy przeglądarka pozwala

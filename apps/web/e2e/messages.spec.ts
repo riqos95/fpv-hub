@@ -1,4 +1,4 @@
-import { type Browser, type Page, expect, test } from "@playwright/test";
+import { type Browser, type Page, expect, test } from "./fixtures";
 import { createTestUser, deleteTestUsers, managementAvailable, sql, type TestUser } from "../../../supabase/tests/helpers/management";
 
 /** Wiadomości prywatne: dwie osoby na dwóch telefonach, licznik, zgłoszenie, usunięcie i blokada. */

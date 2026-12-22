@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { Secret, TOTP } from "otpauth";
 import sharp from "sharp";
 import { createTestUser, deleteTestUsers, managementAvailable, type TestUser } from "../../../supabase/tests/helpers/management";

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test.describe("i18n routing", () => {
   test("redirects / to the Polish dashboard", async ({ page }) => {

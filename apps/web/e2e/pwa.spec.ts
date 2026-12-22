@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test.describe("PWA", () => {
   test("manifest is valid and installable", async ({ request }) => {
