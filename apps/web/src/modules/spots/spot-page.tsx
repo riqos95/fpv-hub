@@ -91,6 +91,17 @@ export async function SpotDetailPage({ spot, ctx, supabaseUrl }: { spot: SpotDet
             {rating !== null ? t("ratingValue", { avg: rating.toFixed(1), count: spot.rating_count }) : t("noRating")}
           </span>
         </div>
+        {user && !isAuthor && visible && <RatingWidget buildId={spot.id} initial={state.rating} kind="spot" />}
+        {isAuthor && visible && (
+          <p className="max-w-2xl text-xs text-muted-foreground" data-testid="rating-own-note">
+            {tRate("ownSpot")}
+          </p>
+        )}
+        {!user && visible && (
+          <Link href={{ pathname: "/auth/login", query: { next: `/spots/${spot.id}` } }} className="inline-block text-sm text-accent hover:underline">
+            {tRate("login")}
+          </Link>
+        )}
         <SpotActions spotId={spot.id} isAuthor={isAuthor} loggedIn={!!user} bookmarked={state.bookmarked} />
       </header>
 
@@ -186,17 +197,6 @@ export async function SpotDetailPage({ spot, ctx, supabaseUrl }: { spot: SpotDet
             </dl>
             <p className="px-4 py-3 text-xs text-muted-foreground">{t("accessHint")}</p>
           </Card>
-          {user && !isAuthor && visible && (
-            <Card className="p-4">
-              <RatingWidget buildId={spot.id} initial={state.rating} kind="spot" />
-            </Card>
-          )}
-          {isAuthor && visible && (
-            <Card className="space-y-1.5 p-4 text-sm" data-testid="rating-own-note">
-              <p className="font-medium">{tRate("title")}</p>
-              <p className="text-muted-foreground">{tRate("ownSpot")}</p>
-            </Card>
-          )}
         </aside>
       </div>
     </div>

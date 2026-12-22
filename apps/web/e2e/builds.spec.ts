@@ -42,6 +42,8 @@ test.describe("builds & components (Supabase)", () => {
 
   test.beforeAll(async ({}, info) => {
     if (info.project.name !== "desktop") return;
+    // Resztki po przerwanym przebiegu (np. część testowa w katalogu) psułyby ten przebieg.
+    await deleteTestUsers(TAG);
     alice = await createTestUser(TAG);
     bob = await createTestUser(TAG);
     await deleteTestComponents(TAG);
@@ -183,11 +185,11 @@ test.describe("builds & components (Supabase)", () => {
 
   test("filters find the build; price filter excludes it", async ({ page }) => {
     await page.goto("/pl/builds?category=5inch&sort=new");
-    await expect(page.getByTestId("build-card").filter({ hasText: name })).toBeVisible();
+    await expect(page.locator("#main").getByTestId("build-card").filter({ hasText: name })).toBeVisible();
     await page.goto("/pl/builds?category=whoop");
-    await expect(page.getByTestId("build-card").filter({ hasText: name })).toHaveCount(0);
+    await expect(page.locator("#main").getByTestId("build-card").filter({ hasText: name })).toHaveCount(0);
     await page.goto("/pl/builds?category=5inch&max=10");
-    await expect(page.getByTestId("build-card").filter({ hasText: name })).toHaveCount(0);
+    await expect(page.locator("#main").getByTestId("build-card").filter({ hasText: name })).toHaveCount(0);
   });
 
   test("another user rates, comments, saves and copies the build", async ({ browser }) => {

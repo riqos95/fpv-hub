@@ -978,6 +978,7 @@
     },
     "rate": {
       "title": "Your rating",
+      "prompt": "Tap a star to rate",
       "hint": "Rate this build from 1 to 5.",
       "remove": "Remove rating",
       "own": "This is your build, so you can't rate it. Other signed-in pilots give the stars, and the average appears on the build.",
@@ -1120,6 +1121,7 @@
       "empty": "Pick 2–3 components with the “Compare” button."
     },
     "review": {
+      "add": "Rate",
       "title": "Reviews",
       "yours": "Your review",
       "rating": "Rating",

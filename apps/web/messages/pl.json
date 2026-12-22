@@ -978,6 +978,7 @@
     },
     "rate": {
       "title": "Twoja ocena",
+      "prompt": "Dotknij gwiazdki, aby ocenić",
       "hint": "Oceń build w skali 1–5.",
       "remove": "Usuń ocenę",
       "own": "To twój build, więc nie możesz go ocenić. Gwiazdki wystawiają inni zalogowani piloci, a średnia pojawi się przy buildzie.",
@@ -1120,6 +1121,7 @@
       "empty": "Wybierz 2–3 komponenty przyciskiem „Porównaj”."
     },
     "review": {
+      "add": "Oceń",
       "title": "Opinie",
       "yours": "Twoja opinia",
       "rating": "Ocena",
