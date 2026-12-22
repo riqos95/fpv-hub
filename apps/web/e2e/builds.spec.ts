@@ -166,7 +166,7 @@ test.describe("builds & components (Supabase)", () => {
     const fullFile = files.find((f) => f.name === row.path);
     expect(thumbFile!.size).toBeLessThan(fullFile!.size);
     await page.goto(`/pl/builds?sort=new`);
-    const cardImg = page.getByTestId("build-card").filter({ hasText: name }).locator("img");
+    const cardImg = page.locator("#main").getByTestId("build-card").filter({ hasText: name }).locator("img");
     await expect(cardImg).toHaveAttribute("src", new RegExp(`${row.thumb_path}$`));
     await expect.poll(() => cardImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(640);
     await page.goto(`/pl/builds/${buildId}`);
@@ -214,7 +214,7 @@ test.describe("builds & components (Supabase)", () => {
     // Przycisk zmienia stan od razu (optymistycznie); czekamy na zapis w bazie przed przejściem dalej.
     await expect.poll(async () => (await one<{ n: number }>(`select count(*)::int as n from bookmarks where user_id = '${bob.id}' and build_id = '${buildId}'`)).n).toBe(1);
     await page.goto("/pl/community/saved?tab=builds");
-    await expect(page.getByTestId("build-card").filter({ hasText: name })).toBeVisible();
+    await expect(page.locator("#main").getByTestId("build-card").filter({ hasText: name })).toBeVisible();
 
     await page.goto(`/pl/builds/${buildId}`);
     await page.getByTestId("copy-build").click();
@@ -254,8 +254,8 @@ test.describe("builds & components (Supabase)", () => {
     await sql(`insert into public.builds (author_id, name, category, purpose, video_system, control_system, weight_g, published_at)
                values ('${alice.id}', '${other}', '5inch', 'racing', 'hdzero', 'elrs', 560, now())`);
     await page.goto("/pl/builds?category=5inch&sort=new");
-    const ours = page.getByTestId("build-card").filter({ hasText: name });
-    const demo = page.getByTestId("build-card").filter({ hasText: other });
+    const ours = page.locator("#main").getByTestId("build-card").filter({ hasText: name });
+    const demo = page.locator("#main").getByTestId("build-card").filter({ hasText: other });
     await ours.getByTestId("compare-toggle").click();
     // Pasek porównania jest przyklejony do dołu ekranu: przewijamy kartę do środka widoku.
     await demo.getByTestId("compare-toggle").evaluate((el) => el.scrollIntoView({ block: "center" }));
