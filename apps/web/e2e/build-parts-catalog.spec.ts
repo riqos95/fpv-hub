@@ -155,6 +155,11 @@ test.describe("parts typed in builds grow the parts database (Supabase)", () => 
     await expect(item).toBeVisible();
     await expect(item).toContainText(maker);
     await expect(item.getByTestId("build-part-uses")).toHaveText("w 2 buildach");
+    // Dane od autorów buildów: ceny, liczba sztuk, notatka oraz gotowe wyszukiwania w sklepach.
+    await expect(item.getByTestId("part-uses")).toContainText(/150,00.*za sztukę/);
+    await expect(item.getByTestId("part-uses")).toContainText(/250,00.*za sztukę/);
+    await expect(item.getByTestId("part-uses").getByRole("link").first()).toHaveAttribute("href", /\/pl\/builds\//);
+    await expect(item.getByTestId("part-search-links").getByRole("link", { name: "Google", exact: true })).toHaveAttribute("href", new RegExp(`google\\.com/search\\?q=${encodeURIComponent(maker)}`));
     await expect(item.getByTestId("build-part-edit")).toHaveCount(0); // edycja i weryfikacja: tylko owner
     await item.getByTestId("build-part-delete").click();
     await item.getByTestId("build-part-delete-confirm").click();

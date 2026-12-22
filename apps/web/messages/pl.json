@@ -1160,7 +1160,7 @@
       "rules": [
         "Podaj link https do strony producenta albo oficjalnej karty produktu — bez niego zgłoszenie nie przejdzie.",
         "Przepisuj specyfikację ze źródła, nie z pamięci. Pola, których nie ma w źródle, zostaw puste.",
-        "Bez cen. Zdjęcie tylko własne (zrobione samodzielnie) — nie ze strony producenta ani sklepu.",
+        "Zdjęcie tylko własne (zrobione samodzielnie) — nie ze strony producenta ani sklepu.",
         "Limit: 10 zgłoszeń na dobę i 20 oczekujących naraz."
       ],
       "source": "Źródło specyfikacji (link)",
@@ -1180,7 +1180,9 @@
       },
       "rejectedReason": "Powód odrzucenia: {reason}",
       "photoOwnRequired": "Potwierdź, że to Twoje zdjęcie, albo usuń je z formularza.",
-      "photoFailed": "Zgłoszenie wysłane, ale zdjęcia nie udało się zapisać."
+      "photoFailed": "Zgłoszenie wysłane, ale zdjęcia nie udało się zapisać.",
+      "price": "Cena za sztukę w zł (opcjonalnie)",
+      "priceHint": "Cena ze sklepu, np. 129,90."
     },
     "thumb": {
       "compass": "kompas",
@@ -1931,7 +1933,8 @@
       "sourceUrl": "Źródło specyfikacji (link)",
       "sourceUrlHint": "Adres https strony producenta lub oficjalnej karty produktu.",
       "photoTitle": "Zdjęcie",
-      "photoAfterSave": "Zapisz część, a potem dodasz zdjęcie. Bez zdjęcia karta pokazuje ilustrację typu części."
+      "photoAfterSave": "Zapisz część, a potem dodasz zdjęcie. Bez zdjęcia karta pokazuje ilustrację typu części.",
+      "prefilled": "Puste pola wypełniliśmy danymi z buildów. Sprawdź je i zapisz."
     },
     "categories": {
       "title": "Kategorie",
@@ -1980,7 +1983,9 @@
       "rejectReason": "Powód odrzucenia (zobaczy go autor)",
       "rejectConfirm": "Odrzuć zgłoszenie",
       "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje.",
-      "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta)."
+      "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta).",
+      "price": "Cena od użytkownika: {price}",
+      "edit": "Uzupełnij dane przed zatwierdzeniem"
     },
     "feedback": {
       "title": "Uwagi użytkowników",
@@ -2061,6 +2066,18 @@
         "other": "Pozostałe"
       },
       "note": "Liczby są przybliżone. Każda osoba liczy się raz dziennie, więc kto wróci jutro, policzy się znowu. Nie liczymy Ciebie i moderatorów po zalogowaniu ani robotów. Licznik nie używa ciasteczek i nie zapisuje adresów IP."
+    },
+    "partData": {
+      "price": "{price} za sztukę",
+      "noPrice": "Bez ceny",
+      "quantity": "{count} szt.",
+      "note": "Notatka: {note}",
+      "find": "Znajdź w sklepie:",
+      "search": {
+        "google": "Google",
+        "shopping": "Zakupy Google",
+        "allegro": "Allegro"
+      }
     }
   },
   "quiz": {

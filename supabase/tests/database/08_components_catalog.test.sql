@@ -39,7 +39,7 @@ reset role;
 select is((select status from public.components where id = '28000000-0000-0000-0000-000000000001'), 'pending', 'submission is pending');
 select is((select verified from public.components where id = '28000000-0000-0000-0000-000000000001'), false, 'submission cannot be marked verified');
 select is((select is_demo from public.components where id = '28000000-0000-0000-0000-000000000001'), false, 'submission cannot be marked demo');
-select is((select price_pln from public.components where id = '28000000-0000-0000-0000-000000000001'), null, 'submission price cleared');
+select is((select price_pln from public.components where id = '28000000-0000-0000-0000-000000000001'), 99::numeric, 'submission keeps the price given by the user');
 select is((select image_path from public.components where id = '28000000-0000-0000-0000-000000000001'), null, 'submission image cleared');
 select is((select name from public.components where id = '28000000-0000-0000-0000-000000000001'), 'Testowy silnik', 'name trimmed');
 select is((select created_by from public.components where id = '28000000-0000-0000-0000-000000000001'), '00000000-0000-0000-0000-0000000000c8'::uuid, 'creator from session');

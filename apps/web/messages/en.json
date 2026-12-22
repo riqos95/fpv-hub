@@ -1160,7 +1160,7 @@
       "rules": [
         "Give an https link to the manufacturer's page or official product sheet — submissions without it are rejected.",
         "Copy specs from the source, not from memory. Leave fields that the source doesn't list empty.",
-        "No prices. Photos only if they are your own (taken by you) — not from manufacturer or shop pages.",
+        "Photos only if they are your own (taken by you) — not from manufacturer or shop pages.",
         "Limit: 10 submissions per day and 20 pending at a time."
       ],
       "source": "Spec source (link)",
@@ -1180,7 +1180,9 @@
       },
       "rejectedReason": "Rejection reason: {reason}",
       "photoOwnRequired": "Confirm this is your own photo, or remove it from the form.",
-      "photoFailed": "Submission sent, but the photo could not be saved."
+      "photoFailed": "Submission sent, but the photo could not be saved.",
+      "price": "Price per piece in PLN (optional)",
+      "priceHint": "Shop price, e.g. 129.90."
     },
     "thumb": {
       "compass": "compass",
@@ -1931,7 +1933,8 @@
       "sourceUrl": "Spec source (link)",
       "sourceUrlHint": "https address of the manufacturer page or official product sheet.",
       "photoTitle": "Photo",
-      "photoAfterSave": "Save the part first, then add a photo. Without a photo the card shows an illustration of the part type."
+      "photoAfterSave": "Save the part first, then add a photo. Without a photo the card shows an illustration of the part type.",
+      "prefilled": "Empty fields were filled with data from builds. Check them and save."
     },
     "categories": {
       "title": "Categories",
@@ -1980,7 +1983,9 @@
       "rejectReason": "Rejection reason (shown to the author)",
       "rejectConfirm": "Reject submission",
       "alreadyReviewed": "This submission was already reviewed or no longer exists.",
-      "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page)."
+      "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page).",
+      "price": "Price from the user: {price}",
+      "edit": "Complete the data before approving"
     },
     "feedback": {
       "title": "User feedback",
@@ -2061,6 +2066,18 @@
         "other": "Other"
       },
       "note": "Numbers are approximate. Each person counts once a day, so someone returning tomorrow counts again. You and moderators are not counted while logged in, nor are robots. The counter uses no cookies and stores no IP addresses."
+    },
+    "partData": {
+      "price": "{price} each",
+      "noPrice": "No price",
+      "quantity": "{count} pcs",
+      "note": "Note: {note}",
+      "find": "Find in a shop:",
+      "search": {
+        "google": "Google",
+        "shopping": "Google Shopping",
+        "allegro": "Allegro"
+      }
     }
   },
   "quiz": {

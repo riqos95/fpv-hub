@@ -16,7 +16,7 @@ import { uploadComponentPhoto } from "./photo-upload";
 
 export type SubmitCategory = { id: string; name: string; fields: SpecField[] };
 
-const EMPTY = { categoryId: "", name: "", manufacturer: "", sourceUrl: "", description: "", specs: {} as Record<string, string> };
+const EMPTY = { categoryId: "", name: "", manufacturer: "", sourceUrl: "", pricePln: "", description: "", specs: {} as Record<string, string> };
 
 /** Formularz zgłoszenia części. Zgłoszenie trafia do moderacji (status ustawia baza). */
 export function SubmitComponentForm({ categories }: { categories: SubmitCategory[] }) {
@@ -94,6 +94,9 @@ export function SubmitComponentForm({ categories }: { categories: SubmitCategory
             maxLength={500}
             onChange={(e) => setV({ ...v, sourceUrl: e.target.value })}
           />
+        </Field>
+        <Field id="sub-price" label={t("price")} hint={t("priceHint")} error={errors.pricePln}>
+          <Input {...fieldAria("sub-price", errors.pricePln, true)} inputMode="decimal" value={v.pricePln} maxLength={12} onChange={(e) => setV({ ...v, pricePln: e.target.value })} />
         </Field>
       </div>
       {fields.length > 0 && (

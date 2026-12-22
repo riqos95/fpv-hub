@@ -149,7 +149,7 @@ export const componentFormSchema = z.object({
 export type ComponentFormInput = z.input<typeof componentFormSchema>;
 
 /**
- * Zgłoszenie części przez użytkownika: bez ceny, zdjęcia i flag katalogu (status ustawia baza).
+ * Zgłoszenie części przez użytkownika: bez zdjęcia i flag katalogu (status ustawia baza).
  * Link do źródła (strona producenta / oficjalna specyfikacja) jest obowiązkowy.
  */
 export const componentSubmissionSchema = z.object({
@@ -157,6 +157,7 @@ export const componentSubmissionSchema = z.object({
   name: componentFormSchema.shape.name,
   manufacturer: componentFormSchema.shape.manufacturer,
   sourceUrl: sourceUrl.pipe(z.string().min(1, "admin.component.sourceUrlRequired")),
+  pricePln: componentFormSchema.shape.pricePln,
   description: optionalLong(COMPONENT_FORM_LIMITS.submissionDescriptionMax, "admin.component.submissionDescriptionLong"),
   specs: z.record(z.string(), z.union([z.string(), z.boolean(), z.number(), z.null()])).default({}),
 });
@@ -198,4 +199,45 @@ export function adminPage(v: string | string[] | undefined): number {
 export function adminQuery(v: string | string[] | undefined, max = 60): string {
   const s = (Array.isArray(v) ? v[0] : v) ?? "";
   return s.trim().slice(0, max);
+}
+
+/** Zapytanie do wyszukiwarki: producent i nazwa bez powtórzenia producenta („caddx” + „caddx baby ratel 2”). */
+export function partSearchQuery(manufacturer: string, name: string): string {
+  const m = manufacturer.trim().replace(/\s+/g, " ");
+  const n = name.trim().replace(/\s+/g, " ");
+  return n.toLowerCase().startsWith(m.toLowerCase()) ? n : `${m} ${n}`.trim();
+}
+
+/** Gotowe wyszukiwania części w sklepach (zwykłe linki, bez płatnych API). */
+export function partSearchLinks(manufacturer: string, name: string): { key: "google" | "shopping" | "allegro"; href: string }[] {
+  const q = encodeURIComponent(partSearchQuery(manufacturer, name));
+  if (!q) return [];
+  return [
+    { key: "google", href: `https://www.google.com/search?q=${q}` },
+    { key: "shopping", href: `https://www.google.com/search?udm=28&q=${q}` },
+    { key: "allegro", href: `https://allegro.pl/listing?string=${q}` },
+  ];
+}
+
+export type BuildPartUse = { price: number | null; quantity: number; notes: string | null };
+
+/**
+ * Propozycja danych katalogowych z tego, co autorzy buildów podali przy części: mediana cen za sztukę,
+ * notatki jako opis i KV, jeśli jest wpisane w nazwie. Niczego nie dopowiada; decyduje owner w formularzu.
+ */
+export function partDataFromBuilds(name: string, categorySlug: string | undefined, uses: readonly BuildPartUse[]): {
+  pricePln: number | null;
+  description: string | null;
+  specs: Record<string, string>;
+} {
+  const prices = uses.map((u) => u.price).filter((p): p is number => p !== null).sort((a, b) => a - b);
+  const mid = Math.floor(prices.length / 2);
+  const median = !prices.length ? null : prices.length % 2 ? prices[mid]! : (prices[mid - 1]! + prices[mid]!) / 2;
+  const notes = [...new Set(uses.map((u) => u.notes?.trim()).filter((n): n is string => !!n))];
+  const kv = categorySlug === "motors" ? /(?:^|[^\d.,])(\d{3,5})\s*kv(?![a-z])/i.exec(name)?.[1] : undefined;
+  return {
+    pricePln: median === null ? null : Math.round(median * 100) / 100,
+    description: notes.length ? notes.join("\n\n") : null,
+    specs: kv ? { kv } : {},
+  };
 }
