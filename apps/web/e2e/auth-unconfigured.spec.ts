@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Zachowanie bez skonfigurowanego Supabase (np. build CI lub Vercel przed konfiguracją).
 test.describe("auth without Supabase configured", () => {

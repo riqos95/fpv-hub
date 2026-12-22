@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 /** Wyświetlanie powiadomień przez service worker. Domyślny „headless shell” je blokuje, stąd pełny Chromium. */
 test.use({ channel: "chromium" });

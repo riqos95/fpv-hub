@@ -100,7 +100,6 @@ export type DashboardPost = {
   /** Adres pierwszego zdjęcia posta albo null. */
   thumbnail: string | null;
   hasVideo: boolean;
-  videoPreview?: string | null;
 };
 export type DashboardActivity = { posts7d: number; comments7d: number; members: number };
 
@@ -267,7 +266,7 @@ function NewComponents({ components }: { components: DashboardComponent[] }) {
 function PostThumb({ post }: { post: DashboardPost }) {
   if (!post.thumbnail && !post.hasVideo) return null;
   return (
-    <span className="relative size-16 shrink-0 overflow-hidden rounded-md border border-border bg-surface-2">
+    <span className="relative size-16 shrink-0 overflow-hidden rounded-md border border-border bg-surface-2" data-testid="latest-post-media">
       {post.thumbnail ? (
         // eslint-disable-next-line @next/next/no-img-element -- pliki z Supabase Storage, bez płatnej optymalizacji obrazów
         <img
@@ -277,17 +276,6 @@ function PostThumb({ post }: { post: DashboardPost }) {
           decoding="async"
           className="size-full object-cover"
           data-testid="latest-post-thumb"
-        />
-      ) : post.videoPreview ? (
-        <video
-          src={`${post.videoPreview}#t=0.1`}
-          muted
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-          aria-hidden
-          className="pointer-events-none size-full object-cover"
-          data-testid="latest-post-video-thumb"
         />
       ) : null}
       {post.hasVideo ? (

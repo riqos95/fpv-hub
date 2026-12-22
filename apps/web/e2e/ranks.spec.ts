@@ -1,4 +1,4 @@
-import { type Page, expect, test } from "@playwright/test";
+import { type Page, expect, test } from "./fixtures";
 import { createTestUser, deleteTestUsers, managementAvailable, sql, type TestUser } from "../../../supabase/tests/helpers/management";
 
 /** Rangi: strona z zasadami, odznaka przy nicku, postęp na profilu i powiadomienie o awansie. */

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test.describe("pilot cheat sheet", () => {
   test("shows limits, subcategories, zones and official sources", async ({ page }) => {

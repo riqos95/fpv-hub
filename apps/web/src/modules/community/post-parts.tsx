@@ -53,12 +53,13 @@ export function MediaGallery({ media, supabaseUrl, priority = false }: { media: 
     <div className="space-y-2">
       {video && (
         <video
-          // Plakat: klatka zapisana przy wysyłce. Starsze filmy bez niej: #t=0.1 — przeglądarka (też Safari) pokaże pierwszą klatkę.
-          src={video.thumb_path ? postMediaUrl(supabaseUrl, video.path) : `${postMediaUrl(supabaseUrl, video.path)}#t=0.1`}
+          // preload="none": film pobiera się dopiero po naciśnięciu odtwarzania. Przy "metadata" przeglądarki
+          // pobierały cały plik przy każdym otwarciu strony i wyczerpały miesięczny transfer Supabase.
+          src={postMediaUrl(supabaseUrl, video.path)}
           poster={video.thumb_path ? postMediaUrl(supabaseUrl, video.thumb_path) : undefined}
           controls
           playsInline
-          preload="metadata"
+          preload="none"
           className="max-h-[70vh] w-full rounded-md border border-border bg-black"
           width={video.width ?? undefined}
           height={video.height ?? undefined}

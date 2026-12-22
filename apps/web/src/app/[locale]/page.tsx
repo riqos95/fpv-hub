@@ -125,8 +125,6 @@ async function loadDashboard(locale: string): Promise<DashboardData> {
             ? postMediaUrl(baseUrl, video.thumb_path)
             : null,
         hasVideo: !!video,
-        // Starszy film bez zapisanej klatki: miniaturka z samego pliku (pierwsza klatka).
-        videoPreview: !image && video && !video.thumb_path ? postMediaUrl(baseUrl, video.path) : null,
         };
       }),
       activity: { posts7d: p7.count ?? 0, comments7d: c7.count ?? 0, members: members.count ?? 0 },

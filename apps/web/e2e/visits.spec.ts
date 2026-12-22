@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 /** Licznik odwiedzin: co wysyła przeglądarka. Żądanie jest przechwycone, więc test nie zmienia prawdziwych liczb. */
 test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL, "needs Supabase");

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { type Page, expect, test } from "@playwright/test";
+import { type Page, expect, test } from "./fixtures";
 import {
   createTestUser,
   deleteTestUsers,
@@ -36,6 +36,9 @@ function makeVideo(file: string, size: string, fps: number, seconds: number, bit
     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", file,
   ]);
 }
+
+// Jedyny test, który naprawdę odtwarza wysłany film.
+test.use({ allowVideo: true });
 
 test.describe("video upload (Supabase)", () => {
   test.skip(!process.env.NEXT_PUBLIC_SUPABASE_URL || !managementAvailable, "needs Supabase project + management token");
@@ -115,6 +118,13 @@ test.describe("video upload (Supabase)", () => {
     const video = page.getByTestId("post-card").filter({ hasText: text }).first().locator("video");
     await expect(video).toHaveAttribute("src", /\/post-media\/.+\.mp4$/);
     await expect(video).toHaveAttribute("poster", /\/post-media\/.+-t\.(webp|jpg)$/);
+    // Bez dotknięcia nic się nie pobiera (transfer Supabase); po uruchomieniu film gra.
+    await expect(video).toHaveAttribute("preload", "none");
+    expect(await video.evaluate((v: HTMLVideoElement) => v.readyState)).toBe(0);
+    await video.evaluate((v: HTMLVideoElement) => {
+      v.muted = true;
+      return v.play();
+    });
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState >= 1 && v.videoWidth), { timeout: 20_000 }).toBe(1280);
 
     // Strona główna: najnowsze posty pokazują klatkę filmu jako miniaturkę.
@@ -141,29 +151,25 @@ test.describe("video upload (Supabase)", () => {
     expect([row!.width, row!.height]).toEqual([640, 360]);
     expect(row!.thumb_path).toMatch(/-t\.(webp|jpg)$/);
 
-    // Starszy film bez zapisanej klatki (sprzed tej zmiany): podgląd pierwszej klatki z samego pliku.
+    // Starszy film bez zapisanej klatki: strona główna pokazuje znak odtwarzania i nie pobiera filmu.
     await sql(`update public.post_media set thumb_path = null where path = '${row!.name}'`);
+    const videoRequests: string[] = [];
+    page.on("request", (r) => r.url().includes(".mp4") && videoRequests.push(r.url()));
     await expect
       .poll(
         async () => {
           await page.goto("/pl");
-          const thumb = page.getByTestId("latest-post").filter({ hasText: text }).first().getByTestId("latest-post-video-thumb");
-          if (!(await thumb.count())) return 0;
-          return thumb.evaluate(
-            (v: HTMLVideoElement) =>
-              new Promise<number>((done) => {
-                if (v.readyState >= 1) return done(v.videoWidth);
-                v.addEventListener("loadedmetadata", () => done(v.videoWidth), { once: true });
-                setTimeout(() => done(0), 10_000);
-              }),
-          );
+          const post = page.getByTestId("latest-post").filter({ hasText: text }).first();
+          return (await post.getByTestId("latest-post-media").count()) + 10 * (await post.getByTestId("latest-post-thumb").count());
         },
         { timeout: 120_000, intervals: [3_000] },
       )
-      .toBe(640);
+      .toBe(1);
     await page.goto("/pl/community");
     const video = page.getByTestId("post-card").filter({ hasText: text }).first().locator("video");
-    await expect(video).toHaveAttribute("src", /\.mp4#t=0\.1$/);
+    await expect(video).toHaveAttribute("src", /\.mp4$/);
     await expect(video).not.toHaveAttribute("poster", /.+/);
+    await page.waitForTimeout(1_500);
+    expect(videoRequests).toEqual([]);
   });
 });

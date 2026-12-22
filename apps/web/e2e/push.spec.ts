@@ -1,4 +1,4 @@
-import { type BrowserContext, type Page, expect, test } from "@playwright/test";
+import { type BrowserContext, type Page, expect, test } from "./fixtures";
 import { createTestUser, deleteTestUsers, managementAvailable, sql, type TestUser } from "../../../supabase/tests/helpers/management";
 
 /** Powiadomienia na telefon: włączanie, wyłączanie i wylogowanie (wyświetlanie: push-worker.spec.ts). */
