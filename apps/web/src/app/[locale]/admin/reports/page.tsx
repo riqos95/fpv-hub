@@ -83,6 +83,12 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
                     </span>
                   </div>
                   {r.details && <p className="text-sm">{t("details", { text: r.details })}</p>}
+                  {r.evidence && (
+                    <div className="space-y-1 rounded-md border border-warning/40 p-3 text-sm" data-testid="report-evidence">
+                      <p className="text-xs font-medium text-muted-foreground">{t("evidence")}</p>
+                      <p className="whitespace-pre-line break-words">{r.evidence}</p>
+                    </div>
+                  )}
                   <div className="rounded-md border border-border bg-background/40 p-3 text-sm">
                     {tg ? (
                       <div className="space-y-1">

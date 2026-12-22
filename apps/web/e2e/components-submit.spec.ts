@@ -56,6 +56,7 @@ test.describe("component submissions (Supabase)", () => {
     await form.getByLabel("Producent").fill("Test");
     await form.getByLabel("Nazwa").fill(partName);
     await form.getByLabel("KV (KV)").fill("1950");
+    await form.getByLabel("Cena za sztukę w zł (opcjonalnie)").fill("129,90");
     await page.getByTestId("submit-component").click();
     await expect(form.getByText("Podaj link do źródła specyfikacji.")).toBeVisible();
 
@@ -77,10 +78,10 @@ test.describe("component submissions (Supabase)", () => {
     await expect(mine.getByTestId("my-submission-status")).toHaveText("Czeka na moderację");
 
     await expect(mine.getByTestId("part-thumb")).toHaveAttribute("data-has-photo", "1");
-    const [row] = await sql<{ id: string; status: string; verified: boolean; specs: { kv?: number }; image_path: string; image_thumb_path: string }>(
-      `select id, status, verified, specs, image_path, image_thumb_path from public.components where name = '${partName}'`,
+    const [row] = await sql<{ id: string; status: string; verified: boolean; specs: { kv?: number }; image_path: string; image_thumb_path: string; price: string }>(
+      `select id, status, verified, specs, price_pln::text as price, image_path, image_thumb_path from public.components where name = '${partName}'`,
     );
-    expect(row).toMatchObject({ status: "pending", verified: false, specs: { kv: 1950 } });
+    expect(row).toMatchObject({ status: "pending", verified: false, specs: { kv: 1950 }, price: "129.90" });
     expect(row!.image_path).toMatch(new RegExp(`^${alice.id}/${row!.id}/\\d+\\.(webp|jpg)$`));
     expect(row!.image_thumb_path).toMatch(/-t\.(webp|jpg)$/);
 

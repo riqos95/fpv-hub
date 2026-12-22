@@ -45,6 +45,7 @@ export type ComponentSubmission = Pick<
   | "name"
   | "manufacturer"
   | "source_url"
+  | "price_pln"
   | "status"
   | "rejection_reason"
   | "description"
@@ -63,7 +64,7 @@ export type ReviewWithAuthor = Pick<Review, "id" | "author_id" | "rating" | "bod
 const AUTHOR = "id, username, display_name, avatar_path, points";
 const CATEGORY = "id, slug, name_pl, name_en, icon, spec_fields, position";
 const DETAIL_EXTRA = "description, compatibility, updated_at, source_url, status, rejection_reason, created_by";
-const SUBMISSION = `id, name, manufacturer, source_url, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, image_path, image_thumb_path, category:component_categories(${CATEGORY})`;
+const SUBMISSION = `id, name, manufacturer, source_url, price_pln, status, rejection_reason, description, specs, created_at, reviewed_at, created_by, image_path, image_thumb_path, category:component_categories(${CATEGORY})`;
 const SUMMARY = `id, name, manufacturer, price_pln, is_demo, verified, rating_avg, review_count, image_path, image_thumb_path, specs, created_at, from_build`;
 
 /**
@@ -251,19 +252,39 @@ export function categoryName(c: Pick<ComponentCategory, "name_pl" | "name_en"> |
   return locale === "en" ? c.name_en || c.name_pl : c.name_pl;
 }
 
+/** Co autor buildu podał przy części (tylko opublikowane, widoczne buildy). */
+export type PartUse = { price: number | null; quantity: number; notes: string | null; build: { id: string; name: string } };
+
+const USES = "build_components(price_pln, quantity, notes, build:builds(id, name, published_at, hidden_at))";
+type UseRow = { price_pln: number | null; quantity: number; notes: string | null; build: { id: string; name: string; published_at: string | null; hidden_at: string | null } | null };
+
+function publicUses(rows: UseRow[] | null | undefined): PartUse[] {
+  return (rows ?? []).flatMap((u) =>
+    u.build?.published_at && !u.build.hidden_at
+      ? [{ price: u.price_pln === null ? null : Number(u.price_pln), quantity: u.quantity, notes: u.notes, build: { id: u.build.id, name: u.build.name } }]
+      : [],
+  );
+}
+
+export async function listPartUses(db: DbClient, componentId: string): Promise<PartUse[]> {
+  const { data, error } = await db.from("components").select(USES).eq("id", componentId).maybeSingle();
+  if (error) throw error;
+  return publicUses((data as unknown as { build_components: UseRow[] } | null)?.build_components);
+}
+
 /** Części dodane z buildów i jeszcze niezweryfikowane (panel moderacji), z liczbą użyć. */
-export type BuildPartComponent = ComponentSummary & { created_by: string | null; author: AuthorSummary | null; uses: number };
+export type BuildPartComponent = ComponentSummary & { created_by: string | null; author: AuthorSummary | null; uses: number; details: PartUse[] };
 
 export async function listUnverifiedBuildParts(db: DbClient, limit = 100): Promise<BuildPartComponent[]> {
   const { data, error } = await db
     .from("components")
-    .select(`${SUMMARY}, created_by, category:component_categories(${CATEGORY}), build_components(count)`)
+    .select(`${SUMMARY}, created_by, category:component_categories(${CATEGORY}), ${USES}`)
     .eq("from_build", true)
     .eq("verified", false)
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw error;
-  const rows = (data ?? []) as unknown as (ComponentSummary & { created_by: string | null; build_components: { count: number }[] })[];
+  const rows = (data ?? []) as unknown as (ComponentSummary & { created_by: string | null; build_components: UseRow[] })[];
   const ids = [...new Set(rows.map((r) => r.created_by).filter((v): v is string => !!v))];
   const authors = new Map<string, AuthorSummary>();
   if (ids.length) {
@@ -274,7 +295,8 @@ export async function listUnverifiedBuildParts(db: DbClient, limit = 100): Promi
   return rows.map(({ build_components, ...r }) => ({
     ...r,
     author: r.created_by ? (authors.get(r.created_by) ?? null) : null,
-    uses: build_components?.[0]?.count ?? 0,
+    uses: build_components?.length ?? 0,
+    details: publicUses(build_components),
   }));
 }
 

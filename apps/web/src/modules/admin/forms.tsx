@@ -19,6 +19,7 @@ import {
   saveComponentAction,
   saveNewsAction,
 } from "./actions";
+import { PartSearch } from "./part-data";
 import { useRunAction } from "./controls";
 
 /** Wspólny stan formularza: zapis, błędy pól (klucze validation.*), błąd ogólny. */
@@ -331,6 +332,7 @@ export function ComponentForm({ categories, initial }: { categories: ComponentCa
       <Field id="cmp-source" label={t("sourceUrl")} hint={t("sourceUrlHint")} error={errors.sourceUrl}>
         <Input {...fieldAria("cmp-source", errors.sourceUrl, true)} type="url" inputMode="url" maxLength={500} value={v.sourceUrl} onChange={(e) => setV({ ...v, sourceUrl: e.target.value })} />
       </Field>
+      <PartSearch manufacturer={v.manufacturer} name={v.name} />
       <div className="flex flex-wrap gap-6">
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={v.isDemo} onChange={(e) => setV({ ...v, isDemo: e.target.checked })} data-testid="cmp-demo" />

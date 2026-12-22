@@ -891,7 +891,8 @@
       "duplicateReport": "You have already reported this content.",
       "imageDecode": "Could not read the image.",
       "videoTooLong": "The video is too long (max 2 minutes).",
-      "videoCompress": "This browser can’t shrink this video. Try an up-to-date Chrome or Safari, or pick a file up to 20 MB."
+      "videoCompress": "This browser can’t shrink this video. Try an up-to-date Chrome or Safari, or pick a file up to 20 MB.",
+      "blocked": "You can't message this person."
     },
     "time": {
       "justNow": "just now"
@@ -1160,7 +1161,7 @@
       "rules": [
         "Give an https link to the manufacturer's page or official product sheet — submissions without it are rejected.",
         "Copy specs from the source, not from memory. Leave fields that the source doesn't list empty.",
-        "No prices. Photos only if they are your own (taken by you) — not from manufacturer or shop pages.",
+        "Photos only if they are your own (taken by you) — not from manufacturer or shop pages.",
         "Limit: 10 submissions per day and 20 pending at a time."
       ],
       "source": "Spec source (link)",
@@ -1180,7 +1181,9 @@
       },
       "rejectedReason": "Rejection reason: {reason}",
       "photoOwnRequired": "Confirm this is your own photo, or remove it from the form.",
-      "photoFailed": "Submission sent, but the photo could not be saved."
+      "photoFailed": "Submission sent, but the photo could not be saved.",
+      "price": "Price per piece in PLN (optional)",
+      "priceHint": "Shop price, e.g. 129.90."
     },
     "thumb": {
       "compass": "compass",
@@ -1792,7 +1795,8 @@
       "notePlaceholder": "e.g. post hidden, author warned",
       "resolve": "Resolved",
       "dismiss": "Dismiss",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "evidence": "Copy of the reported private messages"
     },
     "types": {
       "post": "Post",
@@ -1931,7 +1935,8 @@
       "sourceUrl": "Spec source (link)",
       "sourceUrlHint": "https address of the manufacturer page or official product sheet.",
       "photoTitle": "Photo",
-      "photoAfterSave": "Save the part first, then add a photo. Without a photo the card shows an illustration of the part type."
+      "photoAfterSave": "Save the part first, then add a photo. Without a photo the card shows an illustration of the part type.",
+      "prefilled": "Empty fields were filled with data from builds. Check them and save."
     },
     "categories": {
       "title": "Categories",
@@ -1980,7 +1985,9 @@
       "rejectReason": "Rejection reason (shown to the author)",
       "rejectConfirm": "Reject submission",
       "alreadyReviewed": "This submission was already reviewed or no longer exists.",
-      "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page)."
+      "photoHint": "Photo from the user — approve only if it looks like their own (not from a manufacturer page).",
+      "price": "Price from the user: {price}",
+      "edit": "Complete the data before approving"
     },
     "feedback": {
       "title": "User feedback",
@@ -2061,6 +2068,18 @@
         "other": "Other"
       },
       "note": "Numbers are approximate. Each person counts once a day, so someone returning tomorrow counts again. You and moderators are not counted while logged in, nor are robots. The counter uses no cookies and stores no IP addresses."
+    },
+    "partData": {
+      "price": "{price} each",
+      "noPrice": "No price",
+      "quantity": "{count} pcs",
+      "note": "Note: {note}",
+      "find": "Find in a shop:",
+      "search": {
+        "google": "Google",
+        "shopping": "Google Shopping",
+        "allegro": "Allegro"
+      }
     }
   },
   "quiz": {
@@ -2819,5 +2838,29 @@
       "copies": "Copies of other people’s builds and reactions to your own content earn nothing.",
       "flights": "A post with a flight video earns points like any other. Range, altitude and number of flights earn nothing, so fly safely."
     }
+  },
+  "messages": {
+    "title": "Messages",
+    "subtitle": "Private conversations with other pilots.",
+    "empty": "No conversations yet. Open someone's profile and choose “Send a message”.",
+    "findPeople": "Go to community",
+    "you": "You: {text}",
+    "unread": "{count, plural, one {# unread} other {# unread}}",
+    "back": "All conversations",
+    "write": "Send a message",
+    "privacy": "Other users and moderators can't see this conversation. Don't send passwords or card details.",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockConfirm": "Block {name}? You won't be able to message each other.",
+    "blockedNote": "You have blocked {name}. Unblock to write.",
+    "older": "Show older",
+    "emptyChat": "This is the start of the conversation. {name} will be notified about your message.",
+    "fromMe": "You:",
+    "from": "{name}:",
+    "delete": "Delete message",
+    "deleteConfirm": "Delete this message? It will disappear for the other person too.",
+    "report": "Report message",
+    "placeholder": "Write a message…",
+    "send": "Send"
   }
 }

@@ -56,6 +56,8 @@ export type AdminReport = Pick<
   Tables<"reports">,
   "id" | "target_type" | "reason" | "details" | "status" | "resolution" | "handled_at" | "created_at"
 > & {
+  /** Kopia zgłoszonych wiadomości prywatnych (tylko tych, które zgłosił odbiorca). */
+  evidence: string | null;
   reporter: Who;
   handler: Who;
   post: { id: string; body: string; hidden_at: string | null; author: Who } | null;
@@ -76,7 +78,7 @@ export type AdminReport = Pick<
 };
 
 const WHO = "id, username";
-const REPORT_SELECT = `id, target_type, reason, details, status, resolution, handled_at, created_at,
+const REPORT_SELECT = `id, target_type, reason, details, evidence, status, resolution, handled_at, created_at,
   reporter:profiles!reports_reporter_id_fkey(${WHO}),
   post:posts(id, body, hidden_at, author:profiles!posts_author_id_fkey(${WHO})),
   comment:comments(id, body, hidden_at, post_id, build_id, article_id, spot_id, author:profiles!comments_author_id_fkey(${WHO})),

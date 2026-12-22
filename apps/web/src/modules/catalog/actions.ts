@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/supabase/server";
 import { type ActionResult, communityErrorKey } from "@/modules/community/errors";
 
 /**
- * Zgłoszenia części od użytkowników. Status (pending), brak ceny/zdjęcia/flag katalogu,
+ * Zgłoszenia części od użytkowników. Status (pending), brak zdjęcia i flag katalogu,
  * limity (10 na dobę, 20 oczekujących) i widoczność egzekwuje baza (RLS + trigger);
  * tu walidacja wejścia i mapowanie błędów.
  */
@@ -67,6 +67,7 @@ export async function submitComponentAction(input: unknown): Promise<SubmitResul
       name: p.data.name,
       manufacturer: p.data.manufacturer,
       source_url: p.data.sourceUrl,
+      price_pln: p.data.pricePln,
       description: p.data.description,
       specs: specs.specs,
     })

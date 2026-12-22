@@ -9,6 +9,8 @@ import {
   componentCategorySchema,
   componentFormSchema,
   componentSubmissionSchema,
+  partDataFromBuilds,
+  partSearchLinks,
   isHttpsUrl,
   modReasonSchema,
   newsSchema,
@@ -140,13 +142,32 @@ describe("componentSubmissionSchema", () => {
     expect(componentSubmissionSchema.safeParse({ ...base, sourceUrl: "http://x.pl" }).success).toBe(false);
     expect(componentSubmissionSchema.safeParse({ ...base, sourceUrl: "https://" + "a".repeat(500) + ".pl" }).success).toBe(false);
   });
+  it("takes an optional price", () => {
+    expect(componentSubmissionSchema.parse(base).pricePln).toBeNull();
+    expect(componentSubmissionSchema.parse({ ...base, pricePln: "129,90" }).pricePln).toBe(129.9);
+    expect(componentSubmissionSchema.safeParse({ ...base, pricePln: "tanio" }).success).toBe(false);
+  });
   it("limits description length", () => {
     expect(componentSubmissionSchema.safeParse({ ...base, description: "a".repeat(1001) }).success).toBe(false);
   });
   it("does not accept catalog flags", () => {
     const r = componentSubmissionSchema.parse({ ...base, verified: true, isDemo: true, pricePln: 10 });
     expect(r).not.toHaveProperty("verified");
-    expect(r).not.toHaveProperty("pricePln");
+    expect(r).not.toHaveProperty("isDemo");
+  });
+});
+
+describe("data from builds", () => {
+  it("fills price, notes and KV only from what users typed", () => {
+    const uses = [{ price: 58, quantity: 4, notes: " mały wał " }, { price: 62, quantity: 4, notes: "mały wał" }, { price: null, quantity: 1, notes: null }];
+    expect(partDataFromBuilds("champion 28000kv", "motors", uses)).toEqual({ pricePln: 60, description: "mały wał", specs: { kv: "28000" } });
+    expect(partDataFromBuilds("1635-3 40mm", "props", [])).toEqual({ pricePln: null, description: null, specs: {} });
+    expect(partDataFromBuilds("EX1103 11000 KV", "motors", []).specs).toEqual({ kv: "11000" });
+  });
+  it("builds search links without repeating the maker", () => {
+    expect(partSearchLinks("caddx", "Caddx baby ratel 2")[0]!.href).toBe("https://www.google.com/search?q=Caddx%20baby%20ratel%202");
+    expect(partSearchLinks("Gemfan", "2023 & 3")[2]!.href).toBe("https://allegro.pl/listing?string=Gemfan%202023%20%26%203");
+    expect(partSearchLinks("", "")).toEqual([]);
   });
 });
 

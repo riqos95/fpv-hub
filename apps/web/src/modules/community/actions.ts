@@ -253,6 +253,25 @@ export async function reportAction(input: {
   return { ok: true };
 }
 
+/** Zgłoszenie otrzymanej wiadomości prywatnej: baza dołącza kopię tylko tej wiadomości. */
+export async function reportMessageAction(input: {
+  messageId: number;
+  reason: string;
+  details?: string;
+}): Promise<{ ok: true } | { ok: false; error?: string; fieldErrors?: Record<string, string> }> {
+  const ctx = await requireUser();
+  if (!ctx) return { ok: false, error: SESSION_EXPIRED };
+  const parsed = reportSchema.pick({ reason: true, details: true }).extend({ messageId: z.number().int().positive() }).safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error) };
+  const { error } = await ctx.supabase.rpc("report_message", {
+    p_message: parsed.data.messageId,
+    p_reason: parsed.data.reason,
+    p_details: parsed.data.details ?? undefined,
+  });
+  if (error) return { ok: false, error: communityErrorKey(error) };
+  return { ok: true };
+}
+
 export async function markNotificationsReadAction(): Promise<ActionResult> {
   const ctx = await requireUser();
   if (!ctx) return { ok: false, error: SESSION_EXPIRED };

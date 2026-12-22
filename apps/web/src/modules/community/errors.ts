@@ -5,6 +5,8 @@ export function communityErrorKey(error: { code?: string | null } | null | undef
       return "community.errors.rateLimited";
     case "42501":
       return "community.errors.notAllowed";
+    case "P0403":
+      return "community.errors.blocked";
     case "23505":
       return duplicateKey ?? "community.errors.generic";
     default:

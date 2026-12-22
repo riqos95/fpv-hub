@@ -11,3 +11,4 @@ export * from "./queries/spots";
 export * from "./queries/admin";
 export * from "./queries/checklist";
 export * from "./queries/feedback";
+export * from "./queries/messages";

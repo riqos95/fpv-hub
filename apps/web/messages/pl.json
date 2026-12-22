@@ -891,7 +891,8 @@
       "duplicateReport": "Ta treść została już przez Ciebie zgłoszona.",
       "imageDecode": "Nie udało się odczytać zdjęcia.",
       "videoTooLong": "Film jest za długi (maks. 2 minuty).",
-      "videoCompress": "Ta przeglądarka nie potrafi zmniejszyć tego filmu. Spróbuj w aktualnym Chrome albo Safari lub wybierz plik do 20 MB."
+      "videoCompress": "Ta przeglądarka nie potrafi zmniejszyć tego filmu. Spróbuj w aktualnym Chrome albo Safari lub wybierz plik do 20 MB.",
+      "blocked": "Nie możesz pisać do tej osoby."
     },
     "time": {
       "justNow": "przed chwilą"
@@ -1160,7 +1161,7 @@
       "rules": [
         "Podaj link https do strony producenta albo oficjalnej karty produktu — bez niego zgłoszenie nie przejdzie.",
         "Przepisuj specyfikację ze źródła, nie z pamięci. Pola, których nie ma w źródle, zostaw puste.",
-        "Bez cen. Zdjęcie tylko własne (zrobione samodzielnie) — nie ze strony producenta ani sklepu.",
+        "Zdjęcie tylko własne (zrobione samodzielnie) — nie ze strony producenta ani sklepu.",
         "Limit: 10 zgłoszeń na dobę i 20 oczekujących naraz."
       ],
       "source": "Źródło specyfikacji (link)",
@@ -1180,7 +1181,9 @@
       },
       "rejectedReason": "Powód odrzucenia: {reason}",
       "photoOwnRequired": "Potwierdź, że to Twoje zdjęcie, albo usuń je z formularza.",
-      "photoFailed": "Zgłoszenie wysłane, ale zdjęcia nie udało się zapisać."
+      "photoFailed": "Zgłoszenie wysłane, ale zdjęcia nie udało się zapisać.",
+      "price": "Cena za sztukę w zł (opcjonalnie)",
+      "priceHint": "Cena ze sklepu, np. 129,90."
     },
     "thumb": {
       "compass": "kompas",
@@ -1792,7 +1795,8 @@
       "notePlaceholder": "np. ukryto post, autor ostrzeżony",
       "resolve": "Rozpatrzone",
       "dismiss": "Odrzuć",
-      "reopen": "Otwórz ponownie"
+      "reopen": "Otwórz ponownie",
+      "evidence": "Kopia zgłoszonych wiadomości prywatnych"
     },
     "types": {
       "post": "Post",
@@ -1931,7 +1935,8 @@
       "sourceUrl": "Źródło specyfikacji (link)",
       "sourceUrlHint": "Adres https strony producenta lub oficjalnej karty produktu.",
       "photoTitle": "Zdjęcie",
-      "photoAfterSave": "Zapisz część, a potem dodasz zdjęcie. Bez zdjęcia karta pokazuje ilustrację typu części."
+      "photoAfterSave": "Zapisz część, a potem dodasz zdjęcie. Bez zdjęcia karta pokazuje ilustrację typu części.",
+      "prefilled": "Puste pola wypełniliśmy danymi z buildów. Sprawdź je i zapisz."
     },
     "categories": {
       "title": "Kategorie",
@@ -1980,7 +1985,9 @@
       "rejectReason": "Powód odrzucenia (zobaczy go autor)",
       "rejectConfirm": "Odrzuć zgłoszenie",
       "alreadyReviewed": "To zgłoszenie zostało już rozpatrzone albo nie istnieje.",
-      "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta)."
+      "photoHint": "Zdjęcie od użytkownika — zatwierdź tylko, jeśli wygląda na własne (nie ze strony producenta).",
+      "price": "Cena od użytkownika: {price}",
+      "edit": "Uzupełnij dane przed zatwierdzeniem"
     },
     "feedback": {
       "title": "Uwagi użytkowników",
@@ -2061,6 +2068,18 @@
         "other": "Pozostałe"
       },
       "note": "Liczby są przybliżone. Każda osoba liczy się raz dziennie, więc kto wróci jutro, policzy się znowu. Nie liczymy Ciebie i moderatorów po zalogowaniu ani robotów. Licznik nie używa ciasteczek i nie zapisuje adresów IP."
+    },
+    "partData": {
+      "price": "{price} za sztukę",
+      "noPrice": "Bez ceny",
+      "quantity": "{count} szt.",
+      "note": "Notatka: {note}",
+      "find": "Znajdź w sklepie:",
+      "search": {
+        "google": "Google",
+        "shopping": "Zakupy Google",
+        "allegro": "Allegro"
+      }
     }
   },
   "quiz": {
@@ -2819,5 +2838,29 @@
       "copies": "Kopia cudzego builda oraz reakcje na własne treści nie dają punktów.",
       "flights": "Post z filmikiem z lotu daje punkty jak każdy inny. Za zasięg, wysokość czy liczbę lotów punktów nie ma, więc lataj bezpiecznie."
     }
+  },
+  "messages": {
+    "title": "Wiadomości",
+    "subtitle": "Prywatne rozmowy z innymi pilotami.",
+    "empty": "Nie masz jeszcze żadnych rozmów. Wejdź na czyjś profil i wybierz „Napisz wiadomość”.",
+    "findPeople": "Przejdź do społeczności",
+    "you": "Ty: {text}",
+    "unread": "{count, plural, one {# nieprzeczytana} few {# nieprzeczytane} other {# nieprzeczytanych}}",
+    "back": "Wszystkie rozmowy",
+    "write": "Napisz wiadomość",
+    "privacy": "Inni użytkownicy i moderatorzy nie widzą tej rozmowy. Nie wysyłaj haseł ani danych karty.",
+    "block": "Zablokuj",
+    "unblock": "Odblokuj",
+    "blockConfirm": "Zablokować {name}? Nie będziecie mogli do siebie pisać.",
+    "blockedNote": "{name} jest na Twojej liście zablokowanych. Odblokuj, aby pisać.",
+    "older": "Pokaż starsze",
+    "emptyChat": "To początek rozmowy. {name} dostanie powiadomienie o Twojej wiadomości.",
+    "fromMe": "Ty:",
+    "from": "{name}:",
+    "delete": "Usuń wiadomość",
+    "deleteConfirm": "Usunąć tę wiadomość? Zniknie też u drugiej osoby.",
+    "report": "Zgłoś wiadomość",
+    "placeholder": "Napisz wiadomość…",
+    "send": "Wyślij"
   }
 }

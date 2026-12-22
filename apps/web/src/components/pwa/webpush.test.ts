@@ -60,6 +60,12 @@ describe("new user on the owner's phone", () => {
   });
 });
 
+describe("private message on the phone", () => {
+  it("names the sender without the text", () => {
+    expect(buildMessage({ type: "message", actor: "Ola", snippet: null, path: "/messages/ola" }, "pl")).toEqual({ title: "Ola: nowa wiadomość prywatna", body: "Dotknij, aby przeczytać.", url: "/pl/messages/ola" });
+  });
+});
+
 describe("mention on the phone", () => {
   it("says who and where, with the text", () => {
     const d = { actor: "Ola", snippet: "Hej @riqos", path: "/community/post/1" };

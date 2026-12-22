@@ -7,9 +7,9 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { useMessage } from "@/modules/auth/form-parts";
-import { reportAction } from "./actions";
+import { reportAction, reportMessageAction } from "./actions";
 
-/** Okno zgłoszenia treści (post, komentarz albo profil). */
+/** Okno zgłoszenia treści (post, komentarz, profil, wiadomość prywatna…). */
 export function ReportDialog({
   open,
   onClose,
@@ -18,7 +18,7 @@ export function ReportDialog({
 }: {
   open: boolean;
   onClose: () => void;
-  targetType: ReportTarget;
+  targetType: ReportTarget | "message";
   targetId: string;
 }) {
   const t = useTranslations("community.report");
@@ -42,7 +42,7 @@ export function ReportDialog({
     e.preventDefault();
     setPending(true);
     setError(null);
-    const res = await reportAction({ targetType, targetId, reason, details });
+    const res = await (targetType === "message" ? reportMessageAction({ messageId: Number(targetId), reason, details }) : reportAction({ targetType, targetId, reason, details }));
     setPending(false);
     if (res.ok) {
       setSent(true);

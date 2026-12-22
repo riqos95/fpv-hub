@@ -903,6 +903,49 @@ export type Database = {
           },
         ]
       }
+      messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: number
+          read_at: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: never
+          read_at?: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: never
+          read_at?: string | null
+          recipient_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       news_items: {
         Row: {
           author_id: string | null
@@ -1294,6 +1337,7 @@ export type Database = {
           comment_id: string | null
           created_at: string
           details: string | null
+          evidence: string | null
           handled_at: string | null
           handled_by: string | null
           id: string
@@ -1313,6 +1357,7 @@ export type Database = {
           comment_id?: string | null
           created_at?: string
           details?: string | null
+          evidence?: string | null
           handled_at?: string | null
           handled_by?: string | null
           id?: string
@@ -1331,6 +1376,7 @@ export type Database = {
           comment_id?: string | null
           created_at?: string
           details?: string | null
+          evidence?: string | null
           handled_at?: string | null
           handled_by?: string | null
           id?: string
@@ -1583,6 +1629,40 @@ export type Database = {
           },
         ]
       }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           granted_at: string
@@ -1680,12 +1760,29 @@ export type Database = {
         Args: { p_hidden: boolean; p_reason?: string; p_spot: string }
         Returns: undefined
       }
+      my_conversations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_path: string
+          display_name: string
+          last_at: string
+          last_body: string
+          last_mine: boolean
+          peer_id: string
+          unread: number
+          username: string
+        }[]
+      }
       push_forget: { Args: { p_ids: string[] }; Returns: undefined }
       push_payload: {
         Args: { p_notification?: number; p_test_user?: string }
         Returns: Json
       }
       recover_owner: { Args: { p_new_owner: string }; Returns: undefined }
+      report_message: {
+        Args: { p_details?: string; p_message: number; p_reason: string }
+        Returns: undefined
+      }
       save_push_subscription: {
         Args: {
           p_auth: string
@@ -1695,14 +1792,28 @@ export type Database = {
         }
         Returns: undefined
       }
+      send_message: { Args: { p_body: string; p_to: string }; Returns: number }
       send_test_push: { Args: Record<PropertyKey, never>; Returns: boolean }
       set_component_image: {
         Args: { p_id: string; p_path: string; p_thumb?: string }
         Returns: Json
       }
+      sync_messages: {
+        Args: { p_after: number; p_peer: string }
+        Returns: {
+          body: string
+          created_at: string
+          id: number
+          sender_id: string
+        }[]
+      }
       track_visit: {
         Args: { p_path: string; p_referrer?: string; p_source?: string }
         Returns: undefined
+      }
+      unread_message_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
     }
     Enums: {

@@ -68,7 +68,7 @@ describe.skipIf(!enabled)("Supabase API: component submissions", () => {
       .select("id, status, verified, is_demo, price_pln, created_by")
       .single();
     expect(ins.error).toBeNull();
-    expect(ins.data).toMatchObject({ status: "pending", verified: false, is_demo: false, price_pln: null, created_by: alice.id });
+    expect(ins.data).toMatchObject({ status: "pending", verified: false, is_demo: false, price_pln: 1, created_by: alice.id });
     submissionId = ins.data!.id;
   });
 

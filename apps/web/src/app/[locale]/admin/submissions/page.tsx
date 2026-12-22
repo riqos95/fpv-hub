@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { BuildPartControls, SubmissionControls } from "@/modules/admin/controls";
+import { PartSearch, PartUses } from "@/modules/admin/part-data";
 import { requireAdmin } from "@/modules/admin/server";
 import { AdminHeader, Empty, formatDateTime } from "@/modules/admin/ui";
 import { PartThumb } from "@/modules/catalog/part-thumb";
@@ -21,6 +22,7 @@ export default async function Page({ params }: PageProps<"/[locale]/admin/submis
   const tc = await getTranslations("catalog");
   const tb = await getTranslations("admin.buildParts");
   const [items, buildParts] = await Promise.all([listPendingComponents(ctx.supabase), listUnverifiedBuildParts(ctx.supabase)]);
+  const nf = new Intl.NumberFormat(locale, { style: "currency", currency: "PLN" });
   const labels = { yes: tc("yes"), no: tc("no") };
 
   return (
@@ -51,6 +53,11 @@ export default async function Page({ params }: PageProps<"/[locale]/admin/submis
                     <div className="min-w-0">
                       <p className="font-semibold">{c.name}</p>
                       <p className="text-sm text-muted-foreground">{c.manufacturer}</p>
+                      {c.price_pln !== null && (
+                        <p className="text-sm font-medium" data-testid="submission-price">
+                          {t("price", { price: nf.format(Number(c.price_pln)) })}
+                        </p>
+                      )}
                       {c.image_path && <p className="mt-1 text-xs text-muted-foreground">{t("photoHint")}</p>}
                     </div>
                   </div>
@@ -78,6 +85,12 @@ export default async function Page({ params }: PageProps<"/[locale]/admin/submis
                   )}
                   {c.description && <p className="whitespace-pre-line break-words text-sm">{c.description}</p>}
                   <p className="text-xs text-muted-foreground">{t("checkHint")}</p>
+                  <PartSearch manufacturer={c.manufacturer} name={c.name} />
+                  {ctx.role === "owner" && (
+                    <Link href={`/admin/components/${c.id}`} className="inline-block text-sm font-medium text-accent hover:underline" data-testid="submission-edit">
+                      {t("edit")}
+                    </Link>
+                  )}
                   <SubmissionControls componentId={c.id} />
                 </Card>
               </li>
@@ -121,6 +134,8 @@ export default async function Page({ params }: PageProps<"/[locale]/admin/submis
                       <span>{formatDateTime(c.created_at, locale)}</span>
                       <span data-testid="build-part-uses">{tb("uses", { count: c.uses })}</span>
                     </p>
+                    <PartUses uses={c.details} />
+                    <PartSearch manufacturer={c.manufacturer} name={c.name} />
                     <div className="flex flex-wrap items-center gap-2">
                       {ctx.role === "owner" && (
                         <Link href={`/admin/components/${c.id}`} className="text-sm font-medium text-accent hover:underline" data-testid="build-part-edit">
