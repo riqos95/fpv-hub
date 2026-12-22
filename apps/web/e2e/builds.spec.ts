@@ -42,6 +42,8 @@ test.describe("builds & components (Supabase)", () => {
 
   test.beforeAll(async ({}, info) => {
     if (info.project.name !== "desktop") return;
+    // Resztki po przerwanym przebiegu (np. część testowa w katalogu) psułyby ten przebieg.
+    await deleteTestUsers(TAG);
     alice = await createTestUser(TAG);
     bob = await createTestUser(TAG);
     await deleteTestComponents(TAG);
