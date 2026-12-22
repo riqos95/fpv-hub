@@ -1735,7 +1735,8 @@
       "categories": "Categories",
       "audit": "Audit log",
       "submissions": "Submitted parts",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "visits": "Visits"
     },
     "overview": {
       "title": "Overview",
@@ -1998,6 +1999,60 @@
       "delete": "Delete from database",
       "deleteConfirm": "Confirm deletion",
       "cancel": "Cancel"
+    },
+    "visits": {
+      "title": "Visits",
+      "description": "How many people visit the site. Only you can see this section.",
+      "tiles": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "week": "Last 7 days",
+        "month": "Last 30 days"
+      },
+      "views": "{count, plural, one {# page view} other {# page views}}",
+      "empty": "The counter has just started. First visits will appear here.",
+      "chart": "People per day, last 30 days",
+      "signups": "New accounts in this period: {signups}",
+      "chartLabel": "Chart of people per day. Highest day: {max}.",
+      "tooltip": "{date}: {count, plural, one {# person} other {# people}}, page views: {views}",
+      "table": "Show exact numbers",
+      "columns": {
+        "day": "Day",
+        "visitors": "People",
+        "views": "Page views",
+        "signups": "New accounts"
+      },
+      "sourcesTitle": "Where they come from (people)",
+      "sources": {
+        "direct": "Typed address or unknown",
+        "app": "Installed app",
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "facebook": "Facebook / Messenger",
+        "youtube": "YouTube",
+        "discord": "Discord",
+        "search": "Search engine",
+        "other": "Other sites"
+      },
+      "pagesTitle": "What they view (page views)",
+      "pages": {
+        "home": "Home page",
+        "register": "Sign-up",
+        "community": "Community",
+        "builds": "Builds",
+        "components": "Components",
+        "techlab": "Tech Lab",
+        "knowledge": "Knowledge base",
+        "spots": "Spots",
+        "u": "Profiles",
+        "ranks": "Ranks",
+        "quiz": "Quiz",
+        "checklist": "Pre-flight checklist",
+        "cheatsheet": "Pilot cheat sheet",
+        "install": "Installation",
+        "other": "Other"
+      },
+      "note": "Numbers are approximate. Each person counts once a day, so someone returning tomorrow counts again. You and moderators are not counted while logged in, nor are robots. The counter uses no cookies and stores no IP addresses."
     }
   },
   "quiz": {

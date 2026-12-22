@@ -208,6 +208,13 @@ Panel nie pobiera adresów e-mail użytkowników.
 - Dostaje je tylko konto z rolą `owner`; zawiera publiczny nick, bez e-maila. Najwyżej 20 na godzinę.
 - Błąd powiadomienia nie blokuje rejestracji. Konta testowe (`fpvtest-…@example.com`) są pomijane.
 
+### Licznik odwiedzin (`supabase/migrations/20270101100000_visit_stats.sql`)
+
+- Odczyt tylko przez `admin_visit_stats` (owner + aal2); tabele są w schemacie `private`.
+- Bez ciasteczek. IP i przeglądarka służą tylko do policzenia skrótu z losową solą dnia; sól i skróty z poprzednich dni są kasowane
+  przy pierwszej odwiedzinie nowego dnia. Zapisujemy wyłącznie liczby dzienne, dział strony i rodzaj źródła (bez pełnych adresów).
+- `track_visit` jest publiczne, więc liczby są orientacyjne; limity: 5000 osób dziennie, 200 odsłon na osobę.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Cpu, Flag, FolderTree, Gauge, Inbox, Layers, Megaphone, MessageSquarePlus, ScrollText, Users } from "lucide-react";
+import { BookOpen, ChartColumn, Cpu, Flag, FolderTree, Gauge, Inbox, Layers, Megaphone, MessageSquarePlus, ScrollText, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,7 @@ const ITEMS = [
   { href: "/admin/users", key: "users", icon: Users, ownerOnly: false },
   { href: "/admin/articles", key: "articles", icon: BookOpen, ownerOnly: false },
   { href: "/admin/news", key: "news", icon: Megaphone, ownerOnly: false },
+  { href: "/admin/visits", key: "visits", icon: ChartColumn, ownerOnly: true },
   { href: "/admin/components", key: "components", icon: Cpu, ownerOnly: true },
   { href: "/admin/categories", key: "categories", icon: FolderTree, ownerOnly: true },
   { href: "/admin/audit", key: "audit", icon: ScrollText, ownerOnly: true },
