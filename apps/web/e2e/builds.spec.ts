@@ -145,14 +145,6 @@ test.describe("builds & components (Supabase)", () => {
     await expect(img).toHaveCount(1);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
 
-    // Strona główna (ISR) pokazuje nowy build z miniaturką od razu po zapisie zdjęcia.
-    await expect
-      .poll(async () => {
-        await page.goto("/pl");
-        return page.getByTestId("popular-build").filter({ hasText: name }).locator("img").count();
-      }, { timeout: 30_000 })
-      .toBe(1);
-    await page.goto(`/pl/builds/${buildId}`);
 
     const row = await one<{ est_cost_pln: string; parts: number; media: number; path: string; thumb_path: string | null }>(
       `select b.est_cost_pln::text, (select count(*)::int from build_components where build_id = b.id) as parts,
@@ -193,7 +185,22 @@ test.describe("builds & components (Supabase)", () => {
   });
 
   test("another user rates, comments, saves and copies the build", async ({ browser }) => {
+    test.setTimeout(60_000);
     const { page, close } = await as(browser, bob);
+    await page.goto(`/pl/builds/${buildId}`);
+    // Strona główna (ISR) odświeża się po ocenie i pokazuje build z miniaturką. Lista jest wg ocen, więc druga piątka
+    // (wpisana w bazie) stawia go nad buildami prawdziwych użytkowników, które mają po jednej ocenie.
+    const extra = `build_id = '${buildId}' and user_id = '${alice.id}'`;
+    await sql(`insert into public.build_ratings (build_id, user_id, rating) values ('${buildId}', '${alice.id}', 5)`);
+    await page.getByTestId("rating-widget").getByRole("button", { name: "5 na 5" }).click();
+    await expect(page.getByText("5,0 / 5 (2)").first()).toBeVisible({ timeout: 15_000 });
+    await expect
+      .poll(async () => {
+        await page.goto("/pl");
+        return page.getByTestId("popular-build").filter({ hasText: name }).locator("img").count();
+      }, { timeout: 15_000 })
+      .toBe(1);
+    await sql(`delete from public.build_ratings where ${extra}`);
     await page.goto(`/pl/builds/${buildId}`);
     await page.getByTestId("rating-widget").getByRole("button", { name: "4 na 5" }).click();
     await expect(page.getByText("4,0 / 5 (1)").first()).toBeVisible({ timeout: 15_000 });
