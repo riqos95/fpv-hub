@@ -17,6 +17,7 @@ export function RatingWidget({ buildId, initial, kind = "build" }: { buildId: st
   const [value, setValue] = useState<number | null>(initial);
   const [hover, setHover] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
   const shown = hover ?? value ?? 0;
 
@@ -24,6 +25,9 @@ export function RatingWidget({ buildId, initial, kind = "build" }: { buildId: st
     const prev = value;
     setValue(n);
     setError(null);
+    setSaved(false);
+    // Podgląd spod kursora nie może zasłonić zapisanego stanu (np. po usunięciu oceny).
+    setHover(null);
     start(async () => {
       const res = kind === "spot" ? await rateSpotAction(buildId, n) : await rateBuildAction(buildId, n);
       if (!res.ok) {
@@ -31,14 +35,15 @@ export function RatingWidget({ buildId, initial, kind = "build" }: { buildId: st
         setError(res.error ?? "community.errors.generic");
         return;
       }
+      setSaved(n !== null);
       router.refresh();
     });
   }
 
   return (
     <div className="space-y-1.5" data-testid="rating-widget">
-      <p className="text-sm font-medium">{t("title")}</p>
-      <div className="flex items-center gap-1" role="group" aria-label={t(kind === "spot" ? "hintSpot" : "hint")} onMouseLeave={() => setHover(null)}>
+      <p className="text-sm font-medium">{value === null ? t("prompt") : t("title")}</p>
+      <div className="-ml-1.5 flex items-center" role="group" aria-label={t(kind === "spot" ? "hintSpot" : "hint")} onPointerLeave={() => setHover(null)}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             key={n}
@@ -46,13 +51,12 @@ export function RatingWidget({ buildId, initial, kind = "build" }: { buildId: st
             disabled={pending}
             aria-pressed={value === n}
             aria-label={t("star", { n })}
-            onMouseEnter={() => setHover(n)}
-            onFocus={() => setHover(n)}
-            onBlur={() => setHover(null)}
+            // Podgląd tylko dla myszy: na telefonie liczy się samo dotknięcie.
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHover(n)}
             onClick={() => rate(value === n ? null : n)}
-            className="rounded p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Star className={cn("size-6", shown >= n ? "fill-warning text-warning" : "text-muted-foreground/60")} aria-hidden />
+            <Star className={cn("size-7", shown >= n ? "fill-warning text-warning" : "text-muted-foreground/60")} aria-hidden />
           </button>
         ))}
         {value !== null && (
@@ -61,6 +65,11 @@ export function RatingWidget({ buildId, initial, kind = "build" }: { buildId: st
           </button>
         )}
       </div>
+      {saved && !error && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {t("saved")}
+        </p>
+      )}
       {error && (
         <p role="alert" className="text-xs text-danger">
           {msg(error)}

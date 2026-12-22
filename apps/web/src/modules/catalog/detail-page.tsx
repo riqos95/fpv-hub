@@ -85,10 +85,12 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
           </div>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{c.name}</h1>
           <p className="text-sm text-muted-foreground">{c.manufacturer}</p>
-          <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+          {/* Gwiazdki prowadzą do opinii: tam wystawia się własną ocenę. */}
+          <a href="#reviews" className="inline-flex items-center gap-1.5 py-1 text-sm text-muted-foreground hover:text-foreground" data-testid="component-rating-link">
             <Stars value={rating ? Number(c.rating_avg) : null} />
             {rating ? t("rating", { avg: rating, count: c.review_count }) : t("noRating")}
-          </p>
+            {c.status === "approved" && <span className="text-accent">{t("review.add")}</span>}
+          </a>
           <div className="flex flex-wrap items-center gap-2">
             {user && <BookmarkButton targetId={c.id} initial={bookmarked} kind="component" withLabel />}
             <CompareToggle kind="components" id={c.id} />
@@ -156,7 +158,7 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
             </Card>
           )}
 
-          <Card>
+          <Card id="reviews" className="scroll-mt-20">
             <CardHeader>
               <CardTitle>{t("review.title")}</CardTitle>
             </CardHeader>
