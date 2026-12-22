@@ -203,6 +203,11 @@ Panel nie pobiera adresów e-mail użytkowników.
 - Reakcje i oceny własnych treści oraz kopie cudzych buildów nie dają punktów; dzienne limity ograniczają spam.
 - Powiadomienie o awansie tworzy tylko baza, najwyżej raz dla każdej rangi.
 
+### Powiadomienie o nowym użytkowniku (`supabase/migrations/20261231100000_new_user_notification.sql`)
+
+- Dostaje je tylko konto z rolą `owner`; zawiera publiczny nick, bez e-maila. Najwyżej 20 na godzinę.
+- Błąd powiadomienia nie blokuje rejestracji. Konta testowe (`fpvtest-…@example.com`) są pomijane.
+
 ## Rate limiting
 
 Treści społeczności (triggery w bazie, błąd `P0429` → komunikat „Za dużo działań”):

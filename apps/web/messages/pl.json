@@ -872,7 +872,8 @@
         "removed_profile": "Moderacja wyczyściła opis i awatar Twojego profilu",
         "component_approved": "Twoja zgłoszona część została zatwierdzona",
         "component_rejected": "Twoja zgłoszona część została odrzucona",
-        "rank": "Awans! Twoja nowa ranga: {rank}"
+        "rank": "Awans! Twoja nowa ranga: {rank}",
+        "new_user": "Nowy użytkownik: {actor}"
       },
       "someone": "Ktoś"
     },

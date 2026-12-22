@@ -61,7 +61,7 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                 ? n.detail === "profile"
                   ? "/settings/profile"
                   : "/community"
-                : n.type === "follow" && n.actor
+                : (n.type === "follow" || n.type === "new_user") && n.actor
                 ? `/u/${n.actor.username}`
                 : n.post_id
                   ? `/community/post/${n.post_id}`

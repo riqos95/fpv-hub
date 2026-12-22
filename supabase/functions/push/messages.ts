@@ -8,6 +8,7 @@ const TITLES: Record<string, Record<Locale, (actor: string) => string>> = {
   commentSpot: { pl: (a) => `${a} skomentował(a) Twoją miejscówkę`, en: (a) => `${a} commented on your spot` },
   reply: { pl: (a) => `${a} odpowiedział(a) na Twój komentarz`, en: (a) => `${a} replied to your comment` },
   follow: { pl: (a) => `${a} zaczyna Cię obserwować`, en: (a) => `${a} started following you` },
+  new_user: { pl: (a) => `Nowy użytkownik: ${a}`, en: (a) => `New user: ${a}` },
   test: { pl: () => "Powiadomienia działają 👍", en: () => "Notifications work 👍" },
 };
 /** Nazwy rang (kolejność jak w packages/core/src/constants/ranks.ts; funkcja jest wdrażana osobno). */
@@ -16,6 +17,7 @@ export const RANK_NAMES: Record<Locale, readonly string[]> = {
   en: ["Recruit", "Airman", "Corporal", "Sergeant", "Warrant Officer", "Lieutenant", "Captain", "Major", "Colonel", "Sky General"],
 };
 const TEST_BODY = { pl: "Tak dowiesz się o nowych komentarzach i odpowiedziach.", en: "This is how you’ll hear about new comments and replies." };
+const NEW_USER_BODY = { pl: "Zajrzyj na profil i przywitaj się.", en: "Visit the profile and say hello." };
 
 export type PushData = { type: string; actor: string | null; snippet: string | null; path: string };
 
@@ -35,7 +37,7 @@ export function buildMessage(d: PushData, locale: string) {
   if (!title) return null;
   return {
     title: title(d.actor ?? (l === "pl" ? "Ktoś" : "Someone")),
-    body: d.type === "test" ? TEST_BODY[l] : (d.snippet ?? ""),
+    body: d.type === "test" ? TEST_BODY[l] : d.type === "new_user" ? NEW_USER_BODY[l] : (d.snippet ?? ""),
     url: `/${l}${d.path}`,
   };
 }
