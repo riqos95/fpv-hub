@@ -23,6 +23,7 @@ import { DemoBadge, SpecRow, Stars } from "@/modules/builds/ui";
 import { BookmarkButton, TimeAgo, UserText } from "@/modules/community/post-parts";
 import { PartThumb } from "./part-thumb";
 import { ReportReviewButton, ReviewForm } from "./reviews";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 type Ctx = Awaited<ReturnType<typeof getCurrentUser>>;
 
@@ -182,6 +183,7 @@ export async function ComponentDetailPage({ component: c, ctx, supabaseUrl }: { 
                             <Link href={`/u/${r.author.username}`} className="inline-flex items-center gap-2 font-medium hover:text-accent">
                               <Avatar src={avatarUrl(supabaseUrl, r.author.avatar_path)} name={name} className="size-6" />
                               {name}
+                              <RankBadge points={r.author.points} />
                             </Link>
                           ) : null}
                           <Stars value={r.rating} />

@@ -17,6 +17,8 @@ import { FollowButton } from "@/modules/community/follow-button";
 import { PostCard } from "@/modules/community/post-card";
 import { ProfileReportButton } from "@/modules/community/profile-report-button";
 import { loadViewer } from "@/modules/community/server";
+import { RankBadge } from "@/modules/ranks/rank-badge";
+import { RankProgressBar } from "@/modules/ranks/rank-progress";
 
 // Zależy od sesji użytkownika (cookies): zawsze renderowane na żądanie.
 export const dynamic = "force-dynamic";
@@ -70,6 +72,9 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
           <div>
             <h1 className="truncate text-2xl font-semibold tracking-tight md:text-3xl">{name}</h1>
             <p className="text-muted-foreground">@{profile.username}</p>
+            <Link href="/ranks" className="mt-1.5 inline-flex hover:underline" data-testid="profile-rank">
+              <RankBadge points={profile.points} label />
+            </Link>
           </div>
           {profile.bio && <p className="max-w-2xl whitespace-pre-line text-sm">{profile.bio}</p>}
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
@@ -117,6 +122,13 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
           {user && !isSelf && <ProfileReportButton profileId={profile.id} />}
         </div>
       </section>
+      {isSelf && (
+        <Link href="/ranks" className="block">
+          <Card className="p-5 transition-colors hover:border-accent/50">
+            <RankProgressBar points={profile.points} />
+          </Card>
+        </Link>
+      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <section aria-labelledby="posts-title" className="min-w-0 space-y-4">
           <h2 id="posts-title" className="text-lg font-semibold">

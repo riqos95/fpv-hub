@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildMessage } from "../../../../../supabase/functions/push/messages";
+import { RANKS } from "@fpv/core";
+import en from "../../../messages/en.json";
+import pl from "../../../messages/pl.json";
+import { buildMessage, RANK_NAMES } from "../../../../../supabase/functions/push/messages";
 import { encryptPayload, fromB64url, toB64url, vapidAuthorization } from "../../../../../supabase/functions/push/webpush";
 
 const jwk = (pub: string, d?: string) => {
@@ -48,5 +51,14 @@ describe("push messages", () => {
     expect(buildMessage(d, "pl")).toEqual({ title: "Ola odpowiedział(a) na Twój komentarz", body: "Super!", url: "/pl/community/post/1" });
     expect(buildMessage({ ...d, actor: null }, "en")?.title).toBe("Someone replied to your comment");
     expect(buildMessage({ ...d, type: "reaction" }, "pl")).toBeNull();
+  });
+});
+
+describe("rank promotion on the phone", () => {
+  it("uses the same rank names as the app", () => {
+    for (const [l, m] of [["pl", pl], ["en", en]] as const) expect(RANK_NAMES[l]).toEqual(RANKS.map((r) => m.ranks.names[r.key]));
+  });
+  it("names the new rank and opens the ranks page", () => {
+    expect(buildMessage({ type: "rank", actor: null, snippet: "rank_2", path: "/ranks" }, "pl")).toMatchObject({ title: "Awans! Twoja nowa ranga: Kapral", url: "/pl/ranks" });
   });
 });

@@ -23,6 +23,7 @@ import { BookmarkButton, TimeAgo } from "@/modules/community/post-parts";
 import { LevelBadge, categoryName } from "./article-card";
 import { MarkdownView, articleImagePrefix } from "./markdown-view";
 import { canEditArticle, getEditorContext } from "./server";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 /** Ostrzeżenie przy przepisach: obowiązuje aktualne prawo i oficjalne źródła. */
 export async function RegulationsWarning() {
@@ -84,6 +85,7 @@ export async function ArticlePage({ article, supabaseUrl }: { article: ArticleDe
             <Link href={`/u/${article.author.username}`} className="inline-flex items-center gap-2 hover:text-foreground">
               <Avatar src={avatarUrl(supabaseUrl, article.author.avatar_path)} name={authorName} className="size-6" />
               {authorName}
+              <RankBadge points={article.author.points} />
             </Link>
           ) : (
             <span>{authorName}</span>

@@ -26,6 +26,7 @@ import { CompareTray } from "./compare";
 import { formatPln, formatRating, toNumber } from "./format";
 import { RatingWidget } from "./rating-widget";
 import { DemoBadge, SpecRow, Stars } from "./ui";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 type Ctx = Awaited<ReturnType<typeof getCurrentUser>>;
 
@@ -76,6 +77,7 @@ export async function BuildDetailPage({ build, ctx, supabaseUrl }: { build: Buil
             <Link href={`/u/${build.author.username}`} className="inline-flex items-center gap-2 hover:text-foreground">
               <Avatar src={avatarUrl(supabaseUrl, build.author.avatar_path)} name={authorName} className="size-6" />
               {authorName}
+              <RankBadge points={build.author.points} />
             </Link>
           ) : (
             <span>{authorName}</span>

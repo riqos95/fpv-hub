@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 /** Lista obserwujących albo obserwowanych danego profilu. */
 export async function FollowListPage({ username, direction }: { username: string; direction: "followers" | "following" }) {
@@ -38,7 +39,10 @@ export async function FollowListPage({ username, direction }: { username: string
               <Link href={`/u/${p.username}`} className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 hover:bg-surface-2">
                 <Avatar src={avatarUrl(env.url, p.avatar_path)} name={p.display_name ?? p.username} />
                 <span className="min-w-0">
-                  <span className="block truncate font-medium">{p.display_name ?? p.username}</span>
+                  <span className="flex items-center gap-2 font-medium">
+                    <span className="truncate">{p.display_name ?? p.username}</span>
+                    <RankBadge points={p.points} />
+                  </span>
                   <span className="block truncate text-sm text-muted-foreground">@{p.username}</span>
                 </span>
               </Link>

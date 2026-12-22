@@ -1,3 +1,4 @@
+import { RANKS, rankFromDetail } from "@fpv/core";
 import { avatarUrl, listNotifications } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
@@ -9,6 +10,7 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { MarkAllRead } from "@/modules/community/mark-all-read";
+import { RankIcon } from "@/modules/ranks/rank-badge";
 import { PushOffer } from "@/modules/settings/push-manager";
 import { TimeAgo } from "@/modules/community/post-parts";
 
@@ -28,6 +30,7 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
     return redirect({ href: { pathname: "/auth/login", query: { next: "/community/notifications" } }, locale: locale as Locale });
   }
   const t = await getTranslations("community.notificationsPage");
+  const tr = await getTranslations("ranks");
   const items = await listNotifications(supabase, user.id);
   const unread = items.filter((n) => !n.read_at).length;
   const now = new Date().toISOString();
@@ -48,8 +51,11 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
         <ul className="space-y-2" data-testid="notification-list">
           {items.map((n) => {
             const actorName = n.actor?.display_name ?? n.actor?.username ?? t("someone");
+            const rank = n.type === "rank" ? rankFromDetail(n.detail) : null;
             const href =
-              n.component_id && (n.type === "component_approved" || n.type === "component_rejected")
+              rank
+                ? "/ranks"
+                : n.component_id && (n.type === "component_approved" || n.type === "component_rejected")
                 ? `/components/${n.component_id}`
                 : n.type === "removed"
                 ? n.detail === "profile"
@@ -84,9 +90,13 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
                   )}
                   data-unread={!n.read_at || undefined}
                 >
-                  <Avatar src={avatarUrl(env.url, n.actor?.avatar_path ?? null)} name={actorName} className="size-9" />
+                  {rank ? (
+                    <RankIcon level={RANKS.findIndex((r) => r.key === rank)} className="size-9" />
+                  ) : (
+                    <Avatar src={avatarUrl(env.url, n.actor?.avatar_path ?? null)} name={actorName} className="size-9" />
+                  )}
                   <span className="min-w-0 flex-1 space-y-0.5">
-                    <span className="block text-sm">{t(`types.${typeKey as "follow"}`, { actor: actorName })}</span>
+                    <span className="block text-sm">{t(`types.${typeKey as "follow"}`, { actor: actorName, rank: rank ? tr(`names.${rank}`) : "" })}</span>
                     {n.post && <span className="block truncate text-xs text-muted-foreground">{n.post.body}</span>}
                     {n.build && <span className="block truncate text-xs text-muted-foreground">{n.build.name}</span>}
                     {n.article && <span className="block truncate text-xs text-muted-foreground">{n.article.title}</span>}

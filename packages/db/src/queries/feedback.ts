@@ -9,7 +9,7 @@ export type FeedbackItem = Pick<Tables<"feedback">, "id" | "user_id" | "kind" | 
 
 export type FeedbackStatus = "new" | "done";
 
-const AUTHOR = "id, username, display_name, avatar_path";
+const AUTHOR = "id, username, display_name, avatar_path, points";
 
 export async function listFeedback(db: DbClient, status: FeedbackStatus, limit = 100): Promise<FeedbackItem[]> {
   const { data, error } = await db

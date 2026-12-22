@@ -871,7 +871,8 @@
         "removed_spot": "Moderacja usunęła Twoją miejscówkę",
         "removed_profile": "Moderacja wyczyściła opis i awatar Twojego profilu",
         "component_approved": "Twoja zgłoszona część została zatwierdzona",
-        "component_rejected": "Twoja zgłoszona część została odrzucona"
+        "component_rejected": "Twoja zgłoszona część została odrzucona",
+        "rank": "Awans! Twoja nowa ranga: {rank}"
       },
       "someone": "Ktoś"
     },
@@ -2715,6 +2716,44 @@
       "failed": "Nie udało się włączyć powiadomień. Sprawdź połączenie i spróbuj ponownie.",
       "rate": "Poczekaj pół minuty przed kolejną próbą.",
       "test": "Nie udało się wysłać próbnego powiadomienia. Wyłącz powiadomienia, włącz je ponownie i spróbuj jeszcze raz."
+    }
+  },
+  "ranks": {
+    "title": "Rangi",
+    "subtitle": "Za aktywność w społeczności zbierasz punkty i awansujesz. Ranga to ozdoba: nie daje żadnych uprawnień.",
+    "badge": "Ranga: {name}",
+    "points": "{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}",
+    "next": "Następna ranga: {name}. Brakuje {count, plural, one {# punktu} other {# punktów}}.",
+    "top": "To najwyższa ranga. Szacunek!",
+    "how": "Jak zdobywać punkty",
+    "from": "od {count} pkt",
+    "yours": "Twoja ranga",
+    "login": "Zaloguj się, żeby zobaczyć swoją rangę.",
+    "rules": {
+      "build": "Opublikowany build",
+      "spot": "Dodana miejscówka",
+      "post": "Post",
+      "comment": "Komentarz",
+      "highRating": "Ocena 4 lub 5 dla Twojego builda",
+      "reaction": "Reakcja na Twój post lub komentarz"
+    },
+    "names": {
+      "recruit": "Rekrut",
+      "airman": "Szeregowy pilot",
+      "corporal": "Kapral",
+      "sergeant": "Sierżant",
+      "warrant": "Chorąży",
+      "lieutenant": "Porucznik",
+      "captain": "Kapitan",
+      "major": "Major",
+      "colonel": "Pułkownik",
+      "general": "Generał przestworzy"
+    },
+    "notes": {
+      "limits": "Dziennie liczymy najwyżej {own} punktów za własne treści i {received} za uznanie innych.",
+      "removed": "Usunięte i ukryte treści tracą punkty, więc ranga może spaść.",
+      "copies": "Kopia cudzego builda oraz reakcje na własne treści nie dają punktów.",
+      "flights": "Za loty nie ma punktów: ranga nie jest powodem, żeby ryzykować."
     }
   }
 }

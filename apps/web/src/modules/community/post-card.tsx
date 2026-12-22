@@ -16,6 +16,7 @@ import { useMessage } from "@/modules/auth/form-parts";
 import { deletePostAction, updatePostAction } from "./actions";
 import { BookmarkButton, MediaGallery, ReactionButton, TimeAgo, UserText } from "./post-parts";
 import { ReportDialog } from "./report-dialog";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 export type Viewer = { userId: string | null; reactions: Record<string, string>; saved: string[] };
 
@@ -98,6 +99,7 @@ export function PostCard({
               ) : (
                 <span className="font-medium">{name}</span>
               )}
+              {author && <RankBadge points={author.points} />}
               {author && <span className="truncate text-sm text-muted-foreground">@{author.username}</span>}
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">

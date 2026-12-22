@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 export const dynamic = "force-dynamic";
 
@@ -57,7 +58,10 @@ export default async function UsersSearchPage({ params, searchParams }: PageProp
               <Link prefetch={false} href={`/u/${p.username}`} className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 hover:bg-surface-2">
                 <Avatar src={avatarUrl(env.url, p.avatar_path)} name={p.display_name ?? p.username} />
                 <span className="min-w-0">
-                  <span className="block truncate font-medium">{p.display_name ?? p.username}</span>
+                  <span className="flex items-center gap-2 font-medium">
+                    <span className="truncate">{p.display_name ?? p.username}</span>
+                    <RankBadge points={p.points} />
+                  </span>
                   <span className="block truncate text-sm text-muted-foreground">@{p.username}</span>
                 </span>
               </Link>

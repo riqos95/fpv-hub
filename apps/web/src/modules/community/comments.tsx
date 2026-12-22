@@ -14,6 +14,7 @@ import { useMessage } from "@/modules/auth/form-parts";
 import { addCommentAction, deleteCommentAction } from "./actions";
 import { ReactionButton, TimeAgo, UserText } from "./post-parts";
 import { ReportDialog } from "./report-dialog";
+import { RankBadge } from "@/modules/ranks/rank-badge";
 
 type Thread = { comment: CommentWithAuthor; replies: CommentWithAuthor[] };
 
@@ -128,6 +129,7 @@ function CommentItem({
             ) : (
               <span className="font-medium">{name}</span>
             )}
+            {a && <RankBadge points={a.points} />}
             <span className="text-xs text-muted-foreground">
               <TimeAgo date={comment.created_at} now={now} />
               {comment.edited_at && ` · ${t("edited")}`}
