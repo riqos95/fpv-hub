@@ -20,11 +20,12 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, fieldAria } from "@/components/ui/field";
-import { Select, Textarea } from "@/components/ui/input";
+import { Select } from "@/components/ui/input";
 import { useRouter } from "@/i18n/navigation";
 import { loadBrowserClient } from "@/lib/supabase/lazy";
 import { useMessage } from "@/modules/auth/form-parts";
 import { createPostAction, deletePostAction, publishPostAction } from "./actions";
+import { MentionTextarea } from "./mention-textarea";
 import { compressPostImage, type EncodedImage, uploadImageWithThumb } from "./media";
 
 type Picked = { file: File; preview: string; kind: "image" | "video" };
@@ -201,10 +202,10 @@ export function PostComposer() {
             label={<span className="sr-only">{t("composer.body")}</span>}
             error={errors.body ? msg(`validation.${errors.body}`) : null}
           >
-            <Textarea
+            <MentionTextarea
               {...fieldAria(`${inputId}-body`, errors.body)}
               value={body}
-              onChange={(e) => setBody(e.target.value)}
+              onValueChange={setBody}
               placeholder={t("composer.placeholder")}
               maxLength={COMMUNITY_LIMITS.postBodyMax}
               rows={3}
@@ -279,6 +280,7 @@ export function PostComposer() {
                     : t("composer.submit")}
             </Button>
           </div>
+          <p className="text-xs text-muted-foreground">{t("mention.hint")}</p>
           <p className="text-xs text-muted-foreground">{t("composer.mediaHint")}</p>
         </form>
       </CardContent>

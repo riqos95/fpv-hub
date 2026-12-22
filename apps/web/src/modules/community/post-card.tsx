@@ -10,10 +10,11 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Select, Textarea } from "@/components/ui/input";
+import { Select } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useMessage } from "@/modules/auth/form-parts";
 import { deletePostAction, updatePostAction } from "./actions";
+import { MentionTextarea } from "./mention-textarea";
 import { BookmarkButton, MediaGallery, ReactionButton, TimeAgo, UserText } from "./post-parts";
 import { ReportDialog } from "./report-dialog";
 import { RankBadge } from "@/modules/ranks/rank-badge";
@@ -141,7 +142,7 @@ export function PostCard({
           <EditPost post={post} onDone={() => setEditing(false)} />
         ) : (
           <div className={variant === "detail" ? "text-base" : "text-sm"}>
-            <UserText text={text} />
+            <UserText text={text} mentions={post.mentions} />
             {long && (
               <Link href={href} className="text-sm text-accent hover:underline">
                 {t("openPost")}
@@ -225,7 +226,7 @@ function EditPost({ post, onDone }: { post: PostWithAuthor; onDone: () => void }
         });
       }}
     >
-      <Textarea aria-label={t("composer.body")} value={body} onChange={(e) => setBody(e.target.value)} maxLength={COMMUNITY_LIMITS.postBodyMax} rows={5} />
+      <MentionTextarea aria-label={t("composer.body")} value={body} onValueChange={setBody} maxLength={COMMUNITY_LIMITS.postBodyMax} rows={5} />
       <div className="flex flex-wrap items-center gap-2">
         <Select aria-label={t("composer.category")} value={category} onChange={(e) => setCategory(e.target.value)} className="w-auto">
           {USER_POST_CATEGORIES.map((c) => (

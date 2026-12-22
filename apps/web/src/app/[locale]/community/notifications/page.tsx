@@ -77,6 +77,8 @@ export default async function NotificationsPage({ params }: PageProps<"/[locale]
             const typeKey =
               n.type === "removed"
                 ? `removed_${n.detail ?? "post"}`
+                : n.type === "mention" && n.comment_id
+                  ? "mentionComment"
                 : suffix && (n.type === "comment" || n.type === "moderation")
                   ? `${n.type}${suffix}`
                   : n.type;

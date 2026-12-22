@@ -13,6 +13,7 @@ export type PostWithAuthor = Pick<
   | "body"
   | "published_at"
   | "edited_at"
+  | "mentions"
   | "comment_count"
   | "reaction_count"
   | "hidden_at"
@@ -31,6 +32,7 @@ export type CommentWithAuthor = Pick<
   | "parent_id"
   | "body"
   | "edited_at"
+  | "mentions"
   | "hidden_at"
   | "created_at"
 > & { author: AuthorSummary | null };
@@ -55,8 +57,8 @@ export type NotificationItem = Pick<
 };
 
 const AUTHOR = "id, username, display_name, avatar_path, points";
-const POST_SELECT = `id, author_id, category, body, published_at, edited_at, comment_count, reaction_count, hidden_at, hidden_reason, created_at, author:profiles!posts_author_id_fkey(${AUTHOR}), media:post_media(id, kind, path, thumb_path, position, width, height)`;
-const COMMENT_SELECT = `id, post_id, build_id, article_id, spot_id, author_id, parent_id, body, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
+const POST_SELECT = `id, author_id, category, body, mentions, published_at, edited_at, comment_count, reaction_count, hidden_at, hidden_reason, created_at, author:profiles!posts_author_id_fkey(${AUTHOR}), media:post_media(id, kind, path, thumb_path, position, width, height)`;
+const COMMENT_SELECT = `id, post_id, build_id, article_id, spot_id, author_id, parent_id, body, mentions, edited_at, hidden_at, created_at, author:profiles!comments_author_id_fkey(${AUTHOR})`;
 
 function sortMedia(p: PostWithAuthor): PostWithAuthor {
   return { ...p, media: [...(p.media ?? [])].sort((a, b) => a.position - b.position) };
@@ -234,6 +236,20 @@ export async function searchProfiles(db: DbClient, normalizedQuery: string, limi
     .from("profiles")
     .select(`${AUTHOR}, bio`)
     .or(`username.ilike.${pattern},display_name.ilike.${pattern}`)
+    .order("username")
+    .limit(limit);
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** Podpowiedzi po „@”: nick lub nazwa zaczynająca się od `prefix` ([a-z0-9_]*); najaktywniejsi pierwsi. */
+export async function suggestMentions(db: DbClient, prefix: string, limit = 6): Promise<AuthorSummary[]> {
+  const pattern = `${prefix.replace(/[^a-z0-9_]/g, "").replace(/_/g, "\\_")}%`;
+  const { data, error } = await db
+    .from("profiles")
+    .select(AUTHOR)
+    .or(`username.ilike.${pattern},display_name.ilike.${pattern}`)
+    .order("points", { ascending: false })
     .order("username")
     .limit(limit);
   if (error) throw error;

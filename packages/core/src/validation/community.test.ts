@@ -14,6 +14,7 @@ import {
   thumbnailPath,
   imageSrcSet,
   tokenizeText,
+  mentionQuery,
   validatePostFiles,
   videoExtension,
   videoNeedsCompression,
@@ -96,6 +97,22 @@ describe("video compression", () => {
     expect(videoNeedsCompression(5 * 1024 * 1024, 1280, 720)).toBe(false);
     expect(videoNeedsCompression(5 * 1024 * 1024, 1920, 1080)).toBe(true);
     expect(videoNeedsCompression(50 * 1024 * 1024, 640, 360)).toBe(true);
+  });
+});
+
+describe("mentions", () => {
+  it("links only known users, not e-mails, URLs or longer names", () => {
+    const toks = tokenizeText("Hej @Riqos, a@riqos.pl x.pl/@riqos https://x.pl/@riqos @riqos_2 @obcy (@riqos)", ["riqos"]);
+    expect(toks.filter((t) => t.type === "mention").map((t) => t.value)).toEqual(["@Riqos", "@riqos"]);
+    expect(toks.map((t) => t.value).join("")).toBe("Hej @Riqos, a@riqos.pl x.pl/@riqos https://x.pl/@riqos @riqos_2 @obcy (@riqos)");
+    expect(tokenizeText("@riqos")).toEqual([{ type: "text", value: "@riqos" }]);
+  });
+  it("finds the name being typed at the caret", () => {
+    expect(mentionQuery("Hej @Ri", 7)).toEqual({ start: 4, text: "ri" });
+    expect(mentionQuery("@", 1)).toEqual({ start: 0, text: "" });
+    expect(mentionQuery("a@ri", 4)).toBeNull();
+    expect(mentionQuery("@ri i", 5)).toBeNull();
+    expect(mentionQuery("@riqos tak", 3)).toEqual({ start: 0, text: "ri" });
   });
 });
 

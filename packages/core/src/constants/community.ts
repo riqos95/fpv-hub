@@ -124,16 +124,18 @@ export function videoNeedsCompression(size: number, width: number, height: numbe
   return Math.max(width, height) > POST_MEDIA_LIMITS.videoMaxSide;
 }
 
-export type TextToken = { type: "text"; value: string } | { type: "link"; value: string; href: string };
+export type TextToken = { type: "text"; value: string } | { type: "mention"; value: string; username: string } | { type: "link"; value: string; href: string };
 
 const URL_RE = /\bhttps?:\/\/[^\s<>"']+/gi;
 
 /**
  * Dzieli tekst użytkownika na zwykły tekst i linki http(s). Renderowane jako tekst React
  * (bez HTML), więc nie ma ryzyka XSS; inne schematy (javascript:, data:) nie są linkowane.
+ * `mentions`: nicki oznaczone w treści (z bazy); tylko one stają się linkami do profili.
  */
-export function tokenizeText(text: string): TextToken[] {
+export function tokenizeText(text: string, mentions: readonly string[] = []): TextToken[] {
   const out: TextToken[] = [];
+  const pushText = (value: string) => out.push(...(mentions.length ? splitMentions(value, mentions) : [{ type: "text" as const, value }]));
   let last = 0;
   for (const m of text.matchAll(URL_RE)) {
     const start = m.index ?? 0;
@@ -141,12 +143,35 @@ export function tokenizeText(text: string): TextToken[] {
     // Interpunkcja na końcu zdania nie należy do linku.
     const trail = /[.,;:!?)\]]+$/.exec(url)?.[0] ?? "";
     if (trail) url = url.slice(0, -trail.length);
-    if (start > last) out.push({ type: "text", value: text.slice(last, start) });
+    if (start > last) pushText(text.slice(last, start));
     out.push({ type: "link", value: url, href: url });
     last = start + url.length;
   }
+  if (last < text.length) pushText(text.slice(last));
+  return out;
+}
+
+/** Oznaczenia @nick: tylko nicki z listy zapisanej przez bazę (private.mentioned_usernames, te same zasady). */
+function splitMentions(text: string, known: readonly string[]): TextToken[] {
+  const out: TextToken[] = [];
+  let last = 0;
+  for (const m of text.matchAll(/@([a-z0-9_]{3,24})(?![a-z0-9_])/gi)) {
+    const start = m.index ?? 0;
+    const username = m[1]!.toLowerCase();
+    // Bez lookbehind w wyrażeniu: starsze iPhone'y (iOS < 16.4) go nie obsługują.
+    if (!known.includes(username) || /[a-z0-9_@/]/i.test(text.charAt(start - 1))) continue;
+    if (start > last) out.push({ type: "text", value: text.slice(last, start) });
+    out.push({ type: "mention", value: m[0], username });
+    last = start + m[0].length;
+  }
   if (last < text.length) out.push({ type: "text", value: text.slice(last) });
   return out;
+}
+
+/** Oznaczenie wpisywane tuż przed kursorem („@”, „@ri”): pozycja znaku @ i wpisany początek nicku. */
+export function mentionQuery(value: string, caret: number): { start: number; text: string } | null {
+  const m = /(?:^|[^a-z0-9_@/])@([a-z0-9_]{0,24})$/i.exec(value.slice(0, caret));
+  return m ? { start: caret - m[1]!.length - 1, text: m[1]!.toLowerCase() } : null;
 }
 
 /**

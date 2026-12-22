@@ -27,6 +27,7 @@
 | + | Powiadomienie o nowym użytkowniku | ✅ (tylko dla właściciela, w aplikacji i na telefonie; dotknięcie otwiera profil nowej osoby; migracja `20261231100000_new_user_notification`) |
 | + | Licznik odwiedzin (`/admin/visits`) | ✅ (tylko owner z MFA: osoby i odsłony dziennie, źródła, działy, nowe konta; własny licznik w bazie bez ciasteczek i usług zewnętrznych; w linkach można dodać `?z=tiktok`, `facebook`, `instagram`, `youtube` lub `discord`) |
 | + | Lista przed lotem (`/checklist`) | ✅ (28 punktów w 3 sekcjach: przed wyjazdem, przed startem, po locie; zaznaczenia w przeglądarce, wygasają po 12 h, „Nowy lot” z cofnięciem; własne punkty w bazie `checklist_items` — RLS tylko właściciel, maks. 40, limit tempa) |
+| + | Oznaczenia użytkowników | ✅ (podpowiedzi nicków po wpisaniu znaku @ w postach i komentarzach, link do profilu, powiadomienie w aplikacji i na telefonie po publikacji; migracja `20270102100000_mentions`) |
 
 ## Zaplanowane (uzgodnione z właścicielem projektu)
 
