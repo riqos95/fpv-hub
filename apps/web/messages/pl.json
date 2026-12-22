@@ -2753,7 +2753,7 @@
       "limits": "Dziennie liczymy najwyżej {own} punktów za własne treści i {received} za uznanie innych.",
       "removed": "Usunięte i ukryte treści tracą punkty, więc ranga może spaść.",
       "copies": "Kopia cudzego builda oraz reakcje na własne treści nie dają punktów.",
-      "flights": "Za loty nie ma punktów: ranga nie jest powodem, żeby ryzykować."
+      "flights": "Post z filmikiem z lotu daje punkty jak każdy inny. Za zasięg, wysokość czy liczbę lotów punktów nie ma, więc lataj bezpiecznie."
     }
   }
 }

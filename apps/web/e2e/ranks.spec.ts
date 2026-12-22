@@ -6,7 +6,7 @@ test("guest sees the ranks and the rules", async ({ page }) => {
   await page.goto("/pl/ranks");
   await expect(page.getByRole("heading", { level: 1, name: "Rangi" })).toBeVisible();
   await expect(page.getByTestId("rank-list").getByRole("listitem")).toHaveCount(10);
-  await expect(page.getByText("Za loty nie ma punktów")).toBeVisible();
+  await expect(page.getByText("Za zasięg, wysokość czy liczbę lotów punktów nie ma")).toBeVisible();
 });
 
 test.describe("ranks (Supabase)", () => {

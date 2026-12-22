@@ -2753,7 +2753,7 @@
       "limits": "Each day we count at most {own} points for your own content and {received} for appreciation from others.",
       "removed": "Deleted and hidden content loses its points, so a rank can go down.",
       "copies": "Copies of other people’s builds and reactions to your own content earn nothing.",
-      "flights": "Flying earns no points: a rank is no reason to take risks."
+      "flights": "A post with a flight video earns points like any other. Range, altitude and number of flights earn nothing, so fly safely."
     }
   }
 }
