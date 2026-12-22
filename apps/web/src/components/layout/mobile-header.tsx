@@ -1,6 +1,7 @@
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
 import { NotificationBell } from "@/modules/community/notification-bell";
+import { MessageLink } from "@/modules/messages/message-link";
 import { UserMenu } from "./user-menu";
 
 export function MobileHeader() {
@@ -15,6 +16,7 @@ export function MobileHeader() {
         <Logo />
         <div className="flex items-center gap-1">
           <LocaleSwitcher />
+          <MessageLink className="size-9 justify-center" />
           <NotificationBell className="size-9 justify-center" />
           <UserMenu variant="compact" />
         </div>

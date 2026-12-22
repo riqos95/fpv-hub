@@ -28,6 +28,8 @@
 | + | Licznik odwiedzin (`/admin/visits`) | ✅ (tylko owner z MFA: osoby i odsłony dziennie, źródła, działy, nowe konta; własny licznik w bazie bez ciasteczek i usług zewnętrznych; w linkach można dodać `?z=tiktok`, `facebook`, `instagram`, `youtube` lub `discord`) |
 | + | Lista przed lotem (`/checklist`) | ✅ (28 punktów w 3 sekcjach: przed wyjazdem, przed startem, po locie; zaznaczenia w przeglądarce, wygasają po 12 h, „Nowy lot” z cofnięciem; własne punkty w bazie `checklist_items` — RLS tylko właściciel, maks. 40, limit tempa) |
 | + | Oznaczenia użytkowników | ✅ (podpowiedzi nicków po wpisaniu znaku @ w postach i komentarzach, link do profilu, powiadomienie w aplikacji i na telefonie po publikacji; migracja `20270102100000_mentions`) |
+| + | Dane zgłoszonych części | ✅ (cena w formularzu zgłoszenia; w panelu cena, liczba sztuk, notatka i build przy częściach z buildów; edycja z wypełnionymi pustymi polami; gotowe wyszukiwania w Google, Zakupach Google i Allegro; automatyczne szukanie linku odłożone, bo wymaga płatnego API; migracja `20270103100000_submission_price`) |
+| + | Wiadomości prywatne | ✅ (rozmowy 1:1 z profilu, licznik nieprzeczytanych, powiadomienie na telefon bez treści, blokowanie, zgłaszanie i usuwanie; odświeżanie co 5 s w otwartej rozmowie; migracja `20270104100000_private_messages`) |
 
 ## Zaplanowane (uzgodnione z właścicielem projektu)
 

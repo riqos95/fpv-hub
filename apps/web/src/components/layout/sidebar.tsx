@@ -7,6 +7,7 @@ import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 import { NotificationBell } from "@/modules/community/notification-bell";
+import { MessageLink } from "@/modules/messages/message-link";
 import { UserMenu } from "./user-menu";
 import { InstallAppLink } from "@/components/pwa/install-button";
 import { FeedbackLink } from "./feedback-link";
@@ -53,6 +54,7 @@ export function Sidebar() {
       <div className="space-y-3 border-t border-border p-3">
         <InstallAppLink compactLabel className="justify-center px-3 py-2 lg:justify-start" />
         <FeedbackLink compactLabel className="justify-center px-3 py-2 lg:justify-start" />
+        <MessageLink withLabel className="justify-center px-3 py-2 text-sm font-medium lg:justify-start" />
         <NotificationBell withLabel className="justify-center px-3 py-2 text-sm font-medium lg:justify-start" />
         <UserMenu variant="sidebar" />
         <LocaleSwitcher className="justify-center lg:justify-start" />

@@ -16,6 +16,9 @@ export type ReportTarget = (typeof REPORT_TARGETS)[number];
 export const FEED_SORTS = ["new", "top"] as const;
 export type FeedSort = (typeof FEED_SORTS)[number];
 
+/** Najdłuższa wiadomość prywatna (ten sam limit w bazie). */
+export const MESSAGE_BODY_MAX = 2000;
+
 export const COMMUNITY_LIMITS = {
   postBodyMax: 5000,
   commentBodyMax: 2000,

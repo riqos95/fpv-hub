@@ -203,6 +203,13 @@ Panel nie pobiera adresów e-mail użytkowników.
 - Reakcje i oceny własnych treści oraz kopie cudzych buildów nie dają punktów; dzienne limity ograniczają spam.
 - Powiadomienie o awansie tworzy tylko baza, najwyżej raz dla każdej rangi.
 
+### Wiadomości prywatne (`supabase/migrations/20270104100000_private_messages.sql`)
+
+- Wiadomość czytają tylko nadawca i odbiorca (RLS). Moderator i owner nie mają do nich dostępu w aplikacji, także z MFA. Nie jest to szyfrowanie end-to-end: treść leży w bazie, więc technicznie widzi ją osoba z dostępem do projektu Supabase.
+- Wysyłka tylko przez `send_message`: konto bez blokady, 20 wiadomości na minutę, 300 na dobę, 15 nowych osób na dobę. Zablokowanie osoby (`user_blocks`) działa w obie strony.
+- Zgłoszenie (`report_message`) może wysłać tylko odbiorca; moderacja dostaje kopię wyłącznie zgłoszonej wiadomości (`reports.evidence`).
+- Powiadomienie na telefon nie zawiera treści. Nadawca nie ma dostępu do daty przeczytania.
+
 ### Oznaczenia użytkowników (`supabase/migrations/20270102100000_mentions.sql`)
 
 - Kolumnę `mentions` w postach i komentarzach wypełnia wyłącznie trigger (użytkownicy nie mają do niej prawa zapisu), więc nie da się podrobić oznaczenia ani powiadomienia.

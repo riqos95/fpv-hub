@@ -6,7 +6,7 @@ import {
   encodeFeedCursor,
 } from "@fpv/core";
 import { getFolloweeIds, listPosts } from "@fpv/db";
-import { Bell, Bookmark, Search } from "lucide-react";
+import { Bell, MessageSquare, Bookmark, Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -27,6 +27,7 @@ function pick<T extends string>(value: string | undefined, allowed: readonly T[]
 
 export async function CommunityFeedPage({ searchParams }: { searchParams: Search }) {
   const t = await getTranslations("community");
+  const tm = await getTranslations("messages");
   const locale = await getLocale();
   const { supabase, user } = await getCurrentUser();
   const env = getSupabaseEnv();
@@ -150,6 +151,10 @@ export async function CommunityFeedPage({ searchParams }: { searchParams: Search
             <Link href="/community/saved" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-surface-2">
               <Bookmark className="size-4 text-muted-foreground" aria-hidden />
               {t("saved")}
+            </Link>
+            <Link href="/messages" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-surface-2">
+              <MessageSquare className="size-4 text-muted-foreground" aria-hidden />
+              {tm("title")}
             </Link>
             <Link href="/community/notifications" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-surface-2">
               <Bell className="size-4 text-muted-foreground" aria-hidden />

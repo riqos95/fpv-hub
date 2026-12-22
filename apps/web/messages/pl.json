@@ -891,7 +891,8 @@
       "duplicateReport": "Ta treść została już przez Ciebie zgłoszona.",
       "imageDecode": "Nie udało się odczytać zdjęcia.",
       "videoTooLong": "Film jest za długi (maks. 2 minuty).",
-      "videoCompress": "Ta przeglądarka nie potrafi zmniejszyć tego filmu. Spróbuj w aktualnym Chrome albo Safari lub wybierz plik do 20 MB."
+      "videoCompress": "Ta przeglądarka nie potrafi zmniejszyć tego filmu. Spróbuj w aktualnym Chrome albo Safari lub wybierz plik do 20 MB.",
+      "blocked": "Nie możesz pisać do tej osoby."
     },
     "time": {
       "justNow": "przed chwilą"
@@ -1794,7 +1795,8 @@
       "notePlaceholder": "np. ukryto post, autor ostrzeżony",
       "resolve": "Rozpatrzone",
       "dismiss": "Odrzuć",
-      "reopen": "Otwórz ponownie"
+      "reopen": "Otwórz ponownie",
+      "evidence": "Kopia zgłoszonych wiadomości prywatnych"
     },
     "types": {
       "post": "Post",
@@ -2836,5 +2838,29 @@
       "copies": "Kopia cudzego builda oraz reakcje na własne treści nie dają punktów.",
       "flights": "Post z filmikiem z lotu daje punkty jak każdy inny. Za zasięg, wysokość czy liczbę lotów punktów nie ma, więc lataj bezpiecznie."
     }
+  },
+  "messages": {
+    "title": "Wiadomości",
+    "subtitle": "Prywatne rozmowy z innymi pilotami.",
+    "empty": "Nie masz jeszcze żadnych rozmów. Wejdź na czyjś profil i wybierz „Napisz wiadomość”.",
+    "findPeople": "Przejdź do społeczności",
+    "you": "Ty: {text}",
+    "unread": "{count, plural, one {# nieprzeczytana} few {# nieprzeczytane} other {# nieprzeczytanych}}",
+    "back": "Wszystkie rozmowy",
+    "write": "Napisz wiadomość",
+    "privacy": "Inni użytkownicy i moderatorzy nie widzą tej rozmowy. Nie wysyłaj haseł ani danych karty.",
+    "block": "Zablokuj",
+    "unblock": "Odblokuj",
+    "blockConfirm": "Zablokować {name}? Nie będziecie mogli do siebie pisać.",
+    "blockedNote": "{name} jest na Twojej liście zablokowanych. Odblokuj, aby pisać.",
+    "older": "Pokaż starsze",
+    "emptyChat": "To początek rozmowy. {name} dostanie powiadomienie o Twojej wiadomości.",
+    "fromMe": "Ty:",
+    "from": "{name}:",
+    "delete": "Usuń wiadomość",
+    "deleteConfirm": "Usunąć tę wiadomość? Zniknie też u drugiej osoby.",
+    "report": "Zgłoś wiadomość",
+    "placeholder": "Napisz wiadomość…",
+    "send": "Wyślij"
   }
 }

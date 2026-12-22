@@ -289,6 +289,8 @@ export async function listNotifications(db: DbClient, userId: string, limit = 50
       `id, type, detail, post_id, comment_id, build_id, article_id, spot_id, component_id, read_at, created_at, actor:profiles!notifications_actor_id_fkey(${AUTHOR}), post:posts(id, body), build:builds(id, name), article:articles(id, slug, title), spot:spots(id, name), component:components(id, name)`,
     )
     .eq("recipient_id", userId)
+    // Wiadomości prywatne mają własną ikonę i licznik.
+    .neq("type", "message")
     .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw error;
@@ -300,6 +302,8 @@ export async function countUnreadNotifications(db: DbClient, userId: string): Pr
     .from("notifications")
     .select("id", { count: "exact", head: true })
     .eq("recipient_id", userId)
+    // Wiadomości prywatne mają własną ikonę i licznik.
+    .neq("type", "message")
     .is("read_at", null);
   if (error) throw error;
   return count ?? 0;

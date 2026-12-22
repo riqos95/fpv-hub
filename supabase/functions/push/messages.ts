@@ -10,6 +10,7 @@ const TITLES: Record<string, Record<Locale, (actor: string) => string>> = {
   follow: { pl: (a) => `${a} zaczyna Cię obserwować`, en: (a) => `${a} started following you` },
   mention: { pl: (a) => `${a} oznaczył(a) Cię w poście`, en: (a) => `${a} mentioned you in a post` },
   mentionComment: { pl: (a) => `${a} oznaczył(a) Cię w komentarzu`, en: (a) => `${a} mentioned you in a comment` },
+  message: { pl: (a) => `${a}: nowa wiadomość prywatna`, en: (a) => `${a}: new private message` },
   new_user: { pl: (a) => `Nowy użytkownik: ${a}`, en: (a) => `New user: ${a}` },
   test: { pl: () => "Powiadomienia działają 👍", en: () => "Notifications work 👍" },
 };
@@ -19,6 +20,8 @@ export const RANK_NAMES: Record<Locale, readonly string[]> = {
   en: ["Recruit", "Airman", "Corporal", "Sergeant", "Warrant Officer", "Lieutenant", "Captain", "Major", "Colonel", "Sky General"],
 };
 const TEST_BODY = { pl: "Tak dowiesz się o nowych komentarzach i odpowiedziach.", en: "This is how you’ll hear about new comments and replies." };
+// Bez treści wiadomości: ekran blokady może zobaczyć ktoś inny.
+const MESSAGE_BODY = { pl: "Dotknij, aby przeczytać.", en: "Tap to read." };
 const NEW_USER_BODY = { pl: "Zajrzyj na profil i przywitaj się.", en: "Visit the profile and say hello." };
 
 export type PushData = { type: string; actor: string | null; snippet: string | null; path: string };
@@ -39,7 +42,7 @@ export function buildMessage(d: PushData, locale: string) {
   if (!title) return null;
   return {
     title: title(d.actor ?? (l === "pl" ? "Ktoś" : "Someone")),
-    body: d.type === "test" ? TEST_BODY[l] : d.type === "new_user" ? NEW_USER_BODY[l] : (d.snippet ?? ""),
+    body: d.type === "test" ? TEST_BODY[l] : d.type === "new_user" ? NEW_USER_BODY[l] : d.type === "message" ? MESSAGE_BODY[l] : (d.snippet ?? ""),
     url: `/${l}${d.path}`,
   };
 }

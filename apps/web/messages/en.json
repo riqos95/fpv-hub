@@ -891,7 +891,8 @@
       "duplicateReport": "You have already reported this content.",
       "imageDecode": "Could not read the image.",
       "videoTooLong": "The video is too long (max 2 minutes).",
-      "videoCompress": "This browser can’t shrink this video. Try an up-to-date Chrome or Safari, or pick a file up to 20 MB."
+      "videoCompress": "This browser can’t shrink this video. Try an up-to-date Chrome or Safari, or pick a file up to 20 MB.",
+      "blocked": "You can't message this person."
     },
     "time": {
       "justNow": "just now"
@@ -1794,7 +1795,8 @@
       "notePlaceholder": "e.g. post hidden, author warned",
       "resolve": "Resolved",
       "dismiss": "Dismiss",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "evidence": "Copy of the reported private messages"
     },
     "types": {
       "post": "Post",
@@ -2836,5 +2838,29 @@
       "copies": "Copies of other people’s builds and reactions to your own content earn nothing.",
       "flights": "A post with a flight video earns points like any other. Range, altitude and number of flights earn nothing, so fly safely."
     }
+  },
+  "messages": {
+    "title": "Messages",
+    "subtitle": "Private conversations with other pilots.",
+    "empty": "No conversations yet. Open someone's profile and choose “Send a message”.",
+    "findPeople": "Go to community",
+    "you": "You: {text}",
+    "unread": "{count, plural, one {# unread} other {# unread}}",
+    "back": "All conversations",
+    "write": "Send a message",
+    "privacy": "Other users and moderators can't see this conversation. Don't send passwords or card details.",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockConfirm": "Block {name}? You won't be able to message each other.",
+    "blockedNote": "You have blocked {name}. Unblock to write.",
+    "older": "Show older",
+    "emptyChat": "This is the start of the conversation. {name} will be notified about your message.",
+    "fromMe": "You:",
+    "from": "{name}:",
+    "delete": "Delete message",
+    "deleteConfirm": "Delete this message? It will disappear for the other person too.",
+    "report": "Report message",
+    "placeholder": "Write a message…",
+    "send": "Send"
   }
 }

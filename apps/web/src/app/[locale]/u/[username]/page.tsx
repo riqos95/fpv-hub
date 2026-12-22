@@ -2,7 +2,7 @@ import { USERNAME_PATTERN } from "@fpv/core";
 import { avatarUrl, countBuilds, countPosts, getFollowCounts, getProfileByUsername, isFollowing, listBuilds, listPosts } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
 import type { BuildSummary } from "@fpv/db";
-import { CalendarDays, Gauge, MapPin, Wind } from "lucide-react";
+import { CalendarDays, Gauge, MapPin, MessageSquare, Wind } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -119,6 +119,14 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
             </Button>
           )}
           {user && !isSelf && <FollowButton userId={profile.id} initial={following} />}
+          {user && !isSelf && (
+            <Button asChild variant="secondary">
+              <Link href={`/messages/${profile.username}`} data-testid="write-message">
+                <MessageSquare aria-hidden />
+                {t("messages.write")}
+              </Link>
+            </Button>
+          )}
           {user && !isSelf && <ProfileReportButton profileId={profile.id} />}
         </div>
       </section>
