@@ -54,6 +54,10 @@ test("two people talk; report, delete and block work", async ({ browser }) => {
   await expect(a.page.getByTestId("message")).toHaveText([/Latamy w sobotę/], { timeout: 15_000 });
   await expect(a.page.getByTestId("message-form").getByRole("textbox")).toHaveValue("");
 
+  // Godzina w czasie polskim (serwer działa w UTC).
+  const sent = new Date((await a.page.getByTestId("message").locator("time").getAttribute("datetime"))!);
+  await expect(a.page.getByTestId("message").locator("time")).toContainText(sent.toLocaleTimeString("pl", { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit" }));
+
   // Odbiorca: licznik na ikonie, lista rozmów, otwarcie gasi licznik.
   await b.page.goto("/pl/ranks");
   await expect(b.page.getByTestId("mobile-header").getByTestId("message-count")).toHaveText("1", { timeout: 15_000 });
@@ -76,8 +80,11 @@ test("two people talk; report, delete and block work", async ({ browser }) => {
   await expect.poll(async () => (await sql<{ evidence: string }>(`select evidence from public.reports where reporter_id = '${ben.id}'`))[0]?.evidence).toBe("Cześć! Latamy w sobotę?");
   await b.page.goto(`/pl/messages/${ala.username}`);
 
-  await b.page.getByTestId("message").nth(1).getByRole("button", { name: "Usuń wiadomość" }).tap();
-  await expect(b.page.getByTestId("message")).toHaveCount(1);
+  // Tuż po wejściu na stronę przycisk może jeszcze nie działać (wolna maszyna testowa): ponawiamy.
+  await expect(async () => {
+    if ((await b.page.getByTestId("message").count()) > 1) await b.page.getByTestId("message").nth(1).getByRole("button", { name: "Usuń wiadomość" }).tap();
+    await expect(b.page.getByTestId("message")).toHaveCount(1, { timeout: 4_000 });
+  }).toPass({ timeout: 25_000 });
   expect((await sql<{ n: number }>(`select count(*)::int as n from public.messages where sender_id = '${ben.id}'`))[0]!.n).toBe(0);
 
   // Blokada działa w obie strony; odblokowanie przywraca rozmowę.
