@@ -8,10 +8,10 @@ import { useState, useTransition } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useMessage } from "@/modules/auth/form-parts";
 import { addCommentAction, deleteCommentAction } from "./actions";
+import { MentionTextarea } from "./mention-textarea";
 import { ReactionButton, TimeAgo, UserText } from "./post-parts";
 import { ReportDialog } from "./report-dialog";
 import { RankBadge } from "@/modules/ranks/rank-badge";
@@ -138,7 +138,7 @@ function CommentItem({
           {comment.hidden_at ? (
             <p className="text-sm italic text-muted-foreground">{t("comment.hidden")}</p>
           ) : (
-            <UserText text={comment.body} className="text-sm" />
+            <UserText text={comment.body} mentions={comment.mentions} className="text-sm" />
           )}
         </div>
         <div className="flex flex-wrap items-center gap-1 text-xs">
@@ -228,11 +228,11 @@ function CommentForm({
         });
       }}
     >
-      <Textarea
+      <MentionTextarea
         aria-label={label}
         placeholder={label}
         value={body}
-        onChange={(e) => setBody(e.target.value)}
+        onValueChange={setBody}
         maxLength={COMMUNITY_LIMITS.commentBodyMax}
         rows={2}
         className="min-h-16"

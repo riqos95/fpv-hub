@@ -5,21 +5,26 @@ import { type MediaItem, postMediaUrl } from "@fpv/db";
 import { Bookmark, BookmarkCheck, ChevronDown } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useMessage } from "@/modules/auth/form-parts";
 import { type BookmarkKind, setBookmarkAction, setReactionAction } from "./actions";
 
 export const REACTION_EMOJI: Record<ReactionKind, string> = { like: "👍", fire: "🔥", wow: "😮", helpful: "💡" };
 
-/** Tekst użytkownika: zwykły tekst React (bez HTML) z bezpiecznymi linkami http(s). */
-export function UserText({ text, className }: { text: string; className?: string }) {
+/** Tekst użytkownika: zwykły tekst React (bez HTML) z bezpiecznymi linkami http(s) i oznaczeniami @nick. */
+export function UserText({ text, mentions, className }: { text: string; mentions?: readonly string[]; className?: string }) {
   return (
     <p className={cn("whitespace-pre-line break-words", className)}>
-      {tokenizeText(text).map((tok, i) =>
+      {tokenizeText(text, mentions).map((tok, i) =>
         tok.type === "link" ? (
           <a key={i} href={tok.href} target="_blank" rel="nofollow ugc noopener noreferrer" className="text-accent underline-offset-2 hover:underline">
             {tok.value}
           </a>
+        ) : tok.type === "mention" ? (
+          <Link key={i} href={`/u/${tok.username}`} className="font-medium text-accent hover:underline" data-testid="mention">
+            {tok.value}
+          </Link>
         ) : (
           <span key={i}>{tok.value}</span>
         ),

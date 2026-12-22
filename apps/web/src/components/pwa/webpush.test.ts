@@ -60,6 +60,14 @@ describe("new user on the owner's phone", () => {
   });
 });
 
+describe("mention on the phone", () => {
+  it("says who and where, with the text", () => {
+    const d = { actor: "Ola", snippet: "Hej @riqos", path: "/community/post/1" };
+    expect(buildMessage({ type: "mention", ...d }, "pl")).toEqual({ title: "Ola oznaczył(a) Cię w poście", body: "Hej @riqos", url: "/pl/community/post/1" });
+    expect(buildMessage({ type: "mentionComment", ...d }, "en")?.title).toBe("Ola mentioned you in a comment");
+  });
+});
+
 describe("rank promotion on the phone", () => {
   it("uses the same rank names as the app", () => {
     for (const [l, m] of [["pl", pl], ["en", en]] as const) expect(RANK_NAMES[l]).toEqual(RANKS.map((r) => m.ranks.names[r.key]));

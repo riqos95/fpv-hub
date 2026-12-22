@@ -705,6 +705,10 @@
     }
   },
   "community": {
+    "mention": {
+      "hint": "Wpisz @ i nick, aby kogoś oznaczyć. Ta osoba dostanie powiadomienie.",
+      "list": "Osoby do oznaczenia"
+    },
     "title": "Społeczność",
     "subtitle": "Posty, filmy z lotów i pytania pilotów FPV.",
     "tabs": {
@@ -873,7 +877,9 @@
         "component_approved": "Twoja zgłoszona część została zatwierdzona",
         "component_rejected": "Twoja zgłoszona część została odrzucona",
         "rank": "Awans! Twoja nowa ranga: {rank}",
-        "new_user": "Nowy użytkownik: {actor}"
+        "new_user": "Nowy użytkownik: {actor}",
+        "mention": "{actor} oznaczył(a) Cię w poście",
+        "mentionComment": "{actor} oznaczył(a) Cię w komentarzu"
       },
       "someone": "Ktoś"
     },

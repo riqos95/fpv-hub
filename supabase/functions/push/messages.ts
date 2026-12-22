@@ -8,6 +8,8 @@ const TITLES: Record<string, Record<Locale, (actor: string) => string>> = {
   commentSpot: { pl: (a) => `${a} skomentował(a) Twoją miejscówkę`, en: (a) => `${a} commented on your spot` },
   reply: { pl: (a) => `${a} odpowiedział(a) na Twój komentarz`, en: (a) => `${a} replied to your comment` },
   follow: { pl: (a) => `${a} zaczyna Cię obserwować`, en: (a) => `${a} started following you` },
+  mention: { pl: (a) => `${a} oznaczył(a) Cię w poście`, en: (a) => `${a} mentioned you in a post` },
+  mentionComment: { pl: (a) => `${a} oznaczył(a) Cię w komentarzu`, en: (a) => `${a} mentioned you in a comment` },
   new_user: { pl: (a) => `Nowy użytkownik: ${a}`, en: (a) => `New user: ${a}` },
   test: { pl: () => "Powiadomienia działają 👍", en: () => "Notifications work 👍" },
 };

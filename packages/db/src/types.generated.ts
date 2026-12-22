@@ -567,6 +567,7 @@ export type Database = {
           hidden_by: string | null
           hidden_reason: string | null
           id: string
+          mentions: string[]
           parent_id: string | null
           post_id: string | null
           spot_id: string | null
@@ -583,6 +584,7 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          mentions?: string[]
           parent_id?: string | null
           post_id?: string | null
           spot_id?: string | null
@@ -598,6 +600,7 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          mentions?: string[]
           parent_id?: string | null
           post_id?: string | null
           spot_id?: string | null
@@ -1105,6 +1108,7 @@ export type Database = {
           hidden_by: string | null
           hidden_reason: string | null
           id: string
+          mentions: string[]
           published_at: string | null
           reaction_count: number
         }
@@ -1120,6 +1124,7 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          mentions?: string[]
           published_at?: string | null
           reaction_count?: number
         }
@@ -1134,6 +1139,7 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          mentions?: string[]
           published_at?: string | null
           reaction_count?: number
         }

@@ -705,6 +705,10 @@
     }
   },
   "community": {
+    "mention": {
+      "hint": "Type @ and a username to mention someone. They will get a notification.",
+      "list": "People to mention"
+    },
     "title": "Community",
     "subtitle": "Posts, flight videos and questions from FPV pilots.",
     "tabs": {
@@ -873,7 +877,9 @@
         "component_approved": "Your submitted part was approved",
         "component_rejected": "Your submitted part was rejected",
         "rank": "Promoted! Your new rank: {rank}",
-        "new_user": "New user: {actor}"
+        "new_user": "New user: {actor}",
+        "mention": "{actor} mentioned you in a post",
+        "mentionComment": "{actor} mentioned you in a comment"
       },
       "someone": "Someone"
     },

@@ -11,6 +11,7 @@ const c = (id: string, parent_id: string | null): CommentWithAuthor => ({
   author_id: "a",
   body: id,
   edited_at: null,
+  mentions: [],
   hidden_at: null,
   created_at: "2026-12-17T00:00:00Z",
   author: null,

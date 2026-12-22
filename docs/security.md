@@ -203,6 +203,13 @@ Panel nie pobiera adresów e-mail użytkowników.
 - Reakcje i oceny własnych treści oraz kopie cudzych buildów nie dają punktów; dzienne limity ograniczają spam.
 - Powiadomienie o awansie tworzy tylko baza, najwyżej raz dla każdej rangi.
 
+### Oznaczenia użytkowników (`supabase/migrations/20270102100000_mentions.sql`)
+
+- Kolumnę `mentions` w postach i komentarzach wypełnia wyłącznie trigger (użytkownicy nie mają do niej prawa zapisu), więc nie da się podrobić oznaczenia ani powiadomienia.
+- Powiadomienie powstaje dopiero po publikacji, raz na osobę dla danego posta lub komentarza; edycja powiadamia tylko dopisane osoby.
+- Limity: 10 osób w jednym tekście, 30 powiadomień na godzinę od jednej osoby (treść publikuje się normalnie).
+- Po zmianie nicku lub usunięciu konta stare oznaczenia stają się zwykłym tekstem.
+
 ### Powiadomienie o nowym użytkowniku (`supabase/migrations/20261231100000_new_user_notification.sql`)
 
 - Dostaje je tylko konto z rolą `owner`; zawiera publiczny nick, bez e-maila. Najwyżej 20 na godzinę.
