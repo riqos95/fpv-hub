@@ -41,6 +41,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
     },
     formatDetection: { telephone: false },
+    verification: {
+      google: "7vhKKBC1sY59RtqQVsqxm-ghkiIjvZjJlX_9zB7g31g",
+    },
   };
 }
 
