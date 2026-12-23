@@ -2862,5 +2862,18 @@
     "report": "Zgłoś wiadomość",
     "placeholder": "Napisz wiadomość…",
     "send": "Wyślij"
+  },
+  "seo": {
+    "home": "FPV HUB: buildy, części i drony FPV w Polsce",
+    "builds": "Buildy dronów FPV: części, masa i koszt",
+    "components": "Części do dronów FPV: specyfikacje i ceny",
+    "knowledge": "Poradniki FPV: konfiguracja, sprzęt i przepisy",
+    "techlab": "Kalkulatory FPV: czas lotu, bateria, masa i koszt",
+    "community": "Społeczność pilotów FPV: posty, filmy i pytania",
+    "spots": "Miejscówki FPV: mapa społeczności",
+    "quiz": "Quiz na pilota drona: pytania A1/A3 i A2",
+    "cheatsheet": "Ściąga pilota drona: limity, strefy i obowiązki w Polsce",
+    "checklist": "Lista kontrolna przed lotem dronem FPV",
+    "install": "Aplikacja FPV HUB na iPhone i Androida"
   }
 }

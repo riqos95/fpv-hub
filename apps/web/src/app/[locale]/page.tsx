@@ -1,6 +1,9 @@
 import type { Locale } from "@fpv/i18n";
 import { BUILD_MEDIA_BUCKET, categoryName, listArticles, listBuilds, listComponents, listPublishedNews, postMediaUrl, publicStorageUrl } from "@fpv/db";
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { withSeo } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   type DashboardActivity,
@@ -14,6 +17,11 @@ import {
 
 // Publiczne dane odświeżane co minutę (ISR): mało zapytań do bazy w planie Free.
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  setRequestLocale((await params).locale as Locale);
+  return withSeo("home", {});
+}
 
 type DashboardData = {
   latestPosts: DashboardPost[] | null;
@@ -139,5 +147,13 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const data = await loadDashboard(locale);
-  return <DashboardPage {...data} />;
+  const t = await getTranslations("app");
+  // Nazwa serwisu w wynikach Google (zamiast samego adresu vercel.app).
+  const site = { "@context": "https://schema.org", "@type": "WebSite", name: t("name"), url: `${getSiteUrl()}/${locale}`, description: t("description"), inLanguage: locale };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(site).replace(/</g, "\\u003c") }} />
+      <DashboardPage {...data} />
+    </>
+  );
 }

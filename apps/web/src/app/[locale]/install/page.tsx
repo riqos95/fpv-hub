@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,7 +8,7 @@ import { pageMeta } from "@/lib/og/meta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("install");
-  return pageMeta({ title: t("title"), description: t("subtitle"), defaultImage: true });
+  return withSeo("install", await pageMeta({ title: t("title"), description: t("subtitle"), defaultImage: true }));
 }
 
 /** Instrukcja instalacji aplikacji (PWA) na Androidzie i iPhonie — bez sklepów z aplikacjami. */

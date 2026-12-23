@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/seo";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/og/meta";
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/knowledg
   if (!article) return {};
   return {
     ...(await pageMeta({ title: article.title, description: article.excerpt })),
+    ...(await canonical(`/knowledge/${article.slug}`)),
     robots: article.published_at ? undefined : { index: false },
   };
 }

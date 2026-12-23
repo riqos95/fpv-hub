@@ -2862,5 +2862,18 @@
     "report": "Report message",
     "placeholder": "Write a message…",
     "send": "Send"
+  },
+  "seo": {
+    "home": "FPV HUB: FPV drone builds, parts and guides",
+    "builds": "FPV drone builds: parts, weight and cost",
+    "components": "FPV drone parts: specs and prices",
+    "knowledge": "FPV guides: setup, gear and rules",
+    "techlab": "FPV calculators: flight time, battery, weight and cost",
+    "community": "FPV pilot community: posts, videos and questions",
+    "spots": "FPV spots: community map",
+    "quiz": "Drone pilot quiz: A1/A3 and A2 questions",
+    "cheatsheet": "Drone pilot cheat sheet: limits, zones and duties in Poland",
+    "checklist": "FPV pre-flight checklist",
+    "install": "FPV HUB app for iPhone and Android"
   }
 }

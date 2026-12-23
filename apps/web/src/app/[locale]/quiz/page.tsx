@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/og/meta";
@@ -8,7 +9,7 @@ import { QuizPage } from "@/modules/quiz/quiz-page";
 // Pytania w plikach tłumaczeń, losowanie w przeglądarce: strona statyczna, bez bazy danych.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("quiz");
-  return await pageMeta({ title: t("title"), description: t("subtitle") });
+  return withSeo("quiz", await pageMeta({ title: t("title"), description: t("subtitle") }));
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/quiz">) {

@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/og/meta";
@@ -8,7 +9,7 @@ import { TechlabPage } from "@/modules/techlab/techlab-page";
 // Kalkulatory liczą w przeglądarce: strona statyczna (bez zapytań do bazy przy wejściu).
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("techlab");
-  return await pageMeta({ title: t("title"), description: t("subtitle"), defaultImage: true });
+  return withSeo("techlab", await pageMeta({ title: t("title"), description: t("subtitle"), defaultImage: true }));
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/techlab">) {
