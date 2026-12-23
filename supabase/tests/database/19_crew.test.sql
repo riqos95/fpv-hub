@@ -15,6 +15,7 @@ insert into public.user_roles (user_id, role) values (pg_temp.u(6), 'moderator')
 
 select is((select count(*)::int from public.cities where name in ('Mokotów', 'Fordon', 'Warsaw')), 0, 'no districts or English names');
 select is((select region from public.cities where name = 'Białystok'), 'podlaskie', 'regions in Polish');
+select is((select count(*)::int from public.cities where name in ('Bielsko-Biała', 'Goniądz', 'Bożków')), 3, 'GeoNames typos fixed');
 
 set local role authenticated;
 select pg_temp.act(1);
