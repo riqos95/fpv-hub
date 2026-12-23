@@ -9,5 +9,5 @@ export type SectionNamespace = (typeof SECTION_NAMESPACES)[number];
 
 /** Teksty wspólne dla wszystkich stron (dla komponentów klienckich). */
 export function sharedMessages(all: Messages): Partial<Messages> {
-  return Object.fromEntries(Object.entries(all).filter(([k]) => !(SECTION_NAMESPACES as readonly string[]).includes(k)));
+  return Object.fromEntries(Object.entries(all).filter(([k]) => k !== "seo" && !(SECTION_NAMESPACES as readonly string[]).includes(k)));
 }

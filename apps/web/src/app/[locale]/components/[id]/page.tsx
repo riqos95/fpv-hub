@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/seo";
 import type { Locale } from "@fpv/i18n";
 import { getComponent } from "@fpv/db";
 import type { Metadata } from "next";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/componen
   const { id } = await params;
   const c = await load(id);
   if (!c) return {};
-  return await pageMeta({ title: `${c.name} (${c.manufacturer})`, description: c.description?.slice(0, 160) });
+  return { ...(await pageMeta({ title: `${c.name} (${c.manufacturer})`, description: c.description?.slice(0, 160) })), ...(await canonical(`/components/${c.id}`)) };
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/components/[id]">) {

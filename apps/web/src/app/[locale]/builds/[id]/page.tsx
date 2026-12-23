@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/seo";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/og/meta";
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/builds/[
   if (!build) return {};
   return {
     ...(await pageMeta({ title: build.name, description: build.description?.slice(0, 160) })),
+    ...(await canonical(`/builds/${build.id}`)),
     robots: build.published_at ? undefined : { index: false },
   };
 }

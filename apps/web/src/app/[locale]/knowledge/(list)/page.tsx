@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { parseKnowledgeParams } from "@fpv/core";
 import type { Locale } from "@fpv/i18n";
 import type { Metadata } from "next";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("knowledge");
-  return { title: t("title"), description: t("subtitle") };
+  return withSeo("knowledge", { title: t("title"), description: t("subtitle") });
 }
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/knowledge">) {
