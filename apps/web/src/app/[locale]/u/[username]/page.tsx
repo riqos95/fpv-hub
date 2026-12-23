@@ -2,7 +2,7 @@ import { USERNAME_PATTERN } from "@fpv/core";
 import { avatarUrl, countBuilds, countPosts, getFollowCounts, getProfileByUsername, isFollowing, listBuilds, listPosts } from "@fpv/db";
 import type { Locale } from "@fpv/i18n";
 import type { BuildSummary } from "@fpv/db";
-import { CalendarDays, Gauge, MapPin, MessageSquare, Wind } from "lucide-react";
+import { CalendarDays, Gauge, Handshake, MapPin, MessageSquare, Wind } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -50,7 +50,7 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
   const name = profile.display_name ?? profile.username;
   const env = getSupabaseEnv()!;
 
-  const [counts, postCount, following, feed, buildCount, builds, drafts] = await Promise.all([
+  const [counts, postCount, following, feed, buildCount, builds, drafts, crewCity] = await Promise.all([
     getFollowCounts(supabase, profile.id),
     countPosts(supabase, profile.id),
     user && !isSelf ? isFollowing(supabase, user.id, profile.id) : Promise.resolve(false),
@@ -59,6 +59,8 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
     listBuilds(supabase, { authorId: profile.id, limit: 6 }),
     // Szkice widzi tylko autor (RLS), więc pobieramy je wyłącznie na własnym profilu.
     isSelf ? listBuilds(supabase, { authorId: profile.id, publishedOnly: false, limit: 50 }) : Promise.resolve(null),
+    // Tylko dla zalogowanych (baza pomija zablokowane osoby); błąd nie wyłącza profilu.
+    user ? supabase.rpc("crew_city", { p_user: profile.id }).then((r) => r.data) : Promise.resolve(null),
   ]);
   const draftBuilds = drafts ? drafts.builds.filter((b) => !b.published_at) : [];
   const viewer = await loadViewer(supabase, user?.id ?? null, feed.posts.map((p) => p.id));
@@ -82,6 +84,14 @@ export default async function PublicProfilePage({ params }: PageProps<"/[locale]
               <li className="flex items-center gap-1.5">
                 <MapPin className="size-4" aria-hidden />
                 {profile.location}
+              </li>
+            )}
+            {crewCity && (
+              <li>
+                <Link href="/crew" className="flex items-center gap-1.5 text-accent hover:underline" data-testid="crew-badge">
+                  <Handshake className="size-4" aria-hidden />
+                  {t("crew.badge", { city: crewCity })}
+                </Link>
               </li>
             )}
             {profile.experience_level && (

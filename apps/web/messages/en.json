@@ -66,6 +66,10 @@
     "quiz": {
       "title": "Exam quiz",
       "description": "Practice questions for the A1/A3 test and the A2 exam, with explanations."
+    },
+    "crew": {
+      "title": "Fly together",
+      "description": "Nearby pilots looking for company."
     }
   },
   "moduleStatus": {
@@ -2875,5 +2879,45 @@
     "cheatsheet": "Drone pilot cheat sheet: limits, zones and duties in Poland",
     "checklist": "FPV pre-flight checklist",
     "install": "FPV HUB app for iPhone and Android"
+  },
+  "crew": {
+    "title": "Fly together",
+    "subtitle": "Find nearby pilots who are also looking for company.",
+    "safety": "Meet in a public place the first time. Don't share your home address. If you are under 18, agree the meeting with your parents first.",
+    "guest": "Log in to see pilots nearby. Only logged-in users can see the list.",
+    "login": "Log in",
+    "register": "Create account",
+    "mineOff": "Looking for people to fly with",
+    "mineOn": "You're looking for a crew: {city}",
+    "privacy": "Logged-in users will see your username, town and note. Nobody will see an exact place. You can turn this off at any time.",
+    "city": "City or town",
+    "cityHint": "Start typing and pick from the list. If your town is missing, pick the nearest larger one.",
+    "cityRequired": "Pick a town from the list.",
+    "cityList": "Towns",
+    "cityNone": "This town is not on the list.",
+    "note": "Note (optional)",
+    "noteHint": "E.g. when and what you fly. Up to {max} characters.",
+    "notePlaceholder": "I fly at weekends, mostly whoops and 5-inch",
+    "enable": "Show me on the list",
+    "save": "Save",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "disable": "Turn off",
+    "saved": "Saved. You are on the list.",
+    "disabled": "Turned off. You are no longer on the list.",
+    "pilots": "Pilots",
+    "radius": "Distance",
+    "km": "up to {km} km",
+    "all": "All of Poland",
+    "needCity": "Add your town above to see distances.",
+    "sameCity": "Your town",
+    "distance": "approx. {km} km",
+    "count": "{count, plural, one {# person} other {# people}}",
+    "empty": "Nobody in this area is looking for a crew yet.",
+    "emptyAll": "Nobody is looking for a crew yet. Show yourself on the list so others can find you.",
+    "showAll": "Show all of Poland",
+    "write": "Message",
+    "badge": "Looking for a crew: {city}",
+    "source": "Town list: GeoNames, CC BY 4.0"
   }
 }

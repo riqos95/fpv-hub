@@ -31,6 +31,7 @@
 | + | Dane zgłoszonych części | ✅ (cena w formularzu zgłoszenia; w panelu cena, liczba sztuk, notatka i build przy częściach z buildów; edycja z wypełnionymi pustymi polami; gotowe wyszukiwania w Google, Zakupach Google i Allegro; automatyczne szukanie linku odłożone, bo wymaga płatnego API; migracja `20270103100000_submission_price`) |
 | + | Wiadomości prywatne | ✅ (rozmowy 1:1 z profilu, licznik nieprzeczytanych, powiadomienie na telefon bez treści, blokowanie, zgłaszanie i usuwanie; odświeżanie co 5 s w otwartej rozmowie; migracja `20270104100000_private_messages`) |
 | + | Widoczność w wyszukiwarkach | ✅ (`/sitemap.xml` co godzinę: strony stałe, buildy, części, poradniki; bez profili, postów i miejscówek; `/robots.txt`; opisowe tytuły `seo.*`; adres główny (canonical); dane WebSite). Do zrobienia przez właściciela: Google Search Console |
+| + | Wspólne loty („Szukam ekipy”) | ✅ `/crew`: miasto z listy, notatka, piloci w promieniu 25/50/100 km lub z całej Polski, przycisk wiadomości, oznaczenie na profilu. Mapa odłożona do ok. 10–15 chętnych |
 
 ## Zaplanowane (uzgodnione z właścicielem projektu)
 

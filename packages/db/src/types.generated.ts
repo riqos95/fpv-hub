@@ -555,6 +555,37 @@ export type Database = {
           },
         ]
       }
+      cities: {
+        Row: {
+          id: number
+          lat: number
+          lng: number
+          name: string
+          population: number
+          region: string
+          search: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: number
+          lat: number
+          lng: number
+          name: string
+          population: number
+          region: string
+          search: string
+        }
+        Update: {
+          id?: number
+          lat?: number
+          lng?: number
+          name?: string
+          population?: number
+          region?: string
+          search?: string
+        }
+        Relationships: []
+      }
       comments: {
         Row: {
           article_id: string | null
@@ -828,6 +859,46 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "component_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crew_profiles: {
+        Row: {
+          city_id: number
+          created_at: string
+          note: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          city_id: number
+          created_at?: string
+          note?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          city_id?: number
+          created_at?: string
+          note?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crew_profiles_city_id_fkey"
+            columns: ["city_id"]
+            isOneToOne: false
+            referencedRelation: "cities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crew_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1718,6 +1789,23 @@ export type Database = {
         }[]
       }
       copy_build: { Args: { p_build: string }; Returns: string }
+      crew_city: { Args: { p_user: string }; Returns: string }
+      crew_nearby: {
+        Args: { p_radius?: number }
+        Returns: {
+          avatar_path: string
+          city: string
+          display_name: string
+          distance_km: number
+          experience_level: string
+          favorite_style: string
+          note: string
+          points: number
+          region: string
+          user_id: string
+          username: string
+        }[]
+      }
       mod_delete_build_component: { Args: { p_id: string }; Returns: undefined }
       mod_delete_content: {
         Args: { p_id: string; p_reason: string; p_type: string }
@@ -1797,6 +1885,10 @@ export type Database = {
       set_component_image: {
         Args: { p_id: string; p_path: string; p_thumb?: string }
         Returns: Json
+      }
+      set_crew: {
+        Args: { p_city: number; p_note?: string }
+        Returns: undefined
       }
       sync_messages: {
         Args: { p_after: number; p_peer: string }

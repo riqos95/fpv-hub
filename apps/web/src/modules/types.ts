@@ -11,6 +11,7 @@ export type ModuleId =
   | "checklist"
   | "quiz"
   | "spots"
+  | "crew"
   | "profile"
   | "admin";
 
