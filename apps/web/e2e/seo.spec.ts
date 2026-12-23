@@ -26,7 +26,7 @@ test("sitemap lists public content without profiles, posts and spots", async ({ 
 
 test("pages have descriptive titles and one main address", async ({ page }) => {
   await page.goto("/pl");
-  await expect(page).toHaveTitle(/^FPV HUB: .*drony FPV/);
+  await expect(page).toHaveTitle(/^FPV HUB Polska: .*drony FPV/);
   const site = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(site).toMatchObject({ "@type": "WebSite", name: "FPV HUB" });
   await page.goto("/pl/techlab?x=1");
