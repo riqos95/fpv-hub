@@ -21,3 +21,4 @@ export * from "./quiz/quiz";
 export * from "./quiz/bank";
 export * from "./validation/feedback";
 export * from "./push-key";
+export * from "./validation/crew";

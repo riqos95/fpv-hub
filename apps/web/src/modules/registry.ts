@@ -4,6 +4,7 @@ import {
   Cpu,
   FlaskConical,
   GraduationCap,
+  Handshake,
   ListChecks,
   LayoutDashboard,
   MapPin,
@@ -29,6 +30,7 @@ export const MODULES: readonly ModuleDefinition[] = [
   { id: "checklist", href: "/checklist", icon: ListChecks, stage: 6, ready: true, audience: "everyone" },
   { id: "quiz", href: "/quiz", icon: GraduationCap, stage: 6, ready: true, audience: "everyone" },
   { id: "spots", href: "/spots", icon: MapPin, stage: 6, ready: true, audience: "everyone" },
+  { id: "crew", href: "/crew", icon: Handshake, stage: 6, ready: true, audience: "everyone" },
   { id: "profile", href: "/profile", icon: User, stage: 2, ready: true, audience: "authenticated" },
   { id: "admin", href: "/admin", icon: Shield, stage: 7, ready: true, audience: "staff" },
 ] as const;

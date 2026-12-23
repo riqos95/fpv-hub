@@ -12,3 +12,4 @@ export * from "./queries/admin";
 export * from "./queries/checklist";
 export * from "./queries/feedback";
 export * from "./queries/messages";
+export * from "./queries/crew";

@@ -66,6 +66,10 @@
     "quiz": {
       "title": "Quiz egzaminacyjny",
       "description": "Pytania treningowe przed testem A1/A3 i egzaminem A2, z wyjaśnieniami."
+    },
+    "crew": {
+      "title": "Wspólne loty",
+      "description": "Piloci z okolicy, którzy szukają towarzystwa do latania."
     }
   },
   "moduleStatus": {
@@ -2875,5 +2879,45 @@
     "cheatsheet": "Ściąga pilota drona: limity, strefy i obowiązki w Polsce",
     "checklist": "Lista kontrolna przed lotem dronem FPV",
     "install": "Aplikacja FPV HUB na iPhone i Androida"
+  },
+  "crew": {
+    "title": "Wspólne loty",
+    "subtitle": "Znajdź pilotów z okolicy, którzy też szukają towarzystwa do latania.",
+    "safety": "Na pierwsze spotkanie wybierz miejsce publiczne. Nie podawaj adresu domowego. Jeśli nie masz 18 lat, najpierw uzgodnij spotkanie z rodzicami.",
+    "guest": "Zaloguj się, aby zobaczyć pilotów z okolicy. Listę widzą tylko zalogowani.",
+    "login": "Zaloguj się",
+    "register": "Załóż konto",
+    "mineOff": "Szukam ekipy do latania",
+    "mineOn": "Szukasz ekipy: {city}",
+    "privacy": "Zalogowani zobaczą Twój nick, miasto i notatkę. Dokładnego miejsca nikt nie zobaczy. Możesz to wyłączyć w każdej chwili.",
+    "city": "Miasto lub miejscowość",
+    "cityHint": "Zacznij pisać i wybierz z listy. Gdy nie ma Twojej miejscowości, wybierz najbliższą większą.",
+    "cityRequired": "Wybierz miejscowość z listy.",
+    "cityList": "Miejscowości",
+    "cityNone": "Nie ma takiej miejscowości na liście.",
+    "note": "Notatka (opcjonalnie)",
+    "noteHint": "Np. kiedy i czym latasz. Do {max} znaków.",
+    "notePlaceholder": "Latam w weekendy, głównie whoop i 5 cali",
+    "enable": "Pokaż mnie na liście",
+    "save": "Zapisz",
+    "edit": "Zmień",
+    "cancel": "Anuluj",
+    "disable": "Wyłącz",
+    "saved": "Zapisano. Widać Cię na liście.",
+    "disabled": "Wyłączono. Nie ma Cię już na liście.",
+    "pilots": "Piloci",
+    "radius": "Odległość",
+    "km": "do {km} km",
+    "all": "Cała Polska",
+    "needCity": "Podaj swoje miasto powyżej, żeby zobaczyć odległości.",
+    "sameCity": "Twoje miasto",
+    "distance": "ok. {km} km",
+    "count": "{count, plural, one {# osoba} few {# osoby} other {# osób}}",
+    "empty": "W tej okolicy nikt jeszcze nie szuka ekipy.",
+    "emptyAll": "Nikt jeszcze nie szuka ekipy. Pokaż się na liście, żeby inni mogli Cię znaleźć.",
+    "showAll": "Pokaż całą Polskę",
+    "write": "Napisz",
+    "badge": "Szuka ekipy: {city}",
+    "source": "Lista miejscowości: GeoNames, CC BY 4.0"
   }
 }

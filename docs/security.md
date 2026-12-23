@@ -210,6 +210,13 @@ Panel nie pobiera adresów e-mail użytkowników.
 - Zgłoszenie (`report_message`) może wysłać tylko odbiorca; moderacja dostaje kopię wyłącznie zgłoszonej wiadomości (`reports.evidence`).
 - Powiadomienie na telefon nie zawiera treści. Nadawca nie ma dostępu do daty przeczytania.
 
+### Wspólne loty (`20270105100000_crew.sql`, `20270105110000_crew_distance.sql`)
+
+- Dobrowolne: brak wpisu w `crew_profiles` = nikt nic nie widzi; wyłączenie usuwa wpis. Miasto z pola „Lokalizacja” to tylko podpowiedź w formularzu.
+- Zapisujemy miejscowość z listy (`cities`, GeoNames, CC BY 4.0), nigdy GPS ani adres. Odległość liczona jest między środkami miejscowości.
+- Cudze wpisy tylko przez `crew_nearby` i `crew_city`: wyłącznie dla zalogowanych, bez kont zablokowanych przez moderację i osób zablokowanych w dowolną stronę.
+- Wyczyszczenie profilu przez moderację usuwa też wpis z notatką.
+
 ### Oznaczenia użytkowników (`supabase/migrations/20270102100000_mentions.sql`)
 
 - Kolumnę `mentions` w postach i komentarzach wypełnia wyłącznie trigger (użytkownicy nie mają do niej prawa zapisu), więc nie da się podrobić oznaczenia ani powiadomienia.
