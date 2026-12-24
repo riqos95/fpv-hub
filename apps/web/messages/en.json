@@ -2919,5 +2919,26 @@
     "write": "Message",
     "badge": "Looking for a crew: {city}",
     "source": "Town list: GeoNames, CC BY 4.0"
+  },
+  "backup": {
+    "title": "Technical break",
+    "body": "Login, posts, builds and messages are temporarily unavailable.",
+    "safe": "Accounts, builds, photos and messages are safe. Nothing has been lost.",
+    "returnBy": "We'll be back by around {date} at the latest.",
+    "returnSoon": "We're working on it. Please check back later.",
+    "notice": "Technical break: this is a saved copy, without photos or the latest changes.",
+    "working": "What still works",
+    "sections": {
+      "knowledge": "Guides",
+      "components": "Parts database",
+      "techlab": "Calculators",
+      "cheatsheet": "Rules cheat sheet",
+      "checklist": "Pre-flight checklist",
+      "quiz": "Quiz"
+    },
+    "search": "Name or manufacturer",
+    "searchButton": "Search",
+    "allCategories": "All categories",
+    "nothing": "Nothing found."
   }
 }

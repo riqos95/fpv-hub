@@ -100,3 +100,11 @@ Status darowizn na Hobby jest niejasny (dawny zapis o ich dopuszczalności nie j
 
 - Storage > 700 MB, baza > 350 MB lub egress > 3,5 GB w miesiącu (≈70% limitu): informacja i propozycje oszczędności.
 - Każda funkcja związana z zarabianiem (Premium, afiliacje, reklamy): informacja o konieczności planu płatnego (Vercel) przed włączeniem.
+
+## Tryb awaryjny (gdy Supabase wstrzyma projekt albo nie odpowiada)
+
+- `apps/web/src/proxy.ts` raz na minutę (w trakcie awarii co 20 s) pyta bazę o jedno id. Odpowiedź 402, 5xx albo dwa razy brak odpowiedzi włącza tryb awaryjny, a powrót bazy go wyłącza. Nic nie trzeba przełączać ręcznie.
+- Działają: poradniki i baza części (z zapisanej kopii, bez zdjęć), kalkulatory, ściąga, checklista, quiz, instalacja, rangi. Reszta pokazuje „Przerwa techniczna” (HTTP 503 dla wyszukiwarek).
+- Ciasteczka sesji zostają nietknięte, więc po przerwie nikt nie musi się logować od nowa.
+- Kopia: `apps/web/src/data/snapshot.json` (tylko treści publiczne, bez autorów i opinii). Odświeżenie: `bash scripts/with-supabase-env.sh node scripts/snapshot.mjs`.
+- Datę powrotu po limicie ustawia `QUOTA_RESET` w `apps/web/src/modules/backup/notice.tsx`; po tej dacie komunikat jej nie podaje.

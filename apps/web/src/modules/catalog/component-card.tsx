@@ -9,7 +9,7 @@ import { formatPln, formatRating } from "@/modules/builds/format";
 import { DemoBadge, Stars } from "@/modules/builds/ui";
 import { PartThumb } from "./part-thumb";
 
-export function ComponentCard({ component: c }: { component: ComponentSummary }) {
+export function ComponentCard({ component: c, showCompare = true }: { component: ComponentSummary; showCompare?: boolean }) {
   const t = useTranslations("catalog");
   const locale = useLocale();
   const price = formatPln(c.price_pln, locale);
@@ -55,7 +55,7 @@ export function ComponentCard({ component: c }: { component: ComponentSummary })
           {rating ? t("rating", { avg: rating, count: c.review_count }) : t("noRating")}
         </span>
       </div>
-      <CompareToggle kind="components" id={c.id} className="self-start" />
+      {showCompare && <CompareToggle kind="components" id={c.id} className="self-start" />}
     </Card>
   );
 }
