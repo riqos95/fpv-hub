@@ -2919,5 +2919,26 @@
     "write": "Napisz",
     "badge": "Szuka ekipy: {city}",
     "source": "Lista miejscowości: GeoNames, CC BY 4.0"
+  },
+  "backup": {
+    "title": "Przerwa techniczna",
+    "body": "Logowanie, posty, buildy i wiadomości są chwilowo wyłączone.",
+    "safe": "Konta, buildy, zdjęcia i wiadomości są bezpieczne. Nic nie zginęło.",
+    "returnBy": "Wracamy najpóźniej ok. {date}.",
+    "returnSoon": "Pracujemy nad tym. Zajrzyj za jakiś czas.",
+    "notice": "Przerwa techniczna: oglądasz zapisaną kopię, bez zdjęć i najnowszych zmian.",
+    "working": "Co działa",
+    "sections": {
+      "knowledge": "Poradniki",
+      "components": "Baza części",
+      "techlab": "Kalkulatory",
+      "cheatsheet": "Ściąga z przepisów",
+      "checklist": "Checklista przed lotem",
+      "quiz": "Quiz"
+    },
+    "search": "Nazwa lub producent",
+    "searchButton": "Szukaj",
+    "allCategories": "Wszystkie kategorie",
+    "nothing": "Nic nie znaleziono."
   }
 }

@@ -1,0 +1,2718 @@
+{
+ "savedAt": "2026-12-24T10:57:36.441Z",
+ "articles": [
+  {
+   "id": "a6000000-0000-4000-8000-000000000001",
+   "slug": "czym-jest-fpv",
+   "title": "Czym jest FPV? Przewodnik dla początkujących",
+   "excerpt": "Czym FPV różni się od zwykłego drona, co wchodzi w skład zestawu, dlaczego warto zacząć od symulatora i jak wybrać między gotowym dronem a własną budową.",
+   "body": "FPV (*First Person View*, „widok z pierwszej osoby”) to latanie dronem z obrazem z kamery pokładowej oglądanym na żywo w goglach. Masz wrażenie, że siedzisz w kokpicie — i właśnie to sprawia, że FPV wciąga tak bardzo.\n\n## Czym FPV różni się od „zwykłego” drona\n\nPopularne drony do zdjęć (z GPS i stabilizacją) same utrzymują pozycję: puszczasz drążki i dron wisi w miejscu. Dron FPV zwykle lata w trybie **acro** (ręcznym): nic nie trzyma go w powietrzu za Ciebie. Daje to pełną swobodę — pętle, przeloty przez szczeliny, pościgi za samochodem — ale wymaga nauki.\n\n- **Dron z GPS**: łatwy start, nastawiony na zdjęcia i filmy z powietrza.\n- **Dron FPV**: dynamiczny lot, wyścigi, freestyle, filmy „w akcji”; łatwo go rozbić i równie łatwo naprawić.\n\n## Co wchodzi w skład zestawu\n\n1. **Dron** — rama, 4 silniki, regulatory (ESC), kontroler lotu (FC), odbiornik, nadajnik wideo (VTX) i kamera.\n2. **Aparatura (nadajnik RC)** — drążki, którymi sterujesz. Dziś najczęściej z łączem ExpressLRS.\n3. **Gogle** — analogowe albo cyfrowe (DJI, Walksnail, HDZero). Muszą pasować do systemu wideo w dronie.\n4. **Baterie LiPo i ładowarka** — kilka pakietów, bo jeden lot trwa zwykle kilka minut.\n5. **Drobne narzędzia** — śrubokręty, zapasowe śmigła, opaski, taśma.\n\n## Zacznij od symulatora\n\nTo najlepsza (i najtańsza) rada dla początkujących. W symulatorze FPV podłączasz swoją aparaturę do komputera i uczysz się latać bez ryzyka. Kilkanaście–kilkadziesiąt godzin w symulatorze oszczędza wiele połamanych śmigieł i ram.\n\n- Ćwicz najpierw spokojne zawisy i łagodne zakręty.\n- Potem ósemki wokół przeszkód i lot na niskiej wysokości.\n- Dopiero później triki (zobacz *Freestyle: pierwsze triki*).\n\n## Gotowy dron czy własna budowa?\n\n- **Gotowy dron (BNF/RTF)** — szybki start, mniej rzeczy do konfiguracji. Dobry na początek, zwłaszcza mały „whoop” do latania w domu i ogrodzie.\n- **Własna budowa** — lepiej poznajesz sprzęt, łatwiej naprawiasz, możesz dobrać części. Wymaga lutowania i konfiguracji (zobacz *Budowa pierwszego drona*).\n\nWiele osób zaczyna od małego gotowego drona i symulatora, a do budowy przechodzi po kilku tygodniach.\n\n## Bezpieczeństwo i przepisy\n\nFPV to lotnictwo — nawet mały dron może zrobić krzywdę. Przed pierwszym lotem na zewnątrz przeczytaj artykuły *Bezpieczeństwo: lista kontrolna przed lotem* i *Przepisy: od czego zacząć*. W goglach nie widzisz otoczenia drona, dlatego przepisy UE wymagają **obserwatora** obok pilota. W Polsce do 31.12.2027 obowiązuje zwolnienie Prezesa ULC, które pozwala latać FPV bez obserwatora w określonych granicach (m.in. do 50 m wysokości) — szczegóły w artykule *Przepisy: od czego zacząć*.\n\n## Słowniczek na start\n\n- **Acro** — tryb ręczny: drążek ustawia prędkość obrotu, a nie kąt przechylenia.\n- **Angle/Horizon** — tryby z samopoziomowaniem; przydatne na początek, ale w FPV szybko się z nich wyrasta.\n- **Uzbrojenie (arm)** — włączenie silników przełącznikiem na aparaturze.\n- **Failsafe** — co robi dron, gdy straci sygnał sterowania (zwykle wyłącza silniki).\n- **VTX** — nadajnik wideo w dronie. **VRX** — odbiornik wideo w goglach.\n- **Kwad / quad** — potoczna nazwa drona z czterema silnikami.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-19T18:59:16.159427+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "basics",
+    "name_en": "FPV basics",
+    "name_pl": "Podstawy FPV"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000002",
+   "slug": "betaflight-pierwsza-konfiguracja",
+   "title": "Betaflight: pierwsza konfiguracja",
+   "excerpt": "Krok po kroku: orientacja płytki, porty, odbiornik, silniki, tryby, test failsafe i OSD. Wszystko bez śmigieł.",
+   "body": "> Nazwy zakładek i opcji zależą od wersji Betaflight. Przy wątpliwościach sprawdź oficjalną dokumentację Betaflight dla swojej wersji.\n\nBetaflight to najpopularniejsze oprogramowanie kontrolerów lotu w dronach FPV. Konfigurujesz je w programie **Betaflight Configurator** (lub w wersji przeglądarkowej) po podłączeniu drona kablem USB.\n\n## Zanim zaczniesz\n\n- **Zdejmij śmigła.** Zawsze, gdy dron jest podłączony do komputera i baterii.\n- Zrób kopię obecnych ustawień: w zakładce **CLI** wpisz `diff all` i zapisz wynik do pliku. Po aktualizacji lub błędzie łatwo do nich wrócisz.\n- Jeśli kontroler nie łączy się z komputerem, sprawdź kabel (część kabli USB służy tylko do ładowania) i sterowniki.\n\n## 1. Orientacja płytki i kalibracja\n\nW zakładce startowej (**Setup**) poruszaj dronem — model 3D powinien poruszać się tak samo. Jeśli obraca się inaczej, ustaw orientację płytki w konfiguracji. Na równej powierzchni wykonaj kalibrację akcelerometru (potrzebna m.in. do trybów z samopoziomowaniem).\n\n## 2. Porty (Ports)\n\nTu przypisujesz urządzenia do portów szeregowych (UART):\n\n- **Odbiornik szeregowy** (np. ExpressLRS/CRSF) — włącz *Serial RX* na porcie, do którego jest przylutowany.\n- **VTX** — sterowanie nadajnikiem wideo (np. SmartAudio, Tramp lub MSP dla systemów cyfrowych).\n- **GPS** — jeśli go masz.\n\nNie wyłączaj portu USB (MSP), bo stracisz połączenie z Configuratorem.\n\n## 3. Odbiornik (Receiver)\n\n1. W konfiguracji wybierz tryb odbiornika **Serial** i protokół zgodny z odbiornikiem (dla ExpressLRS: **CRSF**).\n2. W zakładce **Receiver** poruszaj drążkami: paski powinny reagować na właściwe osie (roll, pitch, yaw, throttle). Jeśli osie są zamienione, popraw mapowanie kanałów.\n3. Zakres drążków powinien wynosić mniej więcej od 1000 do 2000, ze środkiem około 1500.\n\n## 4. Silniki (Motors)\n\nWciąż **bez śmigieł**:\n\n1. Wybierz protokół ESC (zwykle DShot) zgodny z regulatorami.\n2. Włącz test silników i krótko zakręć każdym po kolei. Sprawdź, czy kolejność i kierunek obrotów odpowiadają schematowi w Configuratorze.\n3. Jeśli kierunek jest zły, zmień go w ustawieniach ESC albo w narzędziu do kierunku silników (zależnie od wersji), a w Betaflight zaznacz *motor direction is reversed*, jeśli latasz w układzie „props out”.\n\n## 5. Tryby (Modes)\n\nPrzypisz funkcje do przełączników na aparaturze:\n\n- **ARM** — uzbrajanie silników. To podstawa; najlepiej przełącznik dwupozycyjny w łatwo dostępnym miejscu.\n- **ANGLE** lub **HORIZON** — samopoziomowanie (opcjonalnie, na początek). Bez nich dron lata w trybie acro.\n- **BEEPER** — brzęczyk pomocny przy szukaniu drona w trawie.\n- **FLIP OVER AFTER CRASH** (tzw. turtle) — odwracanie drona po upadku na plecy (opcjonalnie).\n\n## 6. Failsafe — przetestuj na ziemi\n\nFailsafe decyduje, co się stanie po utracie sygnału. Dla większości lotów najbezpieczniejsze jest wyłączenie silników (*Drop*). Opcja GPS Rescue wymaga GPS i starannej konfiguracji.\n\n**Test (bez śmigieł):** uzbrój drona, podnieś lekko gaz, wyłącz aparaturę. Silniki powinny się zatrzymać w ciągu ok. sekundy. Włącz aparaturę ponownie — dron nie może sam ruszyć bez ponownego uzbrojenia.\n\n## 7. OSD\n\nW zakładce **OSD** ułóż na ekranie gogli najważniejsze informacje: napięcie baterii, czas lotu, siłę sygnału (LQ/RSSI), ostrzeżenia. Napięcie baterii to Twój najważniejszy wskaźnik w powietrzu.\n\n## Najczęstsze błędy\n\n- Brak reakcji odbiornika → zły port UART lub protokół, albo odbiornik niezwiązany z nadajnikiem (zobacz *ExpressLRS: wiązanie odbiornika*).\n- Dron nie chce się uzbroić → zobacz *Dron się nie uzbraja: diagnostyka*.\n- Dron „wywraca się” zaraz po starcie → zła kolejność lub kierunek silników, albo śmigła założone odwrotnie.\n\nPo zakończeniu zrób ponownie `diff all` i zapisz plik — to kopia Twojej działającej konfiguracji.",
+   "level": "intermediate",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "betaflight",
+    "name_en": "Betaflight",
+    "name_pl": "Betaflight"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000003",
+   "slug": "expresslrs-wiazanie",
+   "title": "ExpressLRS: wiązanie odbiornika",
+   "excerpt": "Fraza wiązania czy tryb bind, zgodność wersji, ustawienia w Betaflight, test failsafe i najczęstsze problemy z połączeniem.",
+   "body": "> Procedura zależy od wersji firmware ExpressLRS. Przy wątpliwościach korzystaj z oficjalnej dokumentacji ExpressLRS.\n\nExpressLRS (ELRS) to otwarte łącze sterowania: szybkie, o dużym zasięgu i obecnie bardzo popularne. Żeby aparatura sterowała dronem, nadajnik (moduł w aparaturze) i odbiornik w dronie muszą zostać **związane** (*bind*).\n\n## 1. Zgodność wersji\n\nNadajnik i odbiornik powinny mieć tę samą **główną wersję** firmware (np. obie 3.x). Różne główne wersje zwykle nie połączą się ze sobą. Wersję sprawdzisz:\n\n- w nadajniku — w skrypcie ExpressLRS (Lua) na aparaturze,\n- w odbiorniku — po połączeniu z jego Wi-Fi (o tym niżej) lub w ExpressLRS Configurator.\n\n## 2. Dwa sposoby wiązania\n\n**A. Fraza wiązania (*binding phrase*) — zalecane.** Ten sam tekst ustawiony w nadajniku i odbiorniku sprawia, że łączą się automatycznie po każdym włączeniu. Frazę ustawisz przy wgrywaniu firmware w ExpressLRS Configurator albo przez stronę WWW urządzenia (tryb Wi-Fi). Używaj własnej, unikalnej frazy.\n\n**B. Tryb wiązania (bind).** Bez frazy odbiornik wprowadzasz w tryb wiązania, a w nadajniku wybierasz *Bind* w skrypcie Lua. W wielu wersjach odbiornik wchodzi w tryb wiązania po kilkukrotnym szybkim włączeniu i wyłączeniu zasilania — szczegóły sprawdź w dokumentacji swojej wersji.\n\n## 3. Tryb Wi-Fi odbiornika\n\nJeśli odbiornik nie połączy się z nadajnikiem przez pewien czas po włączeniu, w wielu wersjach uruchamia własną sieć Wi-Fi. Po połączeniu się z nią telefonem lub komputerem możesz otworzyć stronę konfiguracyjną, sprawdzić wersję, ustawić frazę lub zaktualizować firmware.\n\n## 4. Ustawienia w Betaflight\n\nOdbiornik musi być też poprawnie ustawiony w kontrolerze lotu:\n\n1. Zakładka **Ports**: *Serial RX* na porcie, do którego przylutowano odbiornik (TX odbiornika do RX portu i odwrotnie).\n2. Konfiguracja odbiornika: tryb **Serial**, protokół **CRSF**.\n3. Zakładka **Receiver**: drążki powinny poruszać właściwe paski.\n\n## 5. Sprawdzenie łącza i failsafe — na ziemi\n\n- Na ekranie gogli (OSD) dodaj wskaźnik jakości łącza (**LQ**) i siły sygnału (**RSSI dBm**). Spadki LQ w locie to sygnał, żeby zawrócić.\n- **Przetestuj failsafe bez śmigieł**: uzbrój drona i wyłącz aparaturę — silniki muszą się zatrzymać (zobacz *Betaflight: pierwsza konfiguracja*).\n- Ustawienia częstotliwości pakietów (*packet rate*) i mocy nadajnika wpływają na zasięg i opóźnienie. Na początek zostaw wartości domyślne.\n\n## Objawy i możliwe przyczyny\n\n- **Dioda odbiornika miga powoli / szybko, brak połączenia** → inna fraza wiązania, inna główna wersja firmware albo inny region częstotliwości (np. 868/915 MHz vs 2,4 GHz).\n- **Połączone, ale drążki nie działają w Betaflight** → zły port UART, zamienione przewody TX/RX albo zły protokół.\n- **Zasięg wyraźnie za mały** → uszkodzona lub źle ułożona antena, zbyt niska moc nadajnika, antena zasłonięta przez węglową ramę.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "expresslrs",
+    "name_en": "ExpressLRS",
+    "name_pl": "ExpressLRS"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000004",
+   "slug": "analog-wideo-podstawy",
+   "title": "Wideo analogowe: podstawy",
+   "excerpt": "Jak działa analogowe FPV: kanały i Raceband, moc nadajnika, anteny i polaryzacja oraz typowe problemy z obrazem.",
+   "body": "> Dopuszczalne kanały i moce nadajników wideo zależą od przepisów w Twoim kraju. W Polsce sprawdzaj aktualne regulacje UKE.\n\nWideo analogowe to najstarszy i wciąż popularny system FPV: tani, prosty i z bardzo małym opóźnieniem. Obraz jest gorszej jakości niż w systemach cyfrowych, ale przy słabym sygnale „śnieży” stopniowo, zamiast nagle się zrywać — wielu pilotów to ceni.\n\n## Jak to działa\n\n1. **Kamera** w dronie przesyła obraz do **nadajnika wideo (VTX)**.\n2. VTX nadaje go przez **antenę** w paśmie 5,8 GHz.\n3. **Odbiornik (VRX)** w goglach odbiera sygnał na tym samym kanale i wyświetla obraz.\n\n## Pasma i kanały\n\nPasmo 5,8 GHz jest podzielone na grupy kanałów (np. A, B, E, F, R — *Raceband*). Gogle i VTX muszą być ustawione na **ten sam kanał**.\n\n- Latając w grupie, każdy pilot potrzebuje innego kanału, możliwie odległego od pozostałych. Do tego służy Raceband: jego kanały są rozstawione równomiernie.\n- **Zanim włączysz drona przy innych pilotach, zapytaj, jakie kanały są zajęte.** Włączenie VTX na cudzym kanale może zerwać komuś obraz w trakcie lotu.\n- Wiele VTX ma tryb *pit mode* (minimalna moc) — przydatny przy zmianie kanału na lotnisku modelarskim.\n\n## Moc nadajnika\n\nWiększa moc to większy zasięg, ale też więcej zakłóceń dla innych i więcej ciepła w VTX.\n\n- W UE dla urządzeń bez licencji w tym paśmie często podaje się limit **25 mW EIRP** — sprawdź aktualne przepisy, zanim ustawisz wyższą moc. Wyższe moce mogą wymagać np. uprawnień krótkofalarskich.\n- Przelicznik mW ↔ dBm znajdziesz w **Tech Labie** (kalkulator *Moc VTX*) — pamiętaj, że to szacunek.\n- **Nigdy nie włączaj VTX bez anteny.** Może to uszkodzić nadajnik.\n\n## Anteny i polaryzacja\n\n- Większość anten FPV ma polaryzację kołową: prawoskrętną (**RHCP**) albo lewoskrętną (**LHCP**). Antena w dronie i w goglach **muszą mieć tę samą polaryzację** — inaczej zasięg spada drastycznie.\n- **Anteny dookólne** (np. typu „grzybek”) dobrze sprawdzają się wokół pilota. **Kierunkowe** (patch) dają większy zasięg w jednym kierunku.\n- Wiele gogli ma dwa odbiorniki (*diversity*): jedna antena dookólna i jedna kierunkowa to popularny zestaw.\n- Ułóż antenę drona tak, by nie zasłaniała jej rama i nie dotykała śmigieł.\n\n## Typowe problemy z obrazem\n\n- **Linie i zakłócenia przy dodaniu gazu** → zakłócenia z zasilania; pomaga kondensator na zasilaniu ESC i porządne prowadzenie przewodów.\n- **Obraz znika za drzewem lub budynkiem** → przeszkody blokują 5,8 GHz; latając dalej, trzymaj widoczność anten.\n- **Słaby obraz od samego startu** → zła polaryzacja, uszkodzona antena lub inny kanał.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "analog",
+    "name_en": "Analog video",
+    "name_pl": "Wideo analogowe"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000005",
+   "slug": "dji-system-cyfrowy",
+   "title": "DJI: cyfrowy system wideo",
+   "excerpt": "Z czego składa się system DJI, jego zalety i wady, połączenie z Betaflight (OSD przez MSP) i dobre praktyki.",
+   "body": "> Opis ogólny, bez danych technicznych konkretnych modeli. Funkcje i zgodność zależą od wersji sprzętu i oprogramowania — sprawdzaj dokumentację producenta.\n\nSystem cyfrowy DJI przesyła obraz w wysokiej rozdzielczości z małym opóźnieniem. To jeden z najpopularniejszych wyborów dla osób, którym zależy na wyraźnym obrazie w goglach.\n\n## Z czego składa się system\n\n- **Jednostka powietrzna** (*air unit*) w dronie — kamera i nadajnik cyfrowy.\n- **Gogle DJI** zgodne z tą jednostką.\n- Zwykle **aplikacja i konto DJI** do aktywacji i aktualizacji oprogramowania.\n\n**Zgodność ma kluczowe znaczenie**: nie każde gogle DJI współpracują z każdą jednostką powietrzną. Przed zakupem sprawdź listę zgodności u producenta.\n\n## Zalety i wady\n\n- **+** Wyraźny, szczegółowy obraz; łatwiej omijać gałęzie i oceniać odległość.\n- **+** Nagrywanie obrazu w dronie i/lub w goglach.\n- **−** Wyższa cena niż analog i zamknięty ekosystem jednego producenta.\n- **−** Przy bardzo słabym sygnale obraz może się zacinać lub zrywać, zamiast stopniowo „śnieżyć” jak w analogu.\n\n## Konfiguracja z Betaflight\n\n1. Jednostkę powietrzną podłącza się do wolnego portu UART kontrolera lotu.\n2. W zakładce **Ports** włącz na nim komunikację **MSP** (dzięki temu gogle wyświetlają OSD z Betaflight).\n3. Ustaw OSD na tryb zgodny z systemem cyfrowym (np. *MSP DisplayPort* / HD) — dokładne opcje zależą od wersji.\n\n## Dobre praktyki\n\n- Aktualizuj oprogramowanie gogli i jednostki powietrznej **parami** — niezgodne wersje to częsty powód braku obrazu.\n- Jednostki cyfrowe mocno się grzeją. Nie zostawiaj drona długo włączonego na stole bez przepływu powietrza.\n- Anteny trzymaj z dala od śmigieł i węglowej ramy.\n- Moc nadawania i pasmo ustawiaj zgodnie z przepisami obowiązującymi w Twoim kraju.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "dji",
+    "name_en": "DJI",
+    "name_pl": "DJI"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000006",
+   "slug": "walksnail-system-cyfrowy",
+   "title": "Walksnail: cyfrowy system wideo",
+   "excerpt": "Jak działa Walksnail, zalety i wady, konfiguracja OSD w Betaflight oraz wskazówki dotyczące aktualizacji i latania w grupie.",
+   "body": "> Opis ogólny, bez danych technicznych konkretnych modeli. Funkcje i zgodność zależą od wersji sprzętu i oprogramowania — sprawdzaj dokumentację producenta.\n\nWalksnail (Avatar) to cyfrowy system wideo FPV — alternatywa dla DJI z podobnym podejściem: obraz w wysokiej rozdzielczości, małe opóźnienie, własne gogle i jednostki powietrzne.\n\n## Z czego składa się system\n\n- **Jednostka powietrzna** z kamerą w dronie (różne rozmiary, także do małych dronów).\n- **Gogle Walksnail** albo zgodny odbiornik (*VRX*) podłączany do innych gogli — sprawdź zgodność przed zakupem.\n\n## Zalety i wady\n\n- **+** Wyraźny obraz i nagrywanie w dronie.\n- **+** Szeroki wybór jednostek powietrznych, także lekkich, do małych dronów.\n- **−** Wyższa cena niż analog; zamknięty ekosystem.\n- **−** Przy słabym sygnale obraz może się zacinać, zamiast stopniowo „śnieżyć”.\n\n## Konfiguracja z Betaflight\n\n1. Podłącz jednostkę powietrzną do wolnego portu UART kontrolera lotu.\n2. W zakładce **Ports** włącz **MSP** na tym porcie (OSD z Betaflight w goglach).\n3. Wybierz tryb OSD zgodny z systemem cyfrowym (np. *MSP DisplayPort* / HD) — zależnie od wersji Betaflight.\n\n## Dobre praktyki\n\n- Aktualizuj oprogramowanie gogli i jednostek tak, by wersje do siebie pasowały — opis zgodności znajdziesz w informacjach producenta o danej wersji.\n- Pilnuj temperatury jednostki powietrznej na ziemi.\n- Ustaw moc nadawania zgodnie z przepisami w Twoim kraju.\n- Latając w grupie z innymi systemami (analog, DJI, HDZero), uzgodnijcie kanały — systemy cyfrowe też korzystają z pasma 5,8 GHz.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "walksnail",
+    "name_en": "Walksnail",
+    "name_pl": "Walksnail"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000007",
+   "slug": "hdzero-system-cyfrowy",
+   "title": "HDZero: cyfrowy system wideo",
+   "excerpt": "Cyfrowe FPV ze stałym, małym opóźnieniem: czym się wyróżnia HDZero, zalety i wady oraz konfiguracja z Betaflight.",
+   "body": "> Opis ogólny, bez danych technicznych konkretnych modeli. Funkcje i zgodność zależą od wersji sprzętu i oprogramowania — sprawdzaj dokumentację producenta.\n\nHDZero to cyfrowy system wideo zaprojektowany z myślą o **stałym, bardzo małym opóźnieniu**. Dlatego chętnie wybierają go piloci wyścigowi i ci, którzy latają blisko przeszkód.\n\n## Czym się wyróżnia\n\n- **Przewidywalne opóźnienie** — obraz nie „przyspiesza i zwalnia” zależnie od sygnału.\n- **Zachowanie przy słabym sygnale** podobne do analogu: obraz stopniowo się pogarsza, zamiast nagle się zrywać.\n- **Kanały jak w analogu** — łatwo dzielić pasmo z innymi pilotami na zawodach.\n\n## Z czego składa się system\n\n- **Nadajnik (VTX) i kamera HDZero** w dronie.\n- **Gogle HDZero** albo zgodny odbiornik do innych gogli.\n\n## Zalety i wady\n\n- **+** Bardzo małe, stałe opóźnienie; dobre do wyścigów i latania w grupie.\n- **+** Otwarte podejście do OSD i dobra współpraca z Betaflight.\n- **−** Obraz zwykle mniej szczegółowy niż w DJI czy Walksnail przy dobrym sygnale.\n- **−** Wymaga dedykowanych gogli lub odbiornika.\n\n## Konfiguracja z Betaflight\n\n1. VTX podłącz do wolnego portu UART kontrolera lotu.\n2. W zakładce **Ports** włącz **MSP** na tym porcie.\n3. Ustaw tryb OSD zgodny z systemem cyfrowym (np. *MSP DisplayPort*), zależnie od wersji Betaflight.\n4. Kanał i moc ustawisz w menu VTX lub z poziomu Betaflight.\n\n## Dobre praktyki\n\n- Aktualizuj oprogramowanie VTX i gogli do zgodnych wersji.\n- Na zawodach ustal kanały z organizatorem i włączaj drona dopiero, gdy możesz nadawać.\n- Pilnuj chłodzenia VTX na ziemi.\n- Moc ustawiaj zgodnie z przepisami w Twoim kraju.",
+   "level": "intermediate",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "hdzero",
+    "name_en": "HDZero",
+    "name_pl": "HDZero"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000008",
+   "slug": "lipo-bezpieczne-ladowanie",
+   "title": "LiPo: ładowanie i przechowywanie",
+   "excerpt": "Napięcia ogniw, bezpieczne ładowanie z balanserem, napięcie storage, kiedy wycofać pakiet, zima i utylizacja.",
+   "body": "> Zawsze stosuj się do instrukcji producenta baterii i ładowarki. Poniższe wartości to typowe zasady dla akumulatorów LiPo, a nie dane konkretnych modeli.\n\nAkumulatory litowo-polimerowe (LiPo) dają dronom FPV ogromną moc przy małej masie. Ta sama cecha sprawia, że źle traktowane mogą się zapalić. Kilka prostych nawyków wystarczy, żeby latać bezpiecznie.\n\n## Podstawy: ogniwa i napięcia\n\nPakiet składa się z ogniw połączonych szeregowo — oznaczenie **4S** to 4 ogniwa, **6S** to 6 ogniw. Typowe napięcia jednego ogniwa LiPo:\n\n- **4,20 V** — w pełni naładowane (dla ogniw HV, oznaczonych LiHV, producent podaje wyższe napięcie — zwykle 4,35 V).\n- **ok. 3,7 V** — napięcie nominalne.\n- **ok. 3,8 V** — napięcie do przechowywania (*storage*).\n- **ok. 3,5 V w spoczynku** — rozsądna granica, przy której warto kończyć lot. Pod obciążeniem napięcie chwilowo spada niżej; nie dopuszczaj do głębokiego rozładowania.\n\nUstaw w OSD wyświetlanie napięcia (najlepiej średniego na ogniwo) i ostrzeżenie o niskim napięciu.\n\n## Ładowanie\n\n1. Używaj ładowarki z **balanserem** i zawsze podłączaj złącze balansera.\n2. Wybierz właściwy typ ogniw (LiPo / LiHV) i liczbę ogniw.\n3. Prąd ładowania: bezpieczna wartość domyślna to **1C** (np. 1,3 A dla pakietu 1300 mAh). Wyższy prąd tylko wtedy, gdy dopuszcza go producent.\n4. **Nie zostawiaj ładowania bez nadzoru.** Ładuj na niepalnym podłożu, najlepiej w worku lub skrzynce ognioodpornej.\n5. Nie ładuj pakietu gorącego tuż po locie — poczekaj, aż ostygnie.\n\n## Przechowywanie\n\n- Jeśli nie latasz przez kilka dni, ustaw pakiety na napięcie **storage** (funkcja w ładowarce).\n- Trzymaj je w chłodnym, suchym miejscu, w pojemniku ognioodpornym.\n- Nie przechowuj w pełni naładowanych pakietów przez dłuższy czas i nie zostawiaj ich w nagrzanym samochodzie.\n\n## Kiedy pakiet wycofać\n\n- **Spuchnięty** pakiet („poduszka”) — przestań używać.\n- Uszkodzona folia, wgniecenia po kraksie, przecięte przewody.\n- Ogniwo, które wyraźnie odbiega napięciem od pozostałych i nie wyrównuje się po balansowaniu.\n\n## Zimą\n\nZimne ogniwa oddają mniej mocy i szybciej „siadają” pod obciążeniem. Trzymaj pakiety w cieple do momentu startu i licz się z krótszymi lotami. Czas lotu oszacujesz w **Tech Labie** (kalkulator *Czas lotu* — to szacunek, nie gwarancja).\n\n## Utylizacja\n\nZużytych akumulatorów nie wyrzucaj do śmieci. Rozładuj pakiet zgodnie z instrukcją ładowarki (funkcja rozładowania) i oddaj go do punktu zbiórki zużytych baterii (np. w sklepie z elektroniką lub PSZOK).\n\n## Gdy pakiet się zapali\n\nNie gaś wodą płonącego pakietu podłączonego do zasilania. Odsuń się, odetnij zasilanie ładowarki, jeśli to bezpieczne, i wezwij pomoc. Właśnie dlatego ładuje się w miejscu, gdzie ogień nie ma się czym rozprzestrzenić.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "lipo",
+    "name_en": "LiPo batteries",
+    "name_pl": "Baterie LiPo"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000009",
+   "slug": "long-range-planowanie",
+   "title": "Long range: planowanie lotu",
+   "excerpt": "Granice zgodne z przepisami, łącze sterowania i wideo, zapas baterii, failsafe i GPS Rescue oraz lista do planowania lotu.",
+   "body": "> **Ważne:** w kategorii otwartej (UE) dron musi pozostawać w zasięgu wzroku — w FPV pilnuje go obserwator stojący obok pilota. W Polsce do 31.12.2027 zwolnienie Prezesa ULC pozwala latać FPV bez obserwatora, ale tylko do 50 m wysokości i do 200 m (A1/A2) lub 500 m (A3) od pilota. Loty dalej, poza zasięgiem wzroku (BVLOS), wymagają innej kategorii i zezwoleń. Zobacz *Przepisy: od czego zacząć*.\n\n„Long range” w FPV to loty na większe odległości i dłuższe przeloty — nad polami, wzdłuż wybrzeża, w górach. Taki lot wymaga planu: łącze, bateria i zachowanie drona po utracie sygnału muszą być przemyślane, zanim wystartujesz.\n\n## 1. Granice zgodne z przepisami\n\nPlanuj trasę tak, by **obserwator przez cały czas widział drona** — a jeśli latasz bez obserwatora na podstawie zwolnienia ULC, tak, by dron nie wznosił się wyżej niż 50 m i nie oddalał dalej niż 200 m (A1/A2) lub 500 m (A3) od ciebie. W praktyce oznacza to loty w otwartym terenie, z dobrą widocznością, bez znikania drona za przeszkodami. Sprawdź też strefy przestrzeni powietrznej i zgłoś lot zgodnie z obowiązującymi zasadami.\n\n## 2. Łącze sterowania i wideo\n\n- **Jakość łącza (LQ) i RSSI** wyświetlaj w OSD. Ustal próg, przy którym zawracasz — i trzymaj się go.\n- Najsłabszym ogniwem jest zwykle **wideo**: obraz pogarsza się wcześniej niż łącze sterowania. Gdy obraz się psuje, zawracaj.\n- Anteny: odpowiednie ułożenie i polaryzacja, anteny drona z dala od węglowej ramy.\n- Teren i przeszkody osłabiają sygnał bardziej niż sama odległość.\n\n## 3. Bateria i zapas\n\n- Zaplanuj **zawrócenie na połowie** dostępnej energii (a w wietrze — wcześniej). Lot pod wiatr z powrotem zjada więcej baterii.\n- Obserwuj w OSD napięcie i zużytą pojemność (mAh). Szacunkowy czas lotu znajdziesz w **Tech Labie**.\n- Zimą licz się z krótszym czasem lotu.\n\n## 4. Failsafe i GPS Rescue\n\n- **Failsafe** określa, co dron zrobi po utracie sygnału sterowania. Najprostsza opcja to wyłączenie silników (dron spada).\n- **GPS Rescue** w Betaflight pozwala dronowi z modułem GPS wrócić w stronę miejsca startu. Wymaga poprawnej konfiguracji, dobrej liczby satelitów przed startem i **testów w bezpiecznych warunkach**. To pomoc awaryjna, a nie autopilot.\n- Zawsze przetestuj failsafe na ziemi (bez śmigieł) po każdej zmianie konfiguracji.\n\n## 5. Plan lotu — lista\n\n1. Sprawdź pogodę: wiatr na wysokości bywa dużo silniejszy niż przy ziemi.\n2. Sprawdź strefy i zgłoś lot.\n3. Jeśli latasz z obserwatorem, ustal z nim trasę i sygnały (np. „wracaj”, „ląduj”).\n4. Naładuj baterie, sprawdź anteny i mocowanie GPS.\n5. Przed startem poczekaj na wystarczającą liczbę satelitów (jeśli używasz GPS Rescue).\n6. Wróć z zapasem — nigdy „na styk”.\n\n## 6. Odnajdywanie drona\n\nBrzęczyk (beeper) uruchamiany po utracie sygnału, ostatnia pozycja GPS w OSD lub nagraniu z gogli oraz osobny lokalizator bardzo ułatwiają szukanie drona po awarii.",
+   "level": "advanced",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-19T18:59:16.159427+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "long-range",
+    "name_en": "Long range",
+    "name_pl": "Long range"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000010",
+   "slug": "freestyle-pierwsze-triki",
+   "title": "Freestyle: pierwsze triki",
+   "excerpt": "Ścieżka nauki od płynnych zakrętów i ósemek po flip, roll, power loop, split-S i nurkowanie, z zasadami bezpieczeństwa.",
+   "body": "> Ucz się nowych trików najpierw w symulatorze, a w terenie — z dala od ludzi, z obserwatorem (albo w granicach zwolnienia ULC) i na wysokości dającej zapas na błąd.\n\nFreestyle to swobodne latanie akrobacyjne: płynne przeloty, pętle i obroty wokół przeszkód. Najważniejsza zasada: **najpierw płynność, potem triki**.\n\n## Zanim zaczniesz\n\n- Lataj w trybie **acro** — bez samopoziomowania. Na początku jest trudniej, ale tylko w acro wykonasz prawdziwe triki.\n- Ustaw kamerę pod kątem (np. 20–35°) — przy wyższej prędkości lot jest wtedy bardziej naturalny. Na start wybierz mniejszy kąt.\n- Ustaw **rates** (czułość drążków) tak, by dron nie był nerwowy. Wiele osób zaczyna od umiarkowanych wartości i stopniowo je podnosi.\n\n## Ścieżka nauki\n\n1. **Kontrola gazu** — utrzymanie stałej wysokości w szybkim przelocie i zakrętach.\n2. **Płynne zakręty** — skręcaj połączeniem roll i yaw, jak samolot, a nie samym yaw.\n3. **Ósemki wokół dwóch przeszkód** — na stałej wysokości, potem coraz niżej i ciaśniej.\n4. **Flip i roll** — szybki obrót wokół osi pitch (flip) lub roll (roll) na wysokości. Pamiętaj o dodaniu gazu po obrocie, żeby wyhamować opadanie.\n5. **Power loop** — pętla w pionie nad przeszkodą: rozpędzasz się, ciągniesz drążek pitch i prowadzisz drona nad przeszkodą z powrotem.\n6. **Split-S** — półobrót i zanurkowanie w dół, np. z drzewa lub budynku, z wyjściem w przeciwnym kierunku.\n7. **Dive (nurkowanie)** — opadanie wzdłuż obiektu z kontrolą prędkości gazem.\n\n## Jak ćwiczyć\n\n- Każdy nowy trik: **symulator → wysoko w terenie → niżej i bliżej przeszkód**.\n- Nagrywaj loty i oglądaj je po sesji. Szybko zobaczysz, gdzie tracisz płynność.\n- Krótkie sesje z przerwami są skuteczniejsze niż jedna długa.\n\n## Bezpieczeństwo\n\n- Freestyle tylko z dala od ludzi, zwierząt i cudzej własności.\n- Obserwator obok Ciebie — w kategorii otwartej to zasada UE przy lotach w goglach (w Polsce do 31.12.2027 zwolnienie Prezesa ULC pozwala latać bez niego w określonych granicach).\n- Ustaw **failsafe** i sprawdź go na ziemi.\n- Po kraksie obejrzyj śmigła, ramę i mocowanie baterii, zanim znów wystartujesz.",
+   "level": "intermediate",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-19T18:59:16.159427+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "freestyle",
+    "name_en": "Freestyle",
+    "name_pl": "Freestyle"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000011",
+   "slug": "budowa-pierwszego-drona",
+   "title": "Budowa pierwszego drona",
+   "excerpt": "Narzędzia, kolejność montażu, sprawdzenie zwarć i smoke stopper przed pierwszym zasileniem, konfiguracja i pierwszy lot.",
+   "body": "> Lutowanie i elektronika wiążą się z ryzykiem oparzeń i zwarć. Pracuj w przewietrzanym miejscu i nie podłączaj baterii, dopóki nie sprawdzisz połączeń.\n\nZłożenie pierwszego drona to świetny sposób, żeby zrozumieć sprzęt i łatwo naprawiać go po kraksach. Poniżej typowa kolejność prac dla drona 5\" z osobnym kontrolerem lotu i regulatorami (tzw. *stack*). Szczegóły zawsze sprawdzaj w schematach producentów swoich części.\n\n## Narzędzia\n\n- **Lutownica z regulacją temperatury** (z mocą wystarczającą do grubych przewodów zasilających) i kilka grotów.\n- Cyna (popularnie 63/37 lub 60/40), topnik.\n- **Multimetr** — do sprawdzania zwarć.\n- **Smoke stopper** (bezpiecznik do pierwszego podłączenia baterii) lub zasilacz laboratoryjny z ograniczeniem prądu.\n- Śrubokręty imbusowe, szczypce, obcinaczki, koszulki termokurczliwe, opaski, taśma dwustronna.\n\n## Kolejność montażu\n\n1. **Rama** — złóż ją i dokręć śruby (warto zabezpieczyć je klejem do gwintów o niskiej sile).\n2. **Silniki** — przykręć je tak, by śruby nie dotykały uzwojeń (za długie śruby to częsta przyczyna zwarć).\n3. **Regulator (ESC)** — przylutuj przewody silników. Kolejność przewodów silnika zmienia tylko kierunek obrotów, który i tak ustawisz później w oprogramowaniu.\n4. **Przewód zasilający i kondensator** — przylutuj złącze baterii i kondensator niskoimpedancyjny do padów zasilania ESC (zwróć uwagę na polaryzację!). Kondensator ogranicza skoki napięcia i zakłócenia w obrazie.\n5. **Kontroler lotu (FC)** — połącz z ESC przewodem z zestawu, zamontuj na gumowych podkładkach antywibracyjnych.\n6. **Odbiornik** — przylutuj do wolnego portu UART (TX↔RX), zasilanie 5 V i masa.\n7. **Kamera i VTX** (lub jednostka cyfrowa) — według schematu producenta.\n8. **Anteny** — z dala od śmigieł, najlepiej w osłonach.\n\n## Zanim pierwszy raz podłączysz baterię\n\n1. **Multimetrem sprawdź zwarcie** między + i − na złączu baterii. Odczyt bliski zeru (lub sygnał ciągłości) oznacza zwarcie — szukaj przyczyny.\n2. Obejrzyj luty: żadnych kulek cyny między padami.\n3. Podłącz baterię **przez smoke stopper**. Jeśli zaświeci się mocno lub coś się grzeje — odłącz i szukaj problemu.\n\n## Konfiguracja\n\nDalej: *Betaflight: pierwsza konfiguracja* oraz *ExpressLRS: wiązanie odbiornika*. Wszystko **bez śmigieł**.\n\n## Pierwszy lot\n\n- Załóż śmigła zgodnie z kierunkiem obrotu silników (schemat w Betaflight).\n- Sprawdź failsafe i uzbrajanie na ziemi.\n- Pierwszy start: krótki zawis na niskiej wysokości w otwartym terenie, z obserwatorem.\n- Po locie sprawdź temperaturę silników — wyraźnie gorące silniki to sygnał problemu z konfiguracją lub mechaniką.\n\nWagę drona i szacunkowy koszt części policzysz w **Tech Labie** (kalkulatory *Masa i udziały* oraz *Koszt buildu*).",
+   "level": "intermediate",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "building",
+    "name_en": "Building",
+    "name_pl": "Budowa drona"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000012",
+   "slug": "diagnostyka-dron-nie-uzbraja",
+   "title": "Dron się nie uzbraja: diagnostyka",
+   "excerpt": "Gdzie znaleźć przyczynę blokady uzbrojenia i co oznaczają najczęstsze flagi Betaflight: THROTTLE, ANGLE, RXLOSS, ARMSWITCH i inne.",
+   "body": "> Nazwy flag zależą od wersji Betaflight. Pełną, aktualną listę znajdziesz w dokumentacji Betaflight.\n\nDron nie chce się uzbroić? Betaflight zwykle mówi dokładnie dlaczego — trzeba tylko wiedzieć, gdzie patrzeć.\n\n## Gdzie znaleźć przyczynę\n\n- **W goglach (OSD)** — przy próbie uzbrojenia często pojawia się komunikat lub nazwa flagi blokady.\n- **W Betaflight Configurator** — w zakładce startowej (*Setup*) widać listę **Arming Disable Flags**.\n- **W CLI** — polecenie `status` wypisuje aktywne flagi blokujące uzbrojenie.\n\n## Najczęstsze flagi i co z nimi zrobić\n\n- **THROTTLE** — gaz nie jest w najniższej pozycji. Opuść drążek gazu do końca; sprawdź w zakładce *Receiver*, czy minimum gazu jest poniżej progu.\n- **ANGLE** — dron jest za bardzo pochylony. Postaw go na płaskim podłożu; jeśli stoi płasko, skalibruj akcelerometr.\n- **RXLOSS / FAILSAFE** — brak sygnału z odbiornika. Sprawdź wiązanie, port UART i protokół (zobacz *ExpressLRS: wiązanie odbiornika*).\n- **ARMSWITCH** — przełącznik ARM był włączony podczas podłączania baterii. Wyłącz go i włącz ponownie.\n- **MSP** — dron jest podłączony do Configuratora. To normalne przy pracy na biurku; odłącz USB, żeby latać.\n- **CLI** — otwarta zakładka CLI. Wyjdź z niej.\n- **CALIB** — trwa kalibracja; odczekaj chwilę bez ruszania drona.\n- **NOPREARM** — skonfigurowano tryb *PREARM*, ale nie jest włączony.\n- **RPMFILTER** — filtr RPM jest włączony, ale regulatory nie przesyłają danych telemetrii (sprawdź ustawienia dwukierunkowego DShot i firmware ESC).\n\n## Inne częste przyczyny\n\n- **Odwrócony kanał lub zła mapa kanałów** — np. gaz na innym drążku. Sprawdź w zakładce *Receiver*.\n- **Tryb ARM przypisany do innego przełącznika** niż myślisz — zakładka *Modes* podświetla aktywne tryby.\n- **Zbyt niskie napięcie** lub brak zasilania ESC (dron podłączony tylko przez USB).\n\n## Uzbraja się, ale od razu „wariuje”\n\nTo osobny problem: zła kolejność lub kierunek silników, śmigła założone odwrotnie albo zła orientacja płytki. **Zdejmij śmigła** i sprawdź wszystko w zakładce *Motors* (zobacz *Betaflight: pierwsza konfiguracja*).",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-17T15:09:57.091015+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "troubleshooting",
+    "name_en": "Troubleshooting",
+    "name_pl": "Diagnostyka"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000013",
+   "slug": "bezpieczenstwo-przed-lotem",
+   "title": "Bezpieczeństwo: lista kontrolna przed lotem",
+   "excerpt": "Lista kontrolna do odhaczenia: przed wyjazdem, przed startem, w trakcie i po locie oraz co zrobić, gdy coś pójdzie nie tak.",
+   "body": "Kilka minut kontroli przed lotem zapobiega większości wypadków. Wydrukuj tę listę albo miej ją w telefonie.\n\n## Przed wyjazdem\n\n- [ ] Baterie naładowane (i bateria aparatury oraz gogli).\n- [ ] Zapasowe śmigła, narzędzia, opaski, taśma.\n- [ ] Sprawdzona pogoda: wiatr, opady, temperatura.\n- [ ] Miejsce lotu: strefy przestrzeni powietrznej, zgoda właściciela terenu, odległość od ludzi i zabudowy.\n- [ ] Obserwator, który pojedzie z Tobą — albo plan lotu w granicach zwolnienia ULC (do 50 m wysokości, 200 m/500 m od pilota).\n\n## Na miejscu, przed startem\n\n- [ ] Rozejrzyj się: ludzie, zwierzęta, linie energetyczne, drzewa, drogi.\n- [ ] Zgłoś lot zgodnie z obowiązującymi zasadami (zobacz *Przepisy: od czego zacząć*).\n- [ ] Sprawdź kanał wideo — czy nie zakłócisz innych pilotów.\n- [ ] Śmigła: nieuszkodzone, właściwy kierunek, dobrze dokręcone.\n- [ ] Bateria: dobrze zamocowana paskiem, bez uszkodzeń i spuchnięcia.\n- [ ] Anteny: całe, z dala od śmigieł.\n- [ ] Aparatura: właściwy model wybrany, przełącznik ARM wyłączony.\n- [ ] OSD: widać napięcie baterii i jakość łącza.\n- [ ] Failsafe sprawdzony po ostatniej zmianie konfiguracji.\n\n## Podczas lotu\n\n- [ ] Obserwator obok Ciebie, ma drona w zasięgu wzroku i może Cię ostrzec — albo lot bez obserwatora w granicach zwolnienia ULC.\n- [ ] Nie lataj nad ludźmi ani w ich pobliżu.\n- [ ] Obserwuj napięcie i wracaj z zapasem.\n- [ ] Przy słabnącym obrazie lub łączu — zawróć od razu.\n\n## Po locie\n\n- [ ] Rozbrój drona, zanim do niego podejdziesz.\n- [ ] Odłącz baterię, sprawdź jej temperaturę i stan.\n- [ ] Obejrzyj śmigła, ramę i silniki.\n- [ ] Ciepłe baterie odstaw do ostygnięcia przed ładowaniem.\n\n## Gdy coś pójdzie nie tak\n\n- Natychmiast rozbrój silniki przełącznikiem ARM.\n- Jeśli dron spadł w miejscu publicznym lub w pobliżu ludzi — najpierw sprawdź, czy nikomu nic się nie stało.\n- Bateria uszkodzona w kraksie: odłącz, odłóż na niepalne podłoże i obserwuj, czy się nie nagrzewa.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-19T18:59:16.159427+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "safety",
+    "name_en": "Safety",
+    "name_pl": "Bezpieczeństwo"
+   }
+  },
+  {
+   "id": "a6000000-0000-4000-8000-000000000014",
+   "slug": "przepisy-od-czego-zaczac",
+   "title": "Przepisy: od czego zacząć",
+   "excerpt": "Oficjalne źródła, rejestracja operatora, szkolenie, obserwator i zwolnienie ULC dla FPV, strefy i DroneTower, obowiązkowe OC. Stan na grudzień 2026.",
+   "body": "> **Stan na grudzień 2026.** Przepisy dotyczące dronów często się zmieniają. Ten artykuł to przewodnik po tematach i źródłach, a nie porada prawna. Przed lotem zawsze sprawdź aktualne informacje na stronach ULC, PAŻP i EASA.\n\n## Oficjalne źródła\n\n- **Urząd Lotnictwa Cywilnego (ULC)** — [ulc.gov.pl](https://ulc.gov.pl): przepisy, pytania i odpowiedzi, kategorie operacji.\n- **Portal dronowy ULC** — [drony.gov.pl](https://drony.gov.pl): rejestracja operatora, szkolenia i egzaminy online.\n- **Polska Agencja Żeglugi Powietrznej (PAŻP)** — [pansa.pl](https://www.pansa.pl): strefy w przestrzeni powietrznej i zgłaszanie lotów (aplikacja DroneTower).\n- **EASA** — [FAQ o lotach FPV w kategorii otwartej](https://www.easa.europa.eu/en/the-agency/faqs/i-am-drone-racing-andor-flying-drones-goggles-fpv-open-category): wyjaśnienia przepisów unijnych.\n\n## 1. Kategoria otwarta i podkategorie\n\nWiększość rekreacyjnych lotów FPV odbywa się w **kategorii otwartej**, podzielonej na podkategorie A1, A2 i A3 — różnią się odległością od ludzi i wymaganiami wobec drona oraz pilota. Szybkie, cięższe drony FPV latają zwykle w **A3**: z dala od ludzi i zabudowy. Szczegóły (masa, klasy dronów, odległości) sprawdź w materiałach ULC.\n\n## 2. Rejestracja operatora\n\nOperatora drona rejestruje się w systemie ULC (drony.gov.pl). Otrzymany **numer operatora** umieszcza się na dronie. Obowiązek rejestracji zależy m.in. od masy drona i tego, czy ma kamerę — w praktyce dotyczy niemal każdego drona FPV, bo każdy ma kamerę.\n\n## 3. Szkolenie i egzamin\n\nDla kategorii otwartej ULC udostępnia **bezpłatne szkolenie online i test** (A1/A3). Podkategoria A2 wymaga dodatkowego przygotowania. Zasady obowiązkowości dla najlżejszych dronów sprawdź na stronie ULC.\n\n## 4. Wiek\n\nWedług informacji urzędowych minimalny wiek samodzielnego pilota drona w Polsce to **14 lat**; młodsze osoby mogą latać pod nadzorem uprawnionej osoby dorosłej. Sprawdź aktualne zasady przed lotem.\n\n## 5. Lot w goglach: obserwator albo zwolnienie ULC\n\nEASA wyjaśnia, że gogle FPV nie zapewniają widoczności drona (VLOS), dlatego według przepisów UE **lot FPV w kategorii otwartej wymaga obserwatora**. Obserwator stoi obok pilota, patrzy na drona i natychmiast ostrzega o zagrożeniach.\n\n**W Polsce obowiązuje czasowe zwolnienie Prezesa ULC** z obowiązku VLOS dla lotów FPV w kategorii otwartej (decyzja z 12.10.2026, ważna od 13.10.2026 do 31.12.2027; wcześniej podobne zwolnienie obowiązywało od 12.02 do 12.10.2026). Pozwala latać w goglach **bez obserwatora**, jeśli:\n\n- dron leci najwyżej **50 m nad ziemią**;\n- w **A1** i **A2** jest nie dalej niż **200 m** w poziomie od pilota;\n- w **A3** jest nie dalej niż **500 m** od pilota, waży poniżej 4 kg, a lot odbywa się co najmniej 150 m od terenów mieszkalnych, handlowych, przemysłowych i rekreacyjnych;\n- spełniasz pozostałe wymagania swojej podkategorii (klasa i masa drona, szkolenie, odległość od ludzi).\n\nZwolnienie nie znosi warunków stref: jeśli strefa geograficzna wymaga VLOS albo obserwatora, nadal trzeba to spełnić. Warunki mogą się zmienić — przed lotem sprawdź aktualną decyzję na [ulc.gov.pl](https://ulc.gov.pl/drony/odstepstwa-altmoc/fpv). Obserwator wciąż bardzo pomaga, zwłaszcza na początku.\n\n## 6. Strefy i zgłaszanie lotu\n\n- Przestrzeń powietrzna jest podzielona na strefy — część jest zakazana (np. DRA-P), część wymaga zgody zarządzającego (np. DRA-R).\n- Przed każdym lotem sprawdź strefy i **zgłoś lot w aplikacji DroneTower** PAŻP zgodnie z jej instrukcją. W niektórych strefach (np. w pobliżu lotnisk) potrzebne są dodatkowe zgody lub plan lotu.\n- **Mapa miejscówek w FPV HUB nie mówi, czy lot w danym miejscu jest legalny.** Zawsze sprawdzaj strefy w oficjalnych narzędziach.\n\n## 7. Ubezpieczenie OC\n\nOd **13 listopada 2025** w Polsce obowiązuje **ubezpieczenie OC** dla operatorów dronów o masie od 250 g do 20 kg — także przy lotach rekreacyjnych. Za brak polisy grozi kara pieniężna. Nawet przy lżejszym dronie OC jest dobrym pomysłem.\n\n## 8. Wyścigi i pokazy\n\nWedług EASA prywatny wyścig bez widzów może odbyć się w podkategorii A3. Wydarzenia z widzami wymagają zezwolenia (np. w ramach klubu lub stowarzyszenia z odpowiednią zgodą albo w kategorii szczególnej).\n\n## 9. Prywatność i teren\n\nNagrywasz obraz — szanuj prywatność innych osób. Przed startem uzyskaj zgodę właściciela terenu i sprawdź lokalne zakazy (np. parki narodowe, obiekty chronione).\n\n## Co sprawdzić przed pierwszym lotem\n\n1. Rejestracja operatora i numer na dronie.\n2. Szkolenie i test dla swojej podkategorii.\n3. Ubezpieczenie OC (dla dronów od 250 g).\n4. Obserwator obok ciebie albo lot w granicach zwolnienia ULC dla FPV.\n5. Strefy i zgłoszenie lotu w DroneTower.",
+   "level": "beginner",
+   "is_demo": true,
+   "published_at": "2026-12-17T11:09:10.248927+00:00",
+   "edited_at": "2026-12-19T18:59:16.159427+00:00",
+   "created_at": "2026-12-17T11:09:10.248927+00:00",
+   "category": {
+    "slug": "regulations",
+    "name_en": "Regulations",
+    "name_pl": "Przepisy"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "slug": "frames",
+   "name_pl": "Ramy",
+   "name_en": "Frames",
+   "icon": "frame",
+   "spec_fields": [
+    {
+     "key": "prop_size_in",
+     "type": "number",
+     "unit": "\"",
+     "label": {
+      "en": "Prop size",
+      "pl": "Rozmiar śmigieł"
+     }
+    },
+    {
+     "key": "wheelbase_mm",
+     "type": "number",
+     "unit": "mm",
+     "label": {
+      "en": "Wheelbase",
+      "pl": "Rozstaw osi"
+     }
+    },
+    {
+     "key": "arm_thickness_mm",
+     "type": "number",
+     "unit": "mm",
+     "label": {
+      "en": "Arm thickness",
+      "pl": "Grubość ramion"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    },
+    {
+     "key": "material",
+     "type": "text",
+     "label": {
+      "en": "Material",
+      "pl": "Materiał"
+     }
+    }
+   ],
+   "position": 10
+  },
+  {
+   "id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "slug": "motors",
+   "name_pl": "Silniki",
+   "name_en": "Motors",
+   "icon": "motor",
+   "spec_fields": [
+    {
+     "key": "stator",
+     "type": "text",
+     "label": {
+      "en": "Stator size",
+      "pl": "Rozmiar stojana"
+     }
+    },
+    {
+     "key": "kv",
+     "type": "number",
+     "unit": "KV",
+     "label": {
+      "en": "KV",
+      "pl": "KV"
+     }
+    },
+    {
+     "key": "cells",
+     "type": "text",
+     "label": {
+      "en": "Recommended cells",
+      "pl": "Zalecane ogniwa"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    },
+    {
+     "key": "mount",
+     "type": "text",
+     "label": {
+      "en": "Mount",
+      "pl": "Mocowanie"
+     }
+    }
+   ],
+   "position": 20
+  },
+  {
+   "id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "slug": "flight-controllers",
+   "name_pl": "Kontrolery lotu",
+   "name_en": "Flight controllers",
+   "icon": "chip",
+   "spec_fields": [
+    {
+     "key": "mcu",
+     "type": "text",
+     "label": {
+      "en": "MCU",
+      "pl": "Procesor"
+     }
+    },
+    {
+     "key": "mount",
+     "type": "text",
+     "label": {
+      "en": "Mounting pattern",
+      "pl": "Rozstaw otworów"
+     }
+    },
+    {
+     "key": "input_cells",
+     "type": "text",
+     "label": {
+      "en": "Input voltage",
+      "pl": "Zasilanie"
+     }
+    },
+    {
+     "key": "aio",
+     "type": "boolean",
+     "label": {
+      "en": "AIO (with ESC)",
+      "pl": "AIO (z ESC)"
+     }
+    },
+    {
+     "key": "blackbox",
+     "type": "boolean",
+     "label": {
+      "en": "Blackbox",
+      "pl": "Blackbox"
+     }
+    }
+   ],
+   "position": 30
+  },
+  {
+   "id": "3be5f4a9-bf1f-487f-b44b-5a8c9cb690d6",
+   "slug": "esc",
+   "name_pl": "ESC",
+   "name_en": "ESCs",
+   "icon": "zap",
+   "spec_fields": [
+    {
+     "key": "current_a",
+     "type": "number",
+     "unit": "A",
+     "label": {
+      "en": "Continuous current",
+      "pl": "Prąd ciągły"
+     }
+    },
+    {
+     "key": "input_cells",
+     "type": "text",
+     "label": {
+      "en": "Input voltage",
+      "pl": "Zasilanie"
+     }
+    },
+    {
+     "key": "mount",
+     "type": "text",
+     "label": {
+      "en": "Mounting pattern",
+      "pl": "Rozstaw otworów"
+     }
+    },
+    {
+     "key": "firmware",
+     "type": "text",
+     "label": {
+      "en": "Firmware",
+      "pl": "Firmware"
+     }
+    }
+   ],
+   "position": 40
+  },
+  {
+   "id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "slug": "props",
+   "name_pl": "Śmigła",
+   "name_en": "Props",
+   "icon": "fan",
+   "spec_fields": [
+    {
+     "key": "size_in",
+     "type": "number",
+     "unit": "\"",
+     "label": {
+      "en": "Diameter",
+      "pl": "Średnica"
+     }
+    },
+    {
+     "key": "pitch_in",
+     "type": "number",
+     "unit": "\"",
+     "label": {
+      "en": "Pitch",
+      "pl": "Skok"
+     }
+    },
+    {
+     "key": "blades",
+     "type": "number",
+     "label": {
+      "en": "Blades",
+      "pl": "Liczba łopat"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight (each)",
+      "pl": "Masa (szt.)"
+     }
+    }
+   ],
+   "position": 50
+  },
+  {
+   "id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "slug": "cameras",
+   "name_pl": "Kamery",
+   "name_en": "Cameras",
+   "icon": "camera",
+   "spec_fields": [
+    {
+     "key": "video_system",
+     "type": "text",
+     "label": {
+      "en": "Video system",
+      "pl": "System wideo"
+     }
+    },
+    {
+     "key": "size",
+     "type": "text",
+     "label": {
+      "en": "Size",
+      "pl": "Rozmiar"
+     }
+    },
+    {
+     "key": "fov_deg",
+     "type": "number",
+     "unit": "°",
+     "label": {
+      "en": "Field of view",
+      "pl": "Kąt widzenia"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    }
+   ],
+   "position": 60
+  },
+  {
+   "id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "slug": "vtx",
+   "name_pl": "Nadajniki wideo (VTX)",
+   "name_en": "Video transmitters (VTX)",
+   "icon": "radio-tower",
+   "spec_fields": [
+    {
+     "key": "video_system",
+     "type": "text",
+     "label": {
+      "en": "Video system",
+      "pl": "System wideo"
+     }
+    },
+    {
+     "key": "max_power_mw",
+     "type": "number",
+     "unit": "mW",
+     "label": {
+      "en": "Max power",
+      "pl": "Maks. moc"
+     }
+    },
+    {
+     "key": "mount",
+     "type": "text",
+     "label": {
+      "en": "Mounting pattern",
+      "pl": "Rozstaw otworów"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    }
+   ],
+   "position": 70
+  },
+  {
+   "id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "slug": "receivers",
+   "name_pl": "Odbiorniki RC",
+   "name_en": "RC receivers",
+   "icon": "radio",
+   "spec_fields": [
+    {
+     "key": "protocol",
+     "type": "text",
+     "label": {
+      "en": "Protocol",
+      "pl": "Protokół"
+     }
+    },
+    {
+     "key": "frequency",
+     "type": "text",
+     "label": {
+      "en": "Band",
+      "pl": "Pasmo"
+     }
+    },
+    {
+     "key": "telemetry",
+     "type": "boolean",
+     "label": {
+      "en": "Telemetry",
+      "pl": "Telemetria"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    }
+   ],
+   "position": 80
+  },
+  {
+   "id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "slug": "antennas",
+   "name_pl": "Anteny",
+   "name_en": "Antennas",
+   "icon": "antenna",
+   "spec_fields": [
+    {
+     "key": "frequency",
+     "type": "text",
+     "label": {
+      "en": "Band",
+      "pl": "Pasmo"
+     }
+    },
+    {
+     "key": "connector",
+     "type": "text",
+     "label": {
+      "en": "Connector",
+      "pl": "Złącze"
+     }
+    },
+    {
+     "key": "polarization",
+     "type": "text",
+     "label": {
+      "en": "Polarization",
+      "pl": "Polaryzacja"
+     }
+    },
+    {
+     "key": "gain_dbi",
+     "type": "number",
+     "unit": "dBi",
+     "label": {
+      "en": "Gain",
+      "pl": "Zysk"
+     }
+    }
+   ],
+   "position": 90
+  },
+  {
+   "id": "8d63c6c3-5e00-4fe0-acac-198d7ecef03f",
+   "slug": "gps",
+   "name_pl": "Moduły GPS",
+   "name_en": "GPS modules",
+   "icon": "satellite",
+   "spec_fields": [
+    {
+     "key": "compass",
+     "type": "boolean",
+     "label": {
+      "en": "Compass",
+      "pl": "Kompas"
+     }
+    },
+    {
+     "key": "constellations",
+     "type": "text",
+     "label": {
+      "en": "Constellations",
+      "pl": "Systemy satelitarne"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    }
+   ],
+   "position": 100
+  },
+  {
+   "id": "3bcba7e2-2d8b-4b06-904f-a996251a46db",
+   "slug": "batteries",
+   "name_pl": "Baterie",
+   "name_en": "Batteries",
+   "icon": "battery",
+   "spec_fields": [
+    {
+     "key": "cells",
+     "type": "number",
+     "unit": "S",
+     "label": {
+      "en": "Cells",
+      "pl": "Liczba ogniw"
+     }
+    },
+    {
+     "key": "capacity_mah",
+     "type": "number",
+     "unit": "mAh",
+     "label": {
+      "en": "Capacity",
+      "pl": "Pojemność"
+     }
+    },
+    {
+     "key": "chemistry",
+     "type": "text",
+     "label": {
+      "en": "Chemistry",
+      "pl": "Chemia"
+     }
+    },
+    {
+     "key": "c_rating",
+     "type": "number",
+     "unit": "C",
+     "label": {
+      "en": "C rating",
+      "pl": "Wydajność prądowa"
+     }
+    },
+    {
+     "key": "connector",
+     "type": "text",
+     "label": {
+      "en": "Connector",
+      "pl": "Złącze"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    }
+   ],
+   "position": 110
+  },
+  {
+   "id": "02923ab4-13fb-491a-8c13-8e2bc3abf617",
+   "slug": "goggles",
+   "name_pl": "Gogle",
+   "name_en": "Goggles",
+   "icon": "glasses",
+   "spec_fields": [
+    {
+     "key": "video_system",
+     "type": "text",
+     "label": {
+      "en": "Video system",
+      "pl": "System wideo"
+     }
+    },
+    {
+     "key": "display",
+     "type": "text",
+     "label": {
+      "en": "Display",
+      "pl": "Wyświetlacz"
+     }
+    },
+    {
+     "key": "weight_g",
+     "type": "number",
+     "unit": "g",
+     "label": {
+      "en": "Weight",
+      "pl": "Masa"
+     }
+    }
+   ],
+   "position": 120
+  },
+  {
+   "id": "558b8423-c768-4187-9ff0-a0ace4921e7f",
+   "slug": "radios",
+   "name_pl": "Aparatury",
+   "name_en": "Radios",
+   "icon": "gamepad",
+   "spec_fields": [
+    {
+     "key": "protocol",
+     "type": "text",
+     "label": {
+      "en": "Protocol",
+      "pl": "Protokół"
+     }
+    },
+    {
+     "key": "gimbals",
+     "type": "text",
+     "label": {
+      "en": "Gimbals",
+      "pl": "Drążki"
+     }
+    },
+    {
+     "key": "form_factor",
+     "type": "text",
+     "label": {
+      "en": "Form factor",
+      "pl": "Forma"
+     }
+    }
+   ],
+   "position": 130
+  },
+  {
+   "id": "fab89c07-b8fd-4a82-8f0d-1715ac47a44f",
+   "slug": "chargers",
+   "name_pl": "Ładowarki",
+   "name_en": "Chargers",
+   "icon": "plug",
+   "spec_fields": [
+    {
+     "key": "channels",
+     "type": "number",
+     "label": {
+      "en": "Channels",
+      "pl": "Liczba kanałów"
+     }
+    },
+    {
+     "key": "max_power_w",
+     "type": "number",
+     "unit": "W",
+     "label": {
+      "en": "Charge power",
+      "pl": "Moc ładowania"
+     }
+    },
+    {
+     "key": "input",
+     "type": "text",
+     "label": {
+      "en": "Input",
+      "pl": "Zasilanie"
+     }
+    }
+   ],
+   "position": 140
+  },
+  {
+   "id": "8c587e2c-583b-4363-97af-a2c1bc4ee1fe",
+   "slug": "accessories",
+   "name_pl": "Akcesoria",
+   "name_en": "Accessories",
+   "icon": "package",
+   "spec_fields": [
+    {
+     "key": "type",
+     "type": "text",
+     "label": {
+      "en": "Type",
+      "pl": "Rodzaj"
+     }
+    }
+   ],
+   "position": 150
+  }
+ ],
+ "components": [
+  {
+   "id": "2c84a5c1-07b8-48bb-8525-3bab29268604",
+   "name": "0702SE II 27000KV Racing",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:13.191433+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": {
+    "median": 42.75,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000003",
+   "name": "0802SE 19500KV",
+   "manufacturer": "BetaFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "kv": 19500,
+    "cells": "1S",
+    "mount": "M1.4",
+    "stator": "0802",
+    "weight_g": 1.83
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Silnik do whoopów 1S (np. 65 mm).",
+   "compatibility": null,
+   "source_url": "https://betafpv.com/products/0802se-22000kv-brushless-motors",
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": null
+  },
+  {
+   "id": "530d1353-b2e7-4403-a157-a4bf661e51a0",
+   "name": "1635-3 40mm (1mm wał)",
+   "manufacturer": "Gemfan",
+   "price_pln": 4,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T21:00:49.16758+00:00",
+   "from_build": true,
+   "description": "niektóre kolory są ciężko do kupienia z Polski",
+   "compatibility": null,
+   "source_url": "https://rcmaniak.pl/pl/p/Smigla-Gemfan-1635-3-40mm-1mm-4pary/4689",
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": {
+    "median": 4,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000022",
+   "name": "1811 (45 mm, 3 łopaty)",
+   "manufacturer": "Gemfan",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "blades": 3,
+    "size_in": 1.8,
+    "weight_g": 0.32
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Śmigła do whoopów 45 mm, otwór 1,5 mm.",
+   "compatibility": null,
+   "source_url": "https://betafpv.com/products/gemfan-1811-3-blade-propellers-1-5mm-shaft",
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": null
+  },
+  {
+   "id": "56421ef8-8375-412a-8a75-0d98099be04d",
+   "name": "5.8 GHz",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:13.341112+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "build_price": {
+    "median": 0,
+    "count": 1
+   }
+  },
+  {
+   "id": "a4314dbb-cf9c-468b-ac41-a31c45fc359c",
+   "name": "5136",
+   "manufacturer": "GEMFAN",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:51.72751+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": {
+    "median": 9,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000021",
+   "name": "7×4×3 (PC)",
+   "manufacturer": "HQProp",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "blades": 3,
+    "size_in": 7,
+    "pitch_in": 4,
+    "weight_g": 9.1
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Śmigła poliwęglanowe 7\" do long range; komplet 2 CW + 2 CCW.",
+   "compatibility": null,
+   "source_url": "https://pyrodrone.com/products/hq-7x4x3-2cw-2ccw",
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": null
+  },
+  {
+   "id": "e6987c3c-d1ad-402e-a8e7-cbbe84a755ce",
+   "name": "Air 75 II",
+   "manufacturer": "betafpv",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T21:00:49.021807+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": {
+    "median": 21,
+    "count": 1
+   }
+  },
+  {
+   "id": "a347b61e-7e96-449c-a445-d4a7d2d6a775",
+   "name": "Air Brushless FC 5IN1",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:12.584799+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "3be5f4a9-bf1f-487f-b44b-5a8c9cb690d6",
+   "build_price": {
+    "median": 208,
+    "count": 1
+   }
+  },
+  {
+   "id": "2c3774c0-2b3e-4738-94e3-a944d4e9065f",
+   "name": "Air65 Frame 65 mm",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:11.447538+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": {
+    "median": 20,
+    "count": 1
+   }
+  },
+  {
+   "id": "64293c0f-559a-4385-9cde-7e225e20c2ac",
+   "name": "ant",
+   "manufacturer": "caddx",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T19:56:08.827551+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "build_price": {
+    "median": 77,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000002f",
+   "name": "Ant (nano)",
+   "manufacturer": "Caddx",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "size": "nano 14 mm",
+    "fov_deg": 165,
+    "weight_g": 2,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Lekka kamera do whoopów i mikro; obiektyw 1,8 mm, 1200 TVL, wersje 4:3 i 16:9.",
+   "compatibility": null,
+   "source_url": "https://www.flywoo.net/products/caddx-ant-1200tvl-1-8mm-fpv-nano-camera-14x14",
+   "category_id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000000b",
+   "name": "Apex 5\"",
+   "manufacturer": "ImpulseRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "material": "włókno węglowe",
+    "prop_size_in": 5,
+    "wheelbase_mm": 225,
+    "arm_thickness_mm": 5.5
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Rama freestyle o geometrii „compressed X”.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/impulserc-apex-5-base-frame-kit.html",
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000017",
+   "name": "Avatar HD Goggles X",
+   "manufacturer": "Walksnail",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "display": "OLED 1920×1080, 100 Hz",
+    "weight_g": 290,
+    "video_system": "Walksnail (cyfrowy)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Gogle Walksnail; FOV 50°, wejście AV i HDMI.",
+   "compatibility": null,
+   "source_url": "https://caddxfpv.com/products/walksnail-avatar-hd-goggles-x",
+   "category_id": "02923ab4-13fb-491a-8c13-8e2bc3abf617",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000013",
+   "name": "Avatar HD Pro Kit",
+   "manufacturer": "Walksnail",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "mount": "25,5×25,5 / 20×20 mm",
+    "video_system": "Walksnail (cyfrowy)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Cyfrowy zestaw VTX + kamera (FOV 160°, sensor 1/1,8\"), zasilanie 6–25,2 V.",
+   "compatibility": null,
+   "source_url": "https://caddxfpv.com/products/walksnail-avatar-hd-pro-kit",
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000002a",
+   "name": "AXII 2 Long Range 5,8 GHz",
+   "manufacturer": "Lumenier",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gain_dbi": 2.2,
+    "connector": "SMA",
+    "frequency": "5,8 GHz (5,3–6,2 GHz)",
+    "polarization": "RHCP lub LHCP (wersje)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Antena dookólna na sztywnym przewodzie RG402 125 mm; zysk podawany w dBic.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/fpv/antennas/lumenier-axii-2-long-range-5-8ghz-antenna-rhcp.html",
+   "category_id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000002e",
+   "name": "BLS 35A Mini V2 4w1",
+   "manufacturer": "SpeedyBee",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "mount": "20×20 mm",
+    "firmware": "BLHeli_S",
+    "current_a": 35,
+    "input_cells": "3–6S"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Regulator 4w1 do stosu F405 Mini; szczyt 45 A przez 5 s, DShot300/600, ok. 7,2 g.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/speedybee-f405-mini-stack-f405-v3-fc-35a-3-6s-blheli-s-4-in-1-esc-20x20.html",
+   "category_id": "3be5f4a9-bf1f-487f-b44b-5a8c9cb690d6",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000005",
+   "name": "BLS 55A 4w1 (30×30)",
+   "manufacturer": "SpeedyBee",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "mount": "30,5×30,5 mm",
+    "firmware": "BLHeli_S",
+    "current_a": 55,
+    "input_cells": "3–6S"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Regulator 4w1 ze stacku SpeedyBee F405 V4; chwilowo 70 A (10 s) wg sprzedawców.",
+   "compatibility": null,
+   "source_url": "https://newbeedrone.com/products/speedybee-f405-v4-bls-55a-30x30-4-in-1-esc",
+   "category_id": "3be5f4a9-bf1f-487f-b44b-5a8c9cb690d6",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000001b",
+   "name": "Boxer (ELRS)",
+   "manufacturer": "RadioMaster",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gimbals": "hallotronowe V4.0 (pełnowymiarowe)",
+    "protocol": "ExpressLRS 2,4 GHz (wbudowany)",
+    "form_factor": "gamepad / klasyczna"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Aparatura z EdgeTX i wbudowanym modułem ELRS; w UE (LBT) do 20 dBm.",
+   "compatibility": null,
+   "source_url": "https://oscarliang.com/radiomaster-boxer/",
+   "category_id": "558b8423-c768-4187-9ff0-a0ace4921e7f",
+   "build_price": null
+  },
+  {
+   "id": "8f99b932-94e7-40c7-a14d-dacd4a009f70",
+   "name": "C03",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:12.73693+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "build_price": {
+    "median": 65.5,
+    "count": 2
+   }
+  },
+  {
+   "id": "d5326068-b593-4d78-8680-10a2ee29a22e",
+   "name": "caddx baby ratel 2 analog camera",
+   "manufacturer": "caddx",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "size": "14*14*20.5mm",
+    "fov_deg": 165,
+    "weight_g": 3,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-22T20:34:10.857649+00:00",
+   "from_build": false,
+   "description": "Raczej ma tylko jeden wariant nigdzie nie widziałem innego ale kamera ma dobre kolory jak na analoga i duży zakres widzenia",
+   "compatibility": null,
+   "source_url": "https://share.google/0CfeJ6x4Bj4IdOBBl",
+   "category_id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "build_price": null
+  },
+  {
+   "id": "7e171cac-265c-47aa-8053-c3a6eaa6e5a2",
+   "name": "champion 28000kv",
+   "manufacturer": "betafpv",
+   "price_pln": 58,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "kv": 28000
+   },
+   "created_at": "2026-12-22T21:00:49.141975+00:00",
+   "from_build": true,
+   "description": "mają mały wał i ciężko sie ściąga śmigła",
+   "compatibility": null,
+   "source_url": "https://megadron.pl/pl/products/silniki-bezszczotkowe-betafpv-0802-28000kv-2026-4szt-seria-air75-ii-champion-33542.html?srsltid=AY6E962YVBscpm1KbW3lVvA330JS2XHBBTzi-LMyPwafRA8-YHWb4xz8",
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": {
+    "median": 58,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000000c",
+   "name": "Chimera7 Pro V2",
+   "manufacturer": "iFlight",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "material": "włókno węglowe",
+    "weight_g": 175,
+    "prop_size_in": 7.5,
+    "wheelbase_mm": 327,
+    "arm_thickness_mm": 6
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Rama long range na śmigła 7,5\" (masa bez części TPU).",
+   "compatibility": null,
+   "source_url": "https://shop.iflight.com/Chimera7-Pro-V2-Frame-Kit-Pro1890",
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000009",
+   "name": "Crossfire Nano RX",
+   "manufacturer": "TBS",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "protocol": "Crossfire",
+    "weight_g": 0.5,
+    "frequency": "868/915 MHz",
+    "telemetry": true
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Odbiornik dalekiego zasięgu. W UE pasmo 868 MHz.",
+   "compatibility": null,
+   "source_url": "https://team-blacksheep.com/products/prod:crossfire_nano_rx",
+   "category_id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "build_price": null
+  },
+  {
+   "id": "302f5ba5-3a26-44c9-9ea7-ec46d960d40f",
+   "name": "ELRS 2.4 GHz",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:13.938133+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "build_price": {
+    "median": 0,
+    "count": 1
+   }
+  },
+  {
+   "id": "f12daa22-5faf-4d5f-a3c8-e79b7252a457",
+   "name": "ELRS 2.4 GHz",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "build_price": {
+    "median": 67.5,
+    "count": 2
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000008",
+   "name": "ELRS Nano (2,4 GHz)",
+   "manufacturer": "BetaFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "protocol": "ExpressLRS",
+    "weight_g": 0.7,
+    "frequency": "2,4 GHz",
+    "telemetry": true
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Odbiornik nano ze złączem U.FL (masa bez anteny).",
+   "compatibility": null,
+   "source_url": "https://betafpv.com/products/elrs-nano-receiver",
+   "category_id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000001f",
+   "name": "Ethix S5 5×4×3",
+   "manufacturer": "HQProp",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "blades": 3,
+    "size_in": 5,
+    "pitch_in": 4,
+    "weight_g": 3.7
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Śmigła poliwęglanowe 5\" do freestyle/cinematic, wał 5 mm; komplet 2 CW + 2 CCW.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/hqprop-ethix-s5-light-grey-props-set-of-4.html",
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": null
+  },
+  {
+   "id": "f701e401-aa7a-4c14-acb6-64d8ce5e099e",
+   "name": "EX1103 11000KV",
+   "manufacturer": "happymodel",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T19:56:08.75138+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": {
+    "median": 46,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000027",
+   "name": "Explorer 6S2P 9000 mAh (Molicel P45B)",
+   "manufacturer": "Flywoo",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "cells": 6,
+    "weight_g": 860.7,
+    "chemistry": "Li-ion",
+    "connector": "XT60",
+    "capacity_mah": 9000
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Pakiet Li-ion do long range (7\"+), prąd ciągły 45 A. Nowsza wersja ma inne ogniwa (BAK P45D).",
+   "compatibility": null,
+   "source_url": "https://www.defiancerc.com/products/flywoo-explorer-molicell-p45b-21700-6s2p-9000mah-lionpack-battery",
+   "category_id": "3bcba7e2-2d8b-4b06-904f-a996251a46db",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000002c",
+   "name": "F4 1S 5A AIO (ELRS 2,4 GHz)",
+   "manufacturer": "BetaFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "aio": true,
+    "mcu": "STM32F405",
+    "mount": "26×26 mm",
+    "input_cells": "1S"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Płytka AIO do whoopów 1S: kontroler, 4 regulatory 5 A (szczyt 6 A przez 3 s) i odbiornik ELRS na jednej płytce, ok. 3,64 g.",
+   "compatibility": null,
+   "source_url": "https://betafpv.com/products/f4-1s-5a-aio-brushless-flight-controller",
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000002d",
+   "name": "F405 Mini (20×20)",
+   "manufacturer": "SpeedyBee",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "aio": false,
+    "mcu": "STM32F405",
+    "mount": "20×20 mm",
+    "input_cells": "3–6S"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Kontroler do stosu 20×20 (np. 3–4\"), żyroskop ICM42688P, BEC 5 V 2 A i 9 V 3 A, ok. 9,6 g.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/speedybee-f405-mini-stack-f405-v3-fc-35a-3-6s-blheli-s-4-in-1-esc-20x20.html",
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000004",
+   "name": "F405 V4 (30×30)",
+   "manufacturer": "SpeedyBee",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "aio": false,
+    "mcu": "STM32F405",
+    "mount": "30,5×30,5 mm",
+    "input_cells": "3–6S"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Kontroler lotu z modułem Bluetooth do konfiguracji w aplikacji SpeedyBee; sprzedawany też w zestawie z ESC BLS 55A.",
+   "compatibility": null,
+   "source_url": "https://betaflight.com/docs/wiki/boards/current/SPEEDYBEEF405V4",
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000030",
+   "name": "F60 Pro V 2207.5 1950KV",
+   "manufacturer": "T-Motor",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "kv": 1950,
+    "cells": "4–6S",
+    "stator": "2207.5",
+    "weight_g": 33.9
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Silnik do 5\" freestyle/race; waga z przewodami. Istnieje lżejsza wersja LV.",
+   "compatibility": null,
+   "source_url": "https://shop.tmotor.com/products/brushless-motor-for-fpv-drones-60pro-v-2207-5",
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": null
+  },
+  {
+   "id": "16349a34-ee52-4a11-a541-2c9492775f90",
+   "name": "GEP-F722-HD V2",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:50.408275+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": {
+    "median": 180,
+    "count": 1
+   }
+  },
+  {
+   "id": "6619a78b-6184-4498-b828-03ebf93d72f1",
+   "name": "GEP-M10nano",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "8d63c6c3-5e00-4fe0-acac-198d7ecef03f",
+   "build_price": {
+    "median": 120,
+    "count": 1
+   }
+  },
+  {
+   "id": "a9ad1ae0-634e-4e7f-8176-c8fcb3baa518",
+   "name": "GEP-SPEEDX2 1404 3000KV",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": {
+    "median": 85,
+    "count": 1
+   }
+  },
+  {
+   "id": "9734040b-94ca-424c-82ef-619c0a05c786",
+   "name": "GEP-Vapor-X5",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:49.845691+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": {
+    "median": 257,
+    "count": 1
+   }
+  },
+  {
+   "id": "27e6b433-d6d6-48e4-8e15-4eb42c28ff54",
+   "name": "GF 1219S 3-łopatkowe",
+   "manufacturer": "Gemfan",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:13.794001+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": {
+    "median": 5,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000016",
+   "name": "Goggle",
+   "manufacturer": "HDZero",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "display": "OLED 1920×1080, 90 Hz",
+    "weight_g": 294,
+    "video_system": "HDZero (cyfrowy) + wejście AV"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Gogle HDZero (pierwsza wersja); FOV 46°, zasilanie 2–6S, możliwość podłączenia modułu analogowego.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/hdzero-fpv-goggles.html",
+   "category_id": "02923ab4-13fb-491a-8c13-8e2bc3abf617",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000015",
+   "name": "Goggles 3",
+   "manufacturer": "DJI",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "display": "micro-OLED 1920×1080, 100 Hz",
+    "weight_g": 470,
+    "video_system": "DJI (cyfrowy)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Gogle cyfrowe DJI; masa z baterią; regulacja dioptrii od −6 do +2.",
+   "compatibility": null,
+   "source_url": "https://www.dji.com/goggles-3/specs",
+   "category_id": "02923ab4-13fb-491a-8c13-8e2bc3abf617",
+   "build_price": null
+  },
+  {
+   "id": "7a0eef61-c9e9-4df7-9022-015748c429ef",
+   "name": "GPS do Vapor-X5",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:53.596492+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "8d63c6c3-5e00-4fe0-acac-198d7ecef03f",
+   "build_price": {
+    "median": 100,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000002b",
+   "name": "H743-SLIM V3",
+   "manufacturer": "Matek",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "aio": false,
+    "mcu": "STM32H743",
+    "mount": "30,5×30,5 mm",
+    "blackbox": true,
+    "input_cells": "2–8S"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Kontroler H7 (Betaflight, INAV, ArduPilot), blackbox na microSD. Producent oznaczył model jako wycofany (zastąpiony przez V4).",
+   "compatibility": null,
+   "source_url": "https://www.mateksys.com/?p=7837",
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": null
+  },
+  {
+   "id": "4e5ab0a0-9fe1-4886-88c9-c8e82372e567",
+   "name": "Hurricane 2023-3 na wał 1,5 mm.",
+   "manufacturer": "Gemfan",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T19:56:08.793683+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": {
+    "median": 4,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000020",
+   "name": "Hurricane 51466",
+   "manufacturer": "Gemfan",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "blades": 3,
+    "size_in": 5.1,
+    "pitch_in": 4.66,
+    "weight_g": 4.1
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Śmigła 5,1\" freestyle (pierwsza wersja; wersja V2 MCK ma inny skok).",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/gemfan-hurricane-51466-propeller-set-of-4.html",
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": null
+  },
+  {
+   "id": "ea0a13c1-9655-405e-9144-dfbe27e41cde",
+   "name": "LAVA 1S 260 mAh",
+   "manufacturer": "BETAFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:14.410175+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "3bcba7e2-2d8b-4b06-904f-a996251a46db",
+   "build_price": {
+    "median": 19,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000026",
+   "name": "LiHV 1S 300 mAh 30C (BT2.0)",
+   "manufacturer": "BetaFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "cells": 1,
+    "c_rating": 30,
+    "weight_g": 8.28,
+    "chemistry": "LiHV",
+    "connector": "BT2.0",
+    "capacity_mah": 300
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Pakiet do whoopów 1S (np. 65–75 mm).",
+   "compatibility": null,
+   "source_url": "https://www.kiwiquads.co.nz/product/betafpv-300mah-bt2-0-1s-lipo-battery/comment-page-1",
+   "category_id": "3bcba7e2-2d8b-4b06-904f-a996251a46db",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000028",
+   "name": "Lollipop 4 Plus 5,8 GHz",
+   "manufacturer": "Foxeer",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gain_dbi": 2.6,
+    "connector": "SMA / RP-SMA / MMCX / U.FL (wersje)",
+    "frequency": "5,8 GHz (5,5–6 GHz)",
+    "polarization": "RHCP lub LHCP (wersje)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Dookólna antena koniczynka do VTX i gogli. Polaryzację dobierz taką samą jak w goglach.",
+   "compatibility": null,
+   "source_url": "https://www.rotorama.com/assets/docs/32535cd5de1c7d132cab5d941cafc9ac/48371-1/foxeer-lollipop-4-plus-ufl-lhcp-manual-en.pdf",
+   "category_id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000024",
+   "name": "M10Q-250",
+   "manufacturer": "Foxeer",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "compass": true,
+    "weight_g": 12,
+    "constellations": "GPS, GLONASS, Galileo, BeiDou"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Moduł u-blox M10 z kompasem QMC5883, 25×25 mm, zasilanie 5 V.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/foxeer-m10q-250-gps-w-5883-compass.html",
+   "category_id": "8d63c6c3-5e00-4fe0-acac-198d7ecef03f",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000023",
+   "name": "M10Q-5883",
+   "manufacturer": "Matek",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "compass": true,
+    "weight_g": 8,
+    "constellations": "GPS, GLONASS, Galileo, BeiDou"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Moduł u-blox SAM-M10Q z kompasem QMC5883L (I2C), 20×20 mm.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/mateksys-m10q-5883-gnss-compass.html",
+   "category_id": "8d63c6c3-5e00-4fe0-acac-198d7ecef03f",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000001d",
+   "name": "M7 (DC)",
+   "manufacturer": "ToolkitRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "input": "DC 7–28 V",
+    "max_power_w": 200
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Ładowarka 1–6S, prąd ładowania do 10 A; wymaga zasilacza DC.",
+   "compatibility": null,
+   "source_url": "https://oscarliang.com/toolkitrc-m7",
+   "category_id": "fab89c07-b8fd-4a82-8f0d-1715ac47a44f",
+   "build_price": null
+  },
+  {
+   "id": "5169ccdb-c1ee-4009-a3ba-2aff52311e69",
+   "name": "martix 5 in 1",
+   "manufacturer": "betafpv",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T21:00:49.108097+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": {
+    "median": 240,
+    "count": 1
+   }
+  },
+  {
+   "id": "e3fa6dd1-8737-4273-9e84-66ed477bd30c",
+   "name": "MATEN 5.8 GHz 1.6W",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:52.283232+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": {
+    "median": 187,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000000d",
+   "name": "Meteor75 Pro (rama)",
+   "manufacturer": "BetaFPV",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "material": "PP",
+    "weight_g": 7.73,
+    "prop_size_in": 1.8,
+    "wheelbase_mm": 80.8
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Rama whoop 1S na śmigła 45 mm, silniki 1102/0802SE, kontroler 26×26 mm.",
+   "compatibility": null,
+   "source_url": "https://betafpv.com/products/meteor75-pro-brushless-whoop-frame",
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": null
+  },
+  {
+   "id": "968346f0-ad46-4a19-be15-af23e213eed2",
+   "name": "mobula 8 frame",
+   "manufacturer": "happymodel",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T19:56:08.587046+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": {
+    "median": 25,
+    "count": 1
+   }
+  },
+  {
+   "id": "0309562e-e7d0-442c-9887-d9d03ec1daf5",
+   "name": "Momoda2 RHCP SMA 90 mm",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:53.146724+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "build_price": {
+    "median": 40,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000012",
+   "name": "O4 Air Unit Pro",
+   "manufacturer": "DJI",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "weight_g": 32,
+    "video_system": "DJI (cyfrowy)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Cyfrowy system z kamerą 1/1,3\" (FOV 155°). Masa z modułem kamery, bez anten (ok. 2,1 g/szt.). Moc wg regionu (CE niższa niż FCC).",
+   "compatibility": null,
+   "source_url": "https://www.dji.com/o4-air-unit/specs",
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": null
+  },
+  {
+   "id": "a1970ac0-af6a-4937-a8a3-5eedcb4d99c7",
+   "name": "Osłona kamery BETAFPV Air Canopy",
+   "manufacturer": "BETAFPV Air Canopy",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T17:57:12.072484+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "8c587e2c-583b-4363-97af-a2c1bc4ee1fe",
+   "build_price": {
+    "median": 10,
+    "count": 1
+   }
+  },
+  {
+   "id": "90f89786-c9e4-4cbd-b65a-3c2d618660a5",
+   "name": "Peano 5.8 GHz RHCP UFL",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "build_price": {
+    "median": 40,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000000f",
+   "name": "Phoenix 2 Special Edition V2",
+   "manufacturer": "RunCam",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "size": "micro (19 mm)",
+    "fov_deg": 160,
+    "weight_g": 8.6,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Kamera analogowa 1000TVL.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/runcam-phoenix-2-fpv-camera-v2-special-edition.html",
+   "category_id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000001a",
+   "name": "Pocket (ELRS)",
+   "manufacturer": "RadioMaster",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gimbals": "hallotronowe",
+    "protocol": "ExpressLRS 2,4 GHz (wbudowany)",
+    "form_factor": "kompaktowa (składana)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Mała aparatura z EdgeTX, gniazdo modułu nano; zasilanie 2× 18650. Wersja EU-LBT do 100 mW.",
+   "compatibility": null,
+   "source_url": "https://oscarliang.com/radiomaster-pocket",
+   "category_id": "558b8423-c768-4187-9ff0-a0ace4921e7f",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000001e",
+   "name": "Q8 Max",
+   "manufacturer": "ISDT",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "input": "DC 10–34 V",
+    "max_power_w": 1000
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Ładowarka dużej mocy, LiPo 1–8S, LiHV 1–7S, prąd do 30 A; wymaga mocnego zasilacza DC.",
+   "compatibility": null,
+   "source_url": "https://www.manualslib.com/manual/3114637/Isdt-Q8-Max.html",
+   "category_id": "fab89c07-b8fd-4a82-8f0d-1715ac47a44f",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000025",
+   "name": "R-Line V5 6S 1200 mAh 150C",
+   "manufacturer": "Tattu",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "cells": 6,
+    "c_rating": 150,
+    "weight_g": 197,
+    "chemistry": "LiPo",
+    "connector": "XT60",
+    "capacity_mah": 1200
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Pakiet do 5\" freestyle/race; wymiary ok. 78×40×34 mm.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/tattu-r-line-version-5-0-1200mah-6s1p-150c-lipo-battery.html",
+   "category_id": "3bcba7e2-2d8b-4b06-904f-a996251a46db",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000014",
+   "name": "Race V3",
+   "manufacturer": "HDZero",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "mount": "20×20 mm",
+    "weight_g": 5.5,
+    "max_power_mw": 200,
+    "video_system": "HDZero (cyfrowy)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Cyfrowy VTX o małym, stałym opóźnieniu; tryby 25 i 200 mW.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/hdzero-race-v3-digital-hd-video-transmitter.html",
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": null
+  },
+  {
+   "id": "05a39ac6-d409-4cc3-9cae-dba4e131557c",
+   "name": "RAD Mini 1W 5.8 GHz",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": {
+    "median": 210,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000000e",
+   "name": "Ratel 2",
+   "manufacturer": "Caddx",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "size": "micro (19 mm)",
+    "fov_deg": 165,
+    "weight_g": 5.9,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Kamera analogowa Starlight 1/1,8\", 1200TVL, obiektyw 2,1 mm, zasilanie 5–40 V.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/caddx-ratel-2-micro-starlight-1200tvl-low-latency-fpv-camera.html",
+   "category_id": "5fd0bebd-ea76-4a0a-a2fe-8c71bb4d1a06",
+   "build_price": {
+    "median": 140,
+    "count": 2
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000011",
+   "name": "Reaper Extreme 2.5W",
+   "manufacturer": "Foxeer",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "mount": "20×20 mm",
+    "weight_g": 13,
+    "max_power_mw": 2500,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Nadajnik analogowy z poziomami 25/200/500/1500/2500 mW i pit mode, złącze MMCX. Maksymalna moc to możliwość sprzętu — w Polsce/UE obowiązują dużo niższe limity dla 5,8 GHz, sprawdź przepisy.",
+   "compatibility": null,
+   "source_url": "https://pyrodrone.com/products/foxeer-reaper-extreme-2-5w-5-8ghz-37ch-adjustable-analog-vtx",
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000006",
+   "name": "RP1 V2",
+   "manufacturer": "RadioMaster",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "protocol": "ExpressLRS",
+    "weight_g": 2.2,
+    "frequency": "2,4 GHz",
+    "telemetry": true
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Odbiornik nano z anteną T 65 mm (masa z anteną).",
+   "compatibility": null,
+   "source_url": "https://radiomasterrc.com/products/rp1-expresslrs-2-4ghz-nano-receiver",
+   "category_id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000007",
+   "name": "RP3 V2 (diversity)",
+   "manufacturer": "RadioMaster",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "protocol": "ExpressLRS",
+    "weight_g": 4.6,
+    "frequency": "2,4 GHz",
+    "telemetry": true
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Odbiornik z przełączaniem dwóch anten (masa z antenami).",
+   "compatibility": null,
+   "source_url": "https://radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver",
+   "category_id": "384775de-1c70-4665-9560-c2d40551fc0c",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000029",
+   "name": "Singularity 5,8 GHz",
+   "manufacturer": "TrueRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gain_dbi": 1.9,
+    "connector": "SMA / RP-SMA / MMCX 90° / U.FL (wersje)",
+    "frequency": "5,8 GHz (5,6–6 GHz)",
+    "polarization": "RHCP lub LHCP (wersje)"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Kompaktowa antena dookólna; zysk podawany w dBic.",
+   "compatibility": null,
+   "source_url": "https://www.racedayquads.com/collections/all/products/truerc-singularity-5-8ghz-u-fl-antenna-rhcp-or-lhcp",
+   "category_id": "ac1f6d63-4884-4e07-976b-7a0b20d079db",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000018",
+   "name": "SKY04X V2",
+   "manufacturer": "Skyzone",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "display": "OLED 1280×960",
+    "weight_g": 267,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Gogle analogowe z odbiornikiem SteadyView (48 kanałów), FOV 46°.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/skyzone-sky04x-v2-oled-5-8ghz-48ch-fpv-goggles-w-steadyview-receiver.html",
+   "category_id": "02923ab4-13fb-491a-8c13-8e2bc3abf617",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000000a",
+   "name": "Source One V5 5\"",
+   "manufacturer": "TBS",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "material": "włókno węglowe",
+    "weight_g": 123.5,
+    "prop_size_in": 5,
+    "wheelbase_mm": 226,
+    "arm_thickness_mm": 6
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Otwarta konstrukcja freestyle; mocowanie stacku 30,5 i 20 mm.",
+   "compatibility": null,
+   "source_url": "https://oscarliang.com/source-one-v5",
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": null
+  },
+  {
+   "id": "da7a769c-9558-4eb7-9474-853026cb70fa",
+   "name": "SPEEDX2 2207E 1960KV",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:51.30126+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": {
+    "median": 95,
+    "count": 1
+   }
+  },
+  {
+   "id": "625329ea-9c96-4c16-8ea4-ee37444eda37",
+   "name": "T4X2.5 Grey",
+   "manufacturer": "HQProp",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "09630391-3331-4f7c-b8f6-f44458499328",
+   "build_price": {
+    "median": 25,
+    "count": 1
+   }
+  },
+  {
+   "id": "3bfa8f6a-7a8e-440f-87f9-d1a0f6f3c887",
+   "name": "TAKER G4 45A AIO",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": {
+    "median": 400,
+    "count": 1
+   }
+  },
+  {
+   "id": "9daf1d5d-db6c-4fda-a9db-a430e4fc2843",
+   "name": "TAKER H60_BLS 60A 4IN1",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-20T21:58:50.840361+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "3be5f4a9-bf1f-487f-b44b-5a8c9cb690d6",
+   "build_price": {
+    "median": 174,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-00000000001c",
+   "name": "Tango 2 Pro",
+   "manufacturer": "TBS",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gimbals": "hallotronowe, składane",
+    "protocol": "Crossfire 868/915 MHz (wbudowany)",
+    "form_factor": "gamepad"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Aparatura z wbudowanym Crossfire (25 mW – 1 W), ekran OLED, wbudowany akumulator. W UE pasmo 868 MHz.",
+   "compatibility": null,
+   "source_url": "https://www.team-blacksheep.com/media/files/tbs-tango2-manual.pdf",
+   "category_id": "558b8423-c768-4187-9ff0-a0ace4921e7f",
+   "build_price": null
+  },
+  {
+   "id": "572794b1-f929-4c02-af72-7bf03a9e0ad7",
+   "name": "Tern-LR40",
+   "manufacturer": "GEPRC",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-18T20:00:00.53595+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "1bd12932-8be3-4d82-a02b-58c80d85705a",
+   "build_price": {
+    "median": 180,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000019",
+   "name": "TX16S MKII (ELRS)",
+   "manufacturer": "RadioMaster",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "gimbals": "hallotronowe V4.0",
+    "protocol": "ExpressLRS 2,4 GHz (wbudowany)",
+    "form_factor": "pełnowymiarowa"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Aparatura z ekranem dotykowym 4,3\" i EdgeTX, gniazdo na moduł zewnętrzny; zasilanie 2× 18650 lub 2S. W UE wybieraj wersję LBT.",
+   "compatibility": null,
+   "source_url": "https://www.getfpv.com/radiomaster-tx16s-mkii-2-4ghz-16ch-radio-transmitter-elrs-w-hall-gimbals-v4-0.html",
+   "category_id": "558b8423-c768-4187-9ff0-a0ace4921e7f",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000010",
+   "name": "Unify Pro32 HV (MMCX)",
+   "manufacturer": "TBS",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "weight_g": 8.7,
+    "max_power_mw": 1000,
+    "video_system": "analogowy"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Nadajnik analogowy 5,8 GHz, zasilanie 2–6S, złącze MMCX. Maksymalna moc to możliwość sprzętu — w Polsce/UE obowiązują dużo niższe limity dla 5,8 GHz, sprawdź przepisy.",
+   "compatibility": null,
+   "source_url": "https://team-blacksheep.com/products/prod:unifypro32_hv",
+   "category_id": "e98d967a-cff4-4407-8cf2-1ca8c2ce5270",
+   "build_price": null
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000001",
+   "name": "Velox V2 V2207 1950KV",
+   "manufacturer": "T-Motor",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "kv": 1950,
+    "cells": "5–6S",
+    "stator": "2207"
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Silnik do dronów 5\" (freestyle, race).",
+   "compatibility": null,
+   "source_url": "https://store.tmotor.com/goods.php?id=1105",
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": null
+  },
+  {
+   "id": "3d8fb703-b315-4137-a1c9-e6fedc68ca09",
+   "name": "X12",
+   "manufacturer": "happymodel",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": false,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {},
+   "created_at": "2026-12-22T19:56:08.705971+00:00",
+   "from_build": true,
+   "description": null,
+   "compatibility": null,
+   "source_url": null,
+   "category_id": "0e1ce9d4-ac08-4dd7-9a59-7d9f024d9e62",
+   "build_price": {
+    "median": 300,
+    "count": 1
+   }
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000002",
+   "name": "XING2 2207 1855KV",
+   "manufacturer": "iFlight",
+   "price_pln": null,
+   "is_demo": false,
+   "verified": true,
+   "rating_avg": null,
+   "review_count": 0,
+   "specs": {
+    "kv": 1855,
+    "mount": "16×16 mm M3",
+    "stator": "2207",
+    "weight_g": 31.6
+   },
+   "created_at": "2026-12-17T17:51:44.346232+00:00",
+   "from_build": false,
+   "description": "Silnik do dronów 5\"; wariant 1855KV przeznaczony głównie do 6S.",
+   "compatibility": null,
+   "source_url": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
+   "category_id": "7f2b5b2b-4033-4d72-8ba7-91d0bd042b4d",
+   "build_price": null
+  }
+ ]
+}
